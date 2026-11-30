@@ -96,7 +96,7 @@ function store_load(){
    earlier. It only adds what's missing, and only replaces text and prices the owner hasn't edited: each
    replaced item is checked against the exact default it shipped with. Orders, reviews, payment methods,
    photos, stock status, visibility and anything else set in admin are never changed. */
-const CONTENT_VERSION = 21;
+const CONTENT_VERSION = 22;
 function content_upgrade($s, $d, $version){
   $new = array_column($d['guides'], null, 'slug');
   /* replace a guide with today's default, but only if it still matches the default it shipped with */
@@ -347,6 +347,9 @@ function content_upgrade($s, $d, $version){
     foreach($d['guides'] ?? [] as $g) if(($g['updated'] ?? '') === '2026-11-30' && !in_array($g['slug'], $have, true)) $s['guides'][] = $g;
     $have = array_column($s['pages'] ?? [], 'slug');
     foreach($d['pages'] ?? [] as $pg) if(in_array($pg['slug'] ?? '', ['authenticity', 'how-we-price', 'preorders', 'editorial-policy'], true) && !in_array($pg['slug'], $have, true)) $s['pages'][] = $pg;
+  }
+  if($version < 22){   /* the home page text covers English, Japanese and One Piece (only if the owner hasn't edited it) */
+    if(md5((string)($s['settings']['home_intro'] ?? '')) === '76e319e98e72dcdacd0d5df186d32c51') $s['settings']['home_intro'] = $d['settings']['home_intro'];
   }
   $s['settings']['content_version'] = CONTENT_VERSION;
   return $s;

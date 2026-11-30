@@ -536,7 +536,7 @@ const PAGE_GUIDES = [
   'coll:gengar-pokemon-cards'=>['coolest-pokemon-cards','pokemon-card-rarities','pokemon-card-price-checker','pokemon-card-values'],
   'coll:psa-graded-pokemon-cards'=>['how-much-does-it-cost-to-grade-a-pokemon-card','pokemon-card-values','how-to-tell-if-a-pokemon-card-is-fake','where-to-sell-pokemon-cards'],
   'faq'=>['how-to-play-pokemon-cards','where-to-buy-pokemon-cards','how-much-does-it-cost-to-grade-a-pokemon-card','how-to-tell-if-a-pokemon-card-is-fake','pokemon-card-price-checker','japanese-pokemon-cards','pokemon-card-shops-near-me','chinese-pokemon-cards'],
-  'home'=>['pokemon-booster-box-vs-etb-vs-booster-bundle','pokemon-center-elite-trainer-box-vs-elite-trainer-box','what-is-a-pokemon-ultra-premium-collection','most-expensive-pokemon-cards','pokemon-card-price-checker','where-to-buy-pokemon-cards','pokemon-card-database','how-to-play-pokemon-cards','rarest-pokemon-cards'],
+  'home'=>['how-to-buy-pokemon-cards-wholesale','pokemon-tcg-release-dates-2027','flowing-fists','pokemon-booster-box-vs-etb-vs-booster-bundle','pokemon-center-elite-trainer-box-vs-elite-trainer-box','sword-and-shield-booster-boxes','japanese-sword-and-shield-booster-boxes','what-is-a-pokemon-ultra-premium-collection'],
 ];
 /* where each group of guides sends readers to shop */
 const GUIDE_SHOP = [
@@ -2097,6 +2097,65 @@ html[data-view=list] .pgrid .card .buyrow .btn{min-width:84px}
 }
 @media(max-width:900px){.catbar .mm{display:none!important}.catbar a.top svg{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- home page: calm rhythm, one grid, light product rows ---------- */
+.hsec{padding:56px 0}
+.hsec.alt{background:var(--paper);border-block:1px solid var(--hair)}
+.hsec .sechead{margin-bottom:22px}
+.mrail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s,box-shadow .15s}
+.mcard:hover{border-color:color-mix(in srgb,var(--indigo) 40%,var(--line));box-shadow:var(--lift)}
+.mcard .art{aspect-ratio:1/1;position:relative;display:block;background:var(--paper);border-bottom:1px solid var(--hair);text-decoration:none}
+.mcard .art img{width:100%;height:100%;object-fit:contain;padding:10px;mix-blend-mode:multiply}
+.mcard .ph span:first-child{font-size:20px}.mcard .ph span+span{font-size:11.5px}
+.mcard .in{padding:11px 12px 4px;display:flex;flex-direction:column;gap:5px;flex:1}
+.mcard .meta{font-size:11.5px;color:var(--muted)}
+.mcard h3{font-size:13.5px;line-height:1.35;font-weight:650;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+.mcard h3 a{text-decoration:none;color:var(--ink)}.mcard h3 a:hover{color:var(--indigo)}
+.mcard .px{display:flex;align-items:baseline;gap:5px;margin-top:auto}
+.mcard .px b{font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-.01em}.mcard .px span{font-size:11.5px;color:var(--muted)}
+.mcard .best{font-size:12px;color:var(--green);font-weight:650}
+.mcard form{padding:8px 12px 12px}
+.mcard .btn{width:100%;min-height:36px;padding:6px 10px;font-size:13.5px}
+.mcard .flag{top:8px;left:8px}
+.setdir{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.setdir>div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px}
+.setdir h3{font-size:16px;margin-bottom:8px}.setdir h3 a{text-decoration:none;color:var(--ink)}.setdir h3 a:hover{color:var(--indigo)}
+.setdir ul{list-style:none;margin:0;padding:0}
+.setdir li a{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--hair);text-decoration:none;color:var(--ink2);font-size:14.5px}
+.setdir li:first-child a{border-top:none}
+.setdir li a:hover span{color:var(--indigo)}
+.setdir li em{font-style:normal;font-size:12px;font-weight:700;color:var(--muted)}
+.setdir .more{display:inline-block;margin-top:8px;font-size:13.5px;font-weight:700;color:var(--indigo);text-decoration:none}
+.setdir .more.m{display:none}@media(max-width:760px){.setdir .more.m{display:inline-block}}
+.hcontent{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:start;gap:48px}
+.hprose{max-width:none}
+.hprose h2{font-size:clamp(22px,2.4vw,28px);margin:0 0 12px}.hprose h2~h2{margin-top:30px}
+.hprose h3{font-size:17px;margin:20px 0 6px}
+.hprose p,.hprose li{font-size:16px;line-height:1.7;color:var(--ink2)}
+.hlinks{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.hcontent .spec{position:sticky;top:90px}
+.spec .spech{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:14px 16px;border-bottom:1px solid var(--line);background:var(--paper)}
+.hfaq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);align-items:start;gap:48px}
+.hfaq h2{font-size:clamp(22px,2.4vw,28px);margin-bottom:10px}.hfaq .sub{color:var(--ink2);font-size:15.5px;line-height:1.6;margin-bottom:18px}
+.faqlist details{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:10px}
+.faqlist summary{cursor:pointer;list-style:none;padding:15px 44px 15px 18px;font-weight:700;font-size:15.5px;color:var(--ink);position:relative}
+.faqlist summary::-webkit-details-marker{display:none}
+.faqlist summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:20px;font-weight:500;color:var(--muted)}
+.faqlist details[open] summary::after{content:"−"}
+.faqlist details>div{padding:0 18px 16px;font-size:15px;line-height:1.65;color:var(--ink2)}
+.faqlist details>div p+p{margin-top:8px}
+@media(max-width:1100px){.mrail{grid-template-columns:repeat(4,minmax(0,1fr))}.mrail .mcard:nth-child(n+5){display:none}.setdir{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.hcontent,.hfaq{grid-template-columns:1fr;gap:28px}.hcontent .spec{position:static}}
+@media(max-width:760px){
+  .hsec{padding:38px 0}
+  .mrail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:calc(50vw - 50%);gap:10px;margin-inline:calc(50% - 50vw);padding:2px calc(50vw - 50%) 8px;scrollbar-width:none}
+  .mrail::-webkit-scrollbar{display:none}
+  .mrail .mcard,.mrail .mcard:nth-child(n+5){display:flex;flex:0 0 44%;scroll-snap-align:start}
+  .setdir{grid-template-columns:1fr}.setdir li:nth-child(n+6){display:none}
+  .feature .fbox{display:none}
+  .hprose p,.hprose li{font-size:15.5px}
+}
 </style>
 </head>
 <body class="pg-<?= h($page) ?>">
@@ -2185,7 +2244,7 @@ html[data-view=list] .pgrid .card .buyrow .btn{min-width:84px}
     </div>
   </div></section>
 
-  <section>
+  <section class="hsec">
     <div class="wrap">
       <div class="sechead"><div><h2>Shop by brand</h2>
         <p>English and Japanese Pokémon, One Piece Card Game and the accessories to go with them.</p></div>
@@ -2205,77 +2264,28 @@ html[data-view=list] .pgrid .card .buyrow .btn{min-width:84px}
     </div>
   </section>
 
-  <?php $pop = array_filter($COLLECTIONS, fn($c)=>collection_products($c)); $s151 = set_by_slug('151'); ?>
-  <?php if($pop || $s151): ?>
-  <section style="padding-top:0"><div class="wrap">
-    <div class="chips" aria-label="Popular">
-      <?php foreach($pop as $c): ?><a href="<?= h(url('collection', ['c'=>$c['slug']])) ?>"><?= h($c['title']) ?></a><?php endforeach; ?>
-      <?php if($s151): ?><a href="<?= h(url('set', ['s'=>'151'])) ?>">151 Pokémon cards</a><?php endif; ?>
-      <?php foreach($SERIES as $k=>$sr): if(series_sets($k)): ?><a href="<?= h(url('series', ['s'=>$sr['slug']])) ?>"><?= h($sr['name']) ?> sets</a><?php endif; endforeach; ?>
-    </div>
-  </div></section>
-  <?php endif; ?>
-
-
-  <?php /* the featured ranges: each row links to its full page */
+  <?php /* product rows: light cards, six across; on phones each row scrolls sideways instead of stacking */
   $coll_ = fn($slug)=>($c_ = collection_by_slug($slug)) ? collection_products($c_) : [];
-  $s30_ = set_by_slug('30th-celebration'); $sdr_ = set_by_slug('delta-reign');
+  $orderable = fn($ps)=>array_values(array_filter($ps, 'can_order'));
+  $eng_ = $orderable(array_filter($PRODUCTS, fn($p)=>product_lang($p) === 'English' && in_array($p['cat'], ['etb', 'boxes', 'premium'], true) && $p['status'] !== 'preorder' && empty($p['pack'])));
+  usort($eng_, fn($a, $b)=>[$a['status'] !== 'new', $b['ladder'][0][1]] <=> [$b['status'] !== 'new', $a['ladder'][0][1]]);
   $rails = [
-    ['New: Pokémon 30th Celebration', 'Ultra-Premium Collections Day & Night, the Pokémon Center ETB, figure collections, tins and booster packs.',
-      $s30_ ? new_first(array_values(array_filter(set_products($s30_['name']), fn($p)=>product_lang($p) === 'English' && can_order($p)))) : [], 'All 30th Celebration', $s30_ ? url('set', ['s'=>$s30_['slug']]) : ''],
-    ['Mega Evolution: Delta Reign', 'Elite Trainer Boxes, booster boxes, bundles, blisters and factory-sealed cases.',
-      $sdr_ ? set_products($sdr_['name']) : [], 'All Delta Reign', $sdr_ ? url('set', ['s'=>$sdr_['slug']]) : ''],
-    ['Pokémon Center Elite Trainer Boxes', 'The Pokémon Center exclusive ETB for every recent set: extra packs and an exclusive promo.',
-      $coll_('pokemon-center-elite-trainer-boxes'), 'All Pokémon Center ETBs', url('collection', ['c'=>'pokemon-center-elite-trainer-boxes'])],
-    ['Ultra-Premium Collections', 'The top tier of Pokémon sealed product, from 30th Celebration to Celebrations and Charizard.',
-      $coll_('pokemon-ultra-premium-collections'), 'All UPCs', url('collection', ['c'=>'pokemon-ultra-premium-collections'])],
-    ['Preorders', 'Secure upcoming releases at today’s bulk prices. Invoiced when stock is allocated.',
-      array_values(array_filter($PRODUCTS, fn($p)=>$p['status'] === 'preorder')), 'All preorders', url('catalog', ['avail'=>'preorder'])],
-    ['One Piece Card Game', 'English booster boxes from OP-01 Romance Dawn to OP-19, extra boosters and starter decks.',
-      isset($CATEGORIES['onepiece']) ? array_values(array_filter($PRODUCTS, fn($p)=>$p['cat'] === 'onepiece')) : [], 'All One Piece', isset($CATEGORIES['onepiece']) ? url('catalog', ['cat'=>'onepiece']) : ''],
-    ['Japanese booster boxes', 'Sealed Japanese boxes shipped straight from Japan, from Eevee Heroes to the latest Mega Evolution sets.',
-      $coll_('japanese-pokemon-booster-boxes'), 'All Japanese boxes', url('collection', ['c'=>'japanese-pokemon-booster-boxes'])],
+    ['New releases & preorders', 'The newest sets and what’s coming next, at bulk prices. Preorders are invoiced when stock is allocated, not when you order.',
+      new_first($orderable(array_filter($PRODUCTS, fn($p)=>in_array($p['status'], ['new', 'preorder'], true)))), 'All preorders', url('catalog', ['avail'=>'preorder']), count(array_filter($PRODUCTS, fn($p)=>$p['status'] === 'preorder'))],
+    ['English Pokémon: ETBs, booster boxes & collections', 'Elite Trainer Boxes, Pokémon Center ETBs, booster boxes and Ultra-Premium Collections in English.',
+      $eng_, 'All English', url('catalog', ['lang'=>'english'])],
+    ['Japanese booster boxes', 'Sealed Japanese boxes shipped straight from Japan, from Eevee Heroes and Blue Sky Stream to the newest Mega Evolution sets.',
+      $orderable($coll_('japanese-pokemon-booster-boxes')), 'All Japanese boxes', url('collection', ['c'=>'japanese-pokemon-booster-boxes'])],
+    ['One Piece Card Game', 'English booster boxes from OP-01 Romance Dawn onwards, extra boosters, premium boosters and starter decks.',
+      isset($CATEGORIES['onepiece']) ? $orderable(array_filter($PRODUCTS, fn($p)=>$p['cat'] === 'onepiece')) : [], 'All One Piece', isset($CATEGORIES['onepiece']) ? url('catalog', ['cat'=>'onepiece']) : ''],
   ];
-  foreach($rails as [$rt, $rs, $rp, $rl, $ru]): if(count($rp) < 2) continue; ?>
-  <section class="rail"><div class="wrap">
+  foreach($rails as $ri_=>$rail_): [$rt, $rs, $rp, $rl, $ru] = $rail_; $rn_ = $rail_[5] ?? count($rp); if(count($rp) < 3) continue; ?>
+  <section class="hsec<?= $ri_ % 2 ? '' : ' alt' ?>"><div class="wrap">
     <div class="sechead"><div><h2><?= h($rt) ?></h2><p><?= h($rs) ?></p></div>
-      <?php if($ru !== ''): ?><a href="<?= h($ru) ?>"><?= h($rl) ?> (<?= count($rp) ?>) →</a><?php endif; ?></div>
-    <div class="grid"><?php foreach(array_slice($rp, 0, 4) as $p) include_card($p); ?></div>
+      <?php if($ru !== ''): ?><a href="<?= h($ru) ?>"><?= h($rl) ?> (<?= (int)$rn_ ?>) →</a><?php endif; ?></div>
+    <div class="mrail"><?php foreach(array_slice($rp, 0, 6) as $p) mini_card($p); ?></div>
   </div></section>
   <?php endforeach; ?>
-
-  <?php if($REVIEWS): ?>
-  <section class="revband"><div class="wrap">
-    <div class="sechead"><div><h2>What our customers say</h2><p><?= stars(review_avg($REVIEWS)) ?> <?= number_format(review_avg($REVIEWS), 1) ?> out of 5 from <?= count($REVIEWS) ?> review<?= count($REVIEWS)===1?'':'s' ?></p></div>
-      <a href="<?= url('reviews') ?>">All reviews →</a></div>
-    <div class="revs"><?php foreach(array_slice($REVIEWS, 0, 3) as $r) review_card($r); ?></div>
-  </div></section>
-  <?php endif; ?>
-
-  <section class="why"><div class="wrap">
-    <div class="sechead"><div><h2>Why buy from <?= h($CONFIG['brand']) ?></h2></div></div>
-    <div class="whygrid">
-      <div><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5v-9ZM3.5 7.5 12 12m0 0 8.5-4.5M12 12v9"/></svg></span>
-        <b>Factory sealed</b><span>Straight from distribution. Never resealed, reprinted or fake.</span></div>
-      <div><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 18 10 12l3 3 7-8M15 7h5v5"/></svg></span>
-        <b>Bulk prices on every product</b><span>Tap 4+, 6+ or 10+ and the price per unit drops by itself.</span></div>
-      <div><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg></span>
-        <b>Worldwide shipping</b><span>To every country, from Japan, with tracking on every parcel.</span></div>
-      <div><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 5h16v11H9l-5 4V5Z"/></svg></span>
-        <b>Real people</b><span>Replies within <?= (int)$CONFIG['reply_hours'] ?> hours<?= trim($CONFIG['chat_code'] ?? '') !== '' ? ', or live chat' : '' ?>.</span></div>
-    </div>
-  </div></section>
-
-  <section>
-    <div class="wrap">
-      <div class="sechead"><div><h2>In stock now</h2>
-        <p>Tap a bulk tier to add it — the more you take, the less each one costs.</p></div>
-        <a href="<?= url('catalog') ?>">All products →</a></div>
-      <div class="grid">
-        <?php foreach(array_slice($in_stock,0,8) as $p) include_card($p); ?>
-      </div>
-    </div>
-  </section>
 
   <?php $f30 = set_by_slug('30th-celebration'); $etb30 = product('30th-celebration-elite-trainer-box');
   if($f30 && is_file(FK_ROOT.'/assets/site/pokemon-30th-celebration-booster-pack.webp')): ?>
@@ -2297,52 +2307,110 @@ html[data-view=list] .pgrid .card .buyrow .btn{min-width:84px}
   </div></section>
   <?php endif; ?>
 
-  <?php $home_sets = sets_all(); if($home_sets): ?>
-  <section style="padding-top:0"><div class="wrap">
-    <div class="sechead"><div><h2>Shop by set</h2>
-      <p>Japanese Mega Evolution sets, plus Scarlet &amp; Violet favourites like 151.</p></div>
-      <a href="<?= url('sets') ?>">All sets →</a></div>
-    <?php set_tiles($home_sets); ?>
+  <?php if($REVIEWS): ?>
+  <section class="hsec revband"><div class="wrap">
+    <div class="sechead"><div><h2>What our customers say</h2><p><?= stars(review_avg($REVIEWS)) ?> <?= number_format(review_avg($REVIEWS), 1) ?> out of 5 from <?= count($REVIEWS) ?> review<?= count($REVIEWS)===1?'':'s' ?></p></div>
+      <a href="<?= url('reviews') ?>">All reviews →</a></div>
+    <div class="revs"><?php foreach(array_slice($REVIEWS, 0, 3) as $r) review_card($r); ?></div>
   </div></section>
   <?php endif; ?>
 
-  <section class="deep"><div class="wrap two2">
-    <div>
-      <h2>Straight from Japanese distribution, never repacked.</h2>
-      <p>Every box reaches you in its untouched factory shrink wrap: nothing resealed, reprinted or fake. Bulk prices are on every listing, and what your cart shows is exactly what you’re invoiced.</p>
-      <p style="margin-top:22px"><a class="btn gold" href="<?= url('how') ?>">How ordering works</a>
-        <?php if(info_page('about')): ?><a class="btn g" href="<?= h(url('page', ['pg'=>'about'])) ?>" style="margin-left:8px">About <?= h($CONFIG['brand']) ?></a><?php endif; ?></p>
-    </div>
-    <div class="spec">
-      <div><span>Sourcing</span><span>Japanese distribution</span></div>
-      <div><span>Minimum order, sealed</span><span>6 units</span></div>
-      <div><span>Minimum order, singles</span><span>1 unit</span></div>
-      <div><span>Stock hold on order</span><span><?= (int)$CONFIG['hold_hours'] ?> hours</span></div>
-      <div><span>Dispatch after payment</span><span>Within <?= (int)$CONFIG['hold_hours'] ?> hours</span></div>
-      <?php if(free_ship_usd($STORE)): ?><div><span>Free shipping</span><span>Orders over <?= money_whole(free_ship_usd($STORE)) ?></span></div><?php endif; ?>
-      <?php $nbtc = count(array_filter($PAYMENTS, 'btc_method')); if($nbtc): ?><div><span>Pay by</span><span>Bitcoin, on the site<?= count($PAYMENTS) > $nbtc ? ' · or '.(count($PAYMENTS) - $nbtc).' other ways' : '' ?></span></div><?php endif; ?>
-      <div><span>Carriers</span><span>EMS · DHL · FedEx</span></div>
-      <?php $SM = ship_methods($STORE); ?><div><span>Delivery</span><span><?= h($SM['standard']['label'].' '.$SM['standard']['days'].' · '.$SM['express']['label'].' '.$SM['express']['days']) ?></span></div>
+  <section class="hsec why"><div class="wrap">
+    <div class="sechead"><div><h2>Why buy from <?= h($CONFIG['brand']) ?></h2>
+      <p>A wholesale supplier built for card shops, online sellers and collectors who buy by the box.</p></div>
+      <?php if(info_page('authenticity')): ?><a href="<?= h(url('page', ['pg'=>'authenticity'])) ?>">Our authenticity guarantee →</a><?php endif; ?></div>
+    <div class="whygrid">
+      <div><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5v-9ZM3.5 7.5 12 12m0 0 8.5-4.5M12 12v9"/></svg></span>
+        <b>Factory sealed</b><span>Straight from distribution. Never resealed, reprinted or fake.</span></div>
+      <div><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 18 10 12l3 3 7-8M15 7h5v5"/></svg></span>
+        <b>Bulk prices on every product</b><span>Lower prices from 4+, 6+, 10+ and 24+, applied automatically. No account needed.</span></div>
+      <div><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg></span>
+        <b>Worldwide shipping</b><span>To every country, from Japan, with tracking on every parcel.</span></div>
+      <div><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 5h16v11H9l-5 4V5Z"/></svg></span>
+        <b>Real people</b><span>Replies within <?= (int)$CONFIG['reply_hours'] ?> hours<?= trim($CONFIG['chat_code'] ?? '') !== '' ? ', or live chat' : '' ?>.</span></div>
     </div>
   </div></section>
 
-  <section><div class="wrap">
-    <div class="sechead"><div><h2>Ordering in bulk, made simple</h2></div><a href="<?= url('how') ?>">How it works →</a></div>
+  <?php /* set directory: the sets grouped by language and era, a few per group, instead of every set as a tile */
+  $home_sets = sets_all();
+  if($home_sets): $groups_ = [];
+    $fresh_ = fn($st)=>count(array_filter(set_products($st['name']), fn($p)=>in_array($p['status'], ['new', 'preorder'], true))) ? 0 : 1;
+    foreach(['mega-en', 'sv-en', 'swsh-en', 'mega', 'sv', 'swsh'] as $sk) if(isset($SERIES[$sk]) && ($ss_ = series_sets($sk))){
+      $ss_ = array_values($ss_); $ss_ = array_map(fn($st, $i)=>[$fresh_($st), $i, $st], $ss_, array_keys($ss_)); usort($ss_, fn($x, $y)=>[$x[0], $x[1]] <=> [$y[0], $y[1]]); $groups_[] = [$SERIES[$sk], array_column($ss_, 2)]; } ?>
+  <section class="hsec alt"><div class="wrap">
+    <div class="sechead"><div><h2>Shop by set</h2>
+      <p>Every English and Japanese set we stock, newest first. Japanese sets usually release months before their English versions.</p></div>
+      <a href="<?= url('sets') ?>">All <?= count($home_sets) ?> sets →</a></div>
+    <div class="setdir">
+      <?php foreach($groups_ as [$sr_, $ss_]): ?>
+      <div>
+        <h3><a href="<?= h(url('series', ['s'=>$sr_['slug']])) ?>"><?= h($sr_['name']) ?></a></h3>
+        <ul>
+          <?php foreach(array_slice($ss_, 0, 8) as $st_): ?>
+          <li><a href="<?= h(url('set', ['s'=>$st_['slug']])) ?>"><span><?= h(set_name($st_)) ?></span><?php if(($st_['code'] ?? '') !== ''): ?><em><?= h($st_['code']) ?></em><?php endif; ?></a></li>
+          <?php endforeach; ?>
+        </ul>
+        <?php if(count($ss_) > 5): ?><a class="more<?= count($ss_) > 8 ? '' : ' m' ?>" href="<?= h(url('series', ['s'=>$sr_['slug']])) ?>">All <?= count($ss_) ?> sets →</a><?php endif; ?>
+      </div>
+      <?php endforeach; ?>
+    </div>
+  </div></section>
+  <?php endif; ?>
+
+  <section class="hsec"><div class="wrap two2 hcontent">
+    <div class="prose hprose">
+      <?php if(trim($CONFIG['home_intro'] ?? '') !== ''): ?><?= rich($CONFIG['home_intro']) ?><?php endif; ?>
+      <p class="hlinks"><a class="btn" href="<?= url('how') ?>">How ordering works</a>
+        <?php if(info_page('how-we-price')): ?><a class="btn g" href="<?= h(url('page', ['pg'=>'how-we-price'])) ?>">How our prices work</a><?php endif; ?></p>
+    </div>
+    <aside>
+      <div class="spec">
+        <div class="spech">At a glance</div>
+        <div><span>Ranges</span><span>Pokémon English &amp; Japanese · One Piece</span></div>
+        <div><span>Bulk tiers</span><span>4+ · 6+ · 10+ · 24+</span></div>
+        <div><span>Account needed</span><span>No</span></div>
+        <div><span>Stock hold on order</span><span><?= (int)$CONFIG['hold_hours'] ?> hours</span></div>
+        <div><span>Dispatch after payment</span><span>Within <?= (int)$CONFIG['hold_hours'] ?> hours</span></div>
+        <?php if(free_ship_usd($STORE)): ?><div><span>Free shipping</span><span>Orders over <?= money_whole(free_ship_usd($STORE)) ?></span></div><?php endif; ?>
+        <?php $nbtc = count(array_filter($PAYMENTS, 'btc_method')); if($nbtc): ?><div><span>Pay by</span><span>Bitcoin, on the site<?= count($PAYMENTS) > $nbtc ? ' · or '.(count($PAYMENTS) - $nbtc).' other ways' : '' ?></span></div><?php endif; ?>
+        <div><span>Carriers</span><span>EMS · DHL · FedEx</span></div>
+        <?php $SM = ship_methods($STORE); ?><div><span>Delivery</span><span><?= h($SM['standard']['label'].' '.$SM['standard']['days']) ?><br><?= h($SM['express']['label'].' '.$SM['express']['days']) ?></span></div>
+      </div>
+    </aside>
+  </div></section>
+
+  <section class="hsec alt"><div class="wrap">
+    <div class="sechead"><div><h2>Ordering in bulk, made simple</h2><p>From cart to tracked parcel in four steps.</p></div><a href="<?= url('how') ?>">How it works →</a></div>
     <?php steps_block($CONFIG); ?>
   </div></section>
 
-  <?php if($GUIDES): ?>
-  <section style="padding-top:0"><div class="wrap">
-    <div class="sechead"><div><h2>Pokémon card guides</h2>
-      <p>The most expensive and rarest cards, live prices, where to buy, and how to play.</p></div>
-      <a href="<?= url('guides') ?>">All <?= count($GUIDES) ?> guides →</a></div>
-    <?php guide_cards(guides_list(PAGE_GUIDES['home']) ?: array_slice($GUIDES, 0, 6)); ?>
+  <?php /* the questions buyers ask most, answered on the page */
+  $hq_ = []; foreach($STORE['faqs'] ?? [] as $f_) if(preg_match('/minimum order|wholesale account|ship worldwide|import duty|preorder|authentic|English or Japanese|How do I pay/i', $f_[0])) $hq_[] = [fill($f_[0]), fill($f_[1])];
+  if($hq_): ?>
+  <section class="hsec"><div class="wrap two2 hfaq">
+    <div>
+      <h2>Questions buyers ask</h2>
+      <p class="sub">Straight answers about ordering wholesale from <?= h($CONFIG['brand']) ?>. Can’t find yours? <a href="<?= url('contact') ?>">Ask us</a> — a real person replies within <?= (int)$CONFIG['reply_hours'] ?> hours.</p>
+      <p><a class="btn g" href="<?= url('faq') ?>">All questions →</a></p>
+    </div>
+    <div class="faqlist">
+      <?php foreach(array_slice($hq_, 0, 7) as [$q_, $a_]): ?>
+      <details><summary><?= h($q_) ?></summary><div><?= rich($a_) ?></div></details>
+      <?php endforeach; ?>
+    </div>
   </div></section>
   <?php endif; ?>
 
-  <?php if(trim($CONFIG['home_intro'] ?? '') !== ''): ?>
-  <section style="padding-top:0"><div class="wrap"><div class="prose"><?= rich($CONFIG['home_intro']) ?></div></div></section>
+  <?php if($GUIDES): ?>
+  <section class="hsec alt"><div class="wrap">
+    <div class="sechead"><div><h2>Buyer guides</h2>
+      <p>Release dates, set values, buying wholesale and getting the most from sealed Pokémon and One Piece product.</p></div>
+      <a href="<?= url('guides') ?>">All <?= count($GUIDES) ?> guides →</a></div>
+    <?php $hg_ = guides_list(PAGE_GUIDES['home']); if(count($hg_) < 8) $hg_ = array_merge($hg_, array_filter($GUIDES, fn($g)=>!in_array($g['slug'], PAGE_GUIDES['home'], true)));
+    guide_cards(array_slice($hg_, 0, 8)); ?>
+  </div></section>
   <?php endif; ?>
+
 
 <?php elseif($page==='catalog'):
   $rate = $CURRENCIES[cur_code()]['rate'];
@@ -3544,6 +3612,31 @@ function include_card($p){
   <?php
 }
 
+/* a light product card for the home page rows: picture, name, price, best bulk price and one Add button */
+function mini_card($p){
+  global $CATEGORIES, $CONFIG;
+  $ph = photos($p['id']); $base = unit_price($p, $p['moq']); $best = end($p['ladder']);
+  $flag = $p['status']==='preorder' ? ['pre','PREORDER'] : ($p['status']==='new' ? ['new','NEW'] : ($p['status']==='low' ? ['low','LOW STOCK'] : null)); ?>
+  <article class="mcard">
+    <a class="art" href="<?= url('product',['id'=>$p['id']]) ?>" tabindex="-1" aria-hidden="true">
+      <?php if($flag): ?><span class="flag <?= $flag[0] ?>"><?= $flag[1] ?></span><?php endif; ?>
+      <?php if($ph): ?><?= img_tag($ph[0], $p['name'].' — '.product_lang($p).($p['cat'] === 'onepiece' ? ' One Piece Card Game' : ' Pokémon TCG'), '(max-width:760px) 45vw, 200px') ?>
+      <?php else: ?><div class="ph"><span><?= h($CONFIG['kanji']) ?></span><span><?= h($p['set'] !== '' ? preg_replace('/ \((Japanese|English)\)$/', '', $p['set']) : $CATEGORIES[$p['cat']]['label']) ?></span></div><?php endif; ?>
+    </a>
+    <div class="in">
+      <div class="meta"><span class="lang"><?= h(product_lang($p)) ?></span><?= $p['status']==='preorder' && $p['release'] !== '' ? ' '.h(preg_replace('/ \(.*\)$/', '', $p['release'])) : '' ?></div>
+      <h3><a href="<?= url('product',['id'=>$p['id']]) ?>"><?= h($p['name']) ?></a></h3>
+      <div class="px"><b><?= money($base) ?></b><span>each<?= $p['moq'] > 1 ? ' at '.(int)$p['moq'] : '' ?></span></div>
+      <?php if(count($p['ladder']) > 1 && $best[1] < $base): ?><div class="best"><?= money($best[1]) ?> at <?= (int)max($best[0], $p['moq']) ?>+</div><?php endif; ?>
+    </div>
+    <form method="post" action="index.php">
+      <input type="hidden" name="action" value="add"><input type="hidden" name="id" value="<?= h($p['id']) ?>">
+      <input type="hidden" name="qty" value="<?= (int)$p['moq'] ?>"><input type="hidden" name="from" value="<?= h(here_path()) ?>">
+      <button class="btn" type="submit"><?= $p['status']==='preorder' ? 'Preorder' : 'Add' ?><?= $p['moq'] > 1 ? ' '.(int)$p['moq'] : '' ?></button>
+    </form>
+  </article>
+<?php }
+
 /* quantity stepper; $min is the input floor (0 in the cart so a line can be cleared) */
 /* Shipping & Returns: delivery options, rates by destination and worked examples (the {rates} line in the page text) */
 function ship_rates_block(){
@@ -3713,7 +3806,7 @@ function guide_cards($guides){ ?>
 function steps_block($CONFIG){ ?>
   <div class="steps">
     <div><div class="n">01</div><h3>Pick your tier</h3>
-      <p>Tap a bulk tier on any product (6+, 12+, 24+…) and it goes straight into your order at that price. No account needed.</p></div>
+      <p>Every product has bulk prices from 4+, 6+, 10+ and 24+. Pick your quantity and the lower price applies straight away. No account needed.</p></div>
     <div><div class="n">02</div><h3>Check out in a minute</h3>
       <p>Name, email and shipping address — that’s it. Your stock is set aside for <?= (int)$CONFIG['hold_hours'] ?> hours while you pay.</p></div>
     <div><div class="n">03</div><h3>Pay how you like</h3>

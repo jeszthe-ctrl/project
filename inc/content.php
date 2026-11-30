@@ -18,15 +18,29 @@ return [
     'home_seo_title'=> 'Pokémon Cards Wholesale: ETBs, Booster Boxes & UPCs',
     'home_seo_desc' => 'Wholesale Pokémon cards shipped worldwide from Japan: English ETBs, Pokémon Center ETBs, booster boxes, UPCs, Japanese boxes and One Piece. Bulk prices.',
     'home_intro'    => <<<'MD'
-## Why buy Japanese Pokémon cards?
+## Wholesale Pokémon cards, shipped worldwide from Japan
 
-Japanese sets come out first, often months before their English versions, so Japanese booster boxes are how collectors get the newest cards early. Many collectors also prefer Japanese printing and card quality, and Japanese special sets like [151](set:151) and [Terastal Festival ex](set:terastal-festival-ex) are some of the most sought-after boxes in the hobby.
+{brand} is an independent wholesale supplier of sealed Pokémon Trading Card Game and One Piece Card Game products, in English and Japanese. We supply card shops, online stores, box breakers, tournament organizers and collectors who buy by the box, with bulk prices on every product and tracked shipping to every country.
 
-Everything we sell is sourced in Japan and shipped worldwide, including to the USA, sealed exactly as it left the factory. Browse [booster boxes](category:boxes), [rare single cards](category:singles), [PSA graded cards](cards:psa-graded-pokemon-cards) or [card binders and sleeves](category:accessories), or start with our guide to [Japanese Pokémon cards](guide:japanese-pokemon-cards).
+### English Pokémon TCG
 
-## Wholesale Japanese Pokémon cards
+[Elite Trainer Boxes](category:etb), [Pokémon Center Elite Trainer Boxes](cards:pokemon-center-elite-trainer-boxes), [booster boxes](cards:english-pokemon-booster-boxes), [booster bundles](cards:pokemon-booster-bundles) and [Ultra-Premium Collections](cards:pokemon-ultra-premium-collections), from the newest Mega Evolution sets like [Delta Reign](set:delta-reign) and [Flowing Fists](set:flowing-fists) preorders to out-of-print favourites like [151](set:scarlet-violet-151), [Prismatic Evolutions](set:prismatic-evolutions) and [Evolving Skies](set:evolving-skies).
 
-{brand} is an independent distributor and reseller of Japanese Pokémon TCG products. There's no approval-gated registration: every listing shows its minimum order quantity, case multiple and full quantity-break ladder, so card shops, online retailers, tournament organizers and distributors can price a complete order up front. See our [wholesale terms](page:wholesale).
+### Japanese Pokémon cards
+
+Japanese sets come out first, often months before their English versions, and many collectors prefer their print quality. We ship sealed [Japanese booster boxes](cards:japanese-pokemon-booster-boxes) straight from Japan, from [Storm Emeralda](set:storm-emeralda) and [30th Celebration](set:30th-celebration) to classics like [Eevee Heroes](set:eevee-heroes-s6a) and [VSTAR Universe](set:vstar-universe-s12a). New to Japanese cards? Start with our guide to [Japanese Pokémon cards](guide:japanese-pokemon-cards).
+
+### One Piece Card Game
+
+English [One Piece booster boxes](category:onepiece) from OP-01 Romance Dawn onwards, extra boosters, premium boosters and starter decks, with upcoming sets available to preorder. Our [One Piece booster box guide](guide:one-piece-card-game-booster-box-guide) explains every set.
+
+## How buying wholesale works
+
+There's no account to open and no approval to wait for. Every listing shows its bulk prices: lower from 4, 6, 10 and 24 units, and lower again on [factory-sealed cases](page:cases). Your cart shows exactly what you'll be invoiced. [Preorders](page:preorders) are invoiced when stock is allocated, not when you order, and every order ships from Japan with tracking; see [shipping & customs](page:shipping) for delivery times and import duty. Our guide to [buying Pokémon cards wholesale](guide:how-to-buy-pokemon-cards-wholesale) covers minimum orders, cases and allocations.
+
+## Genuine and factory sealed
+
+Everything we sell is genuine and arrives in its original factory seal: nothing resealed, repacked or reprinted. Read our [authenticity guarantee](page:authenticity), or learn [how to spot a resealed box](guide:how-to-spot-resealed-pokemon-products) wherever you buy.
 MD,
     /* the Shipping & customs page and, from its returns sections on, the Returns page ({rates} = the delivery options and rate tables) */
     'shipping_policy' => <<<'MD'
