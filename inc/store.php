@@ -96,7 +96,7 @@ function store_load(){
    earlier. It only adds what's missing, and only replaces text and prices the owner hasn't edited: each
    replaced item is checked against the exact default it shipped with. Orders, reviews, payment methods,
    photos, stock status, visibility and anything else set in admin are never changed. */
-const CONTENT_VERSION = 19;
+const CONTENT_VERSION = 20;
 function content_upgrade($s, $d, $version){
   $new = array_column($d['guides'], null, 'slug');
   /* replace a guide with today's default, but only if it still matches the default it shipped with */
@@ -318,6 +318,16 @@ function content_upgrade($s, $d, $version){
   }
   if($version < 19){   /* distributor-level prices: in print 60% of US retail, the rest 20% under market */
     $was = require FK_ROOT.'/inc/prices-v18.php';
+    $now = array_column($d['products'], null, 'id');
+    foreach($s['products'] ?? [] as $i=>$p){
+      $id = $p['id'] ?? '';
+      if(!isset($was[$id], $now[$id])) continue;
+      if(md5(json_encode($p['ladder'] ?? [])) === $was[$id][0]) $s['products'][$i]['ladder'] = $now[$id]['ladder'];
+      if(md5((string)($p['seo_desc'] ?? '')) === $was[$id][1]) $s['products'][$i]['seo_desc'] = $now[$id]['seo_desc'] ?? '';
+    }
+  }
+  if($version < 20){   /* prices stepped up: in print 70-90% of US retail, the rest 10% under market, 2% under the cheapest competitor */
+    $was = require FK_ROOT.'/inc/prices-v19.php';
     $now = array_column($d['products'], null, 'id');
     foreach($s['products'] ?? [] as $i=>$p){
       $id = $p['id'] ?? '';
