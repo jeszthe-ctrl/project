@@ -19,7 +19,7 @@ if(PHP_SAPI !== 'cli'){ http_response_code(404); exit; }
 
 $root = dirname(__DIR__);
 $list = [];
-foreach(['index.php', 'admin.php', '.htaccess', 'robots.txt', 'favicon.ico', 'README.md', 'data/.htaccess', 'data/index.html', 'assets/products/.gitkeep'] as $f) $list[] = $f;
+foreach(['index.php', 'admin.php', '.htaccess', 'robots.txt', 'favicon.ico', 'data/.htaccess', 'data/index.html', 'assets/products/.gitkeep'] as $f) $list[] = $f;
 foreach(['inc', 'assets'] as $dir){
   $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator("$root/$dir", FilesystemIterator::SKIP_DOTS));
   foreach($it as $file){
@@ -159,6 +159,8 @@ foreach($pk_files as $rel=>$data){
 
 /* 6. the host's placeholder pages would be shown instead of the shop */
 $moved = array();
+/* the developer notes (README.md) aren't part of the shop: remove a copy an earlier version left on the server */
+if(is_file($pk_dir.'/README.md') && strpos((string)@file_get_contents($pk_dir.'/README.md', false, null, 0, 20000), 'build-installer.php') !== false) @unlink($pk_dir.'/README.md');
 foreach(array('index.html', 'index.htm', 'default.php', 'default.html', 'default.htm') as $ph){
   if($ph !== $pk_self && is_file($pk_dir.'/'.$ph) && @rename($pk_dir.'/'.$ph, $pk_dir.'/'.$ph.'.old')) $moved[] = $ph;
 }

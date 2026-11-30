@@ -221,7 +221,49 @@ ETB_PACKS = {s: 9 for s in ['Black Bolt', 'White Flare', 'Destined Rivals', 'Jou
 ETB_PACKS['Crown Zenith'] = 10
 ETB_PACKS.update({'Flowing Fists': 9, 'Paradox Rift': 9, 'Shining Fates': 10, 'Pokémon GO (English)': 10})
 ETB_PACKS.update({s: 8 for s in ['Evolving Skies', 'Lost Origin', 'Brilliant Stars', 'Silver Tempest', 'Astral Radiance', 'Fusion Strike', 'Chilling Reign', 'Battle Styles']})
-HIGH_CLASS = {'Shiny Treasure ex', 'VSTAR Universe', 'Shiny Star V', 'VMAX Climax', 'MEGA x MEGA Parade'}   # Japanese high-class sets: 10 packs of 10 cards
+HIGH_CLASS = {'Shiny Treasure ex', 'VSTAR Universe', 'Shiny Star V', 'VMAX Climax'}
+JP_PACKS = {'VMAX Climax': '10 packs of 11 cards', 'MEGA x MEGA Parade': '10-card packs (box size to be confirmed)'}   # Japanese high-class sets: 10 packs of 10 cards
+
+# what each December 2026 set is, for the product descriptions (only the products added in December use these)
+SET_FACTS = {
+ 'Flowing Fists': "Flowing Fists (ME07) is the seventh main English expansion of the Pokémon TCG Mega Evolution series. It releases on February 6, 2027, with prerelease events from January 23, 2027.",
+ 'Paradox Rift': "Paradox Rift (November 2023) is the Scarlet & Violet expansion that introduced the Ancient and Future Paradox Pokémon, led by Roaring Moon ex and Iron Valiant ex. Its cards first appeared in Japan in Ancient Roar and Future Flash.",
+ 'Evolving Skies': "Evolving Skies (August 2021) is the most sought-after English Sword & Shield set: Eevee's evolutions as Pokémon V and VMAX, Dragon-type Pokémon such as Rayquaza VMAX, and alternate-art cards like Umbreon VMAX that are among the most valuable modern cards.",
+ 'Lost Origin': "Lost Origin (September 2022) is built around Giratina VSTAR and the Lost Zone, with a Trainer Gallery subset of character art. Its cards first appeared in Japan in Lost Abyss.",
+ 'Brilliant Stars': "Brilliant Stars (February 2022) introduced Pokémon VSTAR to the English game, led by Charizard VSTAR and Arceus VSTAR, along with the first Trainer Gallery subset. Its cards first appeared in Japan in Star Birth.",
+ 'Silver Tempest': "Silver Tempest (November 2022) is headlined by Lugia VSTAR, whose alternate-art card is one of the most valuable of the Sword & Shield era. Its cards first appeared in Japan in Paradigm Trigger.",
+ 'Astral Radiance': "Astral Radiance (May 2022) brought the Hisui region of Pokémon Legends: Arceus to the TCG, with Origin Forme Dialga VSTAR and Origin Forme Palkia VSTAR and the first Radiant Pokémon.",
+ 'Fusion Strike': "Fusion Strike (November 2021) is the largest English Sword & Shield expansion, led by Mew VMAX and Gengar VMAX and the Fusion Strike battle style. Its cards first appeared in Japan in Fusion Arts.",
+ 'Chilling Reign': "Chilling Reign (June 2021) features Ice Rider and Shadow Rider Calyrex VMAX and the Galarian legendary birds, with alternate-art cards that collectors still chase.",
+ 'Battle Styles': "Battle Styles (March 2021) introduced Single Strike and Rapid Strike Pokémon, led by Single Strike Urshifu VMAX and Rapid Strike Urshifu VMAX.",
+ 'Shining Fates': "Shining Fates (February 2021) is a Sword & Shield special set with a Shiny Vault of shiny Pokémon, including Shiny Charizard VMAX. Special sets have no booster boxes, so the Elite Trainer Box is the main way to open it.",
+ 'Pokémon GO (English)': "Pokémon TCG: Pokémon GO (July 2022) is the English special set based on the Pokémon GO mobile game, with Radiant Charizard, Mewtwo VSTAR and Mewtwo V-UNION. Special sets have no booster boxes, so the Elite Trainer Box is the main way to open it.",
+ 'Shiny Star V': "Shiny Star V (S4a, 2020) is the Japanese high-class set of shiny Pokémon, including Shiny Charizard VMAX. Its cards reached English in Shining Fates.",
+ 'VMAX Climax': "VMAX Climax (S8b, 2021) is the Japanese high-class set that celebrated Pokémon VMAX, with Character Rare cards pairing Pokémon with their Trainers. Each box holds 10 packs of 11 cards.",
+ 'Star Birth': "Star Birth (S9, 2022) introduced Pokémon VSTAR in Japan, led by Charizard VSTAR and Arceus VSTAR. Its cards reached English in Brilliant Stars.",
+ 'Battle Region': "Battle Region (S9a, 2022) is a Japanese Sword & Shield expansion whose cards reached English in Astral Radiance.",
+ 'Dark Phantasma': "Dark Phantasma (S10a, 2022) is a Japanese Sword & Shield expansion whose cards reached English in Lost Origin.",
+ 'Incandescent Arcana': "Incandescent Arcana (S11a, 2022) is a Japanese Sword & Shield expansion whose cards reached English in Silver Tempest.",
+ 'Paradigm Trigger': "Paradigm Trigger (S12, 2022) is the Japanese Sword & Shield set led by Lugia VSTAR. Its cards reached English in Silver Tempest.",
+ 'Fusion Arts': "Fusion Arts (S8, 2021) is the Japanese Sword & Shield set led by Mew VMAX and the Fusion Strike battle style. Its cards reached English in Fusion Strike.",
+ 'Blue Sky Stream': "Blue Sky Stream (S7R, 2021) is the Japanese set of Dragon-type Pokémon led by Rayquaza VMAX. Its alternate-art cards reached English in Evolving Skies, and sealed boxes are among the most valuable Japanese boxes of the era.",
+ 'MEGA x MEGA Parade': "MEGA x MEGA Parade (M7a) is the next Japanese high-class pack of the Mega Evolution series. It is reported for February 19, 2027 at ¥550 per 10-card pack; Pokémon has not yet confirmed the date or the box contents.",
+}
+# notes for single products
+ABOUT = {
+ 'Pokémon Mega Evolution—Flowing Fists Elite Trainer Box': "The standard Flowing Fists Elite Trainer Box holds 9 booster packs and a Riolu promo card, with the usual sleeves, Energy, dice and storage box. US retail price: $49.99.",
+ 'Pokémon Mega Evolution—Flowing Fists Pokémon Center Elite Trainer Box': "The Pokémon Center edition has the same contents as the standard Flowing Fists ETB plus 2 extra booster packs, 11 in all. Pokémon Center is its only retailer; its US retail price is $59.99.",
+ 'Pokémon Mega Evolution—Flowing Fists Booster Display Box': "36 Flowing Fists booster packs, US retail price $161.64. Order a full 6-box case for the lowest price per box.",
+ 'Pokémon Mega Evolution—Flowing Fists Booster Bundle': "6 Flowing Fists booster packs, US retail price $26.94.",
+ 'Pokémon Mega Evolution—Flowing Fists Build & Battle Box': "Build & Battle Boxes are sold first at Flowing Fists prerelease events from January 23, 2027. US retail price: $21.99.",
+ 'Pokémon Day 2027 Collection': "Each year Pokémon releases a Pokémon Day collection to mark the anniversary of the first Pokémon games, celebrated on February 27. The 2027 collection is expected on January 29, 2027; its contents and price are still to be confirmed, so the final contents may differ from earlier years'.",
+ 'Pokémon Mega Evolution Booster Bundle': "6 booster packs from the first English Mega Evolution expansion, the set that brought Mega Evolution back to the Pokémon TCG in 2025.",
+ 'Pokémon Mega Evolution—Phantasmal Flames Booster Bundle': "6 Phantasmal Flames booster packs, the Mega Evolution expansion headlined by Mega Charizard X ex.",
+ 'Pokémon Mega Evolution—Ascended Heroes Booster Bundle': "6 Ascended Heroes booster packs. Ascended Heroes is a special Mega Evolution set with no booster box, so bundles and the Elite Trainer Box are the main ways to open it.",
+ 'One Piece OP-20 — Booster Box': "OP-20 is the next main English One Piece Card Game booster set after OP-19. Retailers expect it in May or June 2027; Bandai has not yet confirmed its name or date. Main One Piece booster boxes hold 24 packs of 12 cards.",
+ 'One Piece PRB-03 — Premium Booster Box': "PRB-03 is the third One Piece Card Game Premium Booster, after The Best (PRB-01) and The Best Vol. 2 (PRB-02). Premium boosters reprint popular cards with new foil and alternate-art treatments. The English release date is still to be announced.",
+}
+ART_VARIES = {'Evolving Skies', 'Chilling Reign', 'Battle Styles'}   # sets whose ETBs were printed in more than one design
 
 def setlabel(s): return '151' if s == 'Scarlet & Violet—151' else s.replace(' (Japanese)', '').replace(' (English)', '')
 
@@ -282,6 +324,7 @@ def ladder(p):   # gentle bulk tiers: prices already sit at wholesale level
 
 def clean_name(n): return n
 def short(n):  # name without the brand prefix, for titles
+    if n.startswith('Pokémon Day'): return n
     return re.sub(r'^Pokémon (Mega Evolution—|Scarlet & Violet—)?', '', n)
 
 SHIP = 'Ships worldwide from Japan with tracking.'
@@ -291,7 +334,7 @@ def desc(p):
     t, s, n = p['typ'], p['set'], p['name']; sl = setlabel(s) if s else ''
     era = ERA.get(s, ''); poke = p.get('poke', '')
     era_txt = f' from the Pokémon TCG {era} series' if era else ''
-    pre = f"\n\nThis is a preorder: it ships as soon as stock arrives (release {p['release']}). Preorders are invoiced when stock is allocated, not when you order." if p.get('status') == 'preorder' else ''
+    pre = f"\n\nThis is a preorder: it ships as soon as stock arrives (release {p['release'].replace(' (', ', ').rstrip(')') if '(' in p['release'] else p['release']}). Preorders are invoiced when stock is allocated, not when you order." if p.get('status') == 'preorder' else ''
     if t == 'etb':
         k = ETB_PACKS.get(s)
         lead = f"The English {sl} Elite Trainer Box{' featuring ' + poke if poke else ''}{era_txt}: {str(k) + ' ' if k else ''}{sl} booster packs plus everything a player needs, in a collector's storage box. Factory sealed."
@@ -370,12 +413,13 @@ def desc(p):
         body = "A Japanese-exclusive deck set from the Mega Evolution era, popular with collectors of Japanese product.\n\n- Japanese special deck set: Feraligatr, Dragonite and Gengar\n- Japanese edition, factory sealed"
     elif t == 'jpbox':
         hc = s in HIGH_CLASS
-        lead = f"A factory-sealed Japanese {sl} ({p['code']}) booster box from Japan: {('10 packs of 11 cards' if s == 'VMAX Climax' else '10 packs of 10 cards') if hc else '30 packs of 5 cards'}, in its original shrink wrap."
+        lead = f"A factory-sealed Japanese {sl} ({p['code']}) booster box from Japan: {JP_PACKS.get(s) or ('10 packs of 10 cards' if hc else '30 packs of 5 cards')}, in its original shrink wrap."
         body = (f"Japanese {sl} is sourced in Japan and ships to you directly, sealed exactly as it left the factory. Japanese boxes are a favourite with collectors and box breakers for their print quality and pull rates.\n\n"
-                f"- Japanese {sl} ({p['code']}) booster box\n- {('10 booster packs, 11 cards each (high-class set)' if s == 'VMAX Climax' else '10 booster packs, 10 cards each (high-class set)') if hc else '30 booster packs, 5 cards each'}\n- Japanese edition, factory sealed")
+                f"- Japanese {sl} ({p['code']}) booster box\n- {JP_PACKS.get(s) or ('10 booster packs, 10 cards each (high-class set)' if hc else '30 booster packs, 5 cards each')}\n- Japanese edition, factory sealed")
     elif t == 'opbox':
-        lead = f"A factory-sealed English One Piece Card Game {p['code']} {p['title'].replace(' Booster Box', '')} booster box: 24 packs of 12 cards."
-        body = (f"{p['code']} — {p['title'].replace(' Booster Box', '')} is an English One Piece Card Game booster set from Bandai. A sealed booster box is the best-value way to open the set and chase its Leaders and alternate arts.\n\n"
+        nm = p['title'].replace('Booster Box', '').strip(' —')
+        lead = f"A factory-sealed English One Piece Card Game {p['code']}{' ' + nm if nm else ''} booster box: 24 packs of 12 cards."
+        body = (f"{p['code']}{' — ' + nm if nm else ''} is an English One Piece Card Game booster set from Bandai. A sealed booster box is the best-value way to open the set and chase its Leaders and alternate arts.\n\n"
                 f"- 24 {p['code']} booster packs, 12 cards each\n- English edition, factory sealed")
     elif t == 'opextra':
         lead = f"A factory-sealed English One Piece Card Game {p['code']} {p['title']}: a special Bandai release full of alternate-art and reprint cards."
@@ -386,6 +430,10 @@ def desc(p):
         body = f"Starter decks are the way into the One Piece Card Game and a steady seller for shops running tournaments.\n\n- Ready-to-play deck: 1 Leader card and 50 cards\n- DON!! cards\n- English edition, factory sealed"
     else:
         raise Exception(t)
+    if p.get('added') == '2026-12':
+        extra = [x for x in (SET_FACTS.get(s), ABOUT.get(n)) if x]
+        if t == 'etb' and s in ART_VARIES: extra.append(f"{sl} Elite Trainer Boxes were printed with more than one box design; the artwork of the box you receive may vary.")
+        if extra: body = '\n\n'.join(extra) + '\n\n' + body
     return lead + '\n\n' + body + pre + '\n\n' + BULK + ' ' + SHIP
 
 def seo_title(p):
@@ -404,11 +452,41 @@ def seo_title(p):
     if p.get('status') == 'preorder': x = x.replace(' (English)', '') + ' — Preorder'
     return x
 
+def seo_lead(p):
+    """a short snippet for the products added in December 2026: what it is, in one line"""
+    t, s = p['typ'], p['set']; sl = setlabel(s) if s else ''
+    pre = 'Preorder: ' if p.get('status') == 'preorder' else ''
+    k = ETB_PACKS.get(s)
+    L = {'etb': f"{'' if pre else 'English '}{sl} Elite Trainer Box{' (' + p['poke'] + ')' if p.get('poke') else ''}: {str(k) + ' ' if k else ''}booster packs, sleeves, Energy and dice. Factory sealed.",
+         'pcetb': f"{sl} Pokémon Center Elite Trainer Box: {'11 booster packs' if pre else 'extra booster packs'} and an exclusive promo. English, factory sealed.",
+         'display': f"Sealed English {sl} booster box: 36 booster packs of 10 cards.",
+         'bundle': f"English {sl} Booster Bundle: 6 sealed booster packs.",
+         'bb': f"{sl} Build & Battle Box: 4 booster packs, a 40-card deck and a promo.",
+         'case_display': f"Factory-sealed case of 6 English {sl} booster boxes, 216 packs.",
+         'case_etb': f"Factory-sealed case of 10 English {sl} Elite Trainer Boxes.",
+         'jpbox': f"Sealed Japanese {sl} ({p.get('code', '')}) booster box from Japan" + ('' if pre else ', ' + (JP_PACKS.get(s) or ('10 packs of 10 cards' if s in HIGH_CLASS else '30 packs of 5 cards'))) + '.',
+         'opbox': f"Sealed English One Piece Card Game {p.get('code', '')} booster box: 24 packs of 12 cards.",
+         'opextra': f"Sealed English One Piece Card Game {p.get('code', '')} {p.get('title', '')}.",
+         'premium': f"{short(p['name'])}, the yearly English Pokémon Day collection."}
+    if pre:   # shorter, so the release date fits in the snippet
+        L.update({'etb': f"{sl} Elite Trainer Box with {k} booster packs, sleeves and dice.", 'pcetb': f"{sl} Pokémon Center ETB: 11 packs and an exclusive promo.",
+                  'bb': f"{sl} Build & Battle Box with 4 booster packs and a promo.", 'premium': "Pokémon Day 2027 Collection, the yearly Pokémon Day release.",
+                  'opbox': f"English One Piece {p.get('code', '')} booster box, 24 packs."})
+    x = L.get(t)
+    if not x: return None
+    if pre:
+        rel = re.sub(r' \(.*\)$', '', p.get('release', ''))
+        x = re.sub(r' (English, factory sealed|Factory sealed|English)\.$', '', x)
+        when = 'expected' if re.search(r'reported|expected|not yet confirmed', p.get('release', '')) else 'out'
+        x = (f'Preorder, {when} {rel}: ' if rel and rel[0].isupper() else 'Preorder: ') + x
+    return x
+
 def seo_desc(p, price, first=None):
-    lead = desc(p).split('\n\n')[0]
+    lead = (seo_lead(p) if p.get('added') == '2026-12' else None) or desc(p).split('\n\n')[0]
     lead = re.sub(r'\s+', ' ', lead)
     tail = f" From ${price:,.2f}" + (f", lower prices from {first}+" if first else '') + ". Ships worldwide."
     room = 158 - len(tail)
+    if len(lead) > room and p.get('added') == '2026-12': lead = re.sub(r' (English, factory sealed|Factory sealed)\.$', '', lead)
     if len(lead) > room: lead = lead[:room].rsplit(' ', 1)[0].rstrip(',;:—-') + '…'
     return lead + tail
 

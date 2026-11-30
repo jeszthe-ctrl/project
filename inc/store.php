@@ -341,6 +341,12 @@ function content_upgrade($s, $d, $version){
     $have = array_column($s['products'] ?? [], 'id');
     foreach(require FK_ROOT.'/inc/catalog.php' as $p) if(($p['added'] ?? '') === '2026-12' && !in_array($p['id'], $have, true)) $s['products'][] = $p;
     foreach($d['sets'] ?? [] as $name=>$v) if(!isset($s['sets'][$name])) $s['sets'][$name] = $v;
+    /* new buyer guides (Flowing Fists, 2027 release dates, Sword & Shield boxes, buying wholesale, resealed product, storage)
+       and trust pages (authenticity, how our prices work, preorders, editorial policy); added only if the slug is free */
+    $have = array_column($s['guides'] ?? [], 'slug');
+    foreach($d['guides'] ?? [] as $g) if(($g['updated'] ?? '') === '2026-11-30' && !in_array($g['slug'], $have, true)) $s['guides'][] = $g;
+    $have = array_column($s['pages'] ?? [], 'slug');
+    foreach($d['pages'] ?? [] as $pg) if(in_array($pg['slug'] ?? '', ['authenticity', 'how-we-price', 'preorders', 'editorial-policy'], true) && !in_array($pg['slug'], $have, true)) $s['pages'][] = $pg;
   }
   $s['settings']['content_version'] = CONTENT_VERSION;
   return $s;

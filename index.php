@@ -391,7 +391,8 @@ function link_page($kind, $slug){
     case 'set':      return url(series_by_slug($m[2]) ? 'series' : 'set', ['s'=>$m[2]]);
     case 'cards':    return url('collection', ['c'=>$m[2]]);
     case 'guide':    return url('guide', ['g'=>$m[2]]);
-    case 'page':     return isset($pages[$m[2]]) ? url($pages[$m[2]]) : (info_page($m[2]) ? url('page', ['pg'=>$m[2]]) : null);
+    case 'page':     if($m[2] === 'preorder-list') return url('catalog', ['avail'=>'preorder']);
+                     return isset($pages[$m[2]]) ? url($pages[$m[2]]) : (info_page($m[2]) ? url('page', ['pg'=>$m[2]]) : null);
   }
   return null;
 }
@@ -424,14 +425,27 @@ function rich_inline($s){
   return $out.$bold(h(substr($s, $pos)));
 }
 function rich($text){
-  $html = ''; $para = []; $list = '';   /* '', 'ul' or 'ol' */
-  $flush = function() use(&$html, &$para, &$list){
+  $html = ''; $para = []; $list = ''; $rows = [];   /* $list: '', 'ul' or 'ol'; $rows: "| a | b |" table lines */
+  $table = function() use(&$html, &$rows){
+    if(!$rows) return;
+    $cells = fn($r)=>array_map('trim', explode('|', trim($r, " |")));
+    $head = $cells(array_shift($rows));
+    $html .= '<div class="tblwrap"><table class="tbl"><thead><tr>'.implode('', array_map(fn($c)=>'<th>'.rich_inline($c).'</th>', $head)).'</tr></thead><tbody>';
+    $labels = array_map(fn($c)=>trim(preg_replace('/\[([^\]]+)\]\([^)]*\)|\*\*/', '$1', $c)), $head);
+    foreach($rows as $r){ if(preg_match('/^\|?[\s:|-]+$/', $r)) continue;
+      $html .= '<tr>'; foreach($cells($r) as $i=>$c) $html .= ($i === 0 ? '<td class="nm">' : '<td data-label="'.h($labels[$i] ?? '').'">').rich_inline($c).'</td>'; $html .= '</tr>'; }
+    $html .= '</tbody></table></div>'; $rows = [];
+  };
+  $flush = function() use(&$html, &$para, &$list, $table){
     if($para){ $html .= '<p>'.rich_inline(implode(' ', $para)).'</p>'; $para = []; }
     if($list){ $html .= "</$list>"; $list = ''; }
+    $table();
   };
   foreach(explode("\n", str_replace("\r", '', fill((string)$text))) as $line){
     $line = trim($line);
     if($line === ''){ $flush(); continue; }
+    if($line[0] === '|' && substr($line, -1) === '|'){ if($para || $list){ $f = $rows; $rows = []; $flush(); $rows = $f; } $rows[] = $line; continue; }
+    if($rows) $table();
     if(preg_match('/^(#{2,3})\s+(.+)$/', $line, $m)){ $flush(); $t = strlen($m[1]); $html .= "<h$t id=\"".h(slugify($m[2]))."\">".rich_inline($m[2])."</h$t>"; continue; }
     if(preg_match('/^(?:([-*])|\d{1,2}[.)])\s+(.+)$/', $line, $m)){   /* "- item" bullets, "1. step" numbered */
       $want = $m[1] !== '' ? 'ul' : 'ol';
@@ -1185,9 +1199,9 @@ $graph = [
   ['@type'=>'Organization','@id'=>$org_id,'name'=>$CONFIG['brand'],'legalName'=>$CONFIG['legal_name'],'alternateName'=>$CONFIG['kanji'],'url'=>abs_url('home'),'email'=>$CONFIG['email'],
    'logo'=>rtrim($CONFIG['domain'], '/').'/assets/'.(is_file(FK_ROOT.'/assets/logo-512.png') ? 'logo-512.png' : 'logo.svg'),
    'address'=>['@type'=>'PostalAddress','streetAddress'=>$CONFIG['address'],'addressCountry'=>'JP'],
-   'description'=>'Independent distributor and reseller of authentic Japanese Pokémon Trading Card Game products, shipping wholesale orders worldwide directly from Japan.',
-   'knowsAbout'=>['Japanese Pokémon Trading Card Game', 'Pokémon TCG wholesale', 'Pokémon booster boxes'],
-   'areaServed'=>'Worldwide'],
+   'description'=>'Independent wholesale distributor of authentic, factory-sealed English and Japanese Pokémon Trading Card Game and One Piece Card Game products, shipping worldwide from Japan.',
+   'knowsAbout'=>['Pokémon Trading Card Game', 'Japanese Pokémon cards', 'Pokémon TCG wholesale', 'Pokémon booster boxes', 'Pokémon Elite Trainer Boxes', 'One Piece Card Game'],
+   'areaServed'=>'Worldwide'] + (info_page('editorial-policy') ? ['publishingPrinciples'=>abs_url('page', ['pg'=>'editorial-policy'])] : []),
   ['@type'=>'WebSite','@id'=>rtrim($CONFIG['domain'], '/').'/#site','url'=>abs_url('home'),'name'=>$CONFIG['brand'],'inLanguage'=>'en-US',
    'publisher'=>['@id'=>$org_id],
    'potentialAction'=>['@type'=>'SearchAction','target'=>abs_url('catalog', ['q'=>'QUERY']),'query-input'=>'required name=search_term_string']],
@@ -1589,7 +1603,8 @@ h1{font-size:clamp(32px,4.4vw,52px);margin-bottom:18px}
 .tbl .sk{font-size:12px;color:var(--muted);margin-top:3px}
 .tbl a{color:var(--link)}
 @media(max-width:700px){.tbl thead{display:none}.tbl td{display:block;border:none;padding:6px 14px}
-  .tbl tr{display:block;border-bottom:1px solid var(--line);padding:10px 0}.tbl .r{text-align:left}}
+  .tbl tr{display:block;border-bottom:1px solid var(--line);padding:10px 0}.tbl .r{text-align:left}
+  .tbl td[data-label]::before{content:attr(data-label) ": ";color:var(--muted);font-weight:600}}
 
 /* checkout */
 .cogrid{display:grid;grid-template-columns:1.25fr .75fr;gap:38px;align-items:start}
@@ -3220,7 +3235,7 @@ html[data-view=list] .pgrid .card .buyrow .btn{min-width:84px}
   <section class="top"><div class="wrap">
     <article class="article">
       <h1><?= h($h1) ?></h1>
-      <?php if(!empty($guide['updated'])): ?><p class="meta">Updated <?= h(date('j F Y', strtotime($guide['updated']))) ?></p><?php endif; ?>
+      <p class="meta">By the <?= h($CONFIG['brand']) ?> team<?php if(!empty($guide['updated'])): ?> · Updated <time datetime="<?= h($guide['updated']) ?>"><?= h(date('j F Y', strtotime($guide['updated']))) ?></time><?php endif; ?><?php if(info_page('editorial-policy')): ?> · <a href="<?= h(url('page', ['pg'=>'editorial-policy'])) ?>">How we write our guides</a><?php endif; ?></p>
       <?php preg_match_all('/^##\s+(.+)$/m', str_replace("\r", '', $guide['body'] ?? ''), $heads);
       if(count($heads[1]) >= 3): ?>
       <nav class="toc" aria-label="In this guide"><b>In this guide</b><ol>

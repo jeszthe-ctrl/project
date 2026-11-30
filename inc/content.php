@@ -1888,6 +1888,228 @@ OP boxes are the main booster sets. EB (Extra Booster) boxes are smaller special
 
 Yes, worldwide from Japan with tracking.
 MD],
+    /* added December 2026 */
+    ['slug'=>'flowing-fists', 'updated'=>'2026-11-30', 'title'=>'Pokémon Flowing Fists (ME07): release date, products and prices', 'seo_title'=>'Pokémon Flowing Fists (ME07): Release Date, ETB & Booster Box', 'seo_desc'=>'Pokémon TCG Mega Evolution—Flowing Fists (ME07) releases February 6, 2027. Every product, what\'s inside, US retail prices and how to preorder in bulk.', 'body'=><<<'MD'
+Mega Evolution—Flowing Fists is the seventh main English expansion of the Pokémon TCG Mega Evolution series, set code ME07. Here's when it comes out, every product in the launch, what each one holds, and how to buy it in bulk.
+
+## Release date
+
+- **Release:** Saturday, February 6, 2027. English sets now release on Saturdays rather than Fridays.
+- **Prerelease events:** from January 23, 2027, at local game stores.
+- **Pokémon TCG Live:** the set is reported to arrive in the online game a couple of days before the retail release.
+
+## Every Flowing Fists product
+
+| Product | What's inside | US retail price |
+|---|---|---|
+| [Elite Trainer Box](product:flowing-fists-elite-trainer-box) | 9 booster packs, a Riolu promo card, sleeves, Energy, dice and a storage box | $49.99 |
+| [Pokémon Center Elite Trainer Box](product:flowing-fists-pokemon-center-elite-trainer-box) | The standard ETB contents plus 2 more booster packs (11 in all) | $59.99 |
+| [Booster Display Box](product:flowing-fists-booster-display-box) | 36 booster packs of 10 cards | $161.64 |
+| [Booster Bundle](product:flowing-fists-booster-bundle) | 6 booster packs | $26.94 |
+| [Build & Battle Box](product:flowing-fists-build-and-battle-box) | 4 booster packs, a 40-card deck and a promo, sold first at prerelease events | $21.99 |
+
+For shops and breakers, the [6-box booster case](product:flowing-fists-factory-sealed-booster-case) and the [10-ETB case](product:flowing-fists-factory-sealed-etb-case) are the lowest price per unit.
+
+## Which Flowing Fists product should you buy?
+
+- **To open the most packs for the money:** the booster display box, or a full case.
+- **To play:** the Elite Trainer Box, which has everything you need to build a deck, or the Build & Battle Box for prerelease-style play.
+- **To collect:** the Pokémon Center Elite Trainer Box. It's sold only through the official Pokémon Center, which makes it the most collected version. Our guide to the [Pokémon Center ETB vs the regular ETB](guide:pokemon-center-elite-trainer-box-vs-elite-trainer-box) explains the difference.
+- **As a gift:** the booster bundle.
+
+## Preordering Flowing Fists in bulk
+
+Every Flowing Fists product is available to [preorder](page:preorders) at bulk prices, with lower prices from 4, 6, 10 and 24 units and on full cases. We invoice when stock is allocated, not when you order, and ship worldwide from Japan as soon as it arrives. See every [Flowing Fists product](set:flowing-fists).
+MD],
+    ['slug'=>'pokemon-tcg-release-dates-2027', 'updated'=>'2026-11-30', 'title'=>'Pokémon TCG release dates 2027: English, Japanese and One Piece', 'seo_title'=>'Pokémon TCG Release Dates 2027: English & Japanese Sets', 'seo_desc'=>'Every confirmed and reported Pokémon TCG release in early 2027, English and Japanese, plus One Piece Card Game English release dates, with preorder links.', 'body'=><<<'MD'
+These are the Pokémon Trading Card Game and One Piece Card Game releases scheduled for the coming months. We mark each date **confirmed** when the publisher has announced it, and **reported** when it comes from retailer listings or news reports but isn't official yet. We update this page as dates are announced.
+
+## English Pokémon TCG
+
+| Release | Product | Status |
+|---|---|---|
+| December 2026 | [30th Celebration Sylveon ex Tin](product:pokemon-30th-celebration-sylveon-ex-tin) and [Greninja ex Tin](product:pokemon-30th-celebration-greninja-ex-tin) | Confirmed |
+| December 4, 2026 | [Unova Heavy Hitters Premium Collection](product:pokemon-unova-heavy-hitters-premium-collection) | Confirmed |
+| January 23, 2027 | Flowing Fists prerelease events and [Build & Battle Box](product:flowing-fists-build-and-battle-box) | Confirmed |
+| January 29, 2027 | [Pokémon Day 2027 Collection](product:pokemon-day-2027-collection) | Reported |
+| February 6, 2027 | [Mega Evolution—Flowing Fists](set:flowing-fists) (ME07) | Confirmed |
+| February 12, 2027 | [Mega Rayquaza ex Premium Tournament Collection](product:pokemon-mega-rayquaza-ex-premium-tournament-collection) | Confirmed |
+
+Read more in our [Flowing Fists guide](guide:flowing-fists).
+
+## Japanese Pokémon TCG
+
+| Release | Product | Status |
+|---|---|---|
+| November 27, 2026 | [Aura Seeker (Hadou Seeker)](set:aura-seeker) (M7) | Confirmed |
+| February 19, 2027 | [MEGA x MEGA Parade](set:mega-x-mega-parade-m7a) (M7a), a high-class pack | Reported |
+| March 19, 2027 | MEGA Attack Special Set | Reported |
+| May 21, 2027 | First sets of the new ex★ series | Reported |
+
+Japanese packs are reported to rise from ¥200 to ¥230 from May 2027. Japanese sets usually release months before their English versions, often under different names; see [Japanese Pokémon cards](guide:japanese-pokemon-cards).
+
+## One Piece Card Game (English)
+
+| Release | Product | Status |
+|---|---|---|
+| December 18–19, 2026 | [ST-37](product:one-piece-st-37-the-desert-princess-and-the-pirates-starter-deck) and [ST-38](product:one-piece-st-38-baroque-works-starter-deck) starter decks | Confirmed |
+| January 29, 2027 | [EB-06 East Blue](product:one-piece-eb-06-east-blue-extra-booster-box) extra booster | Confirmed |
+| March 5, 2027 | [OP-19 Come In, World](product:one-piece-op-19-come-in-world-booster-box) | Confirmed |
+| April 23, 2027 | [PEB-01 The Drawing of Your Dreams](product:one-piece-peb-01-the-drawing-of-your-dreams-premium-extra-booster) | Confirmed |
+| May–June 2027 | [OP-20](product:one-piece-op-20-booster-box) | Reported |
+| To be announced | [PRB-03 Premium Booster](product:one-piece-prb-03-premium-booster-box) | Reported |
+
+## Preordering
+
+Everything above that we list can be [preordered](page:preorders) at bulk prices. Preorders are invoiced when stock is allocated, not when you order. If a release date moves, your preorder moves with it.
+MD],
+    ['slug'=>'sword-and-shield-booster-boxes', 'updated'=>'2026-11-30', 'title'=>'Sword & Shield booster boxes and ETBs: what they\'re worth and which to buy', 'seo_title'=>'Sword & Shield Booster Box & ETB Prices: Which to Buy', 'seo_desc'=>'Sealed Sword & Shield booster boxes and ETBs, from Evolving Skies to Silver Tempest: what each set is known for, what it\'s worth now and which to buy.', 'body'=><<<'MD'
+The Sword & Shield era (2020 to 2023) is out of print, and its sealed booster boxes and Elite Trainer Boxes have become some of the most collected modern Pokémon TCG products. Here's what each main English set is known for and roughly what it's worth sealed.
+
+## Sword & Shield booster boxes, ranked by value
+
+Approximate prices for a sealed 36-pack English booster box, from recent sales and listings in late November 2026. Collectible prices move quickly, so check the product page for our current price.
+
+| Set | Released | Known for | Sealed box, approx. |
+|---|---|---|---|
+| [Evolving Skies](set:evolving-skies) | August 2021 | Eeveelution and Dragon-type alternate arts, Umbreon VMAX | $1,900–2,300 |
+| [Fusion Strike](set:fusion-strike) | November 2021 | Mew VMAX, Gengar VMAX, the largest set of the era | $940–960 |
+| [Lost Origin](set:lost-origin) | September 2022 | Giratina VSTAR, Lost Zone, Trainer Gallery | $730 |
+| [Brilliant Stars](set:brilliant-stars) | February 2022 | Charizard VSTAR, Arceus VSTAR | $540–560 |
+| [Silver Tempest](set:silver-tempest) | November 2022 | Lugia VSTAR alternate art | $490–500 |
+| [Astral Radiance](set:astral-radiance) | May 2022 | Origin Forme Dialga and Palkia, Radiant Pokémon | $310–530 |
+| [Battle Styles](set:battle-styles) | March 2021 | Single Strike and Rapid Strike Urshifu | $245–300 |
+
+## Sword & Shield Elite Trainer Boxes
+
+Main-set Sword & Shield ETBs hold 8 booster packs; the special sets [Shining Fates](set:shining-fates), [Pokémon GO](set:pokemon-go-english) and [Crown Zenith](set:crown-zenith) hold 10. Standard Evolving Skies ETBs sell for around $450–520 sealed, Lost Origin around $195, Brilliant Stars around $165 and Silver Tempest around $158. Several sets, including Evolving Skies, Chilling Reign and Battle Styles, were printed with more than one ETB design.
+
+## Which Sword & Shield box should you buy?
+
+- **Long-term collecting:** Evolving Skies remains the benchmark modern sealed product, but its price leaves the least room to grow.
+- **Opening for chase cards:** Lost Origin, Silver Tempest and Brilliant Stars combine popular alternate arts with lower prices per pack.
+- **Lowest cost per pack:** Battle Styles and Astral Radiance.
+- **Japanese alternatives:** the Japanese versions of these sets cost far less per box. See [Japanese Sword & Shield booster boxes](guide:japanese-sword-and-shield-booster-boxes).
+
+Out-of-print boxes are rarely restocked, so stock is limited. For anything over a few boxes, [request a quote](page:quote). Browse all [Sword & Shield English sets](set:sword-shield-english).
+MD],
+    ['slug'=>'japanese-sword-and-shield-booster-boxes', 'updated'=>'2026-11-30', 'title'=>'Japanese Sword & Shield booster boxes: every set and what it\'s worth', 'seo_title'=>'Japanese Sword & Shield Booster Boxes: Prices & Guide', 'seo_desc'=>'Japanese Sword & Shield (S-era) booster boxes from Shiny Star V to VSTAR Universe: what each set holds, its English version, and what it\'s worth sealed.', 'body'=><<<'MD'
+Japanese Sword & Shield boxes (set codes S1 to S12a) are smaller than English boxes and usually cheaper per box, and several of them are now among the most valuable Japanese sealed products. Here's every Japanese S-era box we carry, its English counterpart and its approximate value.
+
+## Japanese Sword & Shield boxes we stock
+
+| Set | Code | Box | English version | Sealed, approx. |
+|---|---|---|---|---|
+| [Blue Sky Stream](set:blue-sky-stream-s7r) | S7R | 30 packs of 5 cards | [Evolving Skies](set:evolving-skies) | $1,600+ |
+| [Eevee Heroes](set:eevee-heroes-s6a) | S6a | 30 packs of 5 cards | Evolving Skies | $700+ |
+| [Fusion Arts](set:fusion-arts-s8) | S8 | 30 packs of 5 cards | [Fusion Strike](set:fusion-strike) | $255–300 |
+| [VMAX Climax](set:vmax-climax-s8b) | S8b | 10 packs of 11 cards (high class) | — | $200–210 |
+| [VSTAR Universe](set:vstar-universe-s12a) | S12a | 10 packs of 10 cards (high class) | Crown Zenith | $190+ |
+| [Lost Abyss](set:lost-abyss-s11) | S11 | 30 packs of 5 cards | [Lost Origin](set:lost-origin) | $180–300 |
+| [Pokémon GO](set:pokemon-go-s10b) | S10b | 30 packs of 5 cards | [Pokémon GO](set:pokemon-go-english) | varies |
+| [Dark Phantasma](set:dark-phantasma-s10a) | S10a | 30 packs of 5 cards | Lost Origin | $145–170 |
+| [Shiny Star V](set:shiny-star-v-s4a) | S4a | 10 packs of 10 cards (high class) | [Shining Fates](set:shining-fates) | $125–150 |
+| [Paradigm Trigger](set:paradigm-trigger-s12) | S12 | 30 packs of 5 cards | [Silver Tempest](set:silver-tempest) | $100–170 |
+| [Star Birth](set:star-birth-s9) | S9 | 30 packs of 5 cards | [Brilliant Stars](set:brilliant-stars) | $125–140 |
+| [Battle Region](set:battle-region-s9a) | S9a | 30 packs of 5 cards | Astral Radiance | $65–95 |
+| [Incandescent Arcana](set:incandescent-arcana-s11a) | S11a | 30 packs of 5 cards | Silver Tempest | $70–75 |
+
+Values are approximate, from Japanese retail asks and recent sales in late 2026, and they move quickly.
+
+## Why buy Japanese Sword & Shield boxes?
+
+- **Lower price per box** than the English equivalent, for many of the same chase cards.
+- **High-class sets** (Shiny Star V, VMAX Climax, VSTAR Universe) pack more hits into 10 packs, with no English equivalent box.
+- **Print quality:** collectors prize Japanese cards for consistent centring and finish, which matters for grading.
+
+Japanese cards can't be used in most official tournaments outside Asia, so these boxes are mainly for collecting and opening. All of them ship sealed from Japan; see [Japanese Pokémon cards](guide:japanese-pokemon-cards) for how they differ from English. Browse all [Japanese Sword & Shield sets](set:sword-shield-japanese).
+MD],
+    ['slug'=>'how-to-buy-pokemon-cards-wholesale', 'updated'=>'2026-11-30', 'title'=>'How to buy Pokémon cards wholesale: a guide for card shops and resellers', 'seo_title'=>'How to Buy Pokémon Cards Wholesale (Shops & Resellers)', 'seo_desc'=>'How card shops and online sellers buy Pokémon cards wholesale: distributors vs wholesalers, minimum orders, cases, allocations and price per pack.', 'body'=><<<'MD'
+Buying Pokémon cards wholesale is how card shops, online stores and box breakers get sealed product at a price they can resell. This guide explains how the wholesale market works and what to check before you place a bulk order.
+
+## Distributors, wholesalers and allocations
+
+- **Official distributors** buy directly from The Pokémon Company and sell to registered retailers. They usually require a physical store or an established business, and new releases are **allocated**: each shop gets a share, often less than it ordered.
+- **Wholesalers** sell sealed product in bulk to anyone buying for resale, with no application. That makes them the main source for online sellers, newer shops and anyone who needs more than their allocation.
+
+{brand} is a wholesaler: [no account or approval](page:how) is needed, and bulk prices apply automatically.
+
+## Minimum orders and multiples
+
+Sealed product is packed in fixed multiples. Japanese booster boxes usually come in sixes, Elite Trainer Boxes in fours, and full sealed cases hold 6 English booster boxes, 10 ETBs or 12 Japanese boxes, depending on the product. Our [minimum order quantities](page:moq) page lists them.
+
+## How to compare wholesale prices
+
+- **Price per pack:** divide the box price by the packs inside. It's the fairest way to compare booster boxes, ETBs and bundles.
+- **Bulk tiers:** check the price at the quantity you'll actually buy, not just the single-unit price. See [how our prices work](page:how-we-price).
+- **Cases:** a sealed case should cost less per box than the same number of loose boxes.
+- **In print vs out of print:** in-print products should sell under their US retail price; out-of-print products follow the market.
+
+## Shipping, duties and taxes
+
+Wholesale orders are heavy, so shipping is priced by weight. Import duty and taxes depend on your country and are usually paid on delivery. Our [shipping & customs](page:shipping) page explains the rules for the main destinations.
+
+## Protecting yourself
+
+- Buy factory-sealed product only, and know [how to spot a resealed box](guide:how-to-spot-resealed-pokemon-products).
+- Check the seller's [authenticity guarantee](page:authenticity) and [returns policy](page:returns).
+- Start with a smaller order to test delivery times and packing.
+
+When you're ready, [request a quote](page:quote) for mixed or large orders, or [join our B2B list](page:b2b) for restock and new-release alerts.
+MD],
+    ['slug'=>'how-to-spot-resealed-pokemon-products', 'updated'=>'2026-11-30', 'title'=>'How to spot a resealed Pokémon booster box or ETB', 'seo_title'=>'How to Spot a Resealed Pokémon Booster Box or ETB', 'seo_desc'=>'How to tell if a Pokémon booster box, Elite Trainer Box or booster pack has been resealed or tampered with: shrink wrap, seams, weight and seller checks.', 'body'=><<<'MD'
+A resealed product has been opened, searched or swapped, then wrapped again to look new. It's the most common scam in sealed Pokémon TCG product, and it's easier to avoid than you might think. Here's what to check.
+
+## Check the shrink wrap
+
+- **Tight, even and clear.** Factory wrap is tight and smooth, with no loose bunching, cloudiness or bubbles.
+- **Clean seams.** Factory seams are thin, neat and in the same place on every box of that product. Thick, melted, uneven or extra seams are a warning sign.
+- **No heat-gun marks.** Wrinkled or shiny melted patches suggest someone re-shrank the wrap at home.
+- **Compare with a known example.** Look up photos of the same product from the manufacturer or a trusted seller and compare the wrap pattern and seam positions.
+
+## Check the box itself
+
+- **Flaps and tabs:** booster box lids and ETB lids should sit flat, with no signs of glue or tape underneath the wrap.
+- **Weight and rattle:** a sealed box of packs feels solid and doesn't rattle loosely. Packs that slide around a lot may mean something's missing.
+- **Packs inside (when opened):** genuine booster packs have consistent crimps at both ends. Wide, wavy or re-crimped edges suggest a pack was opened.
+
+## Check the price and the seller
+
+- **Too cheap is a warning sign.** Out-of-print boxes far below market value are rarely genuine.
+- **Buy from sellers who guarantee authenticity** and accept returns. Ours is in our [authenticity guarantee](page:authenticity).
+- **Keep evidence.** Film opening expensive boxes from the sealed state, so you can show the seal was intact.
+
+If you think you've bought a resealed product anywhere, contact the seller straight away with photos. For single cards, see [how to tell if a Pokémon card is fake](guide:how-to-tell-if-a-pokemon-card-is-fake).
+MD],
+    ['slug'=>'how-to-store-sealed-pokemon-products', 'updated'=>'2026-11-30', 'title'=>'How to store sealed Pokémon products so they keep their value', 'seo_title'=>'How to Store Sealed Pokémon Booster Boxes & ETBs', 'seo_desc'=>'How to store sealed Pokémon booster boxes, ETBs and cases: light, humidity, temperature, stacking and protective cases, to keep them mint.', 'body'=><<<'MD'
+Sealed Pokémon product holds its value only while the box and wrap stay in good condition. A few simple habits keep booster boxes, Elite Trainer Boxes and cases looking new for years.
+
+## Keep it out of the light
+
+Sunlight and strong indoor light fade box artwork, even through shrink wrap. Store sealed product in a closed cupboard, a box or a room without direct sun. If you display it, use UV-protective cases or keep it away from windows.
+
+## Control humidity and temperature
+
+- **Dry, not damp:** humidity warps cardboard and can make card stock curl inside sealed packs. A spare room is better than a basement, garage or attic.
+- **Steady temperature:** avoid heat, which can loosen or shrink the wrap, and big daily swings.
+- **Silica gel packs** in a storage box help in humid climates.
+
+## Protect the boxes
+
+- **Acrylic or plastic cases** made for booster boxes and ETBs protect corners and wrap from dents and scratches. They're the standard for valuable boxes.
+- **Keep the outer carton.** A factory-sealed case is worth most in its original carton, so don't open the case if you plan to sell it sealed.
+- **Handle by the sides**, not the wrap seams.
+
+## Stack carefully
+
+Stack boxes flat and squarely, heaviest at the bottom, and don't stack too high: weight crushes the corners of the boxes below. Store ETBs upright or flat, but never under heavy boxes.
+
+## Keep records
+
+Note what you paid and when, and photograph valuable boxes in their cases. It helps with insurance and resale, and proves condition if you sell.
+
+Looking for boxes worth keeping sealed? See our guides to [Sword & Shield booster boxes](guide:sword-and-shield-booster-boxes) and [Japanese Sword & Shield boxes](guide:japanese-sword-and-shield-booster-boxes).
+MD],
   ],
 
   /* About, Returns, Privacy and Terms. Shown at /{slug} (or index.php?p=page&pg={slug}) and linked in the footer.
@@ -2073,6 +2295,123 @@ Report damage, shortages or wrong items within seven days of delivery. Returns, 
 ## Authenticity and trademarks
 
 All product is genuine and sourced through Japanese distribution. {company} is an independent distributor and reseller and is not affiliated with, endorsed by or licensed by The Pokémon Company, Nintendo, Creatures Inc. or GAME FREAK Inc.
+MD],
+    /* added December 2026: trust pages */
+    ['slug'=>'authenticity', 'title'=>'Authenticity guarantee',
+     'seo_title'=>'Authenticity Guarantee: Genuine, Factory-Sealed Pokémon TCG',
+     'seo_desc'=>'Every product {brand} sells is genuine and factory sealed: how we source it, what we check before it ships, and what happens if anything is wrong.',
+     'body'=><<<'MD'
+Everything {brand} sells is genuine and factory sealed. Not resealed, not repacked, not reprinted. This page explains what that means, how we check it, and what we do if anything isn't right.
+
+## What "factory sealed" means
+
+A factory-sealed product is exactly as it left the manufacturer: the original shrink wrap or seal is unbroken, nothing has been opened, weighed, searched or swapped. Booster boxes keep their original wrap, Elite Trainer Boxes and collections keep theirs, and sealed cases stay in their original carton.
+
+## Where our product comes from
+
+We buy sealed Pokémon TCG and One Piece Card Game product through established distribution in Japan and for English-language releases, never from unknown individual sellers or unsealed lots. Japanese product is sold in its Japanese retail packaging; English product is the official English release, as named on every listing.
+
+## What we check before an order ships
+
+- **The seal.** Shrink wrap and seals are intact, tight and consistent with the manufacturer's own wrapping.
+- **The product.** It's the exact set, language and version on your order, including the box design where a set has more than one.
+- **The packing.** Boxes are packed to arrive the way they left us: padded, boxed and tracked.
+
+Sealed product travels in cardboard, so light shelf wear on outer boxes can happen. If you need collector-grade boxes for display or grading, tell us in the order notes and we'll pick the best we have.
+
+## If something is wrong
+
+If anything arrives damaged, short, wrong or not as described, email [{email}](mailto:{email}) within 7 days of delivery with your order reference and photos. We'll replace, credit or refund it under our [returns policy](page:returns). A product that isn't genuine is never a matter of opinion for us: it's refunded in full, shipping included.
+
+## Learn to check for yourself
+
+Our guides explain [how to spot a resealed booster box or ETB](guide:how-to-spot-resealed-pokemon-products) and [how to tell if a Pokémon card is fake](guide:how-to-tell-if-a-pokemon-card-is-fake).
+
+## Independent
+
+{company} is an independent business. We're not affiliated with, endorsed by or licensed by The Pokémon Company, Nintendo, Creatures Inc., GAME FREAK Inc. or Bandai.
+MD],
+    ['slug'=>'how-we-price', 'title'=>'How our prices work',
+     'seo_title'=>'How Our Wholesale Prices Work: Bulk Tiers & Cases',
+     'seo_desc'=>'How {brand} sets its wholesale prices: bulk tiers at 4+, 6+, 10+ and 24+, sealed case pricing, in-print and out-of-print products, currencies and shipping.',
+     'body'=><<<'MD'
+Every price on {brand} is a wholesale price, and it drops automatically as you buy more. There's no account to open and no approval to wait for. This page explains how the prices are set.
+
+## Bulk tiers on every listing
+
+Each product page lists its bulk tiers. Add the quantity you want and the lower price applies straight away, in the cart and at checkout.
+
+- **Most sealed product** (Elite Trainer Boxes, booster boxes, bundles, collections): lower prices from **4+, 6+, 10+ and 24+**, up to 15% off.
+- **Packs and blisters:** lower prices from **10+, 36+ and 100+**.
+- **Higher-value items** (around $300 and over): lower prices from **2+, 4+ and 6+**.
+- **Products sold in multiples** (most Japanese booster boxes come in sixes): the tiers follow those multiples, and the quantity box steps in them for you.
+
+## Sealed cases
+
+A factory-sealed case always costs less per box than the same number of boxes bought loose, and less again from 2, 4 and 6 cases. Case pages show the price per box, ETB or collection. See [sealed cases](page:cases).
+
+## How we set the base price
+
+- **Products still in print** are priced under their US retail price, so a shop can buy from us and still sell at a fair price.
+- **Out-of-print and Japanese products** have no fixed retail price, so we price them under their current market value, which we review as the market moves.
+- **Preorders** are priced the same way, from the announced US retail price where there is one. See [preorders](page:preorders).
+
+## Currencies, shipping and larger orders
+
+Prices are set in US dollars; other currencies are shown at our current rates for guidance. Shipping is calculated by weight at checkout, and orders over {free_ship} ship free with Standard delivery. For mixed pallets, standing orders or volumes beyond the top tier, [request a quote](page:quote).
+MD],
+    ['slug'=>'preorders', 'title'=>'Preorders',
+     'seo_title'=>'Pokémon & One Piece Preorders: How They Work',
+     'seo_desc'=>'How preorders work at {brand}: reserving stock before release, when you\'re invoiced, release-date changes, allocations, and shipping worldwide from Japan.',
+     'body'=><<<'MD'
+Preorders let you reserve new Pokémon TCG and One Piece Card Game releases before they come out, at bulk prices. Every preorder listing shows the release date we're working to. See [all preorders](page:preorder-list).
+
+## How a preorder works
+
+1. **Order as usual.** Add preorder products to your cart, mixed with in-stock items if you like, and check out. Nothing is charged at this point.
+2. **We reserve your quantity.** Your order confirmation lists what you've preordered.
+3. **We invoice when stock is allocated.** Once the publisher confirms our allocation, usually shortly before release, we send payment details for the preordered items.
+4. **We ship on release.** Paid preorders ship from Japan with tracking as soon as the stock reaches us.
+
+## Release dates can move
+
+Release dates are set by The Pokémon Company and Bandai, and they sometimes change. Where a date is only reported, not yet confirmed, the listing says so. If a date moves, your preorder moves with it, and we'll tell you.
+
+## Allocations
+
+New releases are often allocated: publishers ship less than the market orders. We fill preorders in the order they're received. If we can't fill all of yours, we tell you before invoicing, and you only pay for what we can supply.
+
+## Changing or cancelling
+
+You can change or cancel a preorder free of charge before it's invoiced: email [{email}](mailto:{email}) with your order reference. Once paid, a preorder follows our [returns policy](page:returns).
+
+## Japanese and English releases
+
+Japanese sets usually release months before their English versions, often with different names. Our guide to [Pokémon TCG release dates 2027](guide:pokemon-tcg-release-dates-2027) lists both.
+MD],
+    ['slug'=>'editorial-policy', 'title'=>'Editorial policy',
+     'seo_title'=>'Editorial Policy: How We Write Our Pokémon TCG Guides',
+     'seo_desc'=>'How {brand} researches, writes and updates its Pokémon TCG and One Piece guides, where our facts and prices come from, and how to report a correction.',
+     'body'=><<<'MD'
+Our buyer guides are written by the {brand} team, the same people who buy, check and ship sealed Pokémon TCG and One Piece Card Game product every day. This page explains how we write them.
+
+## Where our facts come from
+
+- **Products, contents and release dates:** official announcements and product pages from The Pokémon Company, Pokémon Center and Bandai. When a date or detail is only reported, not confirmed, we say so.
+- **Prices and values:** public market data, such as recent sales and listings on major marketplaces and price trackers, checked on the date shown on the guide. Collectible prices move quickly, so treat any value as a guide, not a quote.
+- **Card and set details:** the cards and products themselves, which we handle daily.
+
+## Keeping guides up to date
+
+Every guide shows the date it was last updated. We review guides when a new set is announced, when prices move significantly, and when a reader tells us something has changed.
+
+## Corrections
+
+If you spot a mistake, email [{email}](mailto:{email}) with the page and what's wrong. We check every report and correct confirmed errors promptly.
+
+## Independence and disclosure
+
+We sell many of the products we write about, and our guides link to them. That never changes what we write: if a product isn't good value, the guide says so. {company} is independent and not affiliated with, endorsed by or licensed by The Pokémon Company, Nintendo, Creatures Inc., GAME FREAK Inc. or Bandai, and no publisher or other seller pays for or reviews our guides.
 MD],
   ],
 
