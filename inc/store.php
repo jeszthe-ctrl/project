@@ -96,7 +96,7 @@ function store_load(){
    earlier. It only adds what's missing, and only replaces text and prices the owner hasn't edited: each
    replaced item is checked against the exact default it shipped with. Orders, reviews, payment methods,
    photos, stock status, visibility and anything else set in admin are never changed. */
-const CONTENT_VERSION = 20;
+const CONTENT_VERSION = 21;
 function content_upgrade($s, $d, $version){
   $new = array_column($d['guides'], null, 'slug');
   /* replace a guide with today's default, but only if it still matches the default it shipped with */
@@ -335,6 +335,12 @@ function content_upgrade($s, $d, $version){
       if(md5(json_encode($p['ladder'] ?? [])) === $was[$id][0]) $s['products'][$i]['ladder'] = $now[$id]['ladder'];
       if(md5((string)($p['seo_desc'] ?? '')) === $was[$id][1]) $s['products'][$i]['seo_desc'] = $now[$id]['seo_desc'] ?? '';
     }
+  }
+  if($version < 21){   /* December 2026: products other shops carry that we didn't, and preorders (Flowing Fists, MEGA x MEGA Parade,
+                          OP-20, PRB-03, Pokémon Day 2027); added once, so a product the owner deletes stays deleted */
+    $have = array_column($s['products'] ?? [], 'id');
+    foreach(require FK_ROOT.'/inc/catalog.php' as $p) if(($p['added'] ?? '') === '2026-12' && !in_array($p['id'], $have, true)) $s['products'][] = $p;
+    foreach($d['sets'] ?? [] as $name=>$v) if(!isset($s['sets'][$name])) $s['sets'][$name] = $v;
   }
   $s['settings']['content_version'] = CONTENT_VERSION;
   return $s;

@@ -1745,5 +1745,451 @@ Starter decks are the way into the One Piece Card Game and a steady seller for s
 - DON!! cards
 - English edition, factory sealed
 
-Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'One Piece ST-32 Green Roronoa Zoro Starter Deck (English)', 'seo_desc'=>'The English One Piece Card Game ST-32 Green Roronoa Zoro Starter Deck: a ready-to-play 51-card deck with… From $8.99, lower prices from 10+. Ships worldwide.', 'added'=>'2026-11']
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'One Piece ST-32 Green Roronoa Zoro Starter Deck (English)', 'seo_desc'=>'The English One Piece Card Game ST-32 Green Roronoa Zoro Starter Deck: a ready-to-play 51-card deck with… From $8.99, lower prices from 10+. Ships worldwide.', 'added'=>'2026-11'],
+  ['id'=>'flowing-fists-elite-trainer-box', 'sku'=>'PK-ETB-022', 'name'=>'Pokémon Mega Evolution—Flowing Fists Elite Trainer Box', 'set'=>'Flowing Fists', 'cat'=>'etb', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'February 6, 2027', 'weight'=>0.95, 'hidden'=>false, 'ladder'=>[[1,34.49],[4,32.69],[6,31.69],[10,30.29],[24,29.29]], 'desc'=>'The English Flowing Fists Elite Trainer Box from the Pokémon TCG Mega Evolution series: 9 Flowing Fists booster packs plus everything a player needs, in a collector\'s storage box. Factory sealed.
+
+An Elite Trainer Box (ETB) is the complete way to open Flowing Fists: booster packs plus sleeves, Energy cards and dice to build and play a deck. It\'s one of the best-selling Pokémon products for card shops and online stores, and a favourite gift.
+
+- 9 Flowing Fists booster packs
+- 65 card sleeves and 45 Pokémon TCG Energy cards
+- Player\'s guide, damage-counter dice, a coin-flip die and condition markers
+- Collector\'s box with dividers to store your cards
+- English edition, factory sealed
+
+This is a preorder: it ships as soon as stock arrives (release February 6, 2027). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Flowing Fists Elite Trainer Box — Pokémon ETB — Preorder', 'seo_desc'=>'The English Flowing Fists Elite Trainer Box from the Pokémon TCG Mega Evolution series: 9 Flowing Fists… From $34.49, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'flowing-fists-pokemon-center-elite-trainer-box', 'sku'=>'PK-PCETB-025', 'name'=>'Pokémon Mega Evolution—Flowing Fists Pokémon Center Elite Trainer Box', 'set'=>'Flowing Fists', 'cat'=>'etb', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'February 6, 2027', 'weight'=>1.3, 'hidden'=>false, 'ladder'=>[[1,53.99],[4,51.29],[6,49.59],[10,47.49],[24,45.89]], 'desc'=>'The Pokémon Center exclusive version of the Flowing Fists Elite Trainer Box: more booster packs than the standard ETB, a Pokémon Center exclusive promo card, and the usual sleeves, Energy, dice and storage box. English, factory sealed.
+
+Pokémon Center Elite Trainer Boxes are sold only through the official Pokémon Center, which makes them the most collected version of each ETB. The Flowing Fists Pokémon Center ETB keeps everything in the regular box and adds extra booster packs and an exclusive promo, so it\'s a favourite to open and to keep sealed.
+
+- Flowing Fists booster packs (11 in most Pokémon Center ETBs, compared with 9 in the standard box)
+- Pokémon Center exclusive promo card
+- Card sleeves, Pokémon TCG Energy cards, player\'s guide, dice and condition markers
+- Collector\'s storage box
+- English edition, factory sealed
+
+This is a preorder: it ships as soon as stock arrives (release February 6, 2027). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Flowing Fists Pokémon Center Elite Trainer Box — Preorder', 'seo_desc'=>'The Pokémon Center exclusive version of the Flowing Fists Elite Trainer Box: more booster packs than the… From $53.99, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'flowing-fists-booster-display-box', 'sku'=>'PK-BD-015', 'name'=>'Pokémon Mega Evolution—Flowing Fists Booster Display Box', 'set'=>'Flowing Fists', 'cat'=>'boxes', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'February 6, 2027', 'weight'=>0.75, 'hidden'=>false, 'ladder'=>[[1,120.99],[4,114.49],[6,110.99],[10,105.99],[24,102.49]], 'desc'=>'A factory-sealed English Flowing Fists booster display box from the Pokémon TCG Mega Evolution series: 36 Flowing Fists booster packs, the best-value way to open the set or stock it by the pack.
+
+A booster display box (booster box) is how card shops sell Flowing Fists packs at the counter, and how collectors open a set for the best chance at its chase cards. Each pack holds 10 cards.
+
+- 36 Flowing Fists booster packs, 10 cards each
+- Factory-sealed display box
+- English edition
+
+This is a preorder: it ships as soon as stock arrives (release February 6, 2027). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Flowing Fists Booster Box — 36 Packs, English Pokémon TCG — Preorder', 'seo_desc'=>'A factory-sealed English Flowing Fists booster display box from the Pokémon TCG Mega Evolution series… From $120.99, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'flowing-fists-booster-bundle', 'sku'=>'PK-BB-011', 'name'=>'Pokémon Mega Evolution—Flowing Fists Booster Bundle', 'set'=>'Flowing Fists', 'cat'=>'boxes', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'February 6, 2027', 'weight'=>0.3, 'hidden'=>false, 'ladder'=>[[1,20.19],[4,19.09],[6,18.49],[10,17.69],[24,17.09]], 'desc'=>'The English Flowing Fists Booster Bundle: 6 Flowing Fists booster packs in one sealed bundle, a simple way to open the set without buying a full box.
+
+Booster bundles are a steady seller for shops and a popular gift. Each bundle holds 6 sealed Flowing Fists booster packs.
+
+- 6 Flowing Fists booster packs
+- English edition, factory sealed
+
+This is a preorder: it ships as soon as stock arrives (release February 6, 2027). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Flowing Fists Booster Bundle — 6 Packs, Pokémon TCG — Preorder', 'seo_desc'=>'The English Flowing Fists Booster Bundle: 6 Flowing Fists booster packs in one sealed bundle, a simple… From $20.19, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'flowing-fists-build-and-battle-box', 'sku'=>'PK-BNB-005', 'name'=>'Pokémon Mega Evolution—Flowing Fists Build & Battle Box', 'set'=>'Flowing Fists', 'cat'=>'premium', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'January 23, 2027 (prerelease)', 'weight'=>0.35, 'hidden'=>false, 'ladder'=>[[1,16.49],[4,15.59],[6,15.09],[10,14.49],[24,13.99]], 'desc'=>'The Flowing Fists Build & Battle Box: a ready-to-play deck, 4 Flowing Fists booster packs and a foil promo card. English, factory sealed.
+
+Build & Battle Boxes are made for prerelease events and new players: open the packs, add the cards to the 40-card deck inside and play straight away. Tournament organizers buy them in bulk for Flowing Fists events.
+
+- 4 Flowing Fists booster packs
+- 40-card deck to build on
+- 1 foil promo card
+- Deck-building guide
+- English edition, factory sealed
+
+This is a preorder: it ships as soon as stock arrives (release January 23, 2027 (prerelease)). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Flowing Fists Build & Battle Box — Pokémon TCG — Preorder', 'seo_desc'=>'The Flowing Fists Build & Battle Box: a ready-to-play deck, 4 Flowing Fists booster packs and a foil… From $16.49, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'flowing-fists-factory-sealed-booster-case', 'sku'=>'PK-BDC-002', 'name'=>'Pokémon Mega Evolution—Flowing Fists Factory-Sealed Booster Case', 'set'=>'Flowing Fists', 'cat'=>'boxes', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'February 6, 2027', 'weight'=>5.0, 'hidden'=>false, 'ladder'=>[[1,644.99],[2,616.49],[4,595.99],[6,586.99]], 'desc'=>'A factory-sealed case of 6 English Flowing Fists booster display boxes: 216 booster packs in the original distributor carton.
+
+The best price per pack for Flowing Fists. A sealed case is how shops stock a new release and how breakers buy for streams.
+
+- 6 sealed Flowing Fists booster display boxes
+- 36 packs per box, 216 packs in total
+- Original sealed case
+- English edition
+
+This is a preorder: it ships as soon as stock arrives (release February 6, 2027). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Flowing Fists Factory-Sealed Booster Case — Pokémon TCG — Preorder', 'seo_desc'=>'A factory-sealed case of 6 English Flowing Fists booster display boxes: 216 booster packs in the… From $644.99, lower prices from 2+. Ships worldwide.', 'added'=>'2026-12', 'pack'=>[6,'booster box']],
+  ['id'=>'flowing-fists-factory-sealed-etb-case', 'sku'=>'PK-ETBC-002', 'name'=>'Pokémon Mega Evolution—Flowing Fists Factory-Sealed ETB Case', 'set'=>'Flowing Fists', 'cat'=>'etb', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'February 6, 2027', 'weight'=>10.0, 'hidden'=>false, 'ladder'=>[[1,292.99],[2,284.49],[4,275.49],[6,266.99]], 'desc'=>'A factory-sealed case of 10 English Flowing Fists Elite Trainer Boxes, in the original distributor carton.
+
+The lowest price per Flowing Fists ETB for shops and resellers.
+
+- 10 sealed Flowing Fists Elite Trainer Boxes
+- Original sealed case
+- English edition
+
+This is a preorder: it ships as soon as stock arrives (release February 6, 2027). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Flowing Fists Factory-Sealed ETB Case — Pokémon TCG — Preorder', 'seo_desc'=>'A factory-sealed case of 10 English Flowing Fists Elite Trainer Boxes, in the original distributor… From $292.99, lower prices from 2+. Ships worldwide.', 'added'=>'2026-12', 'pack'=>[10,'Elite Trainer Box']],
+  ['id'=>'pokemon-day-2027-collection', 'sku'=>'PK-PC-007', 'name'=>'Pokémon Day 2027 Collection', 'set'=>'', 'cat'=>'premium', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'January 29, 2027 (expected)', 'weight'=>0.8, 'hidden'=>false, 'ladder'=>[[1,11.19],[10,10.59],[36,10.29],[100,9.79]], 'desc'=>'The Day 2027 Collection: booster packs, foil promo cards and collector extras. English, factory sealed.
+
+A collector\'s set that\'s easy to sell and easy to gift.
+
+- Booster packs
+- Foil promo cards
+- Collector extras
+- English edition, factory sealed
+
+This is a preorder: it ships as soon as stock arrives (release January 29, 2027 (expected)). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Day 2027 Collection — Pokémon TCG — Preorder', 'seo_desc'=>'The Day 2027 Collection: booster packs, foil promo cards and collector extras. English, factory sealed. From $11.19, lower prices from 10+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'pokemon-mega-evolution-booster-bundle', 'sku'=>'PK-BB-012', 'name'=>'Pokémon Mega Evolution Booster Bundle', 'set'=>'Mega Evolution', 'cat'=>'boxes', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.3, 'hidden'=>false, 'ladder'=>[[1,20.19],[4,19.09],[6,18.49],[10,17.69],[24,17.09]], 'desc'=>'The English Mega Evolution Booster Bundle: 6 Mega Evolution booster packs in one sealed bundle, a simple way to open the set without buying a full box.
+
+Booster bundles are a steady seller for shops and a popular gift. Each bundle holds 6 sealed Mega Evolution booster packs.
+
+- 6 Mega Evolution booster packs
+- English edition, factory sealed
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Mega Evolution Booster Bundle — 6 Packs, Pokémon TCG', 'seo_desc'=>'The English Mega Evolution Booster Bundle: 6 Mega Evolution booster packs in one sealed bundle, a simple… From $20.19, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'phantasmal-flames-booster-bundle', 'sku'=>'PK-BB-013', 'name'=>'Pokémon Mega Evolution—Phantasmal Flames Booster Bundle', 'set'=>'Phantasmal Flames', 'cat'=>'boxes', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.3, 'hidden'=>false, 'ladder'=>[[1,20.19],[4,19.09],[6,18.49],[10,17.69],[24,17.09]], 'desc'=>'The English Phantasmal Flames Booster Bundle: 6 Phantasmal Flames booster packs in one sealed bundle, a simple way to open the set without buying a full box.
+
+Booster bundles are a steady seller for shops and a popular gift. Each bundle holds 6 sealed Phantasmal Flames booster packs.
+
+- 6 Phantasmal Flames booster packs
+- English edition, factory sealed
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Phantasmal Flames Booster Bundle — 6 Packs, Pokémon TCG', 'seo_desc'=>'The English Phantasmal Flames Booster Bundle: 6 Phantasmal Flames booster packs in one sealed bundle, a… From $20.19, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'ascended-heroes-booster-bundle', 'sku'=>'PK-BB-014', 'name'=>'Pokémon Mega Evolution—Ascended Heroes Booster Bundle', 'set'=>'Ascended Heroes', 'cat'=>'boxes', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.3, 'hidden'=>false, 'ladder'=>[[1,20.19],[4,19.09],[6,18.49],[10,17.69],[24,17.09]], 'desc'=>'The English Ascended Heroes Booster Bundle: 6 Ascended Heroes booster packs in one sealed bundle, a simple way to open the set without buying a full box.
+
+Booster bundles are a steady seller for shops and a popular gift. Each bundle holds 6 sealed Ascended Heroes booster packs.
+
+- 6 Ascended Heroes booster packs
+- English edition, factory sealed
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Ascended Heroes Booster Bundle — 6 Packs, Pokémon TCG', 'seo_desc'=>'The English Ascended Heroes Booster Bundle: 6 Ascended Heroes booster packs in one sealed bundle, a… From $20.19, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'paradox-rift-elite-trainer-box-roaring-moon', 'sku'=>'PK-ETB-023', 'name'=>'Pokémon Scarlet & Violet—Paradox Rift Elite Trainer Box — Roaring Moon', 'set'=>'Paradox Rift', 'cat'=>'etb', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.95, 'hidden'=>false, 'ladder'=>[[1,122.99],[4,116.49],[6,112.99],[10,107.99],[24,104.49]], 'desc'=>'The English Paradox Rift Elite Trainer Box featuring Roaring Moon from the Pokémon TCG Scarlet & Violet series: 9 Paradox Rift booster packs plus everything a player needs, in a collector\'s storage box. Factory sealed.
+
+An Elite Trainer Box (ETB) is the complete way to open Paradox Rift: booster packs plus sleeves, Energy cards and dice to build and play a deck. It\'s one of the best-selling Pokémon products for card shops and online stores, and a favourite gift.
+
+- 9 Paradox Rift booster packs
+- 65 card sleeves and 45 Pokémon TCG Energy cards
+- Player\'s guide, damage-counter dice, a coin-flip die and condition markers
+- Collector\'s box with dividers to store your cards
+- English edition, factory sealed
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Paradox Rift Elite Trainer Box — Roaring Moon (English) — Pokémon ETB', 'seo_desc'=>'The English Paradox Rift Elite Trainer Box featuring Roaring Moon from the Pokémon TCG Scarlet & Violet… From $122.99, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'paradox-rift-elite-trainer-box-iron-valiant', 'sku'=>'PK-ETB-024', 'name'=>'Pokémon Scarlet & Violet—Paradox Rift Elite Trainer Box — Iron Valiant', 'set'=>'Paradox Rift', 'cat'=>'etb', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.95, 'hidden'=>false, 'ladder'=>[[1,121.99],[4,115.49],[6,111.99],[10,106.99],[24,103.49]], 'desc'=>'The English Paradox Rift Elite Trainer Box featuring Iron Valiant from the Pokémon TCG Scarlet & Violet series: 9 Paradox Rift booster packs plus everything a player needs, in a collector\'s storage box. Factory sealed.
+
+An Elite Trainer Box (ETB) is the complete way to open Paradox Rift: booster packs plus sleeves, Energy cards and dice to build and play a deck. It\'s one of the best-selling Pokémon products for card shops and online stores, and a favourite gift.
+
+- 9 Paradox Rift booster packs
+- 65 card sleeves and 45 Pokémon TCG Energy cards
+- Player\'s guide, damage-counter dice, a coin-flip die and condition markers
+- Collector\'s box with dividers to store your cards
+- English edition, factory sealed
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Paradox Rift Elite Trainer Box — Iron Valiant (English) — Pokémon ETB', 'seo_desc'=>'The English Paradox Rift Elite Trainer Box featuring Iron Valiant from the Pokémon TCG Scarlet & Violet… From $121.99, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'paradox-rift-pokemon-center-elite-trainer-box', 'sku'=>'PK-PCETB-026', 'name'=>'Pokémon Scarlet & Violet—Paradox Rift Pokémon Center Elite Trainer Box', 'set'=>'Paradox Rift', 'cat'=>'etb', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>1.3, 'hidden'=>false, 'ladder'=>[[1,179.99],[4,170.49],[6,165.49],[10,157.99],[24,152.49]], 'desc'=>'The Pokémon Center exclusive version of the Paradox Rift Elite Trainer Box: more booster packs than the standard ETB, a Pokémon Center exclusive promo card, and the usual sleeves, Energy, dice and storage box. English, factory sealed.
+
+Pokémon Center Elite Trainer Boxes are sold only through the official Pokémon Center, which makes them the most collected version of each ETB. The Paradox Rift Pokémon Center ETB keeps everything in the regular box and adds extra booster packs and an exclusive promo, so it\'s a favourite to open and to keep sealed.
+
+- Paradox Rift booster packs (11 in most Pokémon Center ETBs, compared with 9 in the standard box)
+- Pokémon Center exclusive promo card
+- Card sleeves, Pokémon TCG Energy cards, player\'s guide, dice and condition markers
+- Collector\'s storage box
+- English edition, factory sealed
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Paradox Rift Pokémon Center Elite Trainer Box', 'seo_desc'=>'The Pokémon Center exclusive version of the Paradox Rift Elite Trainer Box: more booster packs than the… From $179.99, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'pokemon-paradox-rift-booster-display-box', 'sku'=>'PK-BD-016', 'name'=>'Pokémon Paradox Rift Booster Display Box', 'set'=>'Paradox Rift', 'cat'=>'boxes', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.75, 'hidden'=>false, 'ladder'=>[[1,254.49],[4,241.49],[6,233.99],[10,223.49],[24,215.99]], 'desc'=>'A factory-sealed English Paradox Rift booster display box from the Pokémon TCG Scarlet & Violet series: 36 Paradox Rift booster packs, the best-value way to open the set or stock it by the pack.
+
+A booster display box (booster box) is how card shops sell Paradox Rift packs at the counter, and how collectors open a set for the best chance at its chase cards. Each pack holds 10 cards.
+
+- 36 Paradox Rift booster packs, 10 cards each
+- Factory-sealed display box
+- English edition
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Paradox Rift Booster Box — 36 Packs, English Pokémon TCG', 'seo_desc'=>'A factory-sealed English Paradox Rift booster display box from the Pokémon TCG Scarlet & Violet series… From $254.49, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'pokemon-sword-and-shield-evolving-skies-elite-trainer-box', 'sku'=>'PK-ETB-025', 'name'=>'Pokémon Sword & Shield—Evolving Skies Elite Trainer Box', 'set'=>'Evolving Skies', 'cat'=>'etb', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.95, 'hidden'=>false, 'ladder'=>[[1,422.99],[2,401.49],[4,388.99],[6,371.99]], 'desc'=>'The English Evolving Skies Elite Trainer Box from the Pokémon TCG Sword & Shield series: 8 Evolving Skies booster packs plus everything a player needs, in a collector\'s storage box. Factory sealed.
+
+An Elite Trainer Box (ETB) is the complete way to open Evolving Skies: booster packs plus sleeves, Energy cards and dice to build and play a deck. It\'s one of the best-selling Pokémon products for card shops and online stores, and a favourite gift.
+
+- 8 Evolving Skies booster packs
+- 65 card sleeves and 45 Pokémon TCG Energy cards
+- Player\'s guide, damage-counter dice, a coin-flip die and condition markers
+- Collector\'s box with dividers to store your cards
+- English edition, factory sealed
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Evolving Skies Elite Trainer Box (English) — Pokémon ETB', 'seo_desc'=>'The English Evolving Skies Elite Trainer Box from the Pokémon TCG Sword & Shield series: 8 Evolving… From $422.99, lower prices from 2+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'pokemon-sword-and-shield-lost-origin-elite-trainer-box', 'sku'=>'PK-ETB-026', 'name'=>'Pokémon Sword & Shield—Lost Origin Elite Trainer Box', 'set'=>'Lost Origin', 'cat'=>'etb', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.95, 'hidden'=>false, 'ladder'=>[[1,175.49],[4,166.49],[6,160.99],[10,153.99],[24,148.99]], 'desc'=>'The English Lost Origin Elite Trainer Box from the Pokémon TCG Sword & Shield series: 8 Lost Origin booster packs plus everything a player needs, in a collector\'s storage box. Factory sealed.
+
+An Elite Trainer Box (ETB) is the complete way to open Lost Origin: booster packs plus sleeves, Energy cards and dice to build and play a deck. It\'s one of the best-selling Pokémon products for card shops and online stores, and a favourite gift.
+
+- 8 Lost Origin booster packs
+- 65 card sleeves and 45 Pokémon TCG Energy cards
+- Player\'s guide, damage-counter dice, a coin-flip die and condition markers
+- Collector\'s box with dividers to store your cards
+- English edition, factory sealed
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Lost Origin Elite Trainer Box (English) — Pokémon ETB', 'seo_desc'=>'The English Lost Origin Elite Trainer Box from the Pokémon TCG Sword & Shield series: 8 Lost Origin… From $175.49, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'pokemon-sword-and-shield-brilliant-stars-elite-trainer-box', 'sku'=>'PK-ETB-027', 'name'=>'Pokémon Sword & Shield—Brilliant Stars Elite Trainer Box', 'set'=>'Brilliant Stars', 'cat'=>'etb', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.95, 'hidden'=>false, 'ladder'=>[[1,148.49],[4,140.99],[6,136.49],[10,130.49],[24,125.99]], 'desc'=>'The English Brilliant Stars Elite Trainer Box from the Pokémon TCG Sword & Shield series: 8 Brilliant Stars booster packs plus everything a player needs, in a collector\'s storage box. Factory sealed.
+
+An Elite Trainer Box (ETB) is the complete way to open Brilliant Stars: booster packs plus sleeves, Energy cards and dice to build and play a deck. It\'s one of the best-selling Pokémon products for card shops and online stores, and a favourite gift.
+
+- 8 Brilliant Stars booster packs
+- 65 card sleeves and 45 Pokémon TCG Energy cards
+- Player\'s guide, damage-counter dice, a coin-flip die and condition markers
+- Collector\'s box with dividers to store your cards
+- English edition, factory sealed
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Brilliant Stars Elite Trainer Box (English) — Pokémon ETB', 'seo_desc'=>'The English Brilliant Stars Elite Trainer Box from the Pokémon TCG Sword & Shield series: 8 Brilliant… From $148.49, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'pokemon-sword-and-shield-silver-tempest-elite-trainer-box', 'sku'=>'PK-ETB-028', 'name'=>'Pokémon Sword & Shield—Silver Tempest Elite Trainer Box', 'set'=>'Silver Tempest', 'cat'=>'etb', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.95, 'hidden'=>false, 'ladder'=>[[1,141.99],[4,134.49],[6,130.49],[10,124.49],[24,120.49]], 'desc'=>'The English Silver Tempest Elite Trainer Box from the Pokémon TCG Sword & Shield series: 8 Silver Tempest booster packs plus everything a player needs, in a collector\'s storage box. Factory sealed.
+
+An Elite Trainer Box (ETB) is the complete way to open Silver Tempest: booster packs plus sleeves, Energy cards and dice to build and play a deck. It\'s one of the best-selling Pokémon products for card shops and online stores, and a favourite gift.
+
+- 8 Silver Tempest booster packs
+- 65 card sleeves and 45 Pokémon TCG Energy cards
+- Player\'s guide, damage-counter dice, a coin-flip die and condition markers
+- Collector\'s box with dividers to store your cards
+- English edition, factory sealed
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Silver Tempest Elite Trainer Box (English) — Pokémon ETB', 'seo_desc'=>'The English Silver Tempest Elite Trainer Box from the Pokémon TCG Sword & Shield series: 8 Silver… From $141.99, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'pokemon-sword-and-shield-astral-radiance-elite-trainer-box', 'sku'=>'PK-ETB-029', 'name'=>'Pokémon Sword & Shield—Astral Radiance Elite Trainer Box', 'set'=>'Astral Radiance', 'cat'=>'etb', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.95, 'hidden'=>false, 'ladder'=>[[1,152.99],[4,144.99],[6,140.49],[10,134.49],[24,129.99]], 'desc'=>'The English Astral Radiance Elite Trainer Box from the Pokémon TCG Sword & Shield series: 8 Astral Radiance booster packs plus everything a player needs, in a collector\'s storage box. Factory sealed.
+
+An Elite Trainer Box (ETB) is the complete way to open Astral Radiance: booster packs plus sleeves, Energy cards and dice to build and play a deck. It\'s one of the best-selling Pokémon products for card shops and online stores, and a favourite gift.
+
+- 8 Astral Radiance booster packs
+- 65 card sleeves and 45 Pokémon TCG Energy cards
+- Player\'s guide, damage-counter dice, a coin-flip die and condition markers
+- Collector\'s box with dividers to store your cards
+- English edition, factory sealed
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Astral Radiance Elite Trainer Box (English) — Pokémon ETB', 'seo_desc'=>'The English Astral Radiance Elite Trainer Box from the Pokémon TCG Sword & Shield series: 8 Astral… From $152.99, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'pokemon-sword-and-shield-fusion-strike-elite-trainer-box', 'sku'=>'PK-ETB-030', 'name'=>'Pokémon Sword & Shield—Fusion Strike Elite Trainer Box', 'set'=>'Fusion Strike', 'cat'=>'etb', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.95, 'hidden'=>false, 'ladder'=>[[1,161.99],[4,153.49],[6,148.99],[10,142.49],[24,137.49]], 'desc'=>'The English Fusion Strike Elite Trainer Box from the Pokémon TCG Sword & Shield series: 8 Fusion Strike booster packs plus everything a player needs, in a collector\'s storage box. Factory sealed.
+
+An Elite Trainer Box (ETB) is the complete way to open Fusion Strike: booster packs plus sleeves, Energy cards and dice to build and play a deck. It\'s one of the best-selling Pokémon products for card shops and online stores, and a favourite gift.
+
+- 8 Fusion Strike booster packs
+- 65 card sleeves and 45 Pokémon TCG Energy cards
+- Player\'s guide, damage-counter dice, a coin-flip die and condition markers
+- Collector\'s box with dividers to store your cards
+- English edition, factory sealed
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Fusion Strike Elite Trainer Box (English) — Pokémon ETB', 'seo_desc'=>'The English Fusion Strike Elite Trainer Box from the Pokémon TCG Sword & Shield series: 8 Fusion Strike… From $161.99, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'pokemon-sword-and-shield-chilling-reign-elite-trainer-box', 'sku'=>'PK-ETB-031', 'name'=>'Pokémon Sword & Shield—Chilling Reign Elite Trainer Box', 'set'=>'Chilling Reign', 'cat'=>'etb', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.95, 'hidden'=>false, 'ladder'=>[[1,170.99],[4,161.99],[6,156.99],[10,149.99],[24,144.99]], 'desc'=>'The English Chilling Reign Elite Trainer Box from the Pokémon TCG Sword & Shield series: 8 Chilling Reign booster packs plus everything a player needs, in a collector\'s storage box. Factory sealed.
+
+An Elite Trainer Box (ETB) is the complete way to open Chilling Reign: booster packs plus sleeves, Energy cards and dice to build and play a deck. It\'s one of the best-selling Pokémon products for card shops and online stores, and a favourite gift.
+
+- 8 Chilling Reign booster packs
+- 65 card sleeves and 45 Pokémon TCG Energy cards
+- Player\'s guide, damage-counter dice, a coin-flip die and condition markers
+- Collector\'s box with dividers to store your cards
+- English edition, factory sealed
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Chilling Reign Elite Trainer Box (English) — Pokémon ETB', 'seo_desc'=>'The English Chilling Reign Elite Trainer Box from the Pokémon TCG Sword & Shield series: 8 Chilling… From $170.99, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'pokemon-sword-and-shield-battle-styles-elite-trainer-box', 'sku'=>'PK-ETB-032', 'name'=>'Pokémon Sword & Shield—Battle Styles Elite Trainer Box', 'set'=>'Battle Styles', 'cat'=>'etb', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.95, 'hidden'=>false, 'ladder'=>[[1,125.99],[4,119.49],[6,115.49],[10,110.49],[24,106.99]], 'desc'=>'The English Battle Styles Elite Trainer Box from the Pokémon TCG Sword & Shield series: 8 Battle Styles booster packs plus everything a player needs, in a collector\'s storage box. Factory sealed.
+
+An Elite Trainer Box (ETB) is the complete way to open Battle Styles: booster packs plus sleeves, Energy cards and dice to build and play a deck. It\'s one of the best-selling Pokémon products for card shops and online stores, and a favourite gift.
+
+- 8 Battle Styles booster packs
+- 65 card sleeves and 45 Pokémon TCG Energy cards
+- Player\'s guide, damage-counter dice, a coin-flip die and condition markers
+- Collector\'s box with dividers to store your cards
+- English edition, factory sealed
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Battle Styles Elite Trainer Box (English) — Pokémon ETB', 'seo_desc'=>'The English Battle Styles Elite Trainer Box from the Pokémon TCG Sword & Shield series: 8 Battle Styles… From $125.99, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'pokemon-sword-and-shield-shining-fates-elite-trainer-box', 'sku'=>'PK-ETB-033', 'name'=>'Pokémon Sword & Shield—Shining Fates Elite Trainer Box', 'set'=>'Shining Fates', 'cat'=>'etb', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.95, 'hidden'=>false, 'ladder'=>[[1,121.49],[4,114.99],[6,111.49],[10,106.49],[24,102.99]], 'desc'=>'The English Shining Fates Elite Trainer Box from the Pokémon TCG Sword & Shield series: 10 Shining Fates booster packs plus everything a player needs, in a collector\'s storage box. Factory sealed.
+
+An Elite Trainer Box (ETB) is the complete way to open Shining Fates: booster packs plus sleeves, Energy cards and dice to build and play a deck. It\'s one of the best-selling Pokémon products for card shops and online stores, and a favourite gift.
+
+- 10 Shining Fates booster packs
+- 65 card sleeves and 45 Pokémon TCG Energy cards
+- Player\'s guide, damage-counter dice, a coin-flip die and condition markers
+- Collector\'s box with dividers to store your cards
+- English edition, factory sealed
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Shining Fates Elite Trainer Box (English) — Pokémon ETB', 'seo_desc'=>'The English Shining Fates Elite Trainer Box from the Pokémon TCG Sword & Shield series: 10 Shining Fates… From $121.49, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'pokemon-sword-and-shield-pokemon-go-elite-trainer-box', 'sku'=>'PK-ETB-034', 'name'=>'Pokémon Sword & Shield—Pokémon GO Elite Trainer Box', 'set'=>'Pokémon GO (English)', 'cat'=>'etb', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.95, 'hidden'=>false, 'ladder'=>[[1,85.49],[4,81.19],[6,78.59],[10,75.19],[24,72.59]], 'desc'=>'The English Pokémon GO Elite Trainer Box from the Pokémon TCG Sword & Shield series: 10 Pokémon GO booster packs plus everything a player needs, in a collector\'s storage box. Factory sealed.
+
+An Elite Trainer Box (ETB) is the complete way to open Pokémon GO: booster packs plus sleeves, Energy cards and dice to build and play a deck. It\'s one of the best-selling Pokémon products for card shops and online stores, and a favourite gift.
+
+- 10 Pokémon GO booster packs
+- 65 card sleeves and 45 Pokémon TCG Energy cards
+- Player\'s guide, damage-counter dice, a coin-flip die and condition markers
+- Collector\'s box with dividers to store your cards
+- English edition, factory sealed
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Pokémon GO Elite Trainer Box (English) — Pokémon ETB', 'seo_desc'=>'The English Pokémon GO Elite Trainer Box from the Pokémon TCG Sword & Shield series: 10 Pokémon GO… From $85.49, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'pokemon-evolving-skies-booster-display-box', 'sku'=>'PK-BD-017', 'name'=>'Pokémon Evolving Skies Booster Display Box', 'set'=>'Evolving Skies', 'cat'=>'boxes', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.75, 'hidden'=>false, 'ladder'=>[[1,2002.49],[2,1901.99],[4,1841.99],[6,1761.99]], 'desc'=>'A factory-sealed English Evolving Skies booster display box from the Pokémon TCG Sword & Shield series: 36 Evolving Skies booster packs, the best-value way to open the set or stock it by the pack.
+
+A booster display box (booster box) is how card shops sell Evolving Skies packs at the counter, and how collectors open a set for the best chance at its chase cards. Each pack holds 10 cards.
+
+- 36 Evolving Skies booster packs, 10 cards each
+- Factory-sealed display box
+- English edition
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Evolving Skies Booster Box — 36 Packs, English Pokémon TCG', 'seo_desc'=>'A factory-sealed English Evolving Skies booster display box from the Pokémon TCG Sword & Shield… From $2,002.49, lower prices from 2+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'pokemon-fusion-strike-booster-display-box', 'sku'=>'PK-BD-018', 'name'=>'Pokémon Fusion Strike Booster Display Box', 'set'=>'Fusion Strike', 'cat'=>'boxes', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.75, 'hidden'=>false, 'ladder'=>[[1,854.99],[2,811.99],[4,786.49],[6,751.99]], 'desc'=>'A factory-sealed English Fusion Strike booster display box from the Pokémon TCG Sword & Shield series: 36 Fusion Strike booster packs, the best-value way to open the set or stock it by the pack.
+
+A booster display box (booster box) is how card shops sell Fusion Strike packs at the counter, and how collectors open a set for the best chance at its chase cards. Each pack holds 10 cards.
+
+- 36 Fusion Strike booster packs, 10 cards each
+- Factory-sealed display box
+- English edition
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Fusion Strike Booster Box — 36 Packs, English Pokémon TCG', 'seo_desc'=>'A factory-sealed English Fusion Strike booster display box from the Pokémon TCG Sword & Shield series… From $854.99, lower prices from 2+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'pokemon-lost-origin-booster-display-box', 'sku'=>'PK-BD-019', 'name'=>'Pokémon Lost Origin Booster Display Box', 'set'=>'Lost Origin', 'cat'=>'boxes', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.75, 'hidden'=>false, 'ladder'=>[[1,658.49],[2,625.49],[4,605.49],[6,578.99]], 'desc'=>'A factory-sealed English Lost Origin booster display box from the Pokémon TCG Sword & Shield series: 36 Lost Origin booster packs, the best-value way to open the set or stock it by the pack.
+
+A booster display box (booster box) is how card shops sell Lost Origin packs at the counter, and how collectors open a set for the best chance at its chase cards. Each pack holds 10 cards.
+
+- 36 Lost Origin booster packs, 10 cards each
+- Factory-sealed display box
+- English edition
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Lost Origin Booster Box — 36 Packs, English Pokémon TCG', 'seo_desc'=>'A factory-sealed English Lost Origin booster display box from the Pokémon TCG Sword & Shield series: 36… From $658.49, lower prices from 2+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'pokemon-brilliant-stars-booster-display-box', 'sku'=>'PK-BD-020', 'name'=>'Pokémon Brilliant Stars Booster Display Box', 'set'=>'Brilliant Stars', 'cat'=>'boxes', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.75, 'hidden'=>false, 'ladder'=>[[1,504.49],[2,478.99],[4,463.99],[6,443.49]], 'desc'=>'A factory-sealed English Brilliant Stars booster display box from the Pokémon TCG Sword & Shield series: 36 Brilliant Stars booster packs, the best-value way to open the set or stock it by the pack.
+
+A booster display box (booster box) is how card shops sell Brilliant Stars packs at the counter, and how collectors open a set for the best chance at its chase cards. Each pack holds 10 cards.
+
+- 36 Brilliant Stars booster packs, 10 cards each
+- Factory-sealed display box
+- English edition
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Brilliant Stars Booster Box — 36 Packs, English Pokémon TCG', 'seo_desc'=>'A factory-sealed English Brilliant Stars booster display box from the Pokémon TCG Sword & Shield series… From $504.49, lower prices from 2+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'pokemon-silver-tempest-booster-display-box', 'sku'=>'PK-BD-021', 'name'=>'Pokémon Silver Tempest Booster Display Box', 'set'=>'Silver Tempest', 'cat'=>'boxes', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.75, 'hidden'=>false, 'ladder'=>[[1,450.49],[2,427.49],[4,413.99],[6,395.99]], 'desc'=>'A factory-sealed English Silver Tempest booster display box from the Pokémon TCG Sword & Shield series: 36 Silver Tempest booster packs, the best-value way to open the set or stock it by the pack.
+
+A booster display box (booster box) is how card shops sell Silver Tempest packs at the counter, and how collectors open a set for the best chance at its chase cards. Each pack holds 10 cards.
+
+- 36 Silver Tempest booster packs, 10 cards each
+- Factory-sealed display box
+- English edition
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Silver Tempest Booster Box — 36 Packs, English Pokémon TCG', 'seo_desc'=>'A factory-sealed English Silver Tempest booster display box from the Pokémon TCG Sword & Shield series… From $450.49, lower prices from 2+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'pokemon-astral-radiance-booster-display-box', 'sku'=>'PK-BD-022', 'name'=>'Pokémon Astral Radiance Booster Display Box', 'set'=>'Astral Radiance', 'cat'=>'boxes', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.75, 'hidden'=>false, 'ladder'=>[[1,377.99],[2,358.99],[4,347.49],[6,332.49]], 'desc'=>'A factory-sealed English Astral Radiance booster display box from the Pokémon TCG Sword & Shield series: 36 Astral Radiance booster packs, the best-value way to open the set or stock it by the pack.
+
+A booster display box (booster box) is how card shops sell Astral Radiance packs at the counter, and how collectors open a set for the best chance at its chase cards. Each pack holds 10 cards.
+
+- 36 Astral Radiance booster packs, 10 cards each
+- Factory-sealed display box
+- English edition
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Astral Radiance Booster Box — 36 Packs, English Pokémon TCG', 'seo_desc'=>'A factory-sealed English Astral Radiance booster display box from the Pokémon TCG Sword & Shield series… From $377.99, lower prices from 2+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'pokemon-battle-styles-booster-display-box', 'sku'=>'PK-BD-023', 'name'=>'Pokémon Battle Styles Booster Display Box', 'set'=>'Battle Styles', 'cat'=>'boxes', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.75, 'hidden'=>false, 'ladder'=>[[1,242.99],[4,230.49],[6,223.49],[10,213.49],[24,206.49]], 'desc'=>'A factory-sealed English Battle Styles booster display box from the Pokémon TCG Sword & Shield series: 36 Battle Styles booster packs, the best-value way to open the set or stock it by the pack.
+
+A booster display box (booster box) is how card shops sell Battle Styles packs at the counter, and how collectors open a set for the best chance at its chase cards. Each pack holds 10 cards.
+
+- 36 Battle Styles booster packs, 10 cards each
+- Factory-sealed display box
+- English edition
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Battle Styles Booster Box — 36 Packs, English Pokémon TCG', 'seo_desc'=>'A factory-sealed English Battle Styles booster display box from the Pokémon TCG Sword & Shield series… From $242.99, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'pokemon-japanese-shiny-star-v-s4a-booster-box', 'sku'=>'PK-JBB-026', 'name'=>'Pokémon Japanese Shiny Star V (S4a) Booster Box', 'set'=>'Shiny Star V', 'cat'=>'boxes', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.45, 'hidden'=>false, 'ladder'=>[[1,123.99],[4,117.49],[6,113.99],[10,108.99],[24,104.99]], 'desc'=>'A factory-sealed Japanese Shiny Star V (S4a) booster box from Japan: 10 packs of 10 cards, in its original shrink wrap.
+
+Japanese Shiny Star V is sourced in Japan and ships to you directly, sealed exactly as it left the factory. Japanese boxes are a favourite with collectors and box breakers for their print quality and pull rates.
+
+- Japanese Shiny Star V (S4a) booster box
+- 10 booster packs, 10 cards each (high-class set)
+- Japanese edition, factory sealed
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Japanese Shiny Star V S4a Booster Box — Pokémon TCG', 'seo_desc'=>'A factory-sealed Japanese Shiny Star V (S4a) booster box from Japan: 10 packs of 10 cards, in its… From $123.99, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'pokemon-japanese-vmax-climax-s8b-booster-box', 'sku'=>'PK-JBB-027', 'name'=>'Pokémon Japanese VMAX Climax (S8b) Booster Box', 'set'=>'VMAX Climax', 'cat'=>'boxes', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.45, 'hidden'=>false, 'ladder'=>[[1,189.49],[4,179.99],[6,173.99],[10,166.49],[24,160.99]], 'desc'=>'A factory-sealed Japanese VMAX Climax (S8b) booster box from Japan: 10 packs of 11 cards, in its original shrink wrap.
+
+Japanese VMAX Climax is sourced in Japan and ships to you directly, sealed exactly as it left the factory. Japanese boxes are a favourite with collectors and box breakers for their print quality and pull rates.
+
+- Japanese VMAX Climax (S8b) booster box
+- 10 booster packs, 11 cards each (high-class set)
+- Japanese edition, factory sealed
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Japanese VMAX Climax S8b Booster Box — Pokémon TCG', 'seo_desc'=>'A factory-sealed Japanese VMAX Climax (S8b) booster box from Japan: 10 packs of 11 cards, in its… From $189.49, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'pokemon-japanese-star-birth-s9-booster-box', 'sku'=>'PK-JBB-028', 'name'=>'Pokémon Japanese Star Birth (S9) Booster Box', 'set'=>'Star Birth', 'cat'=>'boxes', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.45, 'hidden'=>false, 'ladder'=>[[1,118.49],[4,112.49],[6,108.99],[10,103.99],[24,100.49]], 'desc'=>'A factory-sealed Japanese Star Birth (S9) booster box from Japan: 30 packs of 5 cards, in its original shrink wrap.
+
+Japanese Star Birth is sourced in Japan and ships to you directly, sealed exactly as it left the factory. Japanese boxes are a favourite with collectors and box breakers for their print quality and pull rates.
+
+- Japanese Star Birth (S9) booster box
+- 30 booster packs, 5 cards each
+- Japanese edition, factory sealed
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Japanese Star Birth S9 Booster Box — Pokémon TCG', 'seo_desc'=>'A factory-sealed Japanese Star Birth (S9) booster box from Japan: 30 packs of 5 cards, in its original… From $118.49, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'pokemon-japanese-battle-region-s9a-booster-box', 'sku'=>'PK-JBB-029', 'name'=>'Pokémon Japanese Battle Region (S9a) Booster Box', 'set'=>'Battle Region', 'cat'=>'boxes', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.45, 'hidden'=>false, 'ladder'=>[[1,71.99],[4,68.39],[6,66.19],[10,63.29],[24,61.19]], 'desc'=>'A factory-sealed Japanese Battle Region (S9a) booster box from Japan: 30 packs of 5 cards, in its original shrink wrap.
+
+Japanese Battle Region is sourced in Japan and ships to you directly, sealed exactly as it left the factory. Japanese boxes are a favourite with collectors and box breakers for their print quality and pull rates.
+
+- Japanese Battle Region (S9a) booster box
+- 30 booster packs, 5 cards each
+- Japanese edition, factory sealed
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Japanese Battle Region S9a Booster Box — Pokémon TCG', 'seo_desc'=>'A factory-sealed Japanese Battle Region (S9a) booster box from Japan: 30 packs of 5 cards, in its… From $71.99, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'pokemon-japanese-dark-phantasma-s10a-booster-box', 'sku'=>'PK-JBB-030', 'name'=>'Pokémon Japanese Dark Phantasma (S10a) Booster Box', 'set'=>'Dark Phantasma', 'cat'=>'boxes', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.45, 'hidden'=>false, 'ladder'=>[[1,134.99],[4,127.99],[6,123.99],[10,118.49],[24,114.49]], 'desc'=>'A factory-sealed Japanese Dark Phantasma (S10a) booster box from Japan: 30 packs of 5 cards, in its original shrink wrap.
+
+Japanese Dark Phantasma is sourced in Japan and ships to you directly, sealed exactly as it left the factory. Japanese boxes are a favourite with collectors and box breakers for their print quality and pull rates.
+
+- Japanese Dark Phantasma (S10a) booster box
+- 30 booster packs, 5 cards each
+- Japanese edition, factory sealed
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Japanese Dark Phantasma S10a Booster Box — Pokémon TCG', 'seo_desc'=>'A factory-sealed Japanese Dark Phantasma (S10a) booster box from Japan: 30 packs of 5 cards, in its… From $134.99, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'pokemon-japanese-incandescent-arcana-s11a-booster-box', 'sku'=>'PK-JBB-031', 'name'=>'Pokémon Japanese Incandescent Arcana (S11a) Booster Box', 'set'=>'Incandescent Arcana', 'cat'=>'boxes', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.45, 'hidden'=>false, 'ladder'=>[[1,65.69],[4,62.39],[6,60.39],[10,57.79],[24,55.79]], 'desc'=>'A factory-sealed Japanese Incandescent Arcana (S11a) booster box from Japan: 30 packs of 5 cards, in its original shrink wrap.
+
+Japanese Incandescent Arcana is sourced in Japan and ships to you directly, sealed exactly as it left the factory. Japanese boxes are a favourite with collectors and box breakers for their print quality and pull rates.
+
+- Japanese Incandescent Arcana (S11a) booster box
+- 30 booster packs, 5 cards each
+- Japanese edition, factory sealed
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Japanese Incandescent Arcana S11a Booster Box — Pokémon TCG', 'seo_desc'=>'A factory-sealed Japanese Incandescent Arcana (S11a) booster box from Japan: 30 packs of 5 cards, in its… From $65.69, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'pokemon-japanese-paradigm-trigger-s12-booster-box', 'sku'=>'PK-JBB-032', 'name'=>'Pokémon Japanese Paradigm Trigger (S12) Booster Box', 'set'=>'Paradigm Trigger', 'cat'=>'boxes', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.45, 'hidden'=>false, 'ladder'=>[[1,121.49],[4,114.99],[6,111.49],[10,106.49],[24,102.99]], 'desc'=>'A factory-sealed Japanese Paradigm Trigger (S12) booster box from Japan: 30 packs of 5 cards, in its original shrink wrap.
+
+Japanese Paradigm Trigger is sourced in Japan and ships to you directly, sealed exactly as it left the factory. Japanese boxes are a favourite with collectors and box breakers for their print quality and pull rates.
+
+- Japanese Paradigm Trigger (S12) booster box
+- 30 booster packs, 5 cards each
+- Japanese edition, factory sealed
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Japanese Paradigm Trigger S12 Booster Box — Pokémon TCG', 'seo_desc'=>'A factory-sealed Japanese Paradigm Trigger (S12) booster box from Japan: 30 packs of 5 cards, in its… From $121.49, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'pokemon-japanese-fusion-arts-s8-booster-box', 'sku'=>'PK-JBB-033', 'name'=>'Pokémon Japanese Fusion Arts (S8) Booster Box', 'set'=>'Fusion Arts', 'cat'=>'boxes', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.45, 'hidden'=>false, 'ladder'=>[[1,242.99],[4,230.49],[6,223.49],[10,213.49],[24,206.49]], 'desc'=>'A factory-sealed Japanese Fusion Arts (S8) booster box from Japan: 30 packs of 5 cards, in its original shrink wrap.
+
+Japanese Fusion Arts is sourced in Japan and ships to you directly, sealed exactly as it left the factory. Japanese boxes are a favourite with collectors and box breakers for their print quality and pull rates.
+
+- Japanese Fusion Arts (S8) booster box
+- 30 booster packs, 5 cards each
+- Japanese edition, factory sealed
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Japanese Fusion Arts S8 Booster Box — Pokémon TCG', 'seo_desc'=>'A factory-sealed Japanese Fusion Arts (S8) booster box from Japan: 30 packs of 5 cards, in its original… From $242.99, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'pokemon-japanese-blue-sky-stream-s7r-booster-box', 'sku'=>'PK-JBB-034', 'name'=>'Pokémon Japanese Blue Sky Stream (S7R) Booster Box', 'set'=>'Blue Sky Stream', 'cat'=>'boxes', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.45, 'hidden'=>false, 'ladder'=>[[1,1464.99],[2,1391.49],[4,1347.49],[6,1288.99]], 'desc'=>'A factory-sealed Japanese Blue Sky Stream (S7R) booster box from Japan: 30 packs of 5 cards, in its original shrink wrap.
+
+Japanese Blue Sky Stream is sourced in Japan and ships to you directly, sealed exactly as it left the factory. Japanese boxes are a favourite with collectors and box breakers for their print quality and pull rates.
+
+- Japanese Blue Sky Stream (S7R) booster box
+- 30 booster packs, 5 cards each
+- Japanese edition, factory sealed
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Japanese Blue Sky Stream S7R Booster Box — Pokémon TCG', 'seo_desc'=>'A factory-sealed Japanese Blue Sky Stream (S7R) booster box from Japan: 30 packs of 5 cards, in its… From $1,464.99, lower prices from 2+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'pokemon-japanese-mega-x-mega-parade-m7a-booster-box', 'sku'=>'PK-JBB-035', 'name'=>'Pokémon Japanese MEGA x MEGA Parade (M7a) Booster Box', 'set'=>'MEGA x MEGA Parade', 'cat'=>'boxes', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'February 19, 2027 (reported, not yet confirmed)', 'weight'=>0.45, 'hidden'=>false, 'ladder'=>[[1,80.99],[4,76.89],[6,74.49],[10,71.19],[24,68.79]], 'desc'=>'A factory-sealed Japanese MEGA x MEGA Parade (M7a) booster box from Japan: 10 packs of 10 cards, in its original shrink wrap.
+
+Japanese MEGA x MEGA Parade is sourced in Japan and ships to you directly, sealed exactly as it left the factory. Japanese boxes are a favourite with collectors and box breakers for their print quality and pull rates.
+
+- Japanese MEGA x MEGA Parade (M7a) booster box
+- 10 booster packs, 10 cards each (high-class set)
+- Japanese edition, factory sealed
+
+This is a preorder: it ships as soon as stock arrives (release February 19, 2027 (reported, not yet confirmed)). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Japanese MEGA x MEGA Parade M7a Booster Box — Pokémon TCG — Preorder', 'seo_desc'=>'A factory-sealed Japanese MEGA x MEGA Parade (M7a) booster box from Japan: 10 packs of 10 cards, in its… From $80.99, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'one-piece-op-20-booster-box', 'sku'=>'PK-OPB-020', 'name'=>'One Piece OP-20 — Booster Box', 'set'=>'', 'cat'=>'onepiece', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'May–June 2027 (set name and date not yet confirmed by Bandai)', 'weight'=>0.7, 'hidden'=>false, 'ladder'=>[[1,89.79],[4,85.29],[6,82.59],[10,78.99],[24,76.29]], 'desc'=>'A factory-sealed English One Piece Card Game OP-20 Booster Box booster box: 24 packs of 12 cards.
+
+OP-20 — Booster Box is an English One Piece Card Game booster set from Bandai. A sealed booster box is the best-value way to open the set and chase its Leaders and alternate arts.
+
+- 24 OP-20 booster packs, 12 cards each
+- English edition, factory sealed
+
+This is a preorder: it ships as soon as stock arrives (release May–June 2027 (set name and date not yet confirmed by Bandai)). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'One Piece OP-20 Booster Box — Preorder', 'seo_desc'=>'A factory-sealed English One Piece Card Game OP-20 Booster Box booster box: 24 packs of 12 cards. From $89.79, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'one-piece-prb-03-premium-booster-box', 'sku'=>'PK-OPX-009', 'name'=>'One Piece PRB-03 — Premium Booster Box', 'set'=>'', 'cat'=>'onepiece', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'to be announced', 'weight'=>0.6, 'hidden'=>false, 'ladder'=>[[1,152.99],[4,144.99],[6,140.49],[10,134.49],[24,129.99]], 'desc'=>'A factory-sealed English One Piece Card Game PRB-03 Premium Booster Box: a special Bandai release full of alternate-art and reprint cards.
+
+PRB-03 is one of the One Piece Card Game\'s special releases, and its alternate-art and reprint cards make it a favourite with collectors and box breakers.
+
+- Sealed PRB-03 booster box (see the box for the pack count)
+- English edition, factory sealed
+
+This is a preorder: it ships as soon as stock arrives (release to be announced). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'One Piece PRB-03 Premium Booster Box — Preorder', 'seo_desc'=>'A factory-sealed English One Piece Card Game PRB-03 Premium Booster Box: a special Bandai release full… From $152.99, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12']
 ];

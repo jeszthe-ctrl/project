@@ -118,6 +118,25 @@ m('one-piece-st-32-green-roronoa-zoro-starter-deck one-piece-st-33-blue-kuzan-st
 m('one-piece-st-37-the-desert-princess-and-the-pirates-starter-deck one-piece-st-38-baroque-works-starter-deck', 16)
 
 # ---- products still in print: priced under Pokémon Center / US retail (MSRP) at wholesale level ----
+# ---- added December 2026 (TCGplayer / PriceCharting / Double Holo / RiftCompare / Samurai Sword Tokyo, late November 2026) ----
+m('paradox-rift-elite-trainer-box-roaring-moon', 137, 'v'); m('paradox-rift-elite-trainer-box-iron-valiant', 136, 'v')
+m('paradox-rift-pokemon-center-elite-trainer-box', 200, 'v'); m('pokemon-paradox-rift-booster-display-box', 283, 'v')
+m('pokemon-sword-and-shield-evolving-skies-elite-trainer-box', 470, 'v'); m('pokemon-sword-and-shield-lost-origin-elite-trainer-box', 195, 'v')
+m('pokemon-sword-and-shield-brilliant-stars-elite-trainer-box', 165, 'v'); m('pokemon-sword-and-shield-silver-tempest-elite-trainer-box', 158, 'v')
+m('pokemon-sword-and-shield-astral-radiance-elite-trainer-box', 170); m('pokemon-sword-and-shield-fusion-strike-elite-trainer-box', 180)
+m('pokemon-sword-and-shield-chilling-reign-elite-trainer-box', 190); m('pokemon-sword-and-shield-battle-styles-elite-trainer-box', 140)
+m('pokemon-sword-and-shield-shining-fates-elite-trainer-box', 135, 'v'); m('pokemon-sword-and-shield-pokemon-go-elite-trainer-box', 95)
+m('pokemon-evolving-skies-booster-display-box', 2225, 'v'); m('pokemon-fusion-strike-booster-display-box', 950, 'v')
+m('pokemon-lost-origin-booster-display-box', 732, 'v'); m('pokemon-brilliant-stars-booster-display-box', 561, 'v')
+m('pokemon-silver-tempest-booster-display-box', 501, 'v'); m('pokemon-astral-radiance-booster-display-box', 420, 'v')
+m('pokemon-battle-styles-booster-display-box', 270, 'v')
+m('pokemon-japanese-shiny-star-v-s4a-booster-box', 138, 'v'); m('pokemon-japanese-vmax-climax-s8b-booster-box', 211, 'v')
+m('pokemon-japanese-star-birth-s9-booster-box', 132, 'v'); m('pokemon-japanese-battle-region-s9a-booster-box', 80, 'v')
+m('pokemon-japanese-dark-phantasma-s10a-booster-box', 150, 'v'); m('pokemon-japanese-incandescent-arcana-s11a-booster-box', 73, 'v')
+m('pokemon-japanese-paradigm-trigger-s12-booster-box', 135, 'v'); m('pokemon-japanese-fusion-arts-s8-booster-box', 270, 'v')
+m('pokemon-japanese-blue-sky-stream-s7r-booster-box', 1628, 'v'); m('pokemon-japanese-mega-x-mega-parade-m7a-booster-box', 90)
+m('one-piece-prb-03-premium-booster-box', 170); m('phantasmal-flames-booster-bundle', 55, 'v'); m('ascended-heroes-booster-bundle', 76, 'v')
+
 # ---- cheapest competitor offers found (late November 2026): id -> [(USD per unit, at quantity, who)] ----
 COMP = {}
 def c(ids, usd, qty, who):
@@ -144,18 +163,22 @@ c('heat-wave-arena-sv9a-booster-box', 130.00, 6, 'Pokari Store'); c('glory-of-te
 c('151-booster-box', 275.00, 6, 'Pokari Store'); c('151-booster-box', 292.00, 1, 'Samurai Sword Tokyo'); c('151-booster-box', 380.90, 36, 'Fudakura')
 c('terastal-festival-booster-box', 109.99, 1, 'Best Buy')
 
+c('phantasmal-flames-booster-bundle', 54.95, 1, 'Walmart'); c('ascended-heroes-booster-bundle', 65.00, 1, 'TCGplayer lowest listing')
+c('pokemon-lost-origin-booster-display-box', 727.00, 1, 'TCGplayer lowest listing'); c('pokemon-brilliant-stars-booster-display-box', 540.90, 1, 'TCGplayer lowest listing')
+c('pokemon-silver-tempest-booster-display-box', 491.99, 1, 'TCGplayer lowest listing')
+
 def comp_offers(p):
     out = list(COMP.get(p['id'], []))
     if in_print(p) and 'Elite Trainer Box' in p['name'] and 'Pokémon Center' not in p['name'] and p['id'] not in COMP: out += FUDA_ETB
     return out
 
-IN_PRINT_SETS = {'Delta Reign', 'Pitch Black', 'Chaos Rising', 'Perfect Order', 'Phantasmal Flames', 'Mega Evolution', 'Ascended Heroes', '30th Celebration'}
-IN_PRINT_NAMES = ('Mega Forces Tin', 'Mega Greninja ex League Battle Deck', 'Unova Heavy Hitters', 'Mega Rayquaza ex Premium Tournament',
+IN_PRINT_SETS = {'Flowing Fists', 'Delta Reign', 'Pitch Black', 'Chaos Rising', 'Perfect Order', 'Phantasmal Flames', 'Mega Evolution', 'Ascended Heroes', '30th Celebration'}
+IN_PRINT_NAMES = ('Pokémon Day 2027', 'Mega Forces Tin', 'Mega Greninja ex League Battle Deck', 'Unova Heavy Hitters', 'Mega Rayquaza ex Premium Tournament',
                   'Mega Charizard X ex Ultra-Premium', 'Greninja ex Ultra-Premium')
-OP_IN_PRINT = ('One Piece OP-13', 'One Piece OP14', 'One Piece OP15', 'One Piece OP-16', 'One Piece OP-17', 'One Piece OP-18', 'One Piece OP-19',
+OP_IN_PRINT = ('One Piece OP-20', 'One Piece OP-13', 'One Piece OP14', 'One Piece OP15', 'One Piece OP-16', 'One Piece OP-17', 'One Piece OP-18', 'One Piece OP-19',
                'One Piece EB-05', 'One Piece EB-06', 'One Piece ST-')
 # US retail prices (MSRP) by product type, name contains → price, first match wins; in print = RETAIL_SHARE of these
-MSRP_RULES = [('30th Celebration Ultra-Premium Collection', 179.99), ('Mega Charizard X ex Ultra-Premium', 249.99), ('Pokémon Center Elite Trainer Box', 59.99), ('Elite Trainer Box', 49.99), ('Booster Display Box', 161.64),
+MSRP_RULES = [('Pokémon Day 2027 Collection', 14.99), ('30th Celebration Ultra-Premium Collection', 179.99), ('Mega Charizard X ex Ultra-Premium', 249.99), ('Pokémon Center Elite Trainer Box', 59.99), ('Elite Trainer Box', 49.99), ('Booster Display Box', 161.64),
   ('Booster Bundle', 26.94), ('Build & Battle', 21.99), ('Sleeved Booster Pack', 4.49), ('Booster Pack', 4.49),
   ('3-Pack Blister', 14.99), ('2-Pack Blister', 9.99), ('Premium Checklane', 9.99), ('Checklane', 4.99),
   ('Ultra-Premium Collection', 119.99), ('Figure Collection', 29.99), ('Binder Collection', 29.99), ('Poster Collection', 19.99),
@@ -175,13 +198,16 @@ def retail_rule(p):
 
 # sealed cases: (unit product, units per case). Priced from the unit, never above buying loose.
 CASES = {'delta-reign-factory-sealed-booster-case': [('delta-reign-booster-display-box', 6)],
+         'flowing-fists-factory-sealed-booster-case': [('flowing-fists-booster-display-box', 6)],
+         'flowing-fists-factory-sealed-etb-case': [('flowing-fists-elite-trainer-box', 10)],
          'delta-reign-factory-sealed-etb-case': [('delta-reign-elite-trainer-box', 10)],
          'storm-emeralda-booster-box-case-12-ct': [('storm-emeralda-m6-booster-box', 12)],
          '30th-celebration-elite-trainer-box-case-10-ct': [('30th-celebration-elite-trainer-box', 10)],
          'pokemon-30th-celebration-upc-factory-sealed-case-configuration': [('pokemon-30th-celebration-ultra-premium-collection-day', 2),
                                                                             ('pokemon-30th-celebration-ultra-premium-collection-night', 2)]}
 # what's in each case, for "per unit" prices on the shop: [units, what one unit is called]
-PACKS = {'delta-reign-factory-sealed-booster-case': [6, 'booster box'], 'delta-reign-factory-sealed-etb-case': [10, 'Elite Trainer Box'],
+PACKS = {'flowing-fists-factory-sealed-booster-case': [6, 'booster box'], 'flowing-fists-factory-sealed-etb-case': [10, 'Elite Trainer Box'],
+         'delta-reign-factory-sealed-booster-case': [6, 'booster box'], 'delta-reign-factory-sealed-etb-case': [10, 'Elite Trainer Box'],
          'storm-emeralda-booster-box-case-12-ct': [12, 'booster box'], '30th-celebration-elite-trainer-box-case-10-ct': [10, 'Elite Trainer Box'],
          'pokemon-30th-celebration-upc-factory-sealed-case-configuration': [4, 'collection']}
 HIDE = set()   # every product stays on sale

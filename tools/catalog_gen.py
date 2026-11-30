@@ -165,6 +165,45 @@ OP = [  # code, title, type, price, status, release
 for code, title, typ, pr, status, rel in OP:
     add(f'One Piece {code} — {title}', typ, '', pr, status=status, release=rel, code=code, title=title)
 
+# ---------------------------------------------------------------- added December 2026: gaps against other shops and preorders
+START_DEC = len(P)
+FF = 'Flowing Fists'   # ME07, English release February 6, 2027 (prereleases from January 23)
+FFREL = 'February 6, 2027'
+add('Pokémon Mega Evolution—Flowing Fists Elite Trainer Box', 'etb', FF, 49.99, status='preorder', release=FFREL)
+add('Pokémon Mega Evolution—Flowing Fists Pokémon Center Elite Trainer Box', 'pcetb', FF, 59.99, status='preorder', release=FFREL)
+add('Pokémon Mega Evolution—Flowing Fists Booster Display Box', 'display', FF, 161.64, status='preorder', release=FFREL)
+add('Pokémon Mega Evolution—Flowing Fists Booster Bundle', 'bundle', FF, 26.94, status='preorder', release=FFREL)
+add('Pokémon Mega Evolution—Flowing Fists Build & Battle Box', 'bb', FF, 21.99, status='preorder', release='January 23, 2027 (prerelease)')
+add('Pokémon Mega Evolution—Flowing Fists Factory-Sealed Booster Case', 'case_display', FF, 969.84, status='preorder', release=FFREL)
+add('Pokémon Mega Evolution—Flowing Fists Factory-Sealed ETB Case', 'case_etb', FF, 499.90, status='preorder', release=FFREL)
+add('Pokémon Day 2027 Collection', 'premium', '', 14.99, status='preorder', release='January 29, 2027 (expected)')
+add('Pokémon Mega Evolution Booster Bundle', 'bundle', 'Mega Evolution', 26.94)
+add('Pokémon Mega Evolution—Phantasmal Flames Booster Bundle', 'bundle', 'Phantasmal Flames', 26.94)
+add('Pokémon Mega Evolution—Ascended Heroes Booster Bundle', 'bundle', 'Ascended Heroes', 26.94)
+PR_ = 'Paradox Rift'
+add('Pokémon Scarlet & Violet—Paradox Rift Elite Trainer Box — Roaring Moon', 'etb', PR_, 137, poke='Roaring Moon')
+add('Pokémon Scarlet & Violet—Paradox Rift Elite Trainer Box — Iron Valiant', 'etb', PR_, 136, poke='Iron Valiant')
+add('Pokémon Scarlet & Violet—Paradox Rift Pokémon Center Elite Trainer Box', 'pcetb', PR_, 200)
+add('Pokémon Paradox Rift Booster Display Box', 'display', PR_, 283)
+for st, e in [('Evolving Skies', 470), ('Lost Origin', 195), ('Brilliant Stars', 165), ('Silver Tempest', 158), ('Astral Radiance', 170),
+              ('Fusion Strike', 180), ('Chilling Reign', 190), ('Battle Styles', 140), ('Shining Fates', 135), ('Pokémon GO', 95)]:
+    add(f'Pokémon Sword & Shield—{st} Elite Trainer Box', 'etb', st if st != 'Pokémon GO' else 'Pokémon GO (English)', e)
+for st, pr in [('Evolving Skies', 2225), ('Fusion Strike', 950), ('Lost Origin', 732), ('Brilliant Stars', 561), ('Silver Tempest', 501),
+               ('Astral Radiance', 420), ('Battle Styles', 270)]:
+    add(f'Pokémon {st} Booster Display Box', 'display', st, pr)
+JP2 = [('Shiny Star V', 'S4a', 138), ('VMAX Climax', 'S8b', 211), ('Star Birth', 'S9', 132), ('Battle Region', 'S9a', 80),
+       ('Dark Phantasma', 'S10a', 150), ('Incandescent Arcana', 'S11a', 73), ('Paradigm Trigger', 'S12', 135), ('Fusion Arts', 'S8', 270),
+       ('Blue Sky Stream', 'S7R', 1628)]
+for st, code, pr in JP2:
+    add(f'Pokémon Japanese {st} ({code}) Booster Box', 'jpbox', st, pr, code=code)
+add('Pokémon Japanese MEGA x MEGA Parade (M7a) Booster Box', 'jpbox', 'MEGA x MEGA Parade', 90, code='M7a', status='preorder',
+    release='February 19, 2027 (reported, not yet confirmed)')
+OP[:0] = [('OP-20', 'Booster Box', 'opbox', 119.76, 'preorder', 'May–June 2027 (set name and date not yet confirmed by Bandai)'),
+          ('PRB-03', 'Premium Booster Box', 'opextra', 170, 'preorder', 'to be announced')]
+for code, title, typ, pr, status, rel in OP[:2]:
+    add(f'One Piece {code} — {title}', typ, '', pr, status=status, release=rel, code=code, title=title)
+for x in P[START_DEC:]: x['added'] = '2026-12'
+
 # ---------------------------------------------------------------- facts per set
 ERA = {}
 for s in ['Delta Reign', 'Pitch Black', 'Chaos Rising', 'Perfect Order', 'Ascended Heroes', 'Phantasmal Flames', 'Mega Evolution']: ERA[s] = 'Mega Evolution'
@@ -173,13 +212,18 @@ for s in ['Black Bolt', 'White Flare', 'Destined Rivals', 'Journey Together', 'P
           'Paldea Evolved', 'Scarlet & Violet Base Set']: ERA[s] = 'Scarlet & Violet'
 for s in ['Crown Zenith', 'Celebrations']: ERA[s] = 'Sword & Shield'
 ERA['30th Celebration'] = 'Mega Evolution'
+ERA['Flowing Fists'] = 'Mega Evolution'; ERA['Paradox Rift'] = 'Scarlet & Violet'
+for s in ['Evolving Skies', 'Lost Origin', 'Brilliant Stars', 'Silver Tempest', 'Astral Radiance', 'Fusion Strike', 'Chilling Reign',
+          'Battle Styles', 'Shining Fates', 'Pokémon GO (English)']: ERA[s] = 'Sword & Shield'
 ETB_PACKS = {s: 9 for s in ['Black Bolt', 'White Flare', 'Destined Rivals', 'Journey Together', 'Prismatic Evolutions', 'Surging Sparks',
              'Stellar Crown', 'Shrouded Fable', 'Twilight Masquerade', 'Temporal Forces', 'Paldean Fates', 'Scarlet & Violet—151',
              'Obsidian Flames', 'Paldea Evolved', 'Scarlet & Violet Base Set', 'Phantasmal Flames', 'Mega Evolution']}
 ETB_PACKS['Crown Zenith'] = 10
-HIGH_CLASS = {'Shiny Treasure ex', 'VSTAR Universe'}   # Japanese high-class sets: 10 packs of 10 cards
+ETB_PACKS.update({'Flowing Fists': 9, 'Paradox Rift': 9, 'Shining Fates': 10, 'Pokémon GO (English)': 10})
+ETB_PACKS.update({s: 8 for s in ['Evolving Skies', 'Lost Origin', 'Brilliant Stars', 'Silver Tempest', 'Astral Radiance', 'Fusion Strike', 'Chilling Reign', 'Battle Styles']})
+HIGH_CLASS = {'Shiny Treasure ex', 'VSTAR Universe', 'Shiny Star V', 'VMAX Climax', 'MEGA x MEGA Parade'}   # Japanese high-class sets: 10 packs of 10 cards
 
-def setlabel(s): return '151' if s == 'Scarlet & Violet—151' else s.replace(' (Japanese)', '')
+def setlabel(s): return '151' if s == 'Scarlet & Violet—151' else s.replace(' (Japanese)', '').replace(' (English)', '')
 
 TYPES = {  # type: (category, weight kg, sku code, label)
  'etb': ('etb', 0.95, 'ETB', 'Elite Trainer Box'), 'pcetb': ('etb', 1.3, 'PCETB', 'Pokémon Center Elite Trainer Box'),
@@ -326,9 +370,9 @@ def desc(p):
         body = "A Japanese-exclusive deck set from the Mega Evolution era, popular with collectors of Japanese product.\n\n- Japanese special deck set: Feraligatr, Dragonite and Gengar\n- Japanese edition, factory sealed"
     elif t == 'jpbox':
         hc = s in HIGH_CLASS
-        lead = f"A factory-sealed Japanese {sl} ({p['code']}) booster box from Japan: {'10 packs of 10 cards' if hc else '30 packs of 5 cards'}, in its original shrink wrap."
+        lead = f"A factory-sealed Japanese {sl} ({p['code']}) booster box from Japan: {('10 packs of 11 cards' if s == 'VMAX Climax' else '10 packs of 10 cards') if hc else '30 packs of 5 cards'}, in its original shrink wrap."
         body = (f"Japanese {sl} is sourced in Japan and ships to you directly, sealed exactly as it left the factory. Japanese boxes are a favourite with collectors and box breakers for their print quality and pull rates.\n\n"
-                f"- Japanese {sl} ({p['code']}) booster box\n- {'10 booster packs, 10 cards each (high-class set)' if hc else '30 booster packs, 5 cards each'}\n- Japanese edition, factory sealed")
+                f"- Japanese {sl} ({p['code']}) booster box\n- {('10 booster packs, 11 cards each (high-class set)' if s == 'VMAX Climax' else '10 booster packs, 10 cards each (high-class set)') if hc else '30 booster packs, 5 cards each'}\n- Japanese edition, factory sealed")
     elif t == 'opbox':
         lead = f"A factory-sealed English One Piece Card Game {p['code']} {p['title'].replace(' Booster Box', '')} booster box: 24 packs of 12 cards."
         body = (f"{p['code']} — {p['title'].replace(' Booster Box', '')} is an English One Piece Card Game booster set from Bandai. A sealed booster box is the best-value way to open the set and chase its Leaders and alternate arts.\n\n"
@@ -396,7 +440,7 @@ for p in P:
     srcs.append(p)
     out.append({'id': pid, 'sku': f"PK-{code}-{counters[code]:03d}", 'name': p['name'], 'set': p['set'], 'cat': cat, 'cond': 'Sealed', 'lang': lang,
                 'moq': 1, 'step': 1, 'status': p.get('status', 'in'), 'release': p.get('release', ''), 'weight': kg, 'hidden': False,
-                'ladder': lad, 'desc': desc(p), 'seo_title': seo_title(p), 'seo_desc': '', 'added': '2026-11'})
+                'ladder': lad, 'desc': desc(p), 'seo_title': seo_title(p), 'seo_desc': '', 'added': p.get('added', '2026-11')})
 ids = [o['id'] for o in out]; assert len(ids) == len(set(ids))
 # prices: tools/pricing.py (in print 70-90% of US retail; otherwise 10% under market; under the cheapest competitor; bulk tiers; cases under loose)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import pricing as PR
