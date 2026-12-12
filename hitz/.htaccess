@@ -1,0 +1,31 @@
+# Clean page addresses (/shop, /wholesale, /products/…, /sitemap.xml) for Apache and LiteSpeed (Hostinger).
+Options -Indexes
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Always use https://hitzdisposable.online (no www)
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
+  RewriteCond %1 !^(localhost|127\.0\.0\.1)
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L,NE]
+
+  RewriteRule ^(inc|data)(/|$) - [F,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript application/json application/xml image/svg+xml
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/gif "access plus 30 days"
+</IfModule>
