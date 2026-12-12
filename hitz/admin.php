@@ -59,20 +59,20 @@ if(!$auth && !is_file(HZ_DATA.'/setup-key.php')){ data_prepare(); guarded_write(
 
 /* ---------------- downloads ---------------- */
 if($signed_in && ($_GET['dl'] ?? '') !== ''){
-  $cols = ['id','name','price','sku','category','strain','edition','pack','description','image','status'];
+  $cols = ['id','name','price','sku','category','strain','edition','pack','description','images','status','featured'];
   header('Content-Type: text/csv; charset=utf-8');
   $out = fopen('php://output', 'w');
   if($_GET['dl'] === 'template'){
     header('Content-Disposition: attachment; filename="hitz-products-template.csv"');
     fputcsv($out, $cols);
-    fputcsv($out, ['hitz-gen-7-2g-indica', 'Hitz Gen 7 2G Disposable — Indica', '34.99', 'HZ-G7-IND', 'Hitz 2G Disposables', 'Indica', 'Gen 7', '', 'Upgraded dual-airflow ceramic hardware paired with ultra-potent Liquid Diamonds + Live Resin across Indica, Sativa, and Hybrid strains.', '', 'active']);
-    fputcsv($out, ['hitz-wholesale-10-pack', 'Hitz Wholesale 10-Pack', '250.00', 'HZ-WS-10', 'Wholesale & Bulk (10+ Packs)', '', '', '10', 'Direct-from-distributor master boxes built for smoke shops, resellers, and bulk buyers looking for maximum margins.', '', 'active']);
+    fputcsv($out, ['hitz-gen-7-2g-indica', 'Hitz Gen 7 2G Disposable — Indica', '34.99', 'HZ-G7-IND', 'Hitz 2G Disposables', 'Indica', 'Gen 7', '', 'Upgraded dual-airflow ceramic hardware paired with ultra-potent Liquid Diamonds + Live Resin across Indica, Sativa, and Hybrid strains.', 'https://hitzdisposable.online/uploads/gen7-indica-front.jpg | https://hitzdisposable.online/uploads/gen7-indica-box.jpg', 'active', 'yes']);
+    fputcsv($out, ['hitz-wholesale-10-pack', 'Hitz Wholesale 10-Pack', '250.00', 'HZ-WS-10', 'Wholesale & Bulk (10+ Packs)', '', '', '10', 'Direct-from-distributor master boxes built for smoke shops, resellers, and bulk buyers looking for maximum margins.', '', 'active', '']);
   } else {
     header('Content-Disposition: attachment; filename="hitz-products-'.gmdate('Y-m-d').'.csv"');
     fputcsv($out, $cols);
     foreach(sorted_products($STORE['products']) as $id=>$p){
       $cn = implode(' | ', array_map(fn($k)=>$STORE['categories'][$k]['name'] ?? $k, $p['cats'] ?? []));
-      fputcsv($out, [$id, $p['name'], number_format((float)$p['price'], 2, '.', ''), $p['sku'] ?? '', $cn, $p['strain'] ?? '', $p['edition'] ?? '', $p['pack'] ?: '', $p['description'] ?? '', $p['image'] ?? '', $p['status'] ?? 'active']);
+      fputcsv($out, [$id, $p['name'], number_format((float)$p['price'], 2, '.', ''), $p['sku'] ?? '', $cn, $p['strain'] ?? '', $p['edition'] ?? '', $p['pack'] ?: '', $p['description'] ?? '', implode(' | ', product_images($p)), $p['status'] ?? 'active', !empty($p['featured']) ? 'yes' : '']);
     }
   }
   exit;
@@ -107,12 +107,13 @@ if($signed_in && $_SERVER['REQUEST_METHOD'] === 'POST'){
       elseif($op === 'removecat') $p['cats'] = array_values(array_diff($p['cats'], [$ck]));
       elseif($op === 'movecat' && isset($STORE['categories'][$ck])) $p['cats'] = [$ck];
       elseif(isset($STATUSES[$op])) $p['status'] = $op;
+      elseif($op === 'feature' || $op === 'unfeature') $p['featured'] = $op === 'feature';
       elseif($op === 'delete') unset($STORE['products'][$id]);
       unset($p);
     }
     store_save($STORE);
     $labels = ['addcat'=>'added to', 'removecat'=>'removed from', 'movecat'=>'moved to'];
-    note(count($ids).' product'.(count($ids) === 1 ? '' : 's').' '.(isset($labels[$op]) ? $labels[$op].' '.($STORE['categories'][$ck]['name'] ?? 'category') : ($op === 'delete' ? 'deleted' : 'set to '.($STATUSES[$op] ?? $op))).'.');
+    note(count($ids).' product'.(count($ids) === 1 ? '' : 's').' '.(isset($labels[$op]) ? $labels[$op].' '.($STORE['categories'][$ck]['name'] ?? 'category') : ($op === 'delete' ? 'deleted' : ($op === 'feature' ? 'featured on the homepage' : ($op === 'unfeature' ? 'no longer featured' : 'set to '.($STATUSES[$op] ?? $op))))).'.');
     back('products', array_filter(['cat'=>$_POST['f_cat'] ?? '', 'q'=>$_POST['f_q'] ?? '']));
   }
 
@@ -120,17 +121,18 @@ if($signed_in && $_SERVER['REQUEST_METHOD'] === 'POST'){
     $old = $str('id'); $new = $old === '' ? slugify($str('slug') ?: $str('name')) : $old;
     if($str('name') === '' || parse_price($str('price')) === null){ note('A product needs a name and a price.', 'err'); back('product', ['id'=>$old]); }
     if($old === '' && ($new === '' || isset($STORE['products'][$new]))){ note('That page address is already used by another product.', 'err'); back('product'); }
-    $p = $STORE['products'][$new] ?? ['order'=>count($STORE['products']) + 1, 'image'=>''];
+    $p = $STORE['products'][$new] ?? ['order'=>count($STORE['products']) + 1, 'images'=>[]];
     $p['name'] = $str('name'); $p['price'] = parse_price($str('price'));
     foreach(['sku','strain','edition','description'] as $k) $p[$k] = $str($k);
     $p['pack'] = (int)$str('pack'); $p['order'] = (int)$str('order');
     $p['status'] = isset($STATUSES[$str('status')]) ? $str('status') : 'active';
     $p['cats'] = array_values(array_filter((array)($_POST['cats'] ?? []), fn($k)=>isset($STORE['categories'][$k])));
-    if(!empty($_POST['remove_image'])) $p['image'] = '';
-    if($str('image_url') !== '' && preg_match('#^https?://#i', $str('image_url'))) $p['image'] = $str('image_url');
-    [$up, $uerr] = save_upload('image', $new);
-    if($uerr){ note($uerr, 'err'); }
-    if($up) $p['image'] = $up;
+    $p['featured'] = !empty($_POST['featured']);
+    /* images: one per line, first is the main photo; uploads are added to the end */
+    $p['images'] = array_values(array_unique(array_filter(array_map('trim', preg_split('/\R/', $str('images'))), fn($u)=>preg_match('#^(https?://|uploads/)#i', $u))));
+    [$ups, $uerrs] = save_uploads('upload', $new);
+    foreach($uerrs as $e) note($e, 'err');
+    $p['images'] = array_merge($p['images'], $ups);
     $STORE['products'][$new] = $p;
     store_save($STORE);
     note('Saved '.$p['name'].'.');
@@ -151,7 +153,7 @@ if($signed_in && $_SERVER['REQUEST_METHOD'] === 'POST'){
   if($a === 'cat_save' && isset($STORE['categories'][$str('k')])){
     $k = $str('k'); $c = &$STORE['categories'][$k];
     if($str('name') === ''){ note('Enter a category name.', 'err'); back('category', ['k'=>$k]); }
-    $c['name'] = $str('name'); $c['menu'] = !empty($_POST['menu']); $c['order'] = (int)$str('order');
+    $c['name'] = $str('name'); $c['menu'] = !empty($_POST['menu']); $c['home'] = !empty($_POST['home']); $c['order'] = (int)$str('order');
     foreach(['title','desc','h1','intro'] as $f) $c[$f] = $str($f);
     if(empty($c['builtin'])){
       $path = clean_path($str('slug')) ?: 'collections/'.$k;
@@ -175,8 +177,9 @@ if($signed_in && $_SERVER['REQUEST_METHOD'] === 'POST'){
     foreach((array)($_POST['order'] ?? []) as $k=>$o) if(isset($STORE['categories'][$k])){
       $STORE['categories'][$k]['order'] = (int)$o;
       $STORE['categories'][$k]['menu'] = !empty($_POST['menu'][$k]);
+      $STORE['categories'][$k]['home'] = !empty($_POST['home'][$k]);
     }
-    store_save($STORE); note('Menu order saved.'); back('categories');
+    store_save($STORE); note('Categories saved.'); back('categories');
   }
 
   if($a === 'cat_delete' && isset($STORE['categories'][$str('k')]) && empty($STORE['categories'][$str('k')]['builtin'])){
@@ -187,17 +190,28 @@ if($signed_in && $_SERVER['REQUEST_METHOD'] === 'POST'){
 
   if($a === 'settings'){
     $s = &$STORE['settings'];
-    foreach(['brand','support_hours','payments','payment_note','google_verify','bing_verify','from_name','smtp_host','smtp_user'] as $k) $s[$k] = $str($k);
+    foreach(['brand','support_hours','google_verify','bing_verify','from_name','smtp_host','smtp_user'] as $k) $s[$k] = $str($k);
     foreach(['order_email','support_email','wholesale_email','from_email'] as $k){
       $v = $str($k); if(filter_var($v, FILTER_VALIDATE_EMAIL)) $s[$k] = $v; else note('“'.$v.'” is not a valid email address, so it was not saved.', 'err');
     }
-    $d = rtrim($str('domain'), '/'); if(!preg_match('#^https?://#i', $d)) $d = 'https://'.$d;
-    if(filter_var($d, FILTER_VALIDATE_URL)) $s['domain'] = $d;
+    $d = strtolower(rtrim($str('domain'), '/')); if(!preg_match('#^https?://#i', $d)) $d = 'https://'.$d;
+    $d = preg_replace('#^(https?://[^/]+).*$#', '$1', $d);
+    if(filter_var($d, FILTER_VALIDATE_URL)){
+      /* moving to a new domain: addresses still on the old domain follow it */
+      $oh = preg_replace('#^www\.#', '', (string)parse_url($s['domain'], PHP_URL_HOST)); $nh = preg_replace('#^www\.#', '', (string)parse_url($d, PHP_URL_HOST));
+      if($oh !== '' && $oh !== $nh) foreach(['order_email','support_email','wholesale_email','from_email','smtp_user'] as $k) $s[$k] = preg_replace('#@'.preg_quote($oh, '#').'$#i', '@'.$nh, $s[$k]);
+      $s['domain'] = $d;
+    } else note('The website address is not valid, so it was not changed.', 'err');
     $s['smtp_port'] = (int)$str('smtp_port') ?: 465;
     $s['smtp_secure'] = in_array($str('smtp_secure'), ['ssl','tls','none'], true) ? $str('smtp_secure') : 'ssl';
     if($str('smtp_pass') !== '') $s['smtp_pass'] = $_POST['smtp_pass'];
     if(!empty($_POST['smtp_clear'])) $s['smtp_pass'] = '';
-    foreach(['ship_standard','ship_expedited'] as $k) $s[$k] = parse_price($str($k)) ?? 0;
+    foreach(['regular','express'] as $k){
+      $in = (array)($_POST['ship'][$k] ?? []); $cur = $s['shipping'][$k] ?? [];
+      $s['shipping'][$k] = ['label'=>trim((string)($in['label'] ?? '')) ?: ($cur['label'] ?? ucfirst($k).' shipping'), 'note'=>trim((string)($in['note'] ?? '')),
+        'price'=>parse_price((string)($in['price'] ?? '')) ?? (float)($cur['price'] ?? 0), 'enabled'=>!empty($in['enabled'])];
+    }
+    if(!array_filter(array_column($s['shipping'], 'enabled'))){ $s['shipping']['regular']['enabled'] = true; note('At least one shipping option must stay on, so Regular shipping was kept on.', 'err'); }
     $s['pretty_urls'] = !empty($_POST['pretty_urls']);
     if(!empty($_POST['remove_logo'])) $s['logo'] = '';
     [$up, $uerr] = save_upload('logo', 'logo');
@@ -205,6 +219,21 @@ if($signed_in && $_SERVER['REQUEST_METHOD'] === 'POST'){
     if($up) $s['logo'] = $up;
     unset($s);
     store_save($STORE); note('Settings saved.'); back('settings');
+  }
+
+  if($a === 'payments'){
+    $list = []; $seen = [];
+    foreach((array)($_POST['pm'] ?? []) as $m){
+      $name = trim((string)($m['name'] ?? '')); if($name === '' || !empty($m['delete'])) continue;
+      $id = slugify((string)($m['id'] ?? '')) ?: slugify($name); while(isset($seen[$id])) $id .= '-2'; $seen[$id] = 1;
+      $list[] = ['id'=>$id, 'name'=>$name, 'details'=>trim((string)($m['details'] ?? '')), 'enabled'=>!empty($m['enabled']), 'order'=>(int)($m['order'] ?? 0)];
+    }
+    usort($list, fn($x, $y)=>$x['order'] <=> $y['order']);
+    $STORE['settings']['payment_methods'] = array_map(function($m){ unset($m['order']); return $m; }, $list);
+    $STORE['settings']['payment_note'] = $str('payment_note');
+    store_save($STORE);
+    note(array_filter(array_column($list, 'enabled')) ? 'Payment methods saved.' : 'Saved. No payment method is turned on, so checkout tells customers you will email payment details.');
+    back('payments');
   }
 
   if($a === 'test_email'){
@@ -305,6 +334,14 @@ td.r,th.r{text-align:right}
 .memb label:last-child{border-bottom:0}
 code{font-family:ui-monospace,Menlo,monospace;font-size:.85em;background:var(--s3);padding:2px 6px;border-radius:6px}
 .report li{margin:3px 0 3px 18px}
+.chip.gold{background:rgba(214,166,73,.14);color:var(--gold)}
+.gallery{display:flex;flex-wrap:wrap;gap:8px}
+.gi{position:relative;width:86px;height:86px;border-radius:12px;overflow:hidden;background:var(--s3)}
+.gi img{width:100%;height:100%;object-fit:cover}
+.gi .chip{position:absolute;left:4px;bottom:4px;margin:0;font-size:.68rem}
+.ship{padding:14px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.ship:first-of-type{border-top:0;padding-top:0}
+.pm-new{border-style:dashed}
 @media (max-width:820px){.grid2,.grid3{grid-template-columns:1fr}.hide-sm{display:none}}
 </style>
 </head>
@@ -326,7 +363,7 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.85em;background:var(--s
 <header><div class="wrap bar">
   <a class="brand" href="admin.php"><?php if($S['logo']): ?><img src="<?= h(img_src($S['logo'])) ?>" alt=""><?php endif; ?>HITZ <small>Admin</small></a>
   <nav class="tabs">
-    <?php foreach(['orders'=>'Orders', 'products'=>'Products', 'import'=>'Import CSV', 'categories'=>'Categories', 'settings'=>'Settings'] as $k=>$l):
+    <?php foreach(['orders'=>'Orders', 'products'=>'Products', 'import'=>'Import CSV', 'categories'=>'Categories', 'payments'=>'Payments', 'settings'=>'Settings'] as $k=>$l):
       $on = $tab === $k || ($tab === 'product' && $k === 'products') || ($tab === 'category' && $k === 'categories') || ($tab === 'order' && $k === 'orders'); ?>
       <a href="admin.php?t=<?= $k ?>" class="<?= $on ? 'on' : '' ?>"><?= $l ?></a>
     <?php endforeach; ?>
@@ -404,6 +441,8 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.85em;background:var(--s
         <option value="active">Mark active</option>
         <option value="soldout">Mark sold out</option>
         <option value="hidden">Hide from shop</option>
+        <option value="feature">Feature in homepage hero</option>
+        <option value="unfeature">Remove from homepage hero</option>
         <option value="delete">Delete</option>
       </select>
       <select name="cat" id="bulkCat"><?php foreach($CATS as $k=>$c): ?><option value="<?= h($k) ?>"><?= h($c['name']) ?></option><?php endforeach; ?></select>
@@ -417,8 +456,8 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.85em;background:var(--s
       <tbody><?php foreach($list as $id=>$p): ?>
         <tr>
           <td><input type="checkbox" name="ids[]" value="<?= h($id) ?>" class="pick"></td>
-          <td><div class="thumb"><?= ($p['image'] ?? '') !== '' ? '<img src="'.h(img_src($p['image'])).'" alt="" loading="lazy">' : '3D' ?></div></td>
-          <td><a href="admin.php?t=product&amp;id=<?= h($id) ?>"><b><?= h($p['name']) ?></b></a><div class="dim small"><?= h(($p['sku'] ?? '') !== '' ? $p['sku'].' · ' : '') ?>/products/<?= h($id) ?></div></td>
+          <td><div class="thumb"><?= ($im = product_images($p)) ? '<img src="'.h(img_src($im[0])).'" alt="" loading="lazy">' : 'No photo' ?></div></td>
+          <td><a href="admin.php?t=product&amp;id=<?= h($id) ?>"><b><?= h($p['name']) ?></b></a><?= !empty($p['featured']) ? ' <span class="chip gold">Featured</span>' : '' ?><?= count($im) > 1 ? ' <span class="dim small">'.count($im).' photos</span>' : '' ?><div class="dim small"><?= h(($p['sku'] ?? '') !== '' ? $p['sku'].' · ' : '') ?>/products/<?= h($id) ?></div></td>
           <td class="r"><?= money($p['price']) ?></td>
           <td class="hide-sm"><?php foreach($p['cats'] ?? [] as $k) if(isset($CATS[$k])) echo '<span class="chip">'.h($CATS[$k]['name']).'</span>'; if(empty($p['cats'])) echo '<span class="dim small">—</span>'; ?></td>
           <td><span class="st <?= h($p['status'] ?? 'active') ?>"><?= h($STATUSES[$p['status'] ?? 'active']) ?></span></td>
@@ -442,7 +481,8 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.85em;background:var(--s
 
 <?php elseif($tab === 'product'):
   $pid = (string)($_GET['id'] ?? ''); $p = $STORE['products'][$pid] ?? null; $isnew = !$p;
-  $p = $p ?? ['name'=>'', 'price'=>'', 'sku'=>'', 'strain'=>'', 'edition'=>'', 'pack'=>0, 'description'=>'', 'image'=>'', 'cats'=>[], 'status'=>'active', 'order'=>count($STORE['products']) + 1]; ?>
+  $p = $p ?? ['name'=>'', 'price'=>'', 'sku'=>'', 'strain'=>'', 'edition'=>'', 'pack'=>0, 'description'=>'', 'images'=>[], 'featured'=>false, 'cats'=>[], 'status'=>'active', 'order'=>count($STORE['products']) + 1];
+  $imgs = product_images($p); ?>
   <div class="head"><div><a class="dim small" href="admin.php?t=products">← Products</a><h1><?= $isnew ? 'Add product' : h($p['name']) ?></h1>
     <?php if(!$isnew): ?><p class="muted small"><a href="<?= h(site_url('products/'.$pid)) ?>" target="_blank"><?= h(rtrim($S['domain'], '/').'/products/'.$pid) ?></a></p><?php endif; ?></div></div>
   <form method="post" enctype="multipart/form-data">
@@ -471,15 +511,12 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.85em;background:var(--s
           <?php foreach($CATS as $k=>$c): ?><label class="check"><input type="checkbox" name="cats[]" value="<?= h($k) ?>"<?= in_array($k, $p['cats'] ?? [], true) ? ' checked' : '' ?>><?= h($c['name']) ?> <span class="dim small">/<?= h($c['slug']) ?></span></label><?php endforeach; ?>
           <a class="small dim" href="admin.php?t=categories">Manage categories →</a>
         </div>
-        <div class="card stack"><h2>Image</h2>
-          <div class="row" style="align-items:flex-start">
-            <div class="logo-prev"><?= ($p['image'] ?? '') !== '' ? '<img src="'.h(img_src($p['image'])).'" alt="">' : '<span class="dim small" style="text-align:center;padding:10px">No photo: the shop shows a 3D '.((int)($p['pack'] ?? 0) > 0 ? 'master case' : 'device').'</span>' ?></div>
-            <div class="stack" style="flex:1">
-              <label class="f">Upload image<input type="file" name="image" accept="image/png,image/jpeg,image/webp,image/gif"></label>
-              <label class="f">Or image URL<input type="url" name="image_url" placeholder="https://…" value="<?= preg_match('#^https?://#', $p['image'] ?? '') ? h($p['image']) : '' ?>"></label>
-              <?php if(($p['image'] ?? '') !== ''): ?><label class="check small"><input type="checkbox" name="remove_image" value="1">Remove image</label><?php endif; ?>
-            </div>
-          </div>
+        <div class="card stack"><h2>Photos</h2>
+          <?php if($imgs): ?><div class="gallery"><?php foreach($imgs as $i=>$src): ?><div class="gi"><img src="<?= h(img_src($src)) ?>" alt=""><?php if($i === 0): ?><span class="chip gold">Main</span><?php endif; ?></div><?php endforeach; ?></div>
+          <?php else: ?><p class="small dim">No photos yet. Until you add one, the shop shows a plain black tile with your logo.</p><?php endif; ?>
+          <label class="f">Upload photos<input type="file" name="upload[]" multiple accept="image/png,image/jpeg,image/webp,image/gif"><span class="hint">PNG, JPG, WebP or GIF, up to 8 MB each. You can pick several; they are added after the current photos.</span></label>
+          <label class="f">Photo list<textarea name="images" rows="4" placeholder="https://… or uploads/…"><?= h(implode("\n", $imgs)) ?></textarea><span class="hint">One per line. The first is the main photo; the second shows when a shopper hovers. Delete a line to remove a photo, or move a line to the top to make it the main photo.</span></label>
+          <label class="check small"><input type="checkbox" name="featured" value="1"<?= !empty($p['featured']) ? ' checked' : '' ?>>Feature this product’s main photo in the homepage hero</label>
         </div>
       </div>
     </div>
@@ -525,19 +562,19 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.85em;background:var(--s
         <tr><td><code>edition</code></td><td class="muted">e.g. Gen 7, Infinity</td></tr>
         <tr><td><code>pack</code></td><td class="muted">Units per case for wholesale (10, 25…)</td></tr>
         <tr><td><code>description</code></td><td class="muted">Text shown on the product page</td></tr>
-        <tr><td><code>image</code></td><td class="muted">Image URL (https://…)</td></tr>
+        <tr><td><code>images</code></td><td class="muted">One or more image URLs (https://…), separated by <code>|</code>. The first is the main photo. Also read from <code>image</code>, <code>image src</code>, <code>photos</code>.</td></tr>
         <tr><td><code>status</code></td><td class="muted">active, sold out or hidden; a stock number of 0 means sold out</td></tr>
       </tbody></table>
     </div>
   </div>
 
 <?php elseif($tab === 'categories'): ?>
-  <div class="head"><div><h1>Categories</h1><p class="muted">Each category is its own page. Ticked categories appear in the Shop menu, in this order.</p></div></div>
+  <div class="head"><div><h1>Categories</h1><p class="muted">Each category is its own page. “In menu” adds it to the Shop drop-down; “On homepage” adds a row of its products to the homepage. Both follow this order.</p></div></div>
   <form class="card row" method="post"><?= csrf_field() ?><input type="hidden" name="action" value="cat_add">
     <input type="text" name="name" placeholder="New category name, e.g. Gen 7 Indica" required style="flex:1;min-width:220px"><button class="btn" type="submit">Create category</button></form>
   <form method="post" class="card" style="padding:8px 14px"><?= csrf_field() ?><input type="hidden" name="action" value="cat_list">
     <table>
-      <thead><tr><th style="width:90px">Order</th><th>Category</th><th class="hide-sm">Page</th><th class="r">Products</th><th>In menu</th><th></th></tr></thead>
+      <thead><tr><th style="width:90px">Order</th><th>Category</th><th class="hide-sm">Page</th><th class="r">Products</th><th>In menu</th><th>On homepage</th><th></th></tr></thead>
       <tbody><?php foreach($CATS as $k=>$c): ?>
         <tr>
           <td><input type="number" name="order[<?= h($k) ?>]" value="<?= (int)$c['order'] ?>" style="width:70px"></td>
@@ -545,11 +582,12 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.85em;background:var(--s
           <td class="hide-sm"><a class="dim" href="<?= h(site_url($c['slug'])) ?>" target="_blank">/<?= h($c['slug']) ?></a></td>
           <td class="r"><?= count(cat_products($STORE, $k, true)) ?></td>
           <td><input type="checkbox" name="menu[<?= h($k) ?>]" value="1"<?= !empty($c['menu']) ? ' checked' : '' ?> aria-label="Show in menu"></td>
+          <td><input type="checkbox" name="home[<?= h($k) ?>]" value="1"<?= !empty($c['home']) ? ' checked' : '' ?> aria-label="Show on homepage"></td>
           <td class="r"><a class="btn line sm" href="admin.php?t=category&amp;k=<?= h($k) ?>">Edit</a></td>
         </tr>
       <?php endforeach; ?></tbody>
     </table>
-    <div style="padding:14px 0 8px"><button class="btn" type="submit">Save order and menu</button></div>
+    <div style="padding:14px 0 8px"><button class="btn" type="submit">Save order, menu and homepage</button></div>
   </form>
 
 <?php elseif($tab === 'category' && isset($STORE['categories'][$_GET['k'] ?? ''])): $k = $_GET['k']; $c = $STORE['categories'][$k]; $built = !empty($c['builtin']); ?>
@@ -570,8 +608,11 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.85em;background:var(--s
         <label class="f">SEO title<input type="text" name="title" value="<?= h($c['title']) ?>" maxlength="70" data-count="60"><span class="hint"><span data-for="title"></span> characters · aim for 60 or fewer</span></label>
         <label class="f">Meta description<textarea name="desc" rows="3" maxlength="200" data-count="155"><?= h($c['desc']) ?></textarea><span class="hint"><span data-for="desc"></span> characters · aim for 155 or fewer</span></label>
         <div class="grid2">
-          <label class="check"><input type="checkbox" name="menu" value="1"<?= !empty($c['menu']) ? ' checked' : '' ?>>Show in the Shop menu</label>
-          <label class="f">Menu order<input type="number" name="order" value="<?= (int)$c['order'] ?>"></label>
+          <div class="stack">
+            <label class="check"><input type="checkbox" name="menu" value="1"<?= !empty($c['menu']) ? ' checked' : '' ?>>Show in the Shop menu</label>
+            <label class="check"><input type="checkbox" name="home" value="1"<?= !empty($c['home']) ? ' checked' : '' ?>>Show a product row on the homepage</label>
+          </div>
+          <label class="f">Order<input type="number" name="order" value="<?= (int)$c['order'] ?>"></label>
         </div>
       </div>
       <div class="card">
@@ -591,6 +632,35 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.85em;background:var(--s
   <?php endif; ?>
   <script>document.querySelectorAll('[data-count]').forEach(function(i){ var o = document.querySelector('[data-for="' + i.name + '"]'); function u(){ o.textContent = i.value.length; o.style.color = i.value.length > +i.dataset.count ? 'var(--red)' : ''; } i.addEventListener('input', u); u(); });</script>
 
+<?php elseif($tab === 'payments'): $pms = $S['payment_methods']; $blank = ['id'=>'', 'name'=>'', 'details'=>'', 'enabled'=>true]; ?>
+  <div class="head"><div><h1>Payments</h1><p class="muted">Customers choose one of the methods that are on. After the order, they see its payment instructions on screen and in their confirmation email.</p></div></div>
+  <form method="post" id="pmForm">
+    <?= csrf_field() ?><input type="hidden" name="action" value="payments">
+    <div class="stack" id="pmList">
+    <?php foreach(array_merge($pms, [$blank]) as $i=>$m): $new = $m['name'] === ''; ?>
+      <div class="card pm<?= $new ? ' pm-new' : '' ?>">
+        <input type="hidden" name="pm[<?= $i ?>][id]" value="<?= h($m['id']) ?>">
+        <div class="row" style="margin-bottom:12px">
+          <?php if($new): ?><h2 style="margin:0">Add a payment method</h2><?php else: ?>
+          <label class="check"><input type="checkbox" name="pm[<?= $i ?>][enabled]" value="1"<?= !empty($m['enabled']) ? ' checked' : '' ?>>On at checkout</label>
+          <label class="f" style="flex-direction:row;align-items:center;gap:8px;margin-left:auto">Order<input type="number" name="pm[<?= $i ?>][order]" value="<?= $i + 1 ?>" style="width:70px"></label>
+          <label class="check small" style="color:var(--red)"><input type="checkbox" name="pm[<?= $i ?>][delete]" value="1">Delete</label>
+          <?php endif; ?>
+        </div>
+        <?php if($new): ?><input type="hidden" name="pm[<?= $i ?>][enabled]" value="1"><input type="hidden" name="pm[<?= $i ?>][order]" value="<?= $i + 1 ?>"><?php endif; ?>
+        <div class="grid2" style="grid-template-columns:1fr 2fr">
+          <label class="f">Name shown to customers<input type="text" name="pm[<?= $i ?>][name]" value="<?= h($m['name']) ?>" placeholder="e.g. Zelle, Cash App, Venmo, Bitcoin"></label>
+          <label class="f">Payment instructions<textarea name="pm[<?= $i ?>][details]" rows="3" placeholder="e.g. Send to $YourCashtag. Put your order number in the note."><?= h($m['details']) ?></textarea><span class="hint">Shown after the order is placed and in the confirmation email. Leave empty to email the details yourself.</span></label>
+        </div>
+      </div>
+    <?php endforeach; ?>
+    </div>
+    <div class="card stack">
+      <label class="f">Note shown under the payment methods at checkout<textarea name="payment_note" rows="3"><?= h($S['payment_note']) ?></textarea></label>
+    </div>
+    <div class="row"><button class="btn" type="submit">Save payments</button></div>
+  </form>
+
 <?php elseif($tab === 'settings'): ?>
   <div class="head"><div><h1>Settings</h1></div></div>
   <form method="post" enctype="multipart/form-data">
@@ -599,7 +669,7 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.85em;background:var(--s
       <div>
         <div class="card stack"><h2>Store</h2>
           <label class="f">Store name<input type="text" name="brand" value="<?= h($S['brand']) ?>"></label>
-          <label class="f">Website address<input type="text" name="domain" value="<?= h($S['domain']) ?>"><span class="hint">Used for Google, the sitemap and links in emails.</span></label>
+          <label class="f">Website address<input type="text" name="domain" value="<?= h($S['domain']) ?>"><span class="hint">Used for Google, the sitemap and links in emails. Changing it also moves email addresses on the old domain to the new one.</span></label>
           <label class="f">Support hours<input type="text" name="support_hours" value="<?= h($S['support_hours']) ?>"></label>
           <label class="check small"><input type="checkbox" name="pretty_urls" value="1"<?= !empty($S['pretty_urls']) ? ' checked' : '' ?>>Clean page addresses (/shop, /wholesale…). Needs the included .htaccess file.</label>
         </div>
@@ -612,13 +682,18 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.85em;background:var(--s
             </div>
           </div>
         </div>
-        <div class="card stack"><h2>Checkout</h2>
-          <div class="grid2">
-            <label class="f">Standard shipping (USD)<input type="text" name="ship_standard" value="<?= h(number_format((float)$S['ship_standard'], 2, '.', '')) ?>"><span class="hint">0 shows as Free</span></label>
-            <label class="f">Expedited shipping (USD)<input type="text" name="ship_expedited" value="<?= h(number_format((float)$S['ship_expedited'], 2, '.', '')) ?>"></label>
+        <div class="card stack"><h2>Shipping (United States)</h2>
+          <?php foreach(['regular'=>'Regular', 'express'=>'Express'] as $k=>$l): $o = $S['shipping'][$k]; ?>
+          <div class="ship">
+            <label class="check"><input type="checkbox" name="ship[<?= $k ?>][enabled]" value="1"<?= !empty($o['enabled']) ? ' checked' : '' ?>><b><?= $l ?></b></label>
+            <div class="grid3">
+              <label class="f">Name at checkout<input type="text" name="ship[<?= $k ?>][label]" value="<?= h($o['label']) ?>"></label>
+              <label class="f">Delivery note<input type="text" name="ship[<?= $k ?>][note]" value="<?= h($o['note']) ?>"></label>
+              <label class="f">Price (USD)<input type="text" name="ship[<?= $k ?>][price]" inputmode="decimal" value="<?= h(number_format((float)$o['price'], 2, '.', '')) ?>"></label>
+            </div>
           </div>
-          <label class="f">Payment methods<textarea name="payments" rows="4"><?= h($S['payments']) ?></textarea><span class="hint">One per line. Customers choose one at checkout; you email them the details.</span></label>
-          <label class="f">Note shown under payment methods<textarea name="payment_note" rows="3"><?= h($S['payment_note']) ?></textarea></label>
+          <?php endforeach; ?>
+          <p class="small dim">0 shows as Free. Payment methods are on the <a href="admin.php?t=payments" style="text-decoration:underline">Payments</a> tab.</p>
         </div>
       </div>
       <div>
@@ -642,7 +717,7 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.85em;background:var(--s
             <label class="f">SMTP username<input type="text" name="smtp_user" value="<?= h($S['smtp_user']) ?>" placeholder="support@hitzdisposable.online" autocomplete="off"></label>
             <label class="f">SMTP password<input type="password" name="smtp_pass" placeholder="<?= $S['smtp_pass'] !== '' ? 'Saved. Type to change' : '' ?>" autocomplete="new-password"></label>
           </div>
-          <p class="small dim">With no SMTP username the site uses the server’s built-in mail.</p>
+          <p class="small dim">Until the SMTP password is saved, the site uses the server’s built-in mail, which often lands in spam. If your domain uses Hostinger’s nameservers, the SPF and DKIM records for your mailbox are added automatically; otherwise add the records shown in hPanel → Emails → DNS settings.</p>
         </div>
         <div class="card stack"><h2>SEO</h2>
           <p class="small muted">Sitemap: <a href="<?= h(site_url('sitemap.xml')) ?>" target="_blank"><?= h(rtrim($S['domain'], '/')) ?>/sitemap.xml</a> · Robots: <a href="<?= h(site_url('robots.txt')) ?>" target="_blank">/robots.txt</a>. Submit the sitemap in Google Search Console.</p>

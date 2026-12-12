@@ -16,13 +16,11 @@ $STORE    = store_load();
 $S        = $STORE['settings'];
 $CATS     = sorted_categories($STORE['categories']);
 $PRODUCTS = array_filter(sorted_products($STORE['products']), fn($p)=>($p['status'] ?? 'active') !== 'hidden');
-$PAYMENTS = payment_methods($S);
-$SHIPPING = [
-  'standard'  => ['label'=>'Standard US delivery', 'note'=>'2–5 business days, tracked', 'price'=>(float)$S['ship_standard']],
-  'expedited' => ['label'=>'Expedited',            'note'=>'Tracked',                    'price'=>(float)$S['ship_expedited']],
-];
+$PAYMENTS = payment_methods($S);                       /* id => [name, details] */
+$SHIPPING = shipping_options($S) ?: ['regular'=>['label'=>'Regular shipping', 'note'=>'', 'price'=>20]];
 $BASE = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/').'/';
 $DOMAIN = rtrim($S['domain'], '/');
+$logo = $S['logo'] !== '' && (preg_match('#^https?://#', $S['logo']) || is_file(HZ_ROOT.'/'.$S['logo'])) ? $S['logo'] : '';
 
 /* ---------------- CONTENT ---------------- */
 $SPECS = [
@@ -92,52 +90,35 @@ function cart_total(){ return round(array_sum(array_column(cart_lines(), 'total'
 function cat_url($key){ global $CATS; return url($CATS[$key]['slug']); }
 function primary_cat($p){ global $CATS; foreach($p['cats'] ?? [] as $k) if(isset($CATS[$k])) return $k; return null; }
 
-/* ---------------- 3D OBJECTS (pure CSS) ---------------- */
-function face($cls, $w, $h, $tf, $in=''){ return '<div class="f '.$cls.'" style="width:'.$w.'px;height:'.$h.'px;transform:'.$tf.'">'.$in.'</div>'; }
-function box($w, $h, $d, $cls, $fr='', $bk='', $tp=''){
-  $d2 = $d/2;
-  return '<div class="box '.$cls.'" style="width:'.$w.'px;height:'.$h.'px">'
-    .face('fr', $w, $h, "translateZ({$d2}px)", $fr)
-    .face('bk', $w, $h, "rotateY(180deg) translateZ({$d2}px)", $bk)
-    .face('rt', $d, $h, 'translateX('.(($w-$d)/2).'px) rotateY(90deg) translateZ('.($w/2).'px)')
-    .face('lt', $d, $h, 'translateX('.(($w-$d)/2).'px) rotateY(-90deg) translateZ('.($w/2).'px)')
-    .face('tp', $w, $d, 'translateY('.(($h-$d)/2).'px) rotateX(90deg) translateZ('.($h/2).'px)', $tp)
-    .face('bt', $w, $d, 'translateY('.(($h-$d)/2).'px) rotateX(-90deg) translateZ('.($h/2).'px)')
-    .'</div>';
-}
-function device($w=128, $ed='GEN 7'){
-  $h = round($w*2.34); $d = round($w*.45);
-  $tw = round($w*.58); $th = round($h*.18); $td = round($d*.72);
-  $fr = '<div class="dv"><span class="dv-logo">HITZ</span><span class="dv-scr"><b>2.0G</b><i></i></span><span class="dv-ln"></span><span class="dv-ed">'.h(mb_strtoupper(mb_substr($ed, 0, 12))).'</span></div>';
-  $bk = '<div class="dv-bk"><span>LIQUID DIAMONDS + LIVE RESIN</span></div>';
-  return '<div class="device" style="width:'.$w.'px;height:'.($h+$th).'px;font-size:'.round($w/128*16, 2).'px">'
-    .'<div class="part" style="left:'.(($w-$tw)/2).'px;top:0">'.box($tw, $th, $td, 'tip').'</div>'
-    .'<div class="part" style="left:0;top:'.$th.'px">'.box($w, $h, $d, 'body', $fr, $bk).'</div></div>';
-}
-function crate($s=110, $count=10){
-  $h = round($s*.6);
-  $lbl = '<div class="cr-lbl"><b>'.(int)$count.'</b><span>× HITZ 2G</span></div>';
-  return '<div class="crate" style="width:'.$s.'px;height:'.$h.'px;font-size:'.round($s/110*16, 2).'px">'
-    .box($s, $h, $s, 'case', $lbl, $lbl, '<div class="cr-tape"></div><div class="cr-top">HITZ</div>').'</div>';
-}
-function qr_plate($s=220){
-  mt_srand(11); $cells = '';
-  for($r=0; $r<13; $r++) for($c=0; $c<13; $c++){
-    $fr = $r > 8 ? $r-9 : $r; $fc = $c > 8 ? $c-9 : $c;
-    $finder = ($r<4 && $c<4) || ($r<4 && $c>8) || ($r>8 && $c<4);
-    $on = $finder ? ($fr !== 3 && $fc !== 3 && ($fr === 0 || $fr === 2 || $fc === 0 || $fc === 2 || ($fr === 1 && $fc === 1))) : mt_rand(0, 99) > 52;
-    $cells .= $on ? '<i class="on"></i>' : '<i></i>';
+/* ---------------- PRODUCT IMAGES ---------------- */
+function first_image($p){ $i = product_images($p); return $i[0] ?? ''; }
+/* a product's photo, or a clean branded tile while it has none */
+function pic($p, $lazy=true, $alt_img=true){
+  global $logo; $imgs = product_images($p);
+  if($imgs){
+    $o = '<img class="im" src="'.h(asset($imgs[0])).'" alt="'.h($p['name']).'"'.($lazy ? ' loading="lazy"' : '').' decoding="async">';
+    if($alt_img && isset($imgs[1])) $o .= '<img class="im im2" src="'.h(asset($imgs[1])).'" alt="" loading="lazy" decoding="async">';
+    return $o;
   }
-  return '<div class="qr">'.box($s, $s, 14, 'plate', '<div class="qr-grid">'.$cells.'</div><div class="qr-scan"></div>').'</div>';
+  $meta = (int)($p['pack'] ?? 0) > 0 ? (int)$p['pack'].'-Pack' : (($p['edition'] ?? '') !== '' ? $p['edition'] : '2.0G');
+  return '<span class="ph-tile" role="img" aria-label="'.h($p['name']).'">'.($logo ? '<img src="'.h(asset($logo)).'" alt="" loading="lazy">' : '<b>HITZ</b>').'<small>'.h($meta).'</small></span>';
 }
-/* product picture: its photo when it has one, otherwise a 3D device or master case */
-function visual($p, $size='card'){
-  $big = $size === 'big';
-  if(($p['image'] ?? '') !== '') return '<div class="photo'.($big ? ' big' : '').'"><img src="'.h(asset($p['image'])).'" alt="'.h($p['name']).'"'.($big ? '' : ' loading="lazy"').'></div>';
-  if((int)($p['pack'] ?? 0) > 0) return crate($big ? 190 : ($size === 'thumb' ? 96 : 104), $p['pack']);
-  return device($big ? 128 : 66, ($p['edition'] ?? '') !== '' ? $p['edition'] : '2.0G');
+/* first product image in a category (optionally matching a test), used on collection cards */
+function cat_image($key, $test=null){
+  global $STORE, $PRODUCTS;
+  foreach(cat_products($STORE, $key) as $id=>$p) if(isset($PRODUCTS[$id]) && first_image($p) !== '' && (!$test || $test($p))) return $p;
+  return null;
 }
-function obj_class($p){ return ($p['image'] ?? '') !== '' ? 'obj p' : ((int)($p['pack'] ?? 0) > 0 ? 'obj c' : 'obj'); }
+/* images for the homepage hero: featured products first, then any product with a photo */
+function hero_images($max=3){
+  global $PRODUCTS; $out = [];
+  foreach([true, false] as $feat) foreach($PRODUCTS as $id=>$p){
+    if(count($out) >= $max) break 2;
+    if(isset($out[$id]) || first_image($p) === '' || ($feat && empty($p['featured']))) continue;
+    $out[$id] = $p;
+  }
+  return $out;
+}
 function product_meta($p){
   $bits = [];
   if((int)($p['pack'] ?? 0) > 0) $bits[] = (int)$p['pack'].'-Pack';
@@ -147,8 +128,8 @@ function product_meta($p){
 }
 function product_card($id){
   global $PRODUCTS; $p = $PRODUCTS[$id]; $sold = ($p['status'] ?? '') === 'soldout';
-  return '<article class="pcard"><a class="pcard-link" href="'.h(url('products/'.$id)).'">'
-    .'<div class="stage-sm"><div class="'.obj_class($p).'">'.visual($p).'</div>'.($sold ? '<span class="badge">Sold out</span>' : '').'</div>'
+  return '<article class="pcard" data-tilt><a class="pcard-link" href="'.h(url('products/'.$id)).'">'
+    .'<div class="pimg">'.pic($p).'<span class="glare"></span>'.($sold ? '<span class="badge">Sold out</span>' : '').'</div>'
     .'<div class="pcard-body"><h3>'.h($p['name']).'</h3>'.(product_meta($p) !== '' ? '<p>'.h(product_meta($p)).'</p>' : '').'</div></a>'
     .'<div class="pcard-foot"><span class="price">'.money($p['price']).'</span>'
     .($sold ? '<span class="sub" style="font-size:.84rem">Sold out</span>'
@@ -158,6 +139,10 @@ function product_card($id){
 function product_grid($ids, $empty='No products here yet.'){
   if(!$ids) return '<p class="sub">'.h($empty).'</p>';
   return '<div class="grid">'.implode('', array_map('product_card', $ids)).'</div>';
+}
+function collection_card($href, $p, $title, $text, $cta){
+  return '<a class="col rv" href="'.h($href).'" data-tilt><div class="pimg">'.($p ? pic($p, true, false) : pic(['name'=>$title, 'pack'=>0, 'edition'=>''], true)).'<span class="glare"></span></div>'
+    .'<div class="col-body"><h3>'.$title.'</h3><p>'.$text.'</p><span class="go">'.h($cta).' '.arrow().'</span></div></a>';
 }
 function faq_list($keys){
   global $FAQ; $o = '<div class="faq">';
@@ -203,11 +188,13 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
     if(!isset($STATES[$form['state']]))                     $errors[] = 'Select a state.';
     if(!preg_match('/^\d{5}(-\d{4})?$/', $form['zip']))     $errors[] = 'Enter a valid ZIP code.';
     if(!isset($SHIPPING[$form['ship']]))                    $errors[] = 'Choose a delivery option.';
-    if(!in_array($form['payment'], $PAYMENTS, true))        $errors[] = 'Choose a payment method.';
+    if($PAYMENTS && !isset($PAYMENTS[$form['payment']]))    $errors[] = 'Choose a payment method.';
     if(empty($_POST['age']))                                $errors[] = 'Confirm that you are 21 or older.';
     if(empty($_POST['agree']))                              $errors[] = 'Accept the shipping & returns policy.';
     if(!$errors){
-      $ship = $SHIPPING[$form['ship']]['price']; $goods = cart_total();
+      $ship = (float)$SHIPPING[$form['ship']]['price']; $goods = cart_total();
+      $pm = $PAYMENTS[$form['payment']] ?? ['name'=>'To be arranged', 'details'=>''];
+      $form['payment_id'] = $form['payment']; $form['payment'] = $pm['name']; $form['payment_details'] = trim($pm['details'] ?? '');
       $order = $form + [
         'ref'        => 'HZ-'.gmdate('ymd').'-'.strtoupper(bin2hex(random_bytes(2))),
         'status'     => 'new',
@@ -225,7 +212,9 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
       $order['mail_shop'] = shop_mail($S['order_email'], "New order {$order['ref']} — ".money($order['total']),
         $sum."\nEmail: {$order['email']}\nPhone: {$order['phone']}\nNotes: ".($order['notes'] !== '' ? $order['notes'] : '—')."\n\nManage orders: ".abs_url('admin.php')."\n", $order['email']);
       $order['mail_customer'] = shop_mail($order['email'], "Order {$order['ref']} received — {$S['brand']}",
-        "Thank you for your order.\n\n$sum\nWe will email the {$order['payment']} payment details for this order shortly. Please quote {$order['ref']} with your payment.\n\nQuestions: {$S['support_email']}\n{$S['brand']} · ".preg_replace('#^https?://#', '', $DOMAIN)."\n", $S['support_email']);
+        "Thank you for your order.\n\n$sum\n".($order['payment_details'] !== ''
+          ? "How to pay ({$order['payment']}):\n{$order['payment_details']}\n\nPlease quote {$order['ref']} with your payment. Your order ships once payment is received."
+          : "We will email the {$order['payment']} payment details for this order shortly. Please quote {$order['ref']} with your payment.")."\n\nQuestions: {$S['support_email']}\n{$S['brand']} · ".preg_replace('#^https?://#', '', $DOMAIN)."\n", $S['support_email']);
       order_save($order);
       $_SESSION['last_order'] = $order; $_SESSION['cart'] = [];
       go('order-received');
@@ -290,7 +279,6 @@ if($_SERVER['REQUEST_METHOD'] === 'POST' && $errors){ $page = 'checkout'; [, $ti
 $noindex = in_array($page, ['cart','checkout','received','notfound'], true);
 $canon = $page === 'product' ? 'products/'.$prod_id : $path;
 $flashes = $_SESSION['flash'] ?? []; unset($_SESSION['flash']);
-$logo = $S['logo'] !== '' && (preg_match('#^https?://#', $S['logo']) || is_file(HZ_ROOT.'/'.$S['logo'])) ? $S['logo'] : '';
 
 /* ---------------- STRUCTURED DATA ---------------- */
 $schema = [[
@@ -308,7 +296,7 @@ if($page === 'product'){
   $schema[] = ['@context'=>'https://schema.org', '@type'=>'Product', 'name'=>$prod['name'], 'description'=>$prod['description'] ?? '',
     'brand'=>['@type'=>'Brand', 'name'=>'Hitz'], 'url'=>abs_url($canon)]
     + (($prod['sku'] ?? '') !== '' ? ['sku'=>$prod['sku']] : [])
-    + (($prod['image'] ?? '') !== '' ? ['image'=>abs_asset($prod['image'])] : ($logo ? ['image'=>abs_asset($logo)] : []))
+    + (product_images($prod) ? ['image'=>array_map('abs_asset', product_images($prod))] : ($logo ? ['image'=>abs_asset($logo)] : []))
     + ['offers'=>['@type'=>'Offer', 'price'=>number_format($prod['price'], 2, '.', ''), 'priceCurrency'=>'USD', 'url'=>abs_url($canon),
        'availability'=>($prod['status'] ?? '') === 'soldout' ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
        'shippingDetails'=>['@type'=>'OfferShippingDetails', 'shippingDestination'=>['@type'=>'DefinedRegion', 'addressCountry'=>'US']]]];
@@ -322,7 +310,7 @@ if($bc){
   foreach($bc as $i=>[$n, $p]) $items[] = ['@type'=>'ListItem', 'position'=>$i + 2, 'name'=>$n, 'item'=>abs_url($p)];
   $schema[] = ['@context'=>'https://schema.org', '@type'=>'BreadcrumbList', 'itemListElement'=>$items];
 }
-$share = $page === 'product' && ($prod['image'] ?? '') !== '' ? abs_asset($prod['image']) : ($logo ? abs_asset($logo) : '');
+$share = $page === 'product' && first_image($prod) !== '' ? abs_asset(first_image($prod)) : ($logo ? abs_asset($logo) : '');
 $age_ok = ($_COOKIE['hitz21'] ?? '') === '1';
 $menu_cats = array_filter($CATS, fn($c)=>!empty($c['menu']));
 $in_shop = $page === 'shop' || $cat || $page === 'product';
@@ -433,72 +421,40 @@ a:hover .arr,.btn:hover .arr{transform:translateX(3px)}
 .flash{padding:14px 0;font-size:.9rem;border-bottom:1px solid var(--line);background:var(--s1)}
 .flash.err{color:#ffb4ab}
 
-/* 3D primitives */
-.box,.part{position:absolute;transform-style:preserve-3d}
-.device,.crate,.qr{position:relative;transform-style:preserve-3d}
-.f{position:absolute;left:0;top:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.body .fr,.body .bk{background:linear-gradient(155deg,#2a2a2e 0%,#141416 35%,#070708 100%)}
-.body .fr::after,.body .bk::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.08) 44%,transparent 58%)}
-.body .lt,.body .rt{background:linear-gradient(90deg,#0a0a0b,#232326 50%,#0a0a0b)}
-.body .tp{background:#2a2a2e}
-.body .bt{background:#0c0c0d;display:grid;place-items:center}
-.body .bt::before{content:"";width:34%;height:24%;border-radius:20px;background:#000;box-shadow:inset 0 0 0 1px #3a3a3e}
-.tip .fr,.tip .bk,.tip .lt,.tip .rt{background:linear-gradient(90deg,#6a6a70,#ececf0 32%,#a4a4aa 55%,#f7f7f9 76%,#66666c)}
-.tip .tp{background:linear-gradient(#dcdce0,#9c9ca2);display:grid;place-items:center}
-.tip .tp::before{content:"";width:46%;height:28%;border-radius:20px;background:#111;box-shadow:inset 0 2px 3px #000}
-.tip .bt{background:#1c1c1e}
-.dv{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;padding:1.1em .7em 1em;gap:.85em}
-.dv-logo{font-weight:900;font-size:2.1em;letter-spacing:-.06em;line-height:1;background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#9c7426);-webkit-background-clip:text;background-clip:text;color:transparent}
-.dv-scr{width:74%;border-radius:.5em;background:#030303;border:1px solid #2c2c30;padding:.5em .4em;display:flex;flex-direction:column;align-items:center;gap:.4em;box-shadow:0 0 1em rgba(241,205,124,.12)}
-.dv-scr b{font-size:.95em;font-weight:600;letter-spacing:.02em;color:var(--gold2);text-shadow:0 0 .6em rgba(241,205,124,.6);line-height:1}
-.dv-scr i{display:block;width:80%;height:.32em;border-radius:1em;background:linear-gradient(90deg,var(--gold2) 78%,#1d1d20 78%);box-shadow:0 0 .5em rgba(241,205,124,.35)}
-.dv-ln{flex:1;width:1px;max-height:5em;background:linear-gradient(transparent,rgba(255,255,255,.22),transparent)}
-.dv-ed{font-size:.52em;letter-spacing:.3em;color:#8e8e94;font-weight:600;white-space:nowrap}
-.dv-bk{position:absolute;inset:0;z-index:1;display:grid;place-items:center}
-.dv-bk span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:.56em;letter-spacing:.34em;color:#7c7c82;font-weight:600;white-space:nowrap}
-.case .fr,.case .bk,.case .lt,.case .rt{background:linear-gradient(160deg,#26262a,#0d0d0e);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);display:grid;place-items:center}
-.case .tp{background:linear-gradient(135deg,#323236,#161618);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);display:grid;place-items:center}
-.case .bt{background:#050505}
-.cr-lbl{text-align:center;line-height:1}
-.cr-lbl b{display:block;font-size:1.7em;font-weight:800;letter-spacing:-.05em;color:#f0f0f2}
-.cr-lbl span{display:block;margin-top:.35em;font-size:.45em;letter-spacing:.24em;color:var(--gold);font-weight:600}
-.cr-tape{position:absolute;left:44%;width:12%;top:0;bottom:0;background:linear-gradient(90deg,#9c7426,var(--gold2),#9c7426);opacity:.85}
-.cr-top{position:relative;font-weight:900;font-size:1.05em;letter-spacing:-.05em;color:#e9e9ec;transform:rotate(-90deg)}
-.plate .fr{background:linear-gradient(155deg,#202023,#0b0b0c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);padding:20px}
-.plate .bk{background:#0b0b0c}
-.plate .lt,.plate .rt,.plate .tp,.plate .bt{background:linear-gradient(90deg,#3a3a3e,#1a1a1c)}
-.qr-grid{display:grid;grid-template-columns:repeat(13,1fr);gap:2px;width:100%;height:100%}
-.qr-grid i{background:#1c1c1f;border-radius:1px}
-.qr-grid i.on{background:#ececef}
-.qr-scan{position:absolute;left:14px;right:14px;height:1px;top:16%;background:var(--gold2);box-shadow:0 0 14px 2px rgba(241,205,124,.55);animation:scan 3.2s ease-in-out infinite}
-@keyframes scan{0%,100%{top:14%}50%{top:84%}}
-.photo{width:180px;height:180px;border-radius:16px;overflow:hidden;background:#0e0e10;box-shadow:inset 0 0 0 1px var(--line2),0 30px 40px -20px rgba(0,0,0,.9)}
-.photo img{width:100%;height:100%;object-fit:cover}
-.photo.big{width:380px;height:380px;border-radius:22px}
-
-/* stages */
-.stage{position:relative;display:grid;place-items:center;perspective:1500px}
-.stage::before{content:"";position:absolute;inset:8% 10% 0;background:radial-gradient(50% 45% at 50% 45%,rgba(255,255,255,.085),transparent 70%);pointer-events:none}
-.stage .floor{position:absolute;left:50%;bottom:8%;width:58%;height:40px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.95),transparent);filter:blur(6px)}
-.stage .floor::after{content:"";position:absolute;inset:-6px -10%;border-radius:50%;background:radial-gradient(closest-side,rgba(214,166,73,.08),transparent)}
-.tilt{transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .8s var(--ease)}
-.spin{transform-style:preserve-3d;animation:spin 26s linear infinite}
-.sway{transform-style:preserve-3d;animation:sway 9s ease-in-out infinite}
-.float{transform-style:preserve-3d;animation:float 7s ease-in-out infinite}
-.obj{transform-style:preserve-3d}
-@keyframes spin{from{transform:rotateX(-7deg) rotateY(0)}to{transform:rotateX(-7deg) rotateY(360deg)}}
-@keyframes sway{0%,100%{transform:rotateX(-18deg) rotateY(-34deg)}50%{transform:rotateX(-14deg) rotateY(-14deg)}}
-@keyframes float{0%,100%{transform:translateY(-8px)}50%{transform:translateY(8px)}}
-.sway .photo,.spin .photo{animation:none}
+/* product imagery: photo tiles with depth */
+.pimg{position:relative;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 15%,#1c1c1f 0%,#0b0b0c 70%);box-shadow:inset 0 0 0 1px var(--line);transform:translateZ(30px)}
+.pimg .im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s,transform 1s var(--ease)}
+.pimg .im2{opacity:0}
+[data-tilt]:hover .pimg .im{transform:scale(1.045)}
+[data-tilt]:hover .pimg .im2{opacity:1}
+.glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 50% at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.14),transparent 60%);opacity:0;transition:opacity .4s}
+[data-tilt]:hover .glare{opacity:1}
+.ph-tile{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.ph-tile img{width:44%;height:44%;object-fit:contain;opacity:.9}
+.ph-tile b{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:900;letter-spacing:-.06em;background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#9c7426);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ph-tile small{font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:var(--dim);font-weight:600}
+[data-tilt]{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .6s var(--ease),box-shadow .5s;will-change:transform}
 
 /* hero */
-.hero{padding:64px 0 40px;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:32px;min-height:min(78vh,720px)}
-.hero-copy{display:flex;flex-direction:column;gap:26px}
+.hero{padding:64px 0 48px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;min-height:min(76vh,700px)}
+.hero-grid.solo{grid-template-columns:1fr;min-height:0;padding:56px 0 40px}
+.hero-copy{display:flex;flex-direction:column;gap:26px;position:relative;z-index:2}
 .hero h1 .t2{display:block;margin-top:14px;font-size:.5em;letter-spacing:-.025em;color:var(--muted);font-weight:500;line-height:1.2}
 .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
-.hero .stage{height:620px}
-.hero .scale{transform:scale(1.25);transform-style:preserve-3d}
+.fan{position:relative;height:600px;perspective:1600px;display:grid;place-items:center}
+.fan::before{content:"";position:absolute;inset:6% 4% 2%;background:radial-gradient(50% 45% at 50% 50%,rgba(214,166,73,.12),transparent 70%);pointer-events:none}
+.fan-in{position:relative;width:min(340px,62%);aspect-ratio:4/5;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .9s var(--ease)}
+.fan-card{position:absolute;inset:0;border-radius:24px;overflow:hidden;background:#0d0d0e;box-shadow:inset 0 0 0 1px var(--line2),0 50px 80px -30px rgba(0,0,0,1);animation:float 7s ease-in-out infinite}
+.fan-card img{width:100%;height:100%;object-fit:cover}
+.fan-card.logo{background:radial-gradient(90% 70% at 50% 30%,#1d1d20,#080809);display:grid;place-items:center}
+.fan-card.logo img{width:78%;height:78%;object-fit:contain}
+.fan-card:nth-child(1){transform:translateZ(60px)}
+.fan-card:nth-child(2){transform:translate3d(-30%,4%,-60px) rotateY(24deg) rotateZ(-6deg);animation-delay:-2.3s;filter:brightness(.7)}
+.fan-card:nth-child(3){transform:translate3d(30%,6%,-60px) rotateY(-24deg) rotateZ(6deg);animation-delay:-4.6s;filter:brightness(.7)}
+.fan-card:nth-child(1){z-index:3}
+@keyframes float{0%,100%{translate:0 -8px}50%{translate:0 8px}}
+.fan .floor{position:absolute;left:50%;bottom:4%;width:60%;height:40px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.95),transparent);filter:blur(6px)}
 
 /* trust */
 .trust{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -510,19 +466,19 @@ a:hover .arr,.btn:hover .arr{transform:translateX(3px)}
 
 /* collection cards */
 .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.col,.pcard{border-radius:var(--r);background:linear-gradient(180deg,var(--s2),var(--s1));box-shadow:inset 0 0 0 1px var(--line);transition:transform .5s var(--ease),box-shadow .5s}
-.col:hover,.pcard:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px var(--line2),0 30px 60px -30px rgba(0,0,0,.9)}
-.col{display:flex;flex-direction:column;overflow:hidden}
-.col .stage{height:300px}
-.col .obj,.pcard .obj{transform:rotateX(-10deg) rotateY(-28deg);transition:transform 1.1s var(--ease)}
-.col:hover .obj,.pcard:hover .obj{transform:rotateX(-10deg) rotateY(152deg)}
-.col .obj.c,.pcard .obj.c{transform:rotateX(-22deg) rotateY(-38deg)}
-.col:hover .obj.c,.pcard:hover .obj.c{transform:rotateX(-22deg) rotateY(-218deg)}
-.pcard .obj.p{transform:rotateX(8deg) rotateY(-14deg)}
-.pcard:hover .obj.p{transform:rotateX(0) rotateY(10deg)}
-.col-body{padding:4px 30px 30px;display:flex;flex-direction:column;gap:10px;flex:1}
+.col,.pcard{border-radius:var(--r);background:linear-gradient(180deg,var(--s2),var(--s1));box-shadow:inset 0 0 0 1px var(--line)}
+.col:hover,.pcard:hover{box-shadow:inset 0 0 0 1px var(--line2),0 40px 70px -30px rgba(0,0,0,.95)}
+.col{display:flex;flex-direction:column;padding:12px}
+.col .pimg{aspect-ratio:4/3.4}
+.col-body{padding:22px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
 .col-body p{font-size:.92rem}
 .col-body .go{margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:500}
+
+/* homepage product sections */
+.shelf + .shelf{padding-top:0}
+.shelf-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:36px}
+.shelf-head a{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;color:var(--muted);white-space:nowrap}
+.shelf-head a:hover{color:var(--text)}
 
 /* why */
 .why{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
@@ -542,12 +498,10 @@ a:hover .arr,.btn:hover .arr{transform:translateX(3px)}
 .faq-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
 
 /* page header */
-.ph{padding:76px 0 84px;border-bottom:1px solid var(--line);overflow:hidden}
-.ph-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
-.ph-copy{display:flex;flex-direction:column;gap:22px;max-width:780px}
+.ph{padding:76px 0 84px;border-bottom:1px solid var(--line);overflow:hidden;background:radial-gradient(60% 120% at 85% 0%,rgba(214,166,73,.07),transparent 60%)}
+.ph-copy{display:flex;flex-direction:column;gap:22px;max-width:820px}
 .ph h1{font-size:clamp(2.2rem,4.6vw,3.9rem)}
 .ph h1 .t2{display:block;margin-top:10px;font-size:.52em;color:var(--muted);font-weight:500;letter-spacing:-.025em}
-.ph .stage{height:420px}
 .crumbs{display:flex;flex-wrap:wrap;gap:8px;font-size:.8rem;color:var(--dim)}
 .crumbs a:hover{color:var(--text)}
 
@@ -556,16 +510,14 @@ a:hover .arr,.btn:hover .arr{transform:translateX(3px)}
 .filters a{height:36px;padding:0 16px;display:inline-flex;align-items:center;border-radius:999px;font-size:.85rem;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line);transition:all .2s}
 .filters a:hover{color:var(--text);box-shadow:inset 0 0 0 1px var(--line2)}
 .filters a[aria-current]{background:#f5f5f7;color:#000;box-shadow:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
-.pcard{display:flex;flex-direction:column}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pcard{display:flex;flex-direction:column;padding:10px}
 .pcard-link{display:flex;flex-direction:column;flex:1}
-.stage-sm{height:250px;display:grid;place-items:center;perspective:1000px;position:relative}
-.stage-sm::before{content:"";position:absolute;inset:10%;background:radial-gradient(closest-side,rgba(255,255,255,.07),transparent);pointer-events:none}
-.badge{position:absolute;top:16px;left:16px;font-size:.72rem;padding:4px 10px;border-radius:999px;background:var(--s3);box-shadow:inset 0 0 0 1px var(--line2);color:var(--muted)}
-.pcard-body{padding:0 22px;display:flex;flex-direction:column;gap:4px}
-.pcard-body h3{font-size:1rem}
-.pcard-body p{font-size:.84rem;color:var(--dim)}
-.pcard-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 22px 22px}
+.badge{position:absolute;top:12px;left:12px;font-size:.72rem;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.7);box-shadow:inset 0 0 0 1px var(--line2);color:var(--text);backdrop-filter:blur(8px)}
+.pcard-body{padding:16px 8px 0;display:flex;flex-direction:column;gap:4px}
+.pcard-body h3{font-size:.98rem}
+.pcard-body p{font-size:.82rem;color:var(--dim)}
+.pcard-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 8px 8px;margin-top:auto}
 .price{font-weight:600;font-size:1.02rem;letter-spacing:-.01em}
 .guide{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
 .guide div{padding:36px 32px 8px 0;display:flex;flex-direction:column;gap:12px}
@@ -580,10 +532,17 @@ a:hover .arr,.btn:hover .arr{transform:translateX(3px)}
 .specs td{color:var(--muted)}
 
 /* product page */
-.pd{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:40px 0 100px}
-.pd .stage{height:600px;border-radius:24px;background:linear-gradient(180deg,var(--s1),#000);box-shadow:inset 0 0 0 1px var(--line)}
-.pd .scale{transform:scale(1.2);transform-style:preserve-3d}
-.pd .scale.p{transform:none}
+.pd{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start;padding:40px 0 100px}
+.gal{position:sticky;top:96px;display:flex;flex-direction:column;gap:12px}
+.gal .pimg{border-radius:24px;aspect-ratio:1/1;transform:none}
+.gal .pimg .im{object-fit:cover}
+.gal-main{perspective:1400px}
+.gal-main [data-tilt]{border-radius:24px}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap}
+.thumbs button{width:76px;height:76px;border-radius:12px;overflow:hidden;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);opacity:.55;transition:opacity .2s,box-shadow .2s}
+.thumbs button img{width:100%;height:100%;object-fit:cover}
+.thumbs button:hover{opacity:.85}
+.thumbs button[aria-current]{opacity:1;box-shadow:inset 0 0 0 1.5px var(--gold)}
 .pd-info{display:flex;flex-direction:column;gap:22px}
 .pd-info h1{font-size:clamp(2rem,3.6vw,3rem)}
 .pd-info .desc{white-space:pre-line}
@@ -643,10 +602,13 @@ a:hover .arr,.btn:hover .arr{transform:translateX(3px)}
 .tot{display:flex;justify-content:space-between;padding-top:18px;font-size:1.2rem;font-weight:600;letter-spacing:-.02em}
 .cart-table{width:100%;border-collapse:collapse;border-top:1px solid var(--line)}
 .cart-table td{padding:22px 0;border-bottom:1px solid var(--line);vertical-align:middle}
-.thumb{width:96px;height:96px;border-radius:14px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;perspective:700px;overflow:hidden}
-.thumb .obj{transform:rotateX(-10deg) rotateY(-28deg) scale(.55)}
-.thumb .obj.c{transform:rotateX(-22deg) rotateY(-38deg) scale(.6)}
-.thumb .obj.p{transform:scale(.5)}
+.thumb{width:96px}
+.thumb .pimg{border-radius:12px;transform:none}
+.thumb .ph-tile b{font-size:1.1rem}
+.thumb .ph-tile small{display:none}
+.pay{padding:22px 24px;border-radius:var(--r);background:rgba(214,166,73,.05);box-shadow:inset 0 0 0 1px rgba(214,166,73,.35);display:flex;flex-direction:column;gap:10px}
+.pay h2{font-size:1.1rem;letter-spacing:-.02em}
+.pay pre{font-family:inherit;white-space:pre-wrap;color:var(--text);font-size:.95rem;line-height:1.6}
 .cart-table .nm{font-weight:500}
 .cart-table .nm small{display:block;color:var(--dim);font-size:.82rem;font-weight:400}
 .cart-table .r{text-align:right;white-space:nowrap}
@@ -699,10 +661,11 @@ a:hover .arr,.btn:hover .arr{transform:translateX(3px)}
   .menu.open .dd.open .dd-panel{display:block}
   .menu.open .dd-panel a{padding:10px 0}
   .menu.open .dd-panel a:hover{background:none}
-  .hero-grid,.ph-grid,.why,.faq-wrap,.pd,.co,.contact{grid-template-columns:1fr}
+  .hero-grid,.why,.faq-wrap,.pd,.co,.contact{grid-template-columns:1fr}
   .hero-grid{min-height:0}
-  .hero .stage{height:520px}
-  .hero .scale{transform:scale(1.05)}
+  .fan{height:500px}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .gal{position:static}
   .trust{grid-template-columns:1fr 1fr}
   .trust div:nth-child(3){border-left:0}
   .trust div:nth-child(n+3){border-top:1px solid var(--line)}
@@ -713,29 +676,31 @@ a:hover .arr,.btn:hover .arr{transform:translateX(3px)}
   .row{grid-template-columns:1fr;gap:12px}
   .foot-grid{grid-template-columns:1fr 1fr}
   .summary{position:static}
-  .pd .stage{height:460px}
-  .photo.big{width:300px;height:300px}
 }
 @media (max-width:640px){
   .wrap{width:min(1180px,100% - 36px)}
   .sec{padding:84px 0}
   .brand small{display:none}
   .brand img{height:40px;width:40px}
-  .hero .stage{height:430px}
-  .hero .scale{transform:scale(.9)}
-  .ph .stage{height:340px}
+  .fan{height:400px}
+  .fan-in{width:62%}
+  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .pcard{padding:6px}
+  .pcard-body{padding:12px 6px 0}
+  .pcard-foot{flex-direction:column;align-items:stretch;gap:10px;padding:12px 6px 6px}
+  .pcard-foot .btn{width:100%}
+  .cols{gap:14px}
+  .shelf-head{flex-direction:column;align-items:flex-start;gap:10px}
   .trust{grid-template-columns:1fr}
   .trust div+div{border-left:0;border-top:1px solid var(--line)}
   .two,.three{grid-template-columns:1fr}
   .cart-table .thumb{display:none}
   .cart-foot .sumbox{min-width:0;width:100%}
   .foot-grid{grid-template-columns:1fr}
-  .pd .stage{height:400px}
-  .pd .scale{transform:scale(.95)}
-  .photo.big{width:260px;height:260px}
 }
 @media (prefers-reduced-motion:reduce){
-  .spin,.sway,.float,.qr-scan{animation:none}
+  .fan-card{animation:none}
+  [data-tilt]{transform:none}
   .rv{opacity:1;transform:none}
 }
 </style>
@@ -786,10 +751,11 @@ a:hover .arr,.btn:hover .arr{transform:translateX(3px)}
 
 <main>
 <?php if($page === 'home'):
-  $disp = $CATS['disposables']; $ws = $CATS['wholesale']; ?>
+  $disp = $CATS['disposables']; $ws = $CATS['wholesale'];
+  $heroes = hero_images(3); ?>
 
   <section class="hero" id="hero">
-    <div class="wrap hero-grid">
+    <div class="wrap hero-grid<?= !$heroes && !$logo ? ' solo' : '' ?>">
       <div class="hero-copy">
         <h1>Authentic Hitz 2G Disposables <span class="t2">— Engineered for Pure Flavor &amp; Maximum Potency</span></h1>
         <p class="lead">Experience the next generation of Liquid Diamonds + Live Resin. Every Hitz Gen 7 and Infinity 2G disposable is third-party lab tested, QR-verifiable, and shipped discreetly across the US.</p>
@@ -798,10 +764,15 @@ a:hover .arr,.btn:hover .arr{transform:translateX(3px)}
           <a class="btn btn-line" href="<?= h(url($ws['slug'])) ?>">Wholesale 10+ Master Cases</a>
         </div>
       </div>
-      <div class="stage" aria-hidden="true">
+      <?php if($heroes || $logo): ?>
+      <div class="fan" aria-hidden="true">
         <div class="floor"></div>
-        <div class="scale"><div class="tilt" id="tilt"><div class="float"><div class="spin"><?= device(128, 'GEN 7') ?></div></div></div></div>
+        <div class="fan-in" id="tilt">
+          <?php if($heroes): foreach($heroes as $hp): ?><div class="fan-card"><img src="<?= h(asset(first_image($hp))) ?>" alt="" decoding="async"></div><?php endforeach;
+          else: ?><div class="fan-card logo"><img src="<?= h(asset($logo)) ?>" alt=""></div><?php endif; ?>
+        </div>
       </div>
+      <?php endif; ?>
     </div>
   </section>
 
@@ -818,21 +789,25 @@ a:hover .arr,.btn:hover .arr{transform:translateX(3px)}
     <div class="wrap">
       <div class="sec-head rv"><h2>Explore the Complete Hitz Lineup</h2></div>
       <div class="cols">
-        <a class="col rv" href="<?= h(url($disp['slug'])) ?>">
-          <div class="stage"><div class="obj"><?= device(78, 'GEN 7') ?></div></div>
-          <div class="col-body"><h3>Hitz Gen 7 2G Disposables</h3><p>Upgraded dual-airflow ceramic hardware paired with ultra-potent Liquid Diamonds + Live Resin across Indica, Sativa, and Hybrid strains.</p><span class="go">Shop Gen 7 <?= arrow() ?></span></div>
-        </a>
-        <a class="col rv" href="<?= h(url($disp['slug'])) ?>">
-          <div class="stage"><div class="obj"><?= device(78, 'INFINITY') ?></div></div>
-          <div class="col-body"><h3>Hitz Infinity Edition 2G</h3><p>Limited-edition flavor drops crafted with exotic cannabis-derived terpenes for smooth, full-spectrum clouds from first pull to last.</p><span class="go">Shop Infinity <?= arrow() ?></span></div>
-        </a>
-        <a class="col rv" href="<?= h(url($ws['slug'])) ?>">
-          <div class="stage"><div class="obj c"><?= crate(130, 100) ?></div></div>
-          <div class="col-body"><h3>Hitz Wholesale (10–100 Packs)</h3><p>Direct-from-distributor master boxes built for smoke shops, resellers, and bulk buyers looking for maximum margins.</p><span class="go">Shop Wholesale <?= arrow() ?></span></div>
-        </a>
+        <?= collection_card(url($disp['slug']), cat_image('disposables', fn($p)=>stripos(($p['edition'] ?? '').' '.$p['name'], 'gen 7') !== false) ?: cat_image('disposables'),
+              'Hitz Gen 7 2G Disposables', 'Upgraded dual-airflow ceramic hardware paired with ultra-potent Liquid Diamonds + Live Resin across Indica, Sativa, and Hybrid strains.', 'Shop Gen 7') ?>
+        <?= collection_card(url($disp['slug']), cat_image('disposables', fn($p)=>stripos(($p['edition'] ?? '').' '.$p['name'], 'infinity') !== false) ?: cat_image('disposables'),
+              'Hitz Infinity Edition 2G', 'Limited-edition flavor drops crafted with exotic cannabis-derived terpenes for smooth, full-spectrum clouds from first pull to last.', 'Shop Infinity') ?>
+        <?= collection_card(url($ws['slug']), cat_image('wholesale'),
+              'Hitz Wholesale (10–100 Packs)', 'Direct-from-distributor master boxes built for smoke shops, resellers, and bulk buyers looking for maximum margins.', 'Shop Wholesale') ?>
       </div>
     </div>
   </section>
+
+  <?php foreach($CATS as $k=>$c): if(empty($c['home'])) continue;
+    $ids = array_slice(array_keys(array_intersect_key(cat_products($STORE, $k), $PRODUCTS)), 0, 8); if(!$ids) continue; ?>
+  <section class="sec shelf">
+    <div class="wrap">
+      <div class="shelf-head rv"><h2><?= h($c['name']) ?></h2><a href="<?= h(url($c['slug'])) ?>">View all <?= arrow() ?></a></div>
+      <?= product_grid($ids) ?>
+    </div>
+  </section>
+  <?php endforeach; ?>
 
   <section class="sec hair">
     <div class="wrap why">
@@ -882,13 +857,10 @@ a:hover .arr,.btn:hover .arr{transform:translateX(3px)}
 
 <?php elseif($page === 'collection'): ?>
 
-  <section class="ph"><div class="wrap ph-grid">
-    <div class="ph-copy">
-      <?= crumbs([['Shop All', url('shop')], [$cat['name'], null]]) ?>
-      <h1>Hitz 2G Disposables <span class="t2">— Gen 7 &amp; Infinity Editions</span></h1>
-      <p class="lead">Engineered for heavy hitters and flavor chasers alike, the <strong>Hitz 2G Disposable</strong> lineup packs two full grams of lab-tested Liquid Diamonds and Live Resin into a sleek, pocket-ready device.</p>
-    </div>
-    <div class="stage" aria-hidden="true"><div class="floor"></div><div class="float"><div class="spin"><?= device(108, 'INFINITY') ?></div></div></div>
+  <section class="ph"><div class="wrap ph-copy">
+    <?= crumbs([['Shop All', url('shop')], [$cat['name'], null]]) ?>
+    <h1>Hitz 2G Disposables <span class="t2">— Gen 7 &amp; Infinity Editions</span></h1>
+    <p class="lead">Engineered for heavy hitters and flavor chasers alike, the <strong>Hitz 2G Disposable</strong> lineup packs two full grams of lab-tested Liquid Diamonds and Live Resin into a sleek, pocket-ready device.</p>
   </div></section>
 
   <section class="sec" style="padding-top:72px"><div class="wrap"><?= product_grid(array_keys(cat_products($STORE, $cat_key))) ?></div></section>
@@ -908,14 +880,11 @@ a:hover .arr,.btn:hover .arr{transform:translateX(3px)}
 
 <?php elseif($page === 'wholesale'): ?>
 
-  <section class="ph"><div class="wrap ph-grid">
-    <div class="ph-copy">
-      <?= crumbs([['Shop All', url('shop')], [$cat['name'], null]]) ?>
-      <h1>Hitz Wholesale &amp; Bulk Master Cases (10+ Packs)</h1>
-      <p class="lead">Maximize your retail margins with factory-sealed Hitz 2G master boxes. Starting at 10-packs and scaling to 100-pack cases, every wholesale order ships fast, discreet, and ready for display.</p>
-      <div class="ctas"><a class="btn" href="#cases">Browse Wholesale Cases <?= arrow() ?></a></div>
-    </div>
-    <div class="stage" aria-hidden="true"><div class="floor"></div><div class="float"><div class="sway"><?= crate(200, 100) ?></div></div></div>
+  <section class="ph"><div class="wrap ph-copy">
+    <?= crumbs([['Shop All', url('shop')], [$cat['name'], null]]) ?>
+    <h1>Hitz Wholesale &amp; Bulk Master Cases (10+ Packs)</h1>
+    <p class="lead">Maximize your retail margins with factory-sealed Hitz 2G master boxes. Starting at 10-packs and scaling to 100-pack cases, every wholesale order ships fast, discreet, and ready for display.</p>
+    <div class="ctas"><a class="btn" href="#cases">Browse Wholesale Cases <?= arrow() ?></a></div>
   </div></section>
 
   <section class="sec" id="cases" style="padding-top:72px"><div class="wrap"><?= product_grid(array_keys(cat_products($STORE, $cat_key))) ?></div></section>
@@ -946,13 +915,10 @@ a:hover .arr,.btn:hover .arr{transform:translateX(3px)}
 
 <?php elseif($page === 'verify'): ?>
 
-  <section class="ph"><div class="wrap ph-grid">
-    <div class="ph-copy">
-      <?= crumbs([['Verify & Lab Results', null]]) ?>
-      <h1>Hitz Authenticity Verification &amp; Third-Party Lab Results</h1>
-      <p class="lead">Your safety comes first. Every authentic Hitz 2G disposable is backed by independent, ISO-accredited third-party laboratory testing and tamper-evident packaging.</p>
-    </div>
-    <div class="stage" aria-hidden="true"><div class="floor"></div><div class="float"><div class="sway"><?= qr_plate(220) ?></div></div></div>
+  <section class="ph"><div class="wrap ph-copy">
+    <?= crumbs([['Verify & Lab Results', null]]) ?>
+    <h1>Hitz Authenticity Verification &amp; Third-Party Lab Results</h1>
+    <p class="lead">Your safety comes first. Every authentic Hitz 2G disposable is backed by independent, ISO-accredited third-party laboratory testing and tamper-evident packaging.</p>
   </div></section>
 
   <section class="sec"><div class="wrap">
@@ -976,12 +942,9 @@ a:hover .arr,.btn:hover .arr{transform:translateX(3px)}
 
 <?php elseif($page === 'about'): ?>
 
-  <section class="ph"><div class="wrap ph-grid">
-    <div class="ph-copy">
-      <?= crumbs([['About', null]]) ?>
-      <h1>Setting the Gold Standard in 2G Cannabis Vapes</h1>
-    </div>
-    <div class="stage" aria-hidden="true"><div class="floor"></div><div class="float"><div class="spin"><?= device(100, 'GEN 7') ?></div></div></div>
+  <section class="ph"><div class="wrap ph-copy">
+    <?= crumbs([['About', null]]) ?>
+    <h1>Setting the Gold Standard in 2G Cannabis Vapes</h1>
   </div></section>
 
   <section class="sec" style="padding-top:72px"><div class="wrap rows">
@@ -1045,10 +1008,13 @@ a:hover .arr,.btn:hover .arr{transform:translateX(3px)}
 <?php elseif($page === 'product'):
   $pc = primary_cat($prod); $sold = ($prod['status'] ?? '') === 'soldout';
   $is2g = in_array('disposables', $prod['cats'] ?? [], true);
-  $motion = ($prod['image'] ?? '') !== '' ? 'sway' : ((int)($prod['pack'] ?? 0) > 0 ? 'sway' : 'spin'); ?>
+  $imgs = product_images($prod); ?>
 
   <section><div class="wrap pd">
-    <div class="stage" aria-hidden="true"><div class="floor"></div><div class="scale<?= ($prod['image'] ?? '') !== '' ? ' p' : '' ?>"><div class="float"><div class="<?= $motion ?>"><?= visual($prod, 'big') ?></div></div></div></div>
+    <div class="gal">
+      <div class="gal-main"><div data-tilt><div class="pimg" id="galMain"><?= pic($prod, false, false) ?><span class="glare"></span></div></div></div>
+      <?php if(count($imgs) > 1): ?><div class="thumbs" id="galThumbs"><?php foreach($imgs as $i=>$src): ?><button type="button" data-src="<?= h(asset($src)) ?>"<?= $i === 0 ? ' aria-current="true"' : '' ?> aria-label="Image <?= $i + 1 ?>"><img src="<?= h(asset($src)) ?>" alt="" loading="lazy"></button><?php endforeach; ?></div><?php endif; ?>
+    </div>
     <div class="pd-info">
       <?= crumbs($pc ? [[$CATS[$pc]['name'], url($CATS[$pc]['slug'])], [$prod['name'], null]] : [['Shop All', url('shop')], [$prod['name'], null]]) ?>
       <h1><?= h($prod['name']) ?></h1>
@@ -1081,7 +1047,7 @@ a:hover .arr,.btn:hover .arr{transform:translateX(3px)}
       <table class="cart-table"><tbody>
       <?php foreach($lines as $l): $p = $l['p']; ?>
         <tr>
-          <td style="width:120px"><div class="thumb"><div class="<?= obj_class($p) ?>"><?= visual($p, 'thumb') ?></div></div></td>
+          <td style="width:120px"><div class="thumb"><div class="pimg"><?= pic($p, true, false) ?></div></div></td>
           <td><div class="nm"><a href="<?= h(url('products/'.$l['id'])) ?>"><?= h($p['name']) ?></a><small><?= money($p['price']) ?> each</small></div>
               <button class="rm" type="submit" name="remove" value="<?= h($l['id']) ?>">Remove</button></td>
           <td><div class="qty"><button type="button" data-step="-1" aria-label="Decrease quantity">−</button><input name="qty[<?= h($l['id']) ?>]" type="number" value="<?= (int)$l['qty'] ?>" min="0" max="999" inputmode="numeric" aria-label="Quantity" data-autosubmit><button type="button" data-step="1" aria-label="Increase quantity">+</button></div></td>
@@ -1102,7 +1068,7 @@ a:hover .arr,.btn:hover .arr{transform:translateX(3px)}
     <?php endif; ?>
   </div></section>
 
-<?php elseif($page === 'checkout'): $lines = cart_lines(); $f = $form; $ship0 = isset($SHIPPING[$f['ship'] ?? '']) ? $f['ship'] : 'standard'; ?>
+<?php elseif($page === 'checkout'): $lines = cart_lines(); $f = $form; $ship0 = isset($SHIPPING[$f['ship'] ?? '']) ? $f['ship'] : array_key_first($SHIPPING); ?>
 
   <section class="sec" style="padding-top:64px"><div class="wrap">
     <h1 style="font-size:clamp(2rem,4vw,3rem);margin-bottom:40px">Checkout</h1>
@@ -1140,8 +1106,8 @@ a:hover .arr,.btn:hover .arr{transform:translateX(3px)}
         </fieldset>
         <fieldset class="fs"><legend>Payment</legend>
           <div class="opts">
-            <?php foreach($PAYMENTS as $m): ?>
-            <label class="opt"><input type="radio" name="payment" value="<?= h($m) ?>"<?= ($f['payment'] ?? '') === $m ? ' checked' : '' ?> required><span class="t"><?= h($m) ?></span></label>
+            <?php foreach($PAYMENTS as $id=>$m): ?>
+            <label class="opt"><input type="radio" name="payment" value="<?= h($id) ?>"<?= ($f['payment'] ?? '') === (string)$id || count($PAYMENTS) === 1 ? ' checked' : '' ?> required><span class="t"><?= h($m['name']) ?></span></label>
             <?php endforeach; ?>
           </div>
           <?php if(trim($S['payment_note']) !== ''): ?><p class="note"><?= h($S['payment_note']) ?></p><?php endif; ?>
@@ -1170,7 +1136,12 @@ a:hover .arr,.btn:hover .arr{transform:translateX(3px)}
   <section><div class="wrap done">
     <span class="label">Order received</span>
     <h1 style="font-size:clamp(2rem,4vw,3rem)">Thank you, <?= h(strtok($o['name'], ' ')) ?>.</h1>
+    <?php if(($o['payment_details'] ?? '') !== ''): ?>
+    <p class="lead">Your order reference is <span class="ref"><?= h($o['ref']) ?></span>. A confirmation has been sent to <strong><?= h($o['email']) ?></strong>.</p>
+    <div class="pay"><h2>How to pay · <?= h($o['payment']) ?></h2><pre><?= h($o['payment_details']) ?></pre><p style="font-size:.9rem">Please quote <strong><?= h($o['ref']) ?></strong> with your payment. Your order ships once payment is received.</p></div>
+    <?php else: ?>
     <p class="lead">Your order reference is <span class="ref"><?= h($o['ref']) ?></span>. A confirmation has been sent to <strong><?= h($o['email']) ?></strong>, and we will email the <?= h($o['payment']) ?> payment details shortly. Please quote your order reference with your payment.</p>
+    <?php endif; ?>
     <div class="summary" style="position:static">
       <?php foreach($o['lines'] as $l): ?><div class="sl"><span><?= h($l['name']) ?><small><?= (int)$l['qty'] ?> × <?= money($l['unit']) ?></small></span><span><?= money($l['total']) ?></span></div><?php endforeach; ?>
       <div class="sl"><span class="m">Shipping · <?= h($o['ship_label']) ?></span><span><?= $o['shipping'] > 0 ? money($o['shipping']) : 'Free' ?></span></div>
@@ -1241,15 +1212,30 @@ a:hover .arr,.btn:hover .arr{transform:translateX(3px)}
     });
   }
 
+  var fine = matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches;
   var hero = document.getElementById('hero'), tilt = document.getElementById('tilt');
-  if(hero && tilt && matchMedia('(hover:hover)').matches){
+  if(hero && tilt && fine){
     hero.addEventListener('pointermove', function(e){
       var r = hero.getBoundingClientRect();
-      tilt.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 22 + 'deg');
-      tilt.style.setProperty('--rx', -((e.clientY - r.top) / r.height - .5) * 12 + 'deg');
+      tilt.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 26 + 'deg');
+      tilt.style.setProperty('--rx', -((e.clientY - r.top) / r.height - .5) * 14 + 'deg');
     });
     hero.addEventListener('pointerleave', function(){ tilt.style.setProperty('--ry', '0deg'); tilt.style.setProperty('--rx', '0deg'); });
   }
+  if(fine) document.querySelectorAll('[data-tilt]').forEach(function(c){
+    c.addEventListener('pointermove', function(e){
+      var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty('--ry', (x - .5) * 10 + 'deg'); c.style.setProperty('--rx', -(y - .5) * 10 + 'deg');
+      c.style.setProperty('--gx', x * 100 + '%'); c.style.setProperty('--gy', y * 100 + '%');
+    });
+    c.addEventListener('pointerleave', function(){ c.style.setProperty('--ry', '0deg'); c.style.setProperty('--rx', '0deg'); });
+  });
+  var gt = document.getElementById('galThumbs');
+  if(gt) gt.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    var im = document.querySelector('#galMain .im'); if(im) im.src = b.dataset.src;
+    gt.querySelectorAll('button').forEach(function(x){ x.removeAttribute('aria-current'); }); b.setAttribute('aria-current', 'true');
+  });
 
   var els = document.querySelectorAll('.rv');
   if('IntersectionObserver' in window){
