@@ -211,6 +211,11 @@ if($signed_in && $_SERVER['REQUEST_METHOD'] === 'POST'){
   if($a === 'settings'){
     $s = &$STORE['settings'];
     foreach(['brand','support_hours','google_verify','bing_verify','from_name','smtp_host','smtp_user'] as $k) $s[$k] = $str($k);
+    /* a pasted full <meta …> tag or "google-site-verification=…" record: keep only the code */
+    foreach(['google_verify','bing_verify'] as $k){
+      if(preg_match('/content\s*=\s*["\']([^"\']+)["\']/i', $s[$k], $m)) $s[$k] = $m[1];
+      $s[$k] = trim(preg_replace('/^google-site-verification\s*[=:]\s*/i', '', $s[$k]), " \"'");
+    }
     foreach(['order_email','support_email','wholesale_email','from_email'] as $k){
       $v = $str($k); if(filter_var($v, FILTER_VALIDATE_EMAIL)) $s[$k] = $v; else note('“'.$v.'” is not a valid email address, so it was not saved.', 'err');
     }
