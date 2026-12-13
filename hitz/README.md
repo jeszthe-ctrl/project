@@ -10,7 +10,8 @@ A self-hosted PHP storefront (PHP 7.4+, no database). On Namecheap, upload the c
 | `content/` | The written SEO pages and the 15 blog guides (built from the content files). Blocked from direct access. |
 | `admin.php` | Your backend: orders, products, CSV import, categories, payments, email, SEO, logo. |
 | `data/` | Created automatically: your products, categories, settings, orders and the last 30 backups. Blocked from the web. |
-| `uploads/` | Logo and product photos you upload in the admin. |
+| `assets/` | The built-in Hitz mascot logo, favicon and app icon. |
+| `uploads/` | Product photos (and a replacement logo, if you upload one) from the admin. |
 | `.htaccess` | Clean addresses (`/shop`, `/blog/…`), forces https without www, blocks `inc/`, `data/` and `content/`. |
 
 ## First run
@@ -18,7 +19,7 @@ A self-hosted PHP storefront (PHP 7.4+, no database). On Namecheap, upload the c
 1. Upload the files, then open `https://hitzdisposable.online/admin.php`.
 2. In cPanel **File Manager**, open `hitzdisposable.online/data/setup-key.php` and copy the key. It proves you own the site. It is deleted once your login is created.
 3. Create your admin username and password.
-4. **Settings → Logo**: upload the Hitz logo (a square PNG works best).
+4. **Settings → Logo**: the Hitz mascot logo is built in. Upload a different image only if you want to replace it.
 5. **Settings → Email**: create `sales@hitzdisposable.online` in cPanel → Email Accounts. Enter its password as the SMTP password (server `mail.hitzdisposable.online`, port 465, SSL). Click **Send test email**.
 6. **Payments**: Cash App, Apple Pay, Zelle, Chime, PayPal, Crypto (10% off) and Other are preset in that order. Add your payment tag or wallet to each method's instructions, or leave them empty to text/email them yourself. Each method can have its own discount %.
 7. **Settings → Shipping**: Regular $20 (free from $300) and Express 24-Hour Priority $45 are preset, with a $100 minimum order. All of these can be changed.

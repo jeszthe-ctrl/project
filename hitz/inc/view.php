@@ -44,7 +44,8 @@ $spec = ['prerender'=>[['where'=>['and'=>[
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <meta name="format-detection" content="telephone=no">
-<?php if($logo): ?><link rel="icon" href="<?= h(asset($logo)) ?>"><link rel="apple-touch-icon" href="<?= h(asset($logo)) ?>">
+<?php if($BUILTIN_LOGO): ?><link rel="icon" type="image/png" href="<?= h(asset('assets/favicon.png')) ?>"><link rel="apple-touch-icon" href="<?= h(asset('assets/apple-touch-icon.png')) ?>">
+<?php elseif($logo): ?><link rel="icon" href="<?= h(asset($logo)) ?>"><link rel="apple-touch-icon" href="<?= h(asset($logo)) ?>">
 <?php else: ?><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='32' y='45' font-family='Arial' font-weight='900' font-size='36' fill='%23d6a649' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
 <?php endif; ?>
 <?php foreach($schema as $sc): ?><script type="application/ld+json"><?= json_encode($sc, JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_HEX_TAG) ?></script>
@@ -111,7 +112,10 @@ a:hover .arr,.btn:hover .arr{transform:translateX(3px)}
 .top{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.82);backdrop-filter:saturate(170%) blur(20px);-webkit-backdrop-filter:saturate(170%) blur(20px);border-bottom:1px solid var(--line);view-transition-name:top}
 .nav{position:relative;height:var(--hd);display:flex;align-items:center;justify-content:space-between;gap:20px}
 .brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.25rem;letter-spacing:-.05em;flex:none}
-.brand img{height:42px;width:42px;object-fit:contain}
+.brand img{height:52px;width:52px;object-fit:contain;mix-blend-mode:lighten;transition:transform .4s var(--ease)}
+.brand:hover img{transform:rotate(-6deg) scale(1.06)}
+.foot .brand img{height:64px;width:64px}
+.ph-tile img,.card3d.emb img,.age-card img,.mcard-logo{mix-blend-mode:lighten}
 .brand .bt{display:flex;flex-direction:column;gap:4px;line-height:1}
 .brand small{display:block;font-size:.56rem;font-weight:650;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;line-height:1}
 .menu{display:flex;gap:2px;list-style:none;align-items:center}
@@ -381,7 +385,7 @@ a:hover .arr,.btn:hover .arr{transform:translateX(3px)}
 .age{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:rgba(0,0,0,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 .age[hidden]{display:none}
 .age-card{width:min(420px,100%);padding:40px 34px;border-radius:26px;background:var(--card);box-shadow:var(--lift2);text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
-.age-card img{width:110px;height:110px;object-fit:contain}
+.age-card img{width:150px;height:150px;object-fit:contain}
 .age-card .word{font-weight:800;font-size:1.6rem;letter-spacing:-.05em}
 .age-card h2{font-size:1.55rem}
 .age-card .ctas{justify-content:center}
@@ -423,7 +427,7 @@ a:hover .arr,.btn:hover .arr{transform:translateX(3px)}
   .ann{font-size:.6rem;letter-spacing:.05em;padding:7px 12px}
   .ph{padding:36px 0 34px}
   .brand small{display:none}
-  .brand img{height:38px;width:38px}
+  .brand img{height:44px;width:44px}
   .stage{height:340px}
   .grid{grid-template-columns:repeat(2,1fr);gap:10px}
   .bgrid{grid-template-columns:1fr}
@@ -466,7 +470,7 @@ a:hover .arr,.btn:hover .arr{transform:translateX(3px)}
 <?php if(trim($S['announcement'] ?? '') !== ''): ?><div class="ann"><?= h($S['announcement']) ?></div><?php endif; ?>
 <header class="top">
   <div class="wrap nav">
-    <a class="brand" href="<?= h(url()) ?>" aria-label="<?= h($S['brand']) ?> home"><?php if($logo): ?><img src="<?= h(asset($logo)) ?>" alt="" width="42" height="42"><?php endif; ?><span class="bt">HITZ<small>hitzdisposable.online</small></span></a>
+    <a class="brand" href="<?= h(url()) ?>" aria-label="<?= h($S['brand']) ?> home"><?php if($logo): ?><img src="<?= h(asset($logo_sm)) ?>" alt="" width="52" height="52"><?php endif; ?><span class="bt">HITZ<small>hitzdisposable.online</small></span></a>
     <nav aria-label="Main">
       <ul class="menu" id="menu">
         <li class="dd">
@@ -839,7 +843,7 @@ a:hover .arr,.btn:hover .arr{transform:translateX(3px)}
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a class="brand" href="<?= h(url()) ?>"><?php if($logo): ?><img src="<?= h(asset($logo)) ?>" alt="" width="42" height="42" loading="lazy"><?php endif; ?><span class="bt">HITZ<small>hitzdisposable.online</small></span></a>
+        <a class="brand" href="<?= h(url()) ?>"><?php if($logo): ?><img src="<?= h(asset($logo_sm)) ?>" alt="" width="52" height="52" loading="lazy"><?php endif; ?><span class="bt">HITZ<small>hitzdisposable.online</small></span></a>
         <p><?= h($S['support_hours']) ?></p>
         <p><a href="mailto:<?= h($S['support_email']) ?>" style="color:var(--text)"><?= h($S['support_email']) ?></a></p>
       </div>

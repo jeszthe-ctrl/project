@@ -289,7 +289,7 @@ $S = $STORE['settings'];
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Admin · <?= h($S['brand']) ?></title>
-<?php if($S['logo']): ?><link rel="icon" href="<?= h(img_src($S['logo'])) ?>"><?php endif; ?>
+<link rel="icon" href="<?= h($S['logo'] ? img_src($S['logo']) : 'assets/favicon.png') ?>">
 <style>
 :root{--bg:#000;--s1:#0b0b0c;--s2:#121214;--s3:#1a1a1d;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);--text:#f5f5f7;--muted:#a1a1a6;--dim:#6e6e73;--gold:#d6a649;--red:#ff8a7a;--green:#8be0a4;
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
@@ -371,7 +371,7 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.85em;background:var(--s
 <body>
 <?php if(!$signed_in): ?>
   <div class="card login">
-    <div class="brand" style="margin-bottom:22px"><?php if($S['logo']): ?><img src="<?= h(img_src($S['logo'])) ?>" alt=""><?php endif; ?>HITZ <small>Admin</small></div>
+    <div class="brand" style="margin-bottom:22px"><img src="<?= h($S['logo'] ? img_src($S['logo']) : 'assets/hitz-logo-128.jpg') ?>" alt="" style="mix-blend-mode:lighten">HITZ <small>Admin</small></div>
     <?php foreach($flash as [$t, $m]): ?><div class="flash <?= $t === 'err' ? 'err' : '' ?>"><?= h($m) ?></div><?php endforeach; ?>
     <form method="post" class="stack">
       <?= csrf_field() ?><input type="hidden" name="action" value="<?= $auth ? 'login' : 'setup' ?>">
@@ -384,7 +384,7 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.85em;background:var(--s
   </div>
 <?php else: ?>
 <header><div class="wrap bar">
-  <a class="brand" href="admin.php"><?php if($S['logo']): ?><img src="<?= h(img_src($S['logo'])) ?>" alt=""><?php endif; ?>HITZ <small>Admin</small></a>
+  <a class="brand" href="admin.php"><img src="<?= h($S['logo'] ? img_src($S['logo']) : 'assets/hitz-logo-128.jpg') ?>" alt="" style="mix-blend-mode:lighten">HITZ <small>Admin</small></a>
   <nav class="tabs">
     <?php foreach(['orders'=>'Orders', 'products'=>'Products', 'import'=>'Import CSV', 'categories'=>'Categories', 'payments'=>'Payments', 'settings'=>'Settings'] as $k=>$l):
       $on = $tab === $k || ($tab === 'product' && $k === 'products') || ($tab === 'category' && $k === 'categories') || ($tab === 'order' && $k === 'orders'); ?>
@@ -714,10 +714,10 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.85em;background:var(--s
         </div>
         <div class="card stack"><h2>Logo</h2>
           <div class="row" style="align-items:flex-start">
-            <div class="logo-prev"><?= $S['logo'] ? '<img src="'.h(img_src($S['logo'])).'" alt="">' : '<span class="dim small">No logo</span>' ?></div>
+            <div class="logo-prev"><?= $S['logo'] ? '<img src="'.h(img_src($S['logo'])).'" alt="">' : '<img src="assets/hitz-logo-128.jpg" alt="Built-in Hitz logo">' ?></div>
             <div class="stack" style="flex:1">
-              <label class="f">Upload logo<input type="file" name="logo" accept="image/png,image/jpeg,image/webp"><span class="hint">Square PNG works best. Used in the header, age check, browser tab and Google results.</span></label>
-              <?php if($S['logo']): ?><label class="check small"><input type="checkbox" name="remove_logo" value="1">Remove logo</label><?php endif; ?>
+              <label class="f">Upload logo<input type="file" name="logo" accept="image/png,image/jpeg,image/webp"><span class="hint">The Hitz mascot logo is built in. Upload a square image only to replace it. Used in the header, age check, browser tab and Google results.</span></label>
+              <?php if($S['logo']): ?><label class="check small"><input type="checkbox" name="remove_logo" value="1">Remove uploaded logo (go back to the built-in one)</label><?php endif; ?>
             </div>
           </div>
         </div>

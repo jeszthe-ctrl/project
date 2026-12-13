@@ -23,6 +23,9 @@ $MIN      = (float)($S['min_order'] ?? 0);
 $BASE     = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/').'/';
 $DOMAIN   = rtrim($S['domain'], '/');
 $logo     = $S['logo'] !== '' && (preg_match('#^https?://#', $S['logo']) || is_file(HZ_ROOT.'/'.$S['logo'])) ? $S['logo'] : '';
+$BUILTIN_LOGO = $logo === '' && is_file(HZ_ROOT.'/assets/hitz-logo.jpg');   /* the Hitz mascot, used until another logo is uploaded */
+if($BUILTIN_LOGO) $logo = 'assets/hitz-logo.jpg';
+$logo_sm  = $BUILTIN_LOGO ? 'assets/hitz-logo-128.jpg' : $logo;
 $CONTENT  = json_decode((string)@file_get_contents(HZ_ROOT.'/content/index.json'), true) ?: [];
 $BLOGS    = array_filter($CONTENT, fn($p)=>($p['kind'] ?? '') === 'blog');
 
