@@ -1,4 +1,4 @@
-# Clean page addresses (/shop, /wholesale, /products/…, /sitemap.xml) for Apache and LiteSpeed (Hostinger).
+# Clean page addresses (/shop, /wholesale, /blog/…, /products/…, /sitemap.xml) for Apache and LiteSpeed (Namecheap cPanel).
 Options -Indexes
 <IfModule mod_rewrite.c>
   RewriteEngine On

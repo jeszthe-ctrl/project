@@ -1,30 +1,36 @@
-# Hitz Official Store — hitzdisposable.online
+# hitzdisposable.online
 
-A self-hosted PHP storefront (PHP 7.4+, no database). Upload the contents of this folder to your website's root (`public_html` on Hostinger).
+A self-hosted PHP storefront (PHP 7.4+, no database). On Namecheap, upload the contents of this folder into the domain's own folder, `/home/<cpanel-user>/hitzdisposable.online` (not `public_html`, which belongs to the main domain).
 
 | Path | What it is |
 |---|---|
-| `index.php` | The shop: every page from the content plan, plus cart and checkout. |
-| `admin.php` | Your backend: orders, products, CSV import, categories, email, SEO, logo. |
-| `inc/` | Shared code. Blocked from the web. |
+| `index.php` | The shop's logic: page routing, cart, checkout, contact form, sitemap, structured data. |
+| `inc/view.php` | The design: header with drop-down menus, every page template, styles and scripts. |
+| `inc/store.php` | Shared code: settings, products, CSV import, email. |
+| `content/` | The written SEO pages and the 15 blog guides (built from the content files). Blocked from direct access. |
+| `admin.php` | Your backend: orders, products, CSV import, categories, payments, email, SEO, logo. |
 | `data/` | Created automatically: your products, categories, settings, orders and the last 30 backups. Blocked from the web. |
 | `uploads/` | Logo and product photos you upload in the admin. |
-| `.htaccess` | Clean addresses (`/shop`, `/wholesale`…), forces https without www, blocks `inc/` and `data/`. |
+| `.htaccess` | Clean addresses (`/shop`, `/blog/…`), forces https without www, blocks `inc/`, `data/` and `content/`. |
 
 ## First run
 
 1. Upload the files, then open `https://hitzdisposable.online/admin.php`.
-2. In Hostinger **File Manager**, open `public_html/data/setup-key.php` and copy the key. It proves you own the site. It is deleted once your login is created.
+2. In cPanel **File Manager**, open `hitzdisposable.online/data/setup-key.php` and copy the key. It proves you own the site. It is deleted once your login is created.
 3. Create your admin username and password.
 4. **Settings → Logo**: upload the Hitz logo (a square PNG works best).
-5. **Settings → Email**: create `support@hitzdisposable.online` in hPanel → Emails, then enter it as the SMTP username with its password (smtp.hostinger.com, port 465, SSL). Click **Send test email**.
-6. **Payments**: set the methods you accept (Zelle, Cash App, Venmo…) and the payment instructions for each. Turn methods on or off, reorder, add or delete them.
-7. **Settings → Shipping**: Regular $20 and Express $40 are preset. Change names, delivery notes and prices, or turn one off.
-8. **Import CSV**: upload your products. **Download template** shows the columns. Put image URLs in the `images` column, separated by `|`; the first is the main photo.
-9. **Products**: open a product to upload several photos at once, reorder or remove them, and tick **Feature** to put its photo in the homepage hero. In the list, tick products and choose **Add to category** (or **Feature in homepage hero**), then Apply.
-10. **Categories**: create categories, set their page address, SEO title and description, and choose which show in the Shop menu (**In menu**) and which get a product row on the homepage (**On homepage**).
+5. **Settings → Email**: create `sales@hitzdisposable.online` in cPanel → Email Accounts. Enter its password as the SMTP password (server `mail.hitzdisposable.online`, port 465, SSL). Click **Send test email**.
+6. **Payments**: Cash App, Apple Pay, Zelle, Chime, PayPal, Crypto (10% off) and Other are preset in that order. Add your payment tag or wallet to each method's instructions, or leave them empty to text/email them yourself. Each method can have its own discount %.
+7. **Settings → Shipping**: Regular $20 (free from $300) and Express 24-Hour Priority $45 are preset, with a $100 minimum order. All of these can be changed.
+8. **Import CSV**: upload your products. **Download template** shows the columns. Flavors go in `options` separated by `|`, or one row per flavor with the same `id` (Shopify style), each with its own price and SKU if needed.
+9. **Products**: upload photos, edit flavors, feature a product's photo in the homepage hero.
+10. **Categories**: the 8 departments are preset. Hitz 2G Disposables and Wholesale show their written SEO page; the other departments have their own page with editable heading, intro, SEO title and description.
 11. Submit `https://hitzdisposable.online/sitemap.xml` in Google Search Console. Paste the verification code in **Settings → SEO**.
 
 ## Checkout
 
-Customers enter a US shipping address and choose a shipping option (Settings) and a payment method (Payments). Each order is saved in the admin and emailed to you and the customer. If the method has payment instructions, the customer sees them straight after ordering and in their email; if not, you email them the details. No card details are taken on the site.
+The customer enters a mobile phone, email and US address, and chooses shipping and payment. Each order gets an Order ID (HITZ-10001, HITZ-10002…), is saved in the admin and is emailed to you and the customer. If the payment method has instructions, the customer sees them straight away; if not, they see the payment note and you send your payment tag or wallet. No card details are taken on the site.
+
+## Editing the written pages
+
+The page copy is built from the markdown content files with `hitz-src/build_content.py` (kept outside the upload). After changing a content file, run `python3 hitz-src/build_content.py` and upload the new `content/` folder.

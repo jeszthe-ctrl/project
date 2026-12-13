@@ -12,59 +12,99 @@ define('HZ_UPLOADS', HZ_ROOT.'/uploads');
 /* ---------------- defaults ---------------- */
 function default_settings(){
   return [
-    'brand'           => 'Hitz Official Store',
+    'version'         => 2,
+    'brand'           => 'hitzdisposable.online',
     'domain'          => 'https://hitzdisposable.online',
-    'order_email'     => 'support@hitzdisposable.online',
-    'support_email'   => 'support@hitzdisposable.online',
-    'wholesale_email' => 'wholesale@hitzdisposable.online',
-    'from_email'      => 'support@hitzdisposable.online',
-    'from_name'       => 'Hitz Official Store',
-    'smtp_host'       => 'smtp.hostinger.com',
+    'order_email'     => 'sales@hitzdisposable.online',
+    'support_email'   => 'sales@hitzdisposable.online',
+    'wholesale_email' => 'sales@hitzdisposable.online',
+    'from_email'      => 'sales@hitzdisposable.online',
+    'from_name'       => 'hitzdisposable.online',
+    'smtp_host'       => 'mail.hitzdisposable.online',
     'smtp_port'       => 465,
     'smtp_secure'     => 'ssl',
-    'smtp_user'       => 'support@hitzdisposable.online',
+    'smtp_user'       => 'sales@hitzdisposable.online',
     'smtp_pass'       => '',
-    'support_hours'   => 'Monday – Saturday, 9:00 AM – 7:00 PM EST',
+    'support_hours'   => 'Mon–Fri 8:00 AM – 8:00 PM PST · Sat 9:00 AM – 5:00 PM PST',
+    'announcement'    => 'FREE 50-STATE TRACKED SHIPPING ON ORDERS $300+ • $100 MINIMUM ORDER • 10% OFF WITH CRYPTO • FACTORY-SEALED NFC/QR VERIFIED',
+    'min_order'       => 100,
     'shipping'        => [
-      'regular' => ['label'=>'Regular shipping', 'note'=>'2–5 business days, tracked', 'price'=>20, 'enabled'=>true],
-      'express' => ['label'=>'Express shipping', 'note'=>'Faster tracked delivery',    'price'=>40, 'enabled'=>true],
+      'regular' => ['label'=>'Regular Tracked 50-State Shipping', 'note'=>'2–4 Business Days', 'price'=>20, 'free_over'=>300, 'enabled'=>true],
+      'express' => ['label'=>'Express 24-Hour Priority',          'note'=>'Next Business Day (24-Hr Target)', 'price'=>45, 'free_over'=>0, 'enabled'=>true],
     ],
-    'payment_methods' => [
-      ['id'=>'zelle',   'name'=>'Zelle',    'details'=>'', 'enabled'=>true],
-      ['id'=>'cashapp', 'name'=>'Cash App', 'details'=>'', 'enabled'=>true],
-      ['id'=>'bitcoin', 'name'=>'Bitcoin',  'details'=>'', 'enabled'=>true],
-    ],
-    'payment_note'    => 'After you place your order, you will see how to pay with your chosen method, and we email it to you too. Your order ships once payment is received.',
+    'payment_methods' => default_payment_methods(),
+    'payment_note'    => 'Our exact active payment tag or wallet confirmation is sent promptly via SMS text message or email. Orders remain reserved for 48 hours awaiting payment settlement.',
     'google_verify'   => '',
     'bing_verify'     => '',
     'logo'            => '',
     'pretty_urls'     => true,
   ];
 }
+function default_payment_methods(){
+  $m = [['cashapp','Cash App','Fast P2P'], ['applepay','Apple Pay','Instant Text'], ['zelle','Zelle','Direct Bank Transfer'], ['chime','Chime','Instant Member Transfer'],
+        ['paypal','PayPal','Direct Settlement'], ['crypto','Crypto Options — Automatic 10% Checkout Discount','BTC, ETH, or custom coins like USDT, SOL, LTC'],
+        ['other','Other Payment Options','Specify your preference in the checkout note']];
+  return array_map(fn($x)=>['id'=>$x[0], 'name'=>$x[1], 'note'=>$x[2], 'details'=>'', 'discount'=>$x[0] === 'crypto' ? 10 : 0, 'enabled'=>true], $m);
+}
 
+/* The 8 store departments. 'content' = the page in content/ that this category shows. */
 function default_categories(){
-  return [
-    'disposables' => ['name'=>'Hitz 2G Disposables', 'slug'=>'collections/hitz-2g-disposables', 'builtin'=>'collection', 'menu'=>true, 'home'=>true, 'order'=>1,
-                      'title'=>'Hitz 2G Disposables (Gen 7 & Infinity) | Buy Online Today',
-                      'desc'=>'Shop authentic Hitz 2G Disposables featuring Liquid Diamonds + Live Resin, USB-C charging & anti-clog ceramic cores. Every flavor in stock with US shipping.',
-                      'h1'=>'', 'intro'=>''],
-    'wholesale'   => ['name'=>'Wholesale & Bulk (10+ Packs)', 'slug'=>'wholesale', 'builtin'=>'wholesale', 'menu'=>true, 'home'=>true, 'order'=>2,
-                      'title'=>'Hitz Wholesale 10+ Bulk Cases | Direct Distributor Pricing',
-                      'desc'=>'Buy authentic Hitz 2G Disposables in bulk (10, 25, 50 & 100-packs). Lowest per-unit wholesale pricing, mixed-flavor master boxes & fast discreet US shipping.',
-                      'h1'=>'', 'intro'=>''],
+  $c = [
+    'disposables'  => ['Hitz 2G Disposables', 'hitz-2g-disposables', 'hitz-2g-disposables', true, ''],
+    'carts'        => ['Hitz 1G Disposables & 510 Carts', 'collections/hitz-1g-disposables-510-carts', '', true, 'blog/hitz-carts-vs-pens-vs-disposables-yart',
+                       '10 × 1G 510 Live Diamonds Carts ($17.99), 1 × 2G Full Ceramic 510 Cart ($21.99), 3 × 1G Licensed Disposables (Black Box Edition One, Blue Razz, Super Nova — $19.99)'],
+    'rosin'        => ['Tier-1 Rosin Bullets & Infused Pre-Rolls', 'collections/rosin-bullets-pre-rolls', '', false, 'blog/hitz-joint-rosin-bullets-concentrates-guide',
+                       '1.4G Rosin Bullet w/ Glass Airflow Tip ($16.99), Solventless Live Rosin Pre-Rolls ($38.99), HitzoCristo Dab Tip 10-Pack ($119) + 10pk–500pk Rosin Bulk'],
+    'flower'       => ['Bed of Roses Indoor Flower', 'collections/bed-of-roses-flower', '', false, 'about',
+                       'Living-soil slow-cured exotic flower (27–33% THCA): Blueberry Jam, Bolo Runtz & Lemon Cherry Gelato 3.5G Eighths ($34.99) + Full Ounce ($169.00)'],
+    'concentrates' => ['Live Resin Concentrates & 500mg Gummies', 'collections/concentrates-gummies', '', false, 'blog/hitz-joint-rosin-bullets-concentrates-guide',
+                       '500mg Full-Spectrum Live Resin Gummies (Blue Raspberry, Grape Fruit Tango, Sour Apple — $21.99) + Live Resin Badder × Sugars Ounce ($165) & Pound ($1,690)'],
+    'nicotine'     => ['Hitz Nic, Aura & Xtra 12K (0% THC)', 'collections/hitz-nic-aura-xtra', '', false, 'blog/hitz-nic-aura-xtra-non-thc-guide',
+                       'Strictly 0% THC • 5% Salt Nicotine: Lush Ice, Mango Peach Watermelon, Strawberry Watermelon Passionfruit 12K-Puff, Hitz Nic & Hitz Aura'],
+    'merch'        => ['High In The Zone Official Merch', 'collections/high-in-the-zone-merch', '', false, 'about',
+                       'Heavyweight combed cotton Logo Tee ($32.99), Character Tee Vol. 001 ($34.99), and High In The Zone Pullover Hoodie ($59.99)'],
+    'wholesale'    => ['Wholesale Masterboxes (76 Bulk Tiers)', 'wholesale', 'wholesale', true, ''],
   ];
+  $out = []; $o = 0;
+  foreach($c as $k=>$x) $out[$k] = ['name'=>$x[0], 'slug'=>$x[1], 'content'=>$x[2], 'builtin'=>$x[2] !== '' ? 'content' : 'dept', 'menu'=>true, 'home'=>$x[3], 'order'=>++$o,
+    'guide'=>$x[4], 'title'=>$x[2] === '' ? $x[0].' | hitzdisposable.online' : '', 'desc'=>$x[5] ?? '', 'h1'=>'', 'intro'=>$x[5] ?? ''];
+  return $out;
 }
 
 function default_products(){
-  $gen7 = 'Upgraded dual-airflow ceramic hardware paired with ultra-potent Liquid Diamonds + Live Resin across Indica, Sativa, and Hybrid strains.';
-  $inf  = 'Limited-edition flavor drops crafted with exotic cannabis-derived terpenes for smooth, full-spectrum clouds from first pull to last.';
-  $ws   = 'Direct-from-distributor master boxes built for smoke shops, resellers, and bulk buyers looking for maximum margins.';
-  $p = []; $o = 0;
-  foreach(['Indica','Sativa','Hybrid'] as $s) $p['hitz-gen-7-2g-'.strtolower($s)] = ['name'=>"Hitz Gen 7 2G Disposable — $s", 'price'=>34.99, 'strain'=>$s, 'edition'=>'Gen 7', 'description'=>$gen7, 'cats'=>['disposables']];
-  foreach(['Indica','Sativa','Hybrid'] as $s) $p['hitz-infinity-2g-'.strtolower($s)] = ['name'=>"Hitz Infinity Edition 2G — $s", 'price'=>39.99, 'strain'=>$s, 'edition'=>'Infinity', 'description'=>$inf, 'cats'=>['disposables']];
-  foreach([10=>250, 25=>575, 50=>1050, 100=>1900] as $n=>$pr) $p["hitz-wholesale-$n-pack"] = ['name'=>"Hitz Wholesale $n-Pack", 'price'=>$pr, 'pack'=>$n, 'description'=>$ws, 'cats'=>['wholesale']];
-  foreach($p as $id=>&$x){ $x += ['sku'=>'', 'strain'=>'', 'edition'=>'', 'pack'=>0, 'images'=>[], 'featured'=>false, 'status'=>'active', 'order'=>++$o]; }
-  return $p;
+  $f = fn($s)=>array_map(fn($n)=>['name'=>trim($n), 'sku'=>'', 'price'=>null], explode(',', $s));
+  $p = [
+    'hitz-gen-8-2g-disposable' => ['Hitz Gen 8 2G Disposable', 24.99, 'disposables', 'Gen 8', true,
+      'Acapulco Cherry,Blue Dream,Mango Lemonade,ALV Punch,Blue Paradise,Pink Champagne,White Peach,Red Velvet,Skywalker OG,Tropical Blast,Dragon Breath,Frost Bite,Atomic Habibi,Grape Tangie,Raspberry Jam,Rocket Pop',
+      'Hitz Gen 8 ($24.99) leads the numbered generational series with upgraded ceramic airflow and Live Resin Sauce + Liquid Diamonds (87–89.9% THC).'],
+    'hitz-infinity-emerald-edition-2g' => ['Hitz Infinity Emerald Edition 2G', 25.99, 'disposables', 'Infinity Emerald', true,
+      'NYC Sour,Mango Lemonade,Citrus Sunset,Sour Nova,Strawberry Lime,Citrus Berry,Banzeen,Pink Champagne,White Peach,KN Apple,Cherry Berry,Blue Paradise,Gummy Splash,Watermelon Slice,Sour Gush,Tropical Blast,Skywalker OG,LA Confidential,Dragon Breath,Red Velvet,Berry Gelato,Holy Grape',
+      '2.0G • Live Resin Sugar + Liquid Diamonds (~87% Cannabinoids). Infinity Metallic Emerald Shell • 22 Strains • USB-C.'],
+    'hitz-gen-7-2g-disposable' => ['Hitz Gen 7 2G Disposable', 21.99, 'disposables', 'Gen 7', false,
+      "Abuelita's Champurrado,Ace Mazapan Fusion,Mojito Ice,Blue Gummy Bear,Horchata Explosion,Juicy Citrus,Açaí Berry,Pink Tsunami,Sparkling Strawberry",
+      'Famous for its viral dessert and agua-fresca terpene innovations that put Gen 7 on the map.'],
+    'hitz-gen-7-final-edition-2g' => ['Hitz Gen 7 Final Edition 2G', 22.99, 'disposables', 'Gen 7 Final Edition', false,
+      'Unicorn Piss,Jelly Frosting,Kiwi Slush,Lush Ice,Something Bleu,Tangy Dabs,White Zerbert,Zour Lemon,Panty Raider',
+      'Available via single-click dropdown selection before retiring the Gen 7 chassis.'],
+    'hitz-1g-510-live-diamonds-cartridge' => ['Hitz 1G 510 Live Diamonds Cartridge', 17.99, 'carts', '1G 510 Cart', false,
+      'Blue Slush,Blueberry Jam,Citrus Orange,Habibi Squirt,Holy Grape,NYC Sour,Rainbow Belts,Sherbert Sunset,Watermelon Crashers,Zangaria Punch',
+      'Experienced vapers who already own a variable-voltage 510 battery love dialing live diamonds down to 2.2V–2.6V to maximize bright monoterpene flavor.'],
+    'hitz-company-2g-full-ceramic-510-cartridge' => ['Hitz Company 2G Full Ceramic 510 Cartridge', 21.99, 'carts', '2G 510 Cart', false, '',
+      'The metal-free Hitz Company 2G Full Ceramic 510-Thread Cartridge ($21.99) removes metal center posts entirely.'],
+    'hitz-rosin-bullet-1-4g' => ['Hitz Rosin Bullet 1.4G', 16.99, 'rosin', 'Rosin Bullet', false, '',
+      'Modular glass tip packed with 0.4G of Tier-1 solventless ice-water live hash rosin—smoke solo through the airflow collar or roll inside flower for a clean solventless core.'],
+    'bed-of-roses-indoor-flower-3-5g' => ['Bed of Roses Indoor Flower 3.5G', 34.99, 'flower', 'Eighth', false, 'Blueberry Jam (Indica),Bolo Runtz (Hybrid),Lemon Cherry Gelato (Hybrid)',
+      'Living-soil indoor buds slow-cured for frosted trichomes and clean white ash.'],
+    'hitz-500mg-thc-gummies' => ['Hitz 500mg THC Gummies', 21.99, 'concentrates', '500mg', false, 'Blue Raspberry,Grape Fruit Tango,Sour Apple',
+      'Infused with full-spectrum live resin rather than bitter raw distillate, our 500mg pouches deliver 4–6 hours of smooth edible balance. Start with 1/4 to 1/2 gummy and wait 60 minutes to evaluate full onset.'],
+    'hitz-gen-8-wholesale-10-pack' => ['Hitz Gen 8 Wholesale 10-Pack', 169, 'wholesale', 'Gen 8', false, '', 'Hitz Gen 8 (2G Flagship) 10-Pack — $16.90/ea.', 10],
+    'hitz-infinity-emerald-wholesale-10-pack' => ['Hitz Infinity Emerald Edition Wholesale 10-Pack', 179, 'wholesale', 'Infinity Emerald', false, '', 'Hitz Infinity Emerald Edition (2G) 10-Pack — $17.90/ea.', 10],
+    'hitz-gen-8-wholesale-100-pack' => ['Hitz Gen 8 Wholesale 100-Pack Masterbox', 959, 'wholesale', 'Gen 8', false, '', 'Hitz Gen 8 (2G Flagship) 100-Pack Masterbox — $9.59/ea.', 100],
+  ];
+  $out = []; $o = 0;
+  foreach($p as $id=>$x) $out[$id] = ['name'=>$x[0], 'price'=>$x[1], 'cats'=>[$x[2]], 'edition'=>$x[3], 'featured'=>$x[4], 'options'=>$x[5] !== '' ? $f($x[5]) : [],
+    'option_label'=>$x[2] === 'flower' ? 'Strain' : 'Flavor', 'description'=>$x[6], 'pack'=>$x[7] ?? 0, 'sku'=>'', 'strain'=>'', 'images'=>[], 'status'=>'active', 'order'=>++$o];
+  return $out;
 }
 
 /* ---------------- load / save ---------------- */
@@ -95,7 +135,12 @@ function store_load(){
     'categories' => $s['categories'] ?? default_categories(),
     'products'   => $s['products'] ?? default_products(),
   ];
-  foreach(default_categories() as $k=>$c) if(!isset($cache['categories'][$k])) $cache['categories'][$k] = $c;   /* built-in pages always exist */
+  if((int)($s['settings']['version'] ?? 1) < 2 && $s) store_migrate_v2($cache);
+  foreach(default_categories() as $k=>$c) if(!isset($cache['categories'][$k]) && $c['builtin'] === 'content') $cache['categories'][$k] = $c;   /* content pages always exist */
+  foreach($cache['categories'] as $k=>&$c) $c += ['content'=>'', 'guide'=>'', 'builtin'=>'']; unset($c);
+  foreach($cache['products'] as &$p) $p += ['options'=>[], 'option_label'=>'Flavor']; unset($p);
+  foreach($cache['settings']['payment_methods'] as &$m) $m += ['note'=>'', 'discount'=>0]; unset($m);
+  foreach($cache['settings']['shipping'] as &$o) $o += ['free_over'=>0]; unset($o);
   /* older saves: one image per product, payment methods as plain lines, no homepage flag */
   foreach($cache['categories'] as &$c) $c += ['home'=>$c['builtin'] !== '']; unset($c);
   foreach($cache['products'] as &$p){ if(!isset($p['images'])) $p['images'] = ($p['image'] ?? '') !== '' ? [$p['image']] : []; unset($p['image']); } unset($p);
@@ -105,6 +150,23 @@ function store_load(){
   }
   unset($cache['settings']['payments'], $cache['settings']['ship_standard'], $cache['settings']['ship_expedited']);
   return $cache;
+}
+/* the first version used support@/wholesale@, $40 express, 3 payment methods and /collections/hitz-2g-disposables */
+function store_migrate_v2(&$c){
+  $S = &$c['settings']; $D = default_settings();
+  foreach(['order_email','support_email','wholesale_email','from_email','smtp_user'] as $k) if(preg_match('/^(support|wholesale)@hitzdisposable\.online$/i', $S[$k] ?? '')) $S[$k] = $D[$k];
+  if(($S['smtp_host'] ?? '') === 'smtp.hostinger.com') $S['smtp_host'] = $D['smtp_host'];
+  if(in_array($S['brand'] ?? '', ['Hitz Official Store', ''], true)){ $S['brand'] = $D['brand']; $S['from_name'] = $D['from_name']; }
+  if((float)($S['shipping']['express']['price'] ?? 0) === 40.0) $S['shipping']['express'] = $D['shipping']['express'];
+  if((float)($S['shipping']['regular']['price'] ?? 0) === 20.0) $S['shipping']['regular'] = $D['shipping']['regular'] + ['enabled'=>true];
+  $ids = array_column($S['payment_methods'] ?? [], 'id'); $details = implode('', array_column($S['payment_methods'] ?? [], 'details'));
+  if($details === '' && !array_diff($ids, ['zelle','cashapp','bitcoin'])) $S['payment_methods'] = $D['payment_methods'];
+  if(strpos((string)($S['payment_note'] ?? ''), 'After you place your order') === 0) $S['payment_note'] = $D['payment_note'];
+  $S['version'] = 2;
+  $cats = default_categories();
+  if(isset($c['categories']['disposables'])) $c['categories']['disposables'] = ['name'=>$c['categories']['disposables']['name'] === 'Hitz 2G Disposables' ? 'Hitz 2G Disposables' : $c['categories']['disposables']['name']] + $cats['disposables'];
+  if(isset($c['categories']['wholesale'])) $c['categories']['wholesale'] = $cats['wholesale'] + ['menu'=>true];
+  foreach($cats as $k=>$cat) if(!isset($c['categories'][$k])) $c['categories'][$k] = $cat;
 }
 function store_save($store){
   data_prepare();
@@ -141,6 +203,19 @@ function payment_methods($settings){
   foreach($settings['payment_methods'] as $m) if(!empty($m['enabled']) && trim($m['name']) !== '') $out[$m['id']] = $m;
   return $out;
 }
+/* shipping price for a goods subtotal (free over the option's threshold) */
+function shipping_price($opt, $goods){ return !empty($opt['free_over']) && $goods >= (float)$opt['free_over'] ? 0.0 : (float)$opt['price']; }
+/* a product's chosen option; cart lines are keyed "productid" or "productid::optionslug" */
+function cart_key($id, $opt=''){ return $opt === '' ? $id : $id.'::'.slugify($opt); }
+function product_option($p, $slug){ foreach($p['options'] ?? [] as $o) if(slugify($o['name']) === $slug) return $o; return null; }
+function option_price($p, $o){ return $o && isset($o['price']) && $o['price'] !== null && $o['price'] !== '' ? (float)$o['price'] : (float)$p['price']; }
+/* next order number: HITZ-10001, HITZ-10002 … */
+function next_order_ref(){
+  data_prepare(); $max = 10000;
+  foreach(glob(HZ_DATA.'/orders/HITZ-*.php') ?: [] as $f) if(preg_match('/HITZ-(\d+)\.php$/', $f, $m)) $max = max($max, (int)$m[1]);
+  $n = $max + 1; while(is_file(HZ_DATA.'/orders/HITZ-'.$n.'.php')) $n++;
+  return 'HITZ-'.$n;
+}
 /* enabled delivery options, keyed by id */
 function shipping_options($settings){ return array_filter($settings['shipping'], fn($o)=>!empty($o['enabled'])); }
 /* every picture of a product; the first is the main one */
@@ -161,7 +236,7 @@ function order_save($o){ data_prepare(); return guarded_write(HZ_DATA.'/orders/'
 function order_load($ref){ return guarded_read(HZ_DATA.'/orders/'.preg_replace('/[^A-Z0-9-]/', '', (string)$ref).'.php'); }
 function orders_all(){
   $out = [];
-  foreach(glob(HZ_DATA.'/orders/HZ-*.php') ?: [] as $f){ $o = guarded_read($f); if($o) $out[] = $o; }
+  foreach(array_merge(glob(HZ_DATA.'/orders/HITZ-*.php') ?: [], glob(HZ_DATA.'/orders/HZ-*.php') ?: []) as $f){ $o = guarded_read($f); if($o) $out[] = $o; }
   usort($out, fn($a, $b)=>strcmp($b['time_iso'] ?? '', $a['time_iso'] ?? ''));
   return $out;
 }
@@ -236,6 +311,8 @@ const CSV_FIELDS = [
   'pack'        => ['pack','pack size','units','case size','quantity per pack'],
   'status'      => ['status','published','availability','in stock','stock','inventory','variant inventory qty'],
   'featured'    => ['featured','feature','homepage','hero'],
+  'option'      => ['option1 value','option value','option values','option','options','variant','variant name','variant title','flavor','flavour','flavors','flavours','strain name'],
+  'option_name' => ['option1 name','option name'],
 ];
 function csv_read($file){
   $fh = @fopen($file, 'r'); if(!$fh) return [null, 'Could not read the uploaded file.'];
@@ -245,7 +322,7 @@ function csv_read($file){
   $head = str_getcsv($first, $delim);
   $map = [];
   foreach($head as $i=>$col){
-    $c = strtolower(trim(preg_replace('/\s+/', ' ', $col)));
+    $c = strtolower(trim(preg_replace('/[\s_]+/', ' ', $col)));
     foreach(CSV_FIELDS as $field=>$aliases) if(!isset($map[$field]) && in_array($c, $aliases, true)){ $map[$field] = $i; break; }
   }
   if(!isset($map['name'])) return [null, 'No product name column found. Name a column "name" or "title".'];
@@ -276,9 +353,11 @@ function csv_import(&$store, $data, $mode='merge', $make_cats=true, $assign_cat=
   $last = null; $line = 1;
   foreach($data['rows'] as $r){
     $line++;
-    /* Shopify-style exports: extra rows for the same handle carry only images/variants */
-    if(($r['name'] ?? '') === '' && $last && ($r['id'] ?? '') !== '' && slugify($r['id']) === $last){
+    /* extra rows for the same product (Shopify/Hostinger style) carry flavor variants and images */
+    $same = $last && ((($r['id'] ?? '') !== '' && slugify($r['id']) === $last) || (($r['id'] ?? '') === '' && ($r['name'] ?? '') !== '' && slugify($r['name']) === slugify($products[$last]['name'])));
+    if($same && (($r['name'] ?? '') === '' || ($r['option'] ?? '') !== '')){
       foreach(split_images($r['image'] ?? '') as $u) if(!in_array($u, $products[$last]['images'], true)) $products[$last]['images'][] = $u;
+      csv_add_options($products[$last], $r);
       continue;
     }
     $name = $r['name'] ?? '';
@@ -289,9 +368,11 @@ function csv_import(&$store, $data, $mode='merge', $make_cats=true, $assign_cat=
     if(($r['sku'] ?? '') !== '' && isset($bySku[strtolower($r['sku'])])) $id = $bySku[strtolower($r['sku'])];
     $exists = isset($products[$id]);
     if($price === null && !$exists){ $report['skipped'][] = "Row $line: “{$name}” has no price"; continue; }
-    $p = $exists ? $products[$id] : ['sku'=>'', 'strain'=>'', 'edition'=>'', 'pack'=>0, 'images'=>[], 'featured'=>false, 'description'=>'', 'cats'=>[], 'status'=>'active', 'order'=>++$order];
+    $p = $exists ? $products[$id] : ['sku'=>'', 'strain'=>'', 'edition'=>'', 'pack'=>0, 'images'=>[], 'featured'=>false, 'description'=>'', 'cats'=>[], 'options'=>[], 'option_label'=>'Flavor', 'status'=>'active', 'order'=>++$order];
     $p['name'] = $name;
     if($price !== null) $p['price'] = $price;
+    if(($r['option'] ?? '') !== ''){ $p['options'] = []; csv_add_options($p, $r); }
+    if(($r['option_name'] ?? '') !== '' && strtolower($r['option_name']) !== 'title') $p['option_label'] = $r['option_name'];
     foreach(['sku','edition'] as $k) if(($r[$k] ?? '') !== '') $p[$k] = $r[$k];
     if(($r['description'] ?? '') !== '') $p['description'] = trim(html_entity_decode(strip_tags(preg_replace('/<\/(p|div|li)>|<br\s*\/?>/i', "\n", $r['description'])), ENT_QUOTES, 'UTF-8'));
     if(($r['image'] ?? '') !== '' && ($imgs = split_images($r['image']))) $p['images'] = $imgs;
@@ -301,11 +382,19 @@ function csv_import(&$store, $data, $mode='merge', $make_cats=true, $assign_cat=
     if(array_key_exists('status', $r)) $p['status'] = csv_status($r['status']);
     if(array_key_exists('featured', $r) && trim($r['featured']) !== '') $p['featured'] = in_array(strtolower(trim($r['featured'])), ['1','yes','y','true','featured','x'], true);
     if($make_cats && ($r['category'] ?? '') !== ''){
-      foreach(preg_split('/\s*[|;>]\s*|\s*,\s*/', $r['category']) as $cn){
+      foreach(preg_split('/\s*[|;>]\s*/', $r['category']) as $cn){
         if($cn === '') continue;
-        $key = category_find($store, $cn);
-        if(!$key){ $key = category_add($store, $cn); $report['cats']++; }
-        if(!in_array($key, $p['cats'], true)) $p['cats'][] = $key;
+        /* "A, B" means two categories only when both already exist; otherwise it is one name with a comma */
+        $parts = [$cn];
+        if(!category_find($store, $cn) && strpos($cn, ',') !== false){
+          $split = array_filter(array_map('trim', explode(',', $cn)));
+          if(count(array_filter($split, fn($x)=>category_find($store, $x))) === count($split)) $parts = $split;
+        }
+        foreach($parts as $pn){
+          $key = category_find($store, $pn);
+          if(!$key){ $key = category_add($store, $pn); $report['cats']++; }
+          if(!in_array($key, $p['cats'], true)) $p['cats'][] = $key;
+        }
       }
     }
     if($assign_cat !== '' && isset($store['categories'][$assign_cat]) && !in_array($assign_cat, $p['cats'], true)) $p['cats'][] = $assign_cat;
@@ -318,6 +407,16 @@ function csv_import(&$store, $data, $mode='merge', $make_cats=true, $assign_cat=
   return $report;
 }
 
+/* "Blue Dream | Mango Lemonade" on one row, or one flavor per row with its own price/SKU */
+function csv_add_options(&$p, $r){
+  $vals = array_filter(array_map('trim', preg_split('/\s*[|;]\s*/', (string)($r['option'] ?? ''))), fn($v)=>$v !== '' && strtolower($v) !== 'default title');
+  $one = count($vals) === 1;
+  foreach($vals as $v){
+    if(product_option($p, slugify($v))) continue;
+    $p['options'][] = ['name'=>$v, 'sku'=>$one ? ($r['sku'] ?? '') : '', 'price'=>$one && ($pr = parse_price($r['price'] ?? '')) !== null && $pr != $p['price'] ? $pr : null];
+  }
+}
+
 /* ---------------- categories ---------------- */
 function category_find($store, $name){
   $n = slugify($name);
@@ -328,7 +427,7 @@ function category_add(&$store, $name){
   $base = slugify($name) ?: 'category'; $key = $base; $i = 2;
   while(isset($store['categories'][$key])) $key = $base.'-'.$i++;
   $order = $store['categories'] ? max(array_map(fn($c)=>(int)($c['order'] ?? 0), $store['categories'])) + 1 : 1;
-  $store['categories'][$key] = ['name'=>trim($name), 'slug'=>'collections/'.$key, 'builtin'=>'', 'menu'=>true, 'home'=>false, 'order'=>$order, 'title'=>'', 'desc'=>'', 'h1'=>'', 'intro'=>''];
+  $store['categories'][$key] = ['name'=>trim($name), 'slug'=>'collections/'.$key, 'builtin'=>'', 'content'=>'', 'guide'=>'', 'menu'=>true, 'home'=>false, 'order'=>$order, 'title'=>'', 'desc'=>'', 'h1'=>'', 'intro'=>''];
   return $key;
 }
 function cat_products($store, $key, $all=false){
