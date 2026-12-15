@@ -530,7 +530,12 @@ section.block.alt{background:linear-gradient(180deg,#08080a,#0b0b0e 50%,#08080a)
 .rvf-links{margin-top:26px;color:var(--muted);font-size:15px}
 
 /* pricing / shipping */
-.ship-grid{display:grid;grid-template-columns:repeat(2,1fr) 1.15fr;gap:26px}
+.ship-grid{display:grid;grid-template-columns:2fr 1.15fr;gap:26px}
+.ship-pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:30px;align-content:start}
+.ship-pair .intro{grid-column:1/-1;padding:4px 4px 6px}
+.ship-pair .intro h3{font-family:var(--sans);font-size:19px;font-weight:800;margin-bottom:8px}
+.ship-pair .intro p{color:var(--muted);font-size:15.5px}
+.ship-pair .ship{border-radius:18px}
 .ship{padding:36px 34px;display:flex;flex-direction:column;align-items:flex-start}
 .ship .box3d{align-self:stretch}
 .ship .box3d{margin-top:auto;padding-top:28px;display:flex;justify-content:center}
@@ -1157,12 +1162,16 @@ section.block.alt{background:linear-gradient(180deg,#08080a,#0b0b0e 50%,#08080a)
     </div>
 
     <div class="ship-grid">
-      <div class="ship card3d tilt reveal"><span class="glare"></span>
-        <span class="badge dark">Flat-Rate Discreet Shipping</span>
+      <div class="ship-pair card3d reveal">
+      <div class="intro">
+        <h3>Flat-Rate Discreet Shipping:</h3>
+        <p>Choose Regular Tracked Shipping ($20, 3 to 5 business days) or Priority Express Shipping ($45, 1 to 2 business days). Every order ships in smell-proof barrier pouches inside plain, unmarked boxes.</p>
+      </div>
+      <div class="ship card3d tilt"><span class="glare"></span>
+        <span class="badge dark">Regular</span>
         <div class="price gold-text">$20</div>
         <div class="meta">3 to 5 business days</div>
         <h3>Regular Tracked Shipping</h3>
-        <p>Every order ships in smell-proof barrier pouches inside plain, unmarked boxes.</p>
         <div class="box3d" aria-hidden="true"><svg viewBox="0 0 220 170">
           <ellipse cx="110" cy="152" rx="86" ry="12" fill="#000" opacity=".6"/>
           <path d="M110 14l88 42-88 42-88-42z" fill="#26262b"/>
@@ -1174,12 +1183,11 @@ section.block.alt{background:linear-gradient(180deg,#08080a,#0b0b0e 50%,#08080a)
           
         </svg></div>
       </div>
-      <div class="ship card3d tilt reveal" style="background:linear-gradient(160deg,#211b0b 0%,#0f0d08 55%,#0a0a0b 100%)"><span class="glare"></span>
+      <div class="ship card3d tilt" style="background:linear-gradient(160deg,#211b0b 0%,#0f0d08 55%,#0a0a0b 100%)"><span class="glare"></span>
         <span class="badge">Fastest</span>
         <div class="price gold-text">$45</div>
         <div class="meta">1 to 2 business days</div>
         <h3>Priority Express Shipping</h3>
-        <p>Every order ships in smell-proof barrier pouches inside plain, unmarked boxes.</p>
         <div class="box3d" aria-hidden="true"><svg viewBox="0 0 220 170">
           <ellipse cx="110" cy="152" rx="86" ry="12" fill="#000" opacity=".6"/>
           <path d="M110 14l88 42-88 42-88-42z" fill="#26262b"/>
@@ -1190,6 +1198,7 @@ section.block.alt{background:linear-gradient(180deg,#08080a,#0b0b0e 50%,#08080a)
           <path d="M150 75v66l-12 6V81z" fill="url(#gMetalV)" opacity=".75"/>
           <g stroke="#e6c35c" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M4 92h-0M2 104h14M8 116h10"/><path d="M0 92h12"/></g>
         </svg></div>
+      </div>
       </div>
       <div class="ship-stack">
         <div class="card3d tilt reveal"><span class="glare"></span>
