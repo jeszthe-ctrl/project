@@ -1,0 +1,77 @@
+/* Ace Ultra Premium — admin (black & gold) */
+:root{--bg:#07070a;--panel:#111116;--panel2:#16161d;--line:#26262f;--txt:#ece7da;--dim:#9a958a;--gold:#d8b15a;--gold2:#f3d98f;--gold3:#9c7426;--red:#e2645a;--green:#5bc28a;--blue:#6aa7e8}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:14.5px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--gold2);text-decoration:none}a:hover{text-decoration:underline}
+h1{font:600 26px/1.2 "Cormorant Garamond",Georgia,serif;letter-spacing:.01em;margin:0 0 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);margin:26px 0 12px}h2:first-child{margin-top:0}
+h3{font-size:14px;margin:18px 0 8px;color:var(--txt)}
+code{background:#1d1d25;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:12.5px;color:var(--gold2)}
+.muted{color:var(--dim)}small{color:var(--dim)}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:22px}.brand img{width:34px;height:34px}.brand b{display:block;letter-spacing:.06em}.brand small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:var(--gold)}
+/* layout */
+body.in{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+.side{background:linear-gradient(180deg,#0e0e13,#09090c);border-right:1px solid var(--line);padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.side nav{display:flex;flex-direction:column;gap:2px}
+.side nav a{color:var(--txt);padding:9px 12px;border-radius:9px;font-weight:500}
+.side nav a:hover{background:#17171e;text-decoration:none}
+.side nav a.on{background:linear-gradient(180deg,#2a2213,#1b160c);color:var(--gold2);box-shadow:inset 0 0 0 1px #4a3a18}
+.side-foot{margin-top:auto;display:flex;flex-direction:column;gap:6px;padding:12px;border-top:1px solid var(--line);font-size:13px}
+.content{padding:30px 38px 80px;max-width:1180px;width:100%}
+.panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px;box-shadow:0 1px 0 #ffffff08 inset,0 10px 30px #0006}
+.panel.narrow{max-width:520px}.panel.hl,.hl{border-color:#5a4720;background:#1a160d}
+.back{margin:0 0 6px;font-size:13px}
+.cols{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:start}
+.g2,.g3{display:grid;gap:0 16px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+/* fields */
+.f{display:block;margin:0 0 14px}.f>span{display:block;font-size:12.5px;font-weight:600;color:#cfc8b7;margin-bottom:5px}
+.f small{display:block;margin-top:4px;font-size:12px}
+input[type=text],input[type=email],input[type=password],input[type=tel],input[type=search],input[type=date],input:not([type]),select,textarea{width:100%;background:#0b0b0f;border:1px solid #2d2d37;color:var(--txt);border-radius:9px;padding:9px 11px;font:inherit}
+textarea{resize:vertical;line-height:1.5}textarea.code{font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold3);box-shadow:0 0 0 3px #d8b15a22}
+input[type=file]{color:var(--dim)}
+.c{display:flex;gap:9px;align-items:flex-start;margin:0 0 10px;cursor:pointer}.c input{margin-top:3px;accent-color:var(--gold)}.c small{display:block}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:10px;padding:10px 18px;font:600 14px/1 inherit;font-family:inherit;cursor:pointer;color:#1a1306;background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,var(--gold3));box-shadow:0 1px 0 #fff6 inset,0 6px 16px #d8b15a33;text-decoration:none!important}
+.btn:hover{filter:brightness(1.07)}.btn:disabled{opacity:.6}
+.btn.ghost{background:#17171e;color:var(--gold2);box-shadow:inset 0 0 0 1px #3d3320}
+.btn.danger{background:#2a1414;color:#ffb3ab;box-shadow:inset 0 0 0 1px #5a2622}
+h1 .btn{font-size:13px;padding:8px 14px}
+.mini{background:#1b1b22;border:1px solid #30303a;color:var(--txt);border-radius:7px;padding:4px 9px;cursor:pointer;font:inherit;font-size:12.5px}.mini:hover{border-color:var(--gold3)}.mini:disabled{opacity:.3}.mini.danger{color:#ff9d93}
+.actions{margin-top:18px;display:flex;gap:10px}
+.actions.sticky{position:sticky;bottom:0;background:linear-gradient(180deg,#11111600,var(--panel) 35%);padding:16px 0 4px;margin-bottom:-6px}
+form.inline{display:inline}
+.testrow{display:flex;gap:10px;margin:4px 0 8px}.testrow input{flex:1}
+/* notices */
+.note{padding:12px 16px;border-radius:10px;margin-bottom:14px;border:1px solid;font-weight:500}
+.note.ok{background:#0f1f17;border-color:#24533a;color:#a9e9c4}.note.err{background:#261212;border-color:#5a2622;color:#ffc2bb}
+/* tables */
+.tbl{width:100%;border-collapse:collapse}.tbl th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+.tbl td{padding:11px 10px;border-bottom:1px solid #1e1e26;vertical-align:top}.tbl tbody tr:hover{background:#15151b}.tbl tr[onclick]{cursor:pointer}
+.tbl .r{text-align:right}.tbl tr.tot td{font-weight:700;color:var(--gold2);border-bottom:0}.nowrap{white-space:nowrap}
+.thumb{width:46px;height:46px;border-radius:9px;object-fit:cover;display:inline-grid;place-items:center;background:#1a1a21;border:1px solid var(--line)}.thumb.ph{font-size:8.5px;text-align:center;color:var(--gold);padding:3px;line-height:1.15}
+.st{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;vertical-align:middle;font-family:Inter,system-ui,sans-serif}
+.st-new{background:#2a2410;color:var(--gold2)}.st-reported{background:#14223a;color:#9cc6ff}.st-paid{background:#10291c;color:#8fe0b2}.st-shipped{background:#1c1c24;color:#d6d2c8}.st-cancelled{background:#2c1414;color:#ff9d93}
+/* dashboard */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:radial-gradient(120% 140% at 0 0,#2a2213,#111116 60%);border:1px solid #3a2f17;border-radius:14px;padding:18px;color:var(--txt);text-decoration:none!important}
+.kpi b{display:block;font:600 30px/1 "Cormorant Garamond",Georgia,serif;color:var(--gold2);margin-bottom:6px}.kpi span{font-size:12.5px;color:var(--dim)}
+.todo{margin:0;padding-left:18px}.todo li{margin:6px 0}
+.filters{display:flex;gap:10px;margin-bottom:14px}.filters select{width:auto}.filters input{flex:1}
+.log{list-style:none;margin:0;padding:0}.log li{padding:6px 0;border-bottom:1px solid #1e1e26}.log small{display:inline-block;min-width:105px}
+.pre{white-space:pre-wrap;background:#0b0b0f;border:1px solid var(--line);border-radius:9px;padding:12px;font:12.5px/1.55 ui-monospace,Menlo,monospace;margin:0 0 12px}
+.addr{line-height:1.5}
+/* list editors */
+.rows{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
+.row-item{display:grid;grid-template-columns:34px 1fr;gap:10px;background:#0d0d11;border:1px solid #23232c;border-radius:11px;padding:12px}
+.row-tools{display:flex;flex-direction:column;gap:5px}.row-tools .mini{padding:3px 0}
+.row-fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:0 12px;align-items:end}
+.row-fields .f{margin-bottom:8px}.row-fields .wide{grid-column:1/-1}.row-fields .c{margin-bottom:14px}
+details{border:1px solid var(--line);border-radius:12px;padding:0 18px;margin-bottom:12px;background:#0e0e12}
+details[open]{padding-bottom:12px}summary{cursor:pointer;padding:14px 0;font-weight:600;color:var(--gold2);list-style:none}summary::before{content:"▸ ";color:var(--gold)}details[open] summary::before{content:"▾ "}
+.photos{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px}.photo{display:flex;flex-direction:column;gap:4px;font-size:12.5px}.photo img{width:110px;height:110px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.states{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px;background:#0b0b0f;border:1px solid #2d2d37;border-radius:9px;padding:12px}.states label{font-size:12.5px;display:flex;gap:5px;align-items:center}.states input{accent-color:var(--gold)}
+/* sign-in */
+.auth{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(60% 50% at 50% 0,#2a2213,transparent 70%)}
+.auth .panel{width:100%;max-width:400px}.auth h1{font-size:30px}.auth .btn{width:100%;justify-content:center;margin-top:6px}
+@media (max-width:900px){body.in{grid-template-columns:1fr}.side{position:static;height:auto}.side nav{flex-direction:row;flex-wrap:wrap}.content{padding:20px}.cols,.g2,.g3,.kpis{grid-template-columns:1fr}}
