@@ -4,3 +4,6 @@ data/*
 
 # one-file installer built by tools/build-installer.php (may contain the admin login)
 dist/
+
+# bytecode Python writes when the ui-ux-pro-max skill runs
+__pycache__/
