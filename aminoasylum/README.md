@@ -31,7 +31,7 @@ Updating later works the same way: upload a newer `index.php` installer. Your pr
 | Text & labels | Every button, form label and message on the site |
 | Shipping | Minimum order ($100), free shipping ($300), the two delivery methods and their prices |
 | Payments | Methods, discounts (10% for crypto), countries, payment instructions, Bitcoin settings |
-| Settings | Business details, top bar, compliance notice, age checkbox, order hold and data-erase times, Google, live chat, email |
+| Settings | Business details, logo upload, top bar, compliance notice, age checkbox, order hold and data-erase times, Google, live chat, email |
 
 Renaming a page or post moves its address: menu links follow automatically and the old address redirects permanently (301) to the new one.
 
@@ -57,3 +57,8 @@ assets/products/     product photos (uploaded in the admin)
 data/                your content, orders, sign-in and backups (last 30 saves) — keep this backed up
 tools/build-installer.php   builds dist/ (php tools/build-installer.php)
 ```
+
+## Logo and product photos
+
+- The logo (`assets/logo.png`) shows in the header, footer, mobile menu and admin. Upload a new one in **Settings → Business**; "Go back to the original logo" restores it. The favicon, home-screen icon and social share image (`assets/og.jpg`) are made from the same logo.
+- The site uses no stock or generated images. A product with no photo shows the logo, small and centred on light grey, until you upload real photos in **Products**.

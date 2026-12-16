@@ -11,6 +11,7 @@ $d = [
     'name_main'     => 'Amino Asylum',               /* the logo text: bold part … */
     'name_sub'      => 'Online',                     /* … and lighter part */
     'mark'          => 'A',                          /* the letter in the red square */
+    'logo'          => '',                           /* uploaded logo (admin → Settings); empty = assets/logo.png */
     'legal_name'    => 'Amino Asylum Online',
     'address'       => '',
     'email'         => 'sales@aminoasylum.online',

@@ -78,8 +78,8 @@ function pk_page($title, $html, $refresh = 0){
        'main{max-width:680px;margin:8vh auto;padding:0 20px}h1{font-size:28px;letter-spacing:-.02em;line-height:1.2}h2{font-size:18px;margin:26px 0 6px}',
        'a.b{display:inline-block;background:#B91C1C;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:700;margin:6px 8px 0 0}a.b+a.b{background:#fff;color:#18181B;box-shadow:inset 0 0 0 1px #E4E4E7}',
        'code{background:#F2F4F9;padding:2px 6px;border-radius:5px}.n{color:#3A4566}.w{border-left:3px solid #E8870F;background:#FFF7EC;padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}',
-       '.e{border-left:3px solid #B5241D;background:#FEF1F0;padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0}ol,ul{padding-left:22px}li{margin:4px 0}.lg{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;margin-bottom:26px}.lg i{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:#B91C1C;color:#fff;font-style:normal}.lg span{font-weight:400;color:#52525B}</style></head><body><main>',
-       '<div class="lg"><i>A</i>Amino Asylum <span>Online</span></div>', $html, '</main></body></html>';
+       '.e{border-left:3px solid #B5241D;background:#FEF1F0;padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0}ol,ul{padding-left:22px}li{margin:4px 0}.lg{margin-bottom:26px}.lg img{display:block;height:54px;width:auto}</style></head><body><main>',
+       '<div class="lg"><img src="data:image/png;base64,%%LOGO%%" alt="Amino Asylum Online" width="174" height="54"></div>', $html, '</main></body></html>';
   exit;
 }
 function pk_damaged(){
@@ -186,7 +186,7 @@ PHP;
 
 $b64 = chunk_split(base64_encode($pack), 76, "\n");
 @mkdir("$root/dist", 0755, true);
-file_put_contents("$root/dist/index.php", str_replace('%%SHA256%%', hash('sha256', $pack), $stub).'PKB64:'."\n".$b64);
+file_put_contents("$root/dist/index.php", str_replace(['%%SHA256%%', '%%LOGO%%'], [hash('sha256', $pack), base64_encode(file_get_contents("$root/assets/logo.png"))], $stub).'PKB64:'."\n".$b64);
 printf("dist/index.php: %d files, %.0f KB%s\n", count($files), filesize("$root/dist/index.php") / 1024, isset($files['data/auth.php']) ? ', with admin login' : '');
 
 /* the same files as a zip, for hosts where uploading a zip and choosing "Extract" is easier */

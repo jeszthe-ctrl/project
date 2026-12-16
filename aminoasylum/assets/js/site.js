@@ -182,7 +182,7 @@
       headEl.addEventListener("focusin", function () { hideTo(0); });
     }
 
-    /* intro timeline: headline lines rise out of masks, then copy, then the 3D stack assembles */
+    /* intro timeline: headline lines rise out of masks, then the copy follows */
     var intro = G.timeline({ defaults: { ease: EASE, duration: 1 } });
     var h1 = $("h1.split");
     if (h1 && w.SplitText) {
@@ -193,21 +193,7 @@
     intro.addLabel("copy", 0.15)
       .from(".hero .eyebrow, .crumbs", { y: 14, autoAlpha: 0, duration: 0.7 }, 0)
       .from(".hero .lede, .page-head .meta", { y: 18, autoAlpha: 0, duration: 0.9 }, "copy+=0.2")
-      .from(".hero .ctas > *", { y: 16, autoAlpha: 0, duration: 0.8, stagger: 0.08 }, "copy+=0.35")
-      .addLabel("stack", 0.2);
-    $$(".stack").forEach(function (st) {
-      intro.from($$(".plate", st), { z: 0, autoAlpha: 0, duration: 1.4, stagger: 0.1 }, "stack")
-           .from($$(".chip", st), { z: 140, autoAlpha: 0, duration: 1, ease: "back.out(1.4)" }, "stack+=0.6");
-    });
-
-    /* stack: plates spread apart as the header scrolls away (scrub), and the whole stack bobs gently */
-    $$(".stack").forEach(function (st) {
-      var sec = st.closest("section"), step = st.classList.contains("big") ? 26 : 14;
-      $$(".plate", st).forEach(function (pl, i) {
-        G.to(pl, { z: "+=" + (i * step), ease: "none", scrollTrigger: { trigger: sec, start: "top top", end: "bottom top", scrub: 0.6 } });
-      });
-      G.to($(".stack-in", st), { y: -10, duration: 3.2, ease: "sine.inOut", yoyo: true, repeat: -1 });
-    });
+      .from(".hero .ctas > *", { y: 16, autoAlpha: 0, duration: 0.8, stagger: 0.08 }, "copy+=0.35");
 
     /* grid floor drifts for parallax depth */
     $$(".floor").forEach(function (f) {
@@ -243,20 +229,6 @@
       });
       el.addEventListener("pointerleave", function () { box = null; rx(0); ry(0); lift(0); });
     });
-
-    /* header stack follows the pointer across its section */
-    var hero = $(".hero, .page-head.has-3d"), tiltWrap = hero && $(".stack-tilt", hero);
-    if (tiltWrap) {
-      var sx = G.quickTo(tiltWrap, "rotationY", { duration: 0.9, ease: "power3.out" }),
-          sy = G.quickTo(tiltWrap, "rotationX", { duration: 0.9, ease: "power3.out" });
-      var norm = U.mapRange(0, 1, -10, 10), hb = null;
-      hero.addEventListener("pointerenter", function () { hb = hero.getBoundingClientRect(); });
-      hero.addEventListener("pointermove", function (e) {
-        if (!hb) hb = hero.getBoundingClientRect();
-        sx(norm((e.clientX - hb.left) / hb.width)); sy(-norm((e.clientY - hb.top) / hb.height));
-      });
-      hero.addEventListener("pointerleave", function () { hb = null; sx(0); sy(0); });
-    }
 
     /* one magnetic focal element: the primary hero call to action */
     $$(".magnetic").forEach(function (b) {

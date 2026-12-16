@@ -532,8 +532,28 @@ if(is_admin() && $_SERVER['REQUEST_METHOD'] === 'POST'){
     foreach(['email','order_email'] as $k){
       if(in_str($k) !== '' && !filter_var(in_str($k), FILTER_VALIDATE_EMAIL)){ note("“".in_str($k)."” isn’t a valid email address, so the old one was kept.", 'err'); $_POST[$k] = $s[$k]; }
     }
-    foreach(['brand','name_main','name_sub','mark','legal_name','address','email','phone','order_email','domain','topbar','copyright'] as $k) $s[$k] = in_str($k);
+    foreach(['brand','legal_name','address','email','phone','order_email','domain','topbar','copyright'] as $k) $s[$k] = in_str($k);
     if($s['brand'] === '') $s['brand'] = 'Amino Asylum Online';
+    /* logo: a new upload replaces the old one; "use the original" goes back to assets/logo.png */
+    $own = fn($rel)=>is_string($rel) && preg_match('#^assets/products/site-logo-[a-f0-9]{6,20}\.(png|jpg|webp)$#', $rel);
+    $lf = $_FILES['logo_file'] ?? null;
+    if($lf && is_array($lf) && !is_array($lf['name']) && ($lf['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE){
+      $ext = ($lf['error'] === UPLOAD_ERR_OK && $lf['size'] <= 4*1024*1024) ? image_ext($lf['tmp_name']) : null;
+      if(!$ext) note('The logo did not upload: use a PNG, JPG or WebP under 4 MB. A PNG with a transparent background looks best.', 'err');
+      else {
+        $dir = FK_ROOT.'/assets/products';
+        if(!is_dir($dir)) @mkdir($dir, 0755, true);
+        $rel = 'assets/products/site-logo-'.bin2hex(random_bytes(5)).'.'.$ext;
+        if(move_uploaded_file($lf['tmp_name'], FK_ROOT.'/'.$rel)){
+          shrink_image(FK_ROOT.'/'.$rel, 1200);
+          if($own($s['logo'] ?? '')) @unlink(FK_ROOT.'/'.$s['logo']);
+          $s['logo'] = $rel;
+        } else note('Could not store the logo. Make sure assets/products is writable.', 'err');
+      }
+    } elseif(!empty($_POST['logo_reset'])){
+      if($own($s['logo'] ?? '')) @unlink(FK_ROOT.'/'.$s['logo']);
+      $s['logo'] = '';
+    }
     $s['domain'] = rtrim($s['domain'], '/');
     if(!preg_match('#^https?://[a-z0-9.-]+(:\d+)?$#i', $s['domain'])) note('“Website address” should look like https://aminoasylum.online — Google links and emails use it.', 'err');
     $s['notice'] = in_txt('notice');
@@ -655,7 +675,7 @@ $S = $STORE['settings'];
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title><?= h(($NAV[$nav_on] ?? 'Sign in').' · '.$S['brand'].' admin') ?></title>
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png" type="image/png">
 <style>
 @font-face{font-family:"Plus Jakarta Sans";src:url(assets/fonts/PlusJakartaSans.woff2) format("woff2");font-weight:400 800;font-display:swap}
 :root{--paper:#F7F7F8;--card:#FFF;--ink:#18181B;--ink2:#3F3F46;--muted:#71717A;--line:#E4E4E7;--hair:#F0F0F2;
@@ -667,7 +687,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .top{background:#fff;border-bottom:1px solid var(--line)}
 .top .in{max-width:1180px;margin:auto;padding:0 16px;display:flex;align-items:center;gap:10px;min-height:58px}
-.top .mk{display:grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--red);color:#fff;font-weight:800}
+.top .lg{display:block;height:30px;width:auto}
 .top b{font-weight:800}.top .sp{margin-left:auto;display:flex;gap:16px;font-size:14px}
 .top .sp a{color:var(--ink2);text-decoration:none;font-weight:600}.top .sp a:hover{color:var(--red)}
 nav.tabs{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
@@ -701,6 +721,7 @@ label.f{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-w
 .cnt{font-weight:600;color:var(--muted)}.cnt.over{color:var(--red)}
 .fld{margin-bottom:14px}
 .hint{font-size:12.5px;color:var(--muted);margin-top:4px}
+.logo-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.logo-prev{display:grid;place-items:center;width:200px;height:84px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff}.logo-prev img{max-width:100%;max-height:100%}
 input[type=text],input[type=email],input[type=password],input[type=number],input[type=url],input[type=date],select,textarea{
   width:100%;background:#fff;border:1px solid #D4D4D8;border-radius:8px;padding:9px 11px;font-size:14.5px}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px var(--tint)}
@@ -755,7 +776,7 @@ dl.kv dt{color:var(--muted)} dl.kv dd{margin:0;word-break:break-word}
 <body>
 
 <div class="top"><div class="in">
-  <span class="mk" aria-hidden="true"><?= h($S['mark'] ?: 'A') ?></span><b><?= h($S['brand']) ?></b><span class="muted small">admin</span>
+  <img class="lg" src="<?= h(site_logo()[0]) ?>" alt="<?= h($S['brand']) ?>" height="30"><span class="muted small">admin</span>
   <?php if(is_admin()): ?>
   <div class="sp"><a href="<?= h(shop_link()) ?>" target="_blank" rel="noopener">View site ↗</a><a href="<?= h(self_url('logout')) ?>">Sign out</a></div>
   <?php endif; ?>
@@ -1273,13 +1294,10 @@ dl.kv dt{color:var(--muted)} dl.kv dd{margin:0;word-break:break-word}
 <?php elseif($v === 'settings'): $mt = data_read('mail-test'); ?>
   <h1>Settings</h1>
   <p class="sub">Business details, the text shown on every page, order rules, Google and email.</p>
-  <form method="post"><?= csrf_field() ?><input type="hidden" name="do" value="settings_save">
+  <form method="post" enctype="multipart/form-data"><?= csrf_field() ?><input type="hidden" name="do" value="settings_save">
     <div class="card"><h2>Business</h2>
       <div class="grid3">
-        <div class="fld"><label class="f">Site name</label><input type="text" name="brand" value="<?= h($S['brand']) ?>"><div class="hint">Used in Google titles and emails.</div></div>
-        <div class="fld"><label class="f">Logo: bold part</label><input type="text" name="name_main" value="<?= h($S['name_main']) ?>"></div>
-        <div class="fld"><label class="f">Logo: light part</label><input type="text" name="name_sub" value="<?= h($S['name_sub']) ?>"></div>
-        <div class="fld"><label class="f">Logo letter (red square)</label><input type="text" name="mark" value="<?= h($S['mark']) ?>" maxlength="3"></div>
+        <div class="fld"><label class="f">Site name</label><input type="text" name="brand" value="<?= h($S['brand']) ?>"><div class="hint">Used in Google titles, emails, and read out for the logo.</div></div>
         <div class="fld"><label class="f">Legal name</label><input type="text" name="legal_name" value="<?= h($S['legal_name']) ?>"></div>
         <div class="fld"><label class="f">Website address</label><input type="url" name="domain" value="<?= h($S['domain']) ?>"></div>
         <div class="fld"><label class="f">Public email</label><input type="email" name="email" value="<?= h($S['email']) ?>"></div>
@@ -1287,6 +1305,11 @@ dl.kv dt{color:var(--muted)} dl.kv dd{margin:0;word-break:break-word}
         <div class="fld"><label class="f">Public phone <span class="muted">(optional)</span></label><input type="text" name="phone" value="<?= h($S['phone']) ?>"></div>
       </div>
       <div class="fld"><label class="f">Business address <span class="muted">(optional)</span></label><input type="text" name="address" value="<?= h($S['address']) ?>"></div>
+      <div class="fld logo-fld"><label class="f" for="logo_file">Logo</label>
+        <div class="logo-row"><span class="logo-prev"><img src="<?= h(site_logo()[0]) ?>?v=<?= @filemtime(FK_ROOT.'/'.site_logo()[0]) ?>" alt="Current logo"></span>
+          <div><input type="file" id="logo_file" name="logo_file" accept="image/png,image/jpeg,image/webp">
+            <?php if(($S['logo'] ?? '') !== ''): ?><label class="chk"><input type="checkbox" name="logo_reset" value="1"> Go back to the original logo</label><?php endif; ?>
+            <div class="hint">Shown in the header, footer and mobile menu, and on products that have no photo yet. PNG with a transparent background, about 3× wider than tall, works best.</div></div></div></div>
     </div>
     <div class="card"><h2>On every page</h2>
       <div class="fld"><label class="f">Black bar at the top</label><input type="text" name="topbar" value="<?= h($S['topbar']) ?>"></div>

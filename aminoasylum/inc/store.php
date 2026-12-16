@@ -136,6 +136,17 @@ function shrink_image($file, $max=1600){
   if(PHP_VERSION_ID < 80000){ imagedestroy($src); imagedestroy($dst); }   /* freed automatically since PHP 8 */
 }
 
+/* The logo: one uploaded in admin (assets/products/site-logo-*.png|jpg|webp) or the bundled assets/logo.png.
+   Returns [path, width, height] so every <img> can reserve its space and the page never jumps. */
+function site_logo(){
+  global $STORE; static $out = null;
+  if($out) return $out;
+  $rel = (string)($STORE['settings']['logo'] ?? '');
+  if(!preg_match('#^assets/products/site-logo-[a-f0-9]{6,20}\.(png|jpg|webp)$#', $rel) || !is_file(FK_ROOT.'/'.$rel)) $rel = 'assets/logo.png';
+  $d = @getimagesize(FK_ROOT.'/'.$rel) ?: [434, 135];
+  return $out = [$rel, (int)$d[0], (int)$d[1]];
+}
+
 /* A $w-px copy of a product photo for grids and thumbnails, made once and kept in assets/products/thumbs.
    The name carries the source's size+date, so a replaced photo never shows a stale copy. Without GD, the full photo. */
 function thumb($rel, $w=600){

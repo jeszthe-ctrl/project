@@ -524,7 +524,7 @@ switch($view){
 }
 if(in_array($view, ['cart', 'checkout', 'order', 'pay'], true)) header('Cache-Control: no-store');
 $org_ld = ['@context'=>'https://schema.org', '@type'=>'Organization', '@id'=>rtrim($CONFIG['domain'], '/').'/#organization', 'name'=>$brand, 'url'=>rtrim($CONFIG['domain'], '/').'/',
-           'logo'=>rtrim($CONFIG['domain'], '/').'/assets/apple-touch-icon.png', 'email'=>$CONFIG['email']];
+           'logo'=>rtrim($CONFIG['domain'], '/').'/'.site_logo()[0], 'email'=>$CONFIG['email']];
 if($view === 'home' && !$has_type($ld, 'Organization') && !$has_type($ld, 'OnlineStore')) $ld[] = $org_ld;
 
 /* ---------------- view helpers ---------------- */
@@ -536,11 +536,15 @@ const ICONS = [
   'minus'=>'<path d="M5 12h14"/>', 'plus'=>'<path d="M12 5v14M5 12h14"/>',
 ];
 function ico($n, $cls=''){ return '<svg class="ico '.$cls.'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'.ICONS[$n].'</svg>'; }
-function stack3d($n=3, $cls='small'){
-  $pl = ''; for($i = 0; $i < $n; $i++) $pl .= '<i class="plate p'.($i + 1).'" style="--i:'.$i.'">'.($i === $n - 1 ? '<b class="chip"></b>' : '').'</i>';
-  return '<div class="stack '.$cls.'" aria-hidden="true"><div class="stack-tilt"><div class="stack-in">'.$pl.'</div></div></div>';
+/* No photo yet: the logo, small and centred on light grey. Decorative, so alt="" (the product name is right beside it). */
+function logo_ph(){
+  [$src, $w, $h] = site_logo();
+  return '<span class="ph-logo"><img src="'.h(asset($src)).'" width="'.$w.'" height="'.$h.'" alt="" loading="lazy" decoding="async"></span>';
 }
-function brand_link(){ global $CONFIG; return '<a class="brand" href="'.h(url()).'"><span class="mark" aria-hidden="true">'.h($CONFIG['mark']).'</span><span class="name">'.h($CONFIG['name_main']).' <span>'.h($CONFIG['name_sub']).'</span></span></a>'; }
+function brand_link($eager=false){
+  global $CONFIG; [$src, $w, $h] = site_logo();
+  return '<a class="brand" href="'.h(url()).'"><img src="'.h(asset($src)).'" width="'.$w.'" height="'.$h.'" alt="'.h($CONFIG['brand']).'"'.($eager ? '' : ' loading="lazy"').' decoding="async"></a>';
+}
 function cur_attr($target){ global $R; return trim($target, '/') === $R ? ' aria-current="page"' : ''; }
 function group_links($g){
   global $POSTS;
@@ -555,8 +559,8 @@ function crumbs_html($trail){
   return '<nav class="crumbs" aria-label="Breadcrumb"><ol>'.$li.'</ol></nav>';
 }
 function page_head($trail, $h1, $meta=''){ ?>
-  <section class="page-head has-3d"><div class="floor" aria-hidden="true"></div><div class="wrap head-grid"><div>
-    <?= crumbs_html($trail) ?><h1 class="split"><?= h($h1) ?></h1><?= $meta ?></div><?= stack3d(3, 'small') ?></div></section>
+  <section class="page-head"><div class="floor" aria-hidden="true"></div><div class="wrap">
+    <?= crumbs_html($trail) ?><h1 class="split"><?= h($h1) ?></h1><?= $meta ?></div></section>
 <?php }
 function article_html($body){ $toc = toc_html($body); ?>
   <div class="wrap article-grid<?= $toc ? '' : ' solo' ?>"><article class="prose" id="article"><?= $body ?></article><?php if($toc): ?><aside class="side"><?= $toc ?></aside><?php endif; ?></div>
@@ -573,7 +577,7 @@ function status_badge($p){
 function product_card($p){
   $ph = photos($p['id']); $from = min(array_column($p['ladder'], 1)); ?>
   <li class="pcard"><a class="tilt" href="<?= h(url('products/'.$p['id'])) ?>">
-    <span class="pimg"><?php if($ph): echo img_tag($ph[0], $p['name']); else: ?><span class="pimg-3d"><?= stack3d(3, 'mini') ?></span><?php endif; ?></span>
+    <span class="pimg"><?php if($ph): echo img_tag($ph[0], $p['name']); else: ?><?= logo_ph() ?><?php endif; ?></span>
     <span class="pbody"><?= status_badge($p) ?><b class="pname"><?= h($p['name']) ?></b>
       <span class="pprice"><?= count($p['ladder']) > 1 ? th('from', 'From').' ' : '' ?><?= money($from) ?></span></span></a></li>
 <?php }
@@ -616,7 +620,8 @@ $cart_n = cart_units();
 <?php endif; ?><meta name="twitter:image" content="<?= h($og_img) ?>">
 <?php if($view === 'home'): foreach(['google_verify'=>'google-site-verification', 'bing_verify'=>'msvalidate.01'] as $k=>$nm) if(($CONFIG[$k] ?? '') !== ''): ?><meta name="<?= $nm ?>" content="<?= h($CONFIG[$k]) ?>">
 <?php endif; endif; ?>
-<link rel="icon" href="<?= h(asset('assets/favicon.svg')) ?>" type="image/svg+xml">
+<link rel="icon" href="<?= h(asset('assets/favicon.ico')) ?>" sizes="any">
+<link rel="icon" href="<?= h(asset('assets/favicon.png')) ?>" type="image/png">
 <link rel="apple-touch-icon" href="<?= h(asset('assets/apple-touch-icon.png')) ?>">
 <link rel="preload" href="<?= h($BASE) ?>assets/fonts/PlusJakartaSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= h(asset('assets/css/site.css')) ?>">
@@ -636,7 +641,7 @@ $cart_n = cart_units();
 <body>
 <a class="skip" href="#main"><?= th('skip', 'Skip to content') ?></a>
 <div class="topbar"><div class="wrap"><span><?= ico('shield') ?><?= h($CONFIG['topbar']) ?></span><a href="mailto:<?= h($CONFIG['email']) ?>"><?= ico('mail') ?><?= h($CONFIG['email']) ?></a></div></div>
-<header class="site-head"><div class="wrap head-row"><?= brand_link() ?>
+<header class="site-head"><div class="wrap head-row"><?= brand_link(true) ?>
   <nav class="nav" aria-label="Main"><ul class="nav-list">
   <?php foreach($STORE['menu'] as $g): $key = slugify($g['label']);
     if(isset($g['link'])): ?>
@@ -657,12 +662,11 @@ $cart_n = cart_units();
 <?php if($flash): ?><div class="wrap flash-wrap" role="status"><?php foreach($flash as $m): ?><p class="flash"><?= h($m) ?></p><?php endforeach; ?></div><?php endif; ?>
 
 <?php if($view === 'home'): $body = md_html($pg['body']); ?>
-  <section class="hero"><div class="floor" aria-hidden="true"></div><div class="wrap hero-grid"><div class="hero-copy">
+  <section class="hero"><div class="floor" aria-hidden="true"></div><div class="wrap"><div class="hero-copy">
     <p class="eyebrow"><?= h($CONFIG['hero_eyebrow']) ?></p><h1 class="split"><?= h($pg['h1']) ?></h1>
     <p class="lede"><?= md_inline($pg['lede'] ?? '') ?></p>
     <div class="ctas"><a class="btn btn-red magnetic" href="<?= h(href($CONFIG['hero_cta1_link'])) ?>"><?= h($CONFIG['hero_cta1_label']) ?><?= ico('arrow') ?></a>
-      <?php if(($CONFIG['hero_cta2_label'] ?? '') !== ''): ?><a class="btn btn-line" href="<?= h(href($CONFIG['hero_cta2_link'])) ?>"><?= h($CONFIG['hero_cta2_label']) ?></a><?php endif; ?></div></div>
-    <?= stack3d(4, 'big') ?></div></section>
+      <?php if(($CONFIG['hero_cta2_label'] ?? '') !== ''): ?><a class="btn btn-line" href="<?= h(href($CONFIG['hero_cta2_link'])) ?>"><?= h($CONFIG['hero_cta2_label']) ?></a><?php endif; ?></div></div></div></section>
   <?php if($STORE['home_cards']): ?>
   <section class="band" aria-label="<?= th('departments', 'Departments') ?>"><div class="wrap"><ul class="dept">
     <?php foreach($STORE['home_cards'] as $c): ?><li><a class="card3d tilt" href="<?= h(href($c[2])) ?>"><span class="glare" aria-hidden="true"></span><b><?= h($c[0]) ?></b><span class="sub"><?= h($c[1]) ?></span><?= ico('arrow') ?></a></li><?php endforeach; ?>
@@ -708,7 +712,7 @@ $cart_n = cart_units();
     <div class="gallery">
       <?php if($ph): ?><div class="gal-main"><?= img_tag($ph[0], $prod['name'], '(max-width:860px) 100vw, 560px', true) ?></div>
         <?php if(count($ph) > 1): ?><div class="gal-thumbs"><?php foreach($ph as $i=>$f): ?><button type="button" class="gal-t" data-src="<?= h($f) ?>?v=<?= @filemtime(FK_ROOT.'/'.$f) ?>" aria-current="<?= $i ? 'false' : 'true' ?>" aria-label="<?= th('photo', 'Photo') ?> <?= $i + 1 ?>"><img src="<?= h(thumb($f, 160)) ?>" alt="" width="80" height="80" loading="lazy"></button><?php endforeach; ?></div><?php endif; ?>
-      <?php else: ?><div class="gal-3d"><?= stack3d(4, 'big') ?></div><?php endif; ?>
+      <?php else: ?><div class="gal-main gal-empty"><?= logo_ph() ?></div><?php endif; ?>
     </div>
     <div class="buybox">
       <div class="price-now" data-ladder="<?= h(json_encode($prod['ladder'])) ?>"><span class="amt"><?= money(unit_price($prod, $min)) ?></span> <span class="per"><?= th('per_unit', 'per unit') ?></span></div>
