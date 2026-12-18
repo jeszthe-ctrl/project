@@ -277,6 +277,9 @@ function cart_weight(){ $kg=0; foreach(cart_lines() as $l) $kg += (float)($l['p'
    Otherwise index.php?p=…  Links are written relative to <base href>, so the shop also works in a subfolder. */
 /* the link-preview image (assets/site), until you upload your own in Settings */
 const SITE_SHARE = 'assets/site/share-pokekura.jpg';   /* 1200 x 630 */
+const SITE_HERO  = 'assets/site/pokemon-30th-celebration-elite-trainer-box.webp';
+const SITE_PACK  = 'assets/site/pokemon-30th-celebration-booster-pack.webp';
+const SITE_ETB_IN = 'assets/site/pokemon-30th-celebration-elite-trainer-box-contents.webp';
 $BASE = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/index.php')), '/').'/';
 const PAGE_PATHS = ['cart'=>'cart', 'checkout'=>'checkout', 'received'=>'order-received', 'how'=>'how-it-works',
                     'shipping'=>'shipping', 'returns'=>'returns', 'payment'=>'payment-methods', 'faq'=>'faq', 'contact'=>'contact',
@@ -1542,14 +1545,16 @@ h1{font-size:clamp(32px,4.4vw,52px);margin-bottom:18px}
 
 /* featured release */
 .feature{position:relative;overflow:hidden;border-block:1px solid var(--line);background:var(--paper)}
-.fgrid{display:grid;grid-template-columns:260px 1fr 360px;gap:40px;align-items:center}
-@media(max-width:1060px){.fgrid{grid-template-columns:200px 1fr}.fbox{grid-column:1 / -1}}
-@media(max-width:640px){.fgrid{grid-template-columns:1fr;gap:24px}.f30{max-width:240px;margin:0 auto}}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto auto;column-gap:56px;row-gap:24px;align-items:center}
+.fgrid .f30{grid-row:1 / span 2}
+.fgrid .ftext{align-self:end}.fgrid .fbox{align-self:start}
+@media(max-width:960px){.fgrid{grid-template-columns:1fr;row-gap:28px}.fgrid .f30{grid-row:auto;max-width:620px}}
+
 /* the Elite Trainer Box's photo on a white card */
-.f30{display:grid;place-items:center;aspect-ratio:1;border-radius:20px;padding:18px;background:#fff;border:1px solid var(--line);box-shadow:var(--d1);text-decoration:none;color:var(--ink);
+.f30{display:block;aspect-ratio:1000/869;border-radius:20px;overflow:hidden;padding:0;background:#fff;border:1px solid var(--line);box-shadow:var(--d1);text-decoration:none;color:var(--ink);
   transition:box-shadow .3s var(--ease),translate .3s var(--ease)}
 .f30:hover{box-shadow:var(--d2);translate:0 -3px}
-.f30 img{width:100%;height:100%;object-fit:contain}
+.f30 img{width:100%;height:100%;object-fit:cover}
 .f30-t{font-size:88px;font-weight:800;letter-spacing:-.06em;color:var(--indigo)}
 .f30-t sup{font-size:.3em;letter-spacing:0}
 @media(prefers-reduced-motion:reduce){.f30:hover{translate:none}}
@@ -2358,47 +2363,54 @@ details[open]>summary.dr-top{border-bottom-color:transparent}
 .dr-foot a:hover{border-color:var(--ink)}
 @media (prefers-reduced-motion:reduce){dialog.drawer{transition:none}}
 
-/* ---------- home: hero, with one new release and its bulk prices ---------- */
+/* ---------- home: hero, with the 30th Celebration box and pack in 3D ---------- */
 .hero{padding:64px 0 72px;background:radial-gradient(1100px 520px at 88% -12%,#E1E9FF 0%,rgba(225,233,255,0) 62%),linear-gradient(180deg,#F7F9FF 0%,#FFFFFF 100%)}
 .hero::before{display:none}
 .hgrid{gap:64px}
 .hero h1{font-size:clamp(32px,4.1vw,54px);line-height:1.06}
-.hfeat{display:flex;flex-direction:column;gap:12px;max-width:560px;width:100%;justify-self:end}
-.hf-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:center;padding:20px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:var(--d3)}
-.hf-ph{display:grid;place-items:center;aspect-ratio:1;border-radius:14px;background:var(--paper);padding:10px}
-.hf-ph img{width:100%;height:100%;object-fit:contain}
-.hf-body{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0}
-.hf-k{font-size:12px;font-weight:750;letter-spacing:.04em;text-transform:uppercase;color:var(--indigo)}
-.hf-n{margin:0;font-size:17px;font-weight:750;line-height:1.3;letter-spacing:-.01em}
-.hf-n a{color:var(--ink);text-decoration:none;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.hf-n a:hover{color:var(--indigo)}
-.hf-t{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
-.hf-t caption{text-align:left;font-size:12px;color:var(--muted);padding-bottom:4px}
-.hf-t th{font-size:11.5px;font-weight:700;color:var(--muted);text-align:right;padding:4px 0;border-bottom:1px solid var(--line)}
-.hf-t td{text-align:right;padding:6px 0;border-bottom:1px solid var(--hair)}
-.hf-t th:first-child,.hf-t td:first-child{text-align:left}
-.hf-t td:nth-child(2){font-weight:750;color:var(--ink)}
-.hf-t td:last-child{color:#047857;font-weight:700}
-.hf-t tr:last-child td{border-bottom:0}
-.hf-body .btn{margin-top:4px}
-.hf-more{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.hf-more a{display:flex;align-items:center;gap:10px;height:100%;padding:8px 10px 8px 8px;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:var(--d1);
-  color:var(--ink);text-decoration:none;transition:border-color .2s,box-shadow .2s}
-.hf-more a:hover{border-color:var(--indigo);box-shadow:var(--d2)}
-.hf-mi{flex:none;width:52px;height:52px;border-radius:10px;background:var(--paper);display:grid;place-items:center;padding:4px}
-.hf-mi img{width:100%;height:100%;object-fit:contain}
-.hf-mn{font-size:12.5px;font-weight:650;line-height:1.3;min-width:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.hf-mn small{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:2px}
-@media(max-width:960px){.hfeat{justify-self:stretch;max-width:none}}
+.stage{position:relative;width:100%;max-width:580px;justify-self:end}
+.st-rest{transform-style:preserve-3d;transform:perspective(2000px) rotateY(-7deg) rotateX(3deg)}
+.st-in{position:relative;aspect-ratio:1/.86;transform-style:preserve-3d;will-change:transform}
+/* a soft blue disc behind, and a shadow on the floor under the box */
+.st-in::before{content:"";position:absolute;inset:4% 2% 8% 10%;border-radius:50%;transform:translateZ(-80px);
+  background:radial-gradient(closest-side,rgba(29,78,216,.16),rgba(29,78,216,.06) 60%,rgba(29,78,216,0))}
+.st-floor{position:absolute;left:24%;right:6%;bottom:13%;height:12%;border-radius:50%;transform:translateZ(-30px);
+  background:radial-gradient(closest-side,rgba(11,15,25,.28),rgba(11,15,25,0))}
+.st-etb,.st-pack{position:absolute;display:block;transition:translate .5s var(--ease)}
+.st-etb img,.st-pack img{width:100%;height:auto}
+.st-etb{width:70%;right:6%;top:6%;transform:translateZ(0);filter:drop-shadow(0 24px 30px rgba(11,15,25,.22)) drop-shadow(0 4px 6px rgba(11,15,25,.08))}
+.st-pack{width:26%;left:4%;bottom:9%;transform:rotate(-7deg) translateZ(36px);border-radius:6px;
+  filter:drop-shadow(0 18px 22px rgba(11,15,25,.3)) drop-shadow(0 3px 4px rgba(11,15,25,.12));animation:stFloat 6s ease-in-out infinite}
+.st-pack img{border-radius:6px}
+.st-etb:hover{translate:0 -6px}
+.st-etb:focus-visible,.st-pack:focus-visible{outline:3px solid var(--indigo);outline-offset:6px;border-radius:8px}
+@keyframes stFloat{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.st-price{position:absolute;right:3%;bottom:3%;width:min(50%,240px);transform:translateZ(48px);display:flex;flex-direction:column;gap:8px;padding:16px 16px 14px;
+  border-radius:16px;background:rgba(255,255,255,.96);border:1px solid rgba(11,15,25,.06);box-shadow:var(--d3);color:var(--ink);text-decoration:none;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:box-shadow .25s,translate .3s var(--ease)}
+.st-price:hover{translate:0 -3px}
+.st-price:focus-visible{outline:3px solid var(--indigo);outline-offset:4px}
+.sp-k{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--indigo)}
+.sp-from{font-size:13px;color:var(--muted);line-height:1.2}
+.sp-from b{font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--ink);margin-right:2px}
+.sp-rows{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.sp-rows span{display:flex;flex-direction:column;align-items:center;padding:6px 2px;border-radius:8px;background:var(--paper);border:1px solid var(--hair);white-space:nowrap}
+.sp-rows i{font-style:normal;font-size:11px;font-weight:700;color:var(--muted)}
+.sp-rows span:last-child{background:var(--tint);border-color:var(--tint2);color:var(--indigo)}
+.sp-go{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:750;color:var(--indigo)}
+.sp-go svg{width:15px;height:15px;transition:transform .25s var(--ease)}
+.st-price:hover .sp-go svg{transform:translateX(3px)}
+@media(max-width:960px){.stage{justify-self:center;max-width:520px}}
 @media(max-width:640px){
   .hero{padding:26px 0 34px}
-  .hf-card{grid-template-columns:120px minmax(0,1fr);gap:14px;padding:14px;border-radius:18px}
-  .hf-ph{align-self:start}
-  .hf-n{font-size:15px}
-  .hf-t{font-size:13px}
-  .hf-more{grid-template-columns:1fr}
-  .hf-more li:nth-child(n+3){display:none}
+  .stage{max-width:420px}
+  .st-rest{transform:perspective(1600px) rotateY(-5deg) rotateX(2deg)}
+  .st-price{width:58%;padding:12px 12px 11px;gap:6px;border-radius:14px}
+  .sp-from b{font-size:18px}
+  .sp-rows{font-size:11px}.sp-rows span{padding:5px 1px}.sp-rows i{font-size:10px}
+  .sp-go{display:none}
 }
+@media(prefers-reduced-motion:reduce){.st-pack{animation:none}.st-etb,.st-price{transition:none}.st-etb:hover,.st-price:hover{translate:none}}
 
 /* ---------- home: shop by brand, a bento of tiles with product photos ---------- */
 .brands{padding-top:68px}
@@ -2741,34 +2753,27 @@ fieldset.cosec>legend+*{clear:both}
         <div><strong><?= (int)$CONFIG['hold_hours'] ?>h</strong>Dispatch after payment</div>
       </div>
     </div>
-    <?php /* the hero's right side: one new release in stock, with its photo and bulk prices, and three
-       more below it. Only products with a photo are shown here */
-    $hp_ = array_values(array_filter(new_first($in_stock), fn($p)=>empty($p['pack']) && can_order($p) && photos($p['id'])));
-    $lad_ = null; foreach($hp_ as $p_) if(count(tiers($p_)) >= 3){ $lad_ = $p_; break; }
-    $more_ = photo_picks(array_filter($hp_, fn($p)=>!$lad_ || ($p['id'] !== $lad_['id'] && $p['set'] !== $lad_['set'])), 3);
-    if($lad_): $lt_ = array_slice(tiers($lad_), 0, 4); $lph_ = photos($lad_['id']); ?>
-    <div class="hfeat">
-      <div class="hf-card">
-        <a class="hf-ph" href="<?= h(url('product', ['id'=>$lad_['id']])) ?>" tabindex="-1" aria-hidden="true"><?= img_tag($lph_[0], '', '(max-width:960px) 60vw, 280px', true) ?></a>
-        <div class="hf-body">
-          <span class="hf-k"><?= $lad_['status'] === 'new' ? 'New release' : 'In stock now' ?> · <?= h(product_lang($lad_)) ?></span>
-          <p class="hf-n"><a href="<?= h(url('product', ['id'=>$lad_['id']])) ?>"><?= h($lad_['name']) ?></a></p>
-          <table class="hf-t">
-            <caption>Bulk prices, per unit</caption>
-            <thead><tr><th scope="col">Quantity</th><th scope="col">Each</th><th scope="col">Saving</th></tr></thead>
-            <tbody><?php foreach($lt_ as [$q_, $pr_, $off_]): ?><tr><td><?= (int)$q_ ?>+</td><td><?= money($pr_) ?></td><td><?= $off_ >= 1 ? (int)$off_.'%' : '—' ?></td></tr><?php endforeach; ?></tbody>
-          </table>
-          <a class="btn sm" href="<?= h(url('product', ['id'=>$lad_['id']])) ?>">View product</a>
-        </div>
-      </div>
-      <?php if($more_): ?>
-      <ul class="hf-more">
-        <?php foreach($more_ as $p_): $ph_ = photos($p_['id']); ?>
-        <li><a href="<?= h(url('product', ['id'=>$p_['id']])) ?>"><span class="hf-mi"><?= img_tag($ph_[0], '', '72px') ?></span>
-          <span class="hf-mn"><?= h($p_['name']) ?><small>From <?= money(end($p_['ladder'])[1]) ?> each</small></span></a></li>
-        <?php endforeach; ?>
-      </ul>
-      <?php endif; ?>
+    <?php /* the hero's right side: the 30th Celebration Elite Trainer Box with a booster pack leaning in front,
+       and a card with the box's bulk prices. On a mouse or trackpad the scene turns toward the pointer, each layer
+       at its own depth (assets/motion.js); with reduced motion it stays still */
+    $h30_ = set_by_slug('30th-celebration'); $hetb_ = product('30th-celebration-elite-trainer-box');
+    $hetb_ok_ = $hetb_ && can_order($hetb_);
+    $hlt_ = $hetb_ok_ ? array_slice(tiers($hetb_), 0, 4) : [];
+    if(is_file(FK_ROOT.'/'.SITE_HERO)): ?>
+    <div class="stage" data-tilt="7">
+      <div class="st-rest"><div class="st-in" data-tilt-in>
+        <span class="st-floor" aria-hidden="true"></span>
+        <a class="st-etb" href="<?= h($hetb_ ? url('product', ['id'=>$hetb_['id']]) : url('catalog')) ?>"><?= img_tag(SITE_HERO, 'Pokémon TCG 30th Celebration Elite Trainer Box', '(max-width:960px) 70vw, 460px', true) ?></a>
+        <?php if(is_file(FK_ROOT.'/'.SITE_PACK)): ?><a class="st-pack" href="<?= h($h30_ ? url('set', ['s'=>$h30_['slug']]) : url('catalog')) ?>"><?= img_tag(SITE_PACK, 'Pokémon TCG 30th Celebration booster pack with Pikachu, Mew and Mewtwo', '(max-width:960px) 30vw, 190px') ?></a><?php endif; ?>
+        <?php if($hlt_): ?>
+        <a class="st-price" href="<?= h(url('product', ['id'=>$hetb_['id']])) ?>">
+          <span class="sp-k">30th Celebration ETB</span>
+          <span class="sp-from"><b><?= money(end($hlt_)[1]) ?></b> each at <?= (int)end($hlt_)[0] ?>+</span>
+          <span class="sp-rows"><?php foreach($hlt_ as [$q_, $pr_]): ?><span><i><?= (int)$q_ ?>+</i><?= money($pr_) ?></span><?php endforeach; ?></span>
+          <span class="sp-go">View product <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+        </a>
+        <?php endif; ?>
+      </div></div>
     </div>
     <?php endif; ?>
   </div></section>
@@ -2842,12 +2847,11 @@ fieldset.cosec>legend+*{clear:both}
   </div></section>
   <?php endforeach; ?>
 
-  <?php /* the 30th Celebration feature: the Elite Trainer Box's photo and what's inside it */
+  <?php /* the 30th Celebration feature: what's inside the Elite Trainer Box, pictured and listed */
   $f30 = set_by_slug('30th-celebration'); $etb30 = product('30th-celebration-elite-trainer-box');
   if($f30): ?>
   <section class="feature"><div class="wrap fgrid" data-rv>
-    <?php $f30ph_ = $etb30 ? photos($etb30['id']) : []; ?>
-    <a class="f30" href="<?= h(url('set', ['s'=>$f30['slug']])) ?>" tabindex="-1" aria-hidden="true"><?= $f30ph_ ? img_tag($f30ph_[0], '', '(max-width:640px) 70vw, 260px') : '<span class="f30-t">30<sup>th</sup></span>' ?></a>
+    <a class="f30" href="<?= h($etb30 ? url('product', ['id'=>$etb30['id']]) : url('set', ['s'=>$f30['slug']])) ?>"><?= is_file(FK_ROOT.'/'.SITE_ETB_IN) ? img_tag(SITE_ETB_IN, 'What’s inside the Pokémon TCG 30th Celebration Elite Trainer Box', '(max-width:640px) 90vw, 340px') : '<span class="f30-t">30<sup>th</sup></span>' ?></a>
     <div class="ftext">
       <span class="kicker">30th anniversary</span>
       <h2>Pokémon TCG: 30th Celebration</h2>

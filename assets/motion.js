@@ -1,7 +1,7 @@
 /* Motion for the shop: smooth scrolling (Lenis) on GSAP's clock, sections that rise in as
-   they scroll into view.
+   they scroll into view, and the 3D tilt on the hero.
    Nothing here is needed to use the shop. With "reduce motion" switched on in the
-   device settings there are no reveals, and Lenis scrolls natively. */
+   device settings there are no reveals and no tilt, and Lenis scrolls natively. */
 (function(){
   'use strict';
   if(!window.gsap) return;
@@ -20,7 +20,7 @@
   }
 
   var mm = gsap.matchMedia();
-  mm.add({ motion: '(prefers-reduced-motion: no-preference)' }, function(ctx){
+  mm.add({ motion: '(prefers-reduced-motion: no-preference)', fine: '(hover: hover) and (pointer: fine)' }, function(ctx){
     var c = ctx.conditions;
     if(!c.motion) return;
     var undo = [];
@@ -40,6 +40,29 @@
         undo.push(function(){ document.removeEventListener('focusin', onFocus); });
       }
     }
+
+    /* 3D tilt on mouse and trackpad only: the scene turns toward the pointer, a few degrees at most,
+       and eases back when the pointer leaves. Its layers sit at different depths, so they move apart a little */
+    if(c.fine) gsap.utils.toArray('[data-tilt]').forEach(function(el){
+      var inner = el.querySelector('[data-tilt-in]') || el, max = +el.getAttribute('data-tilt') || 6, box = null;
+      var rx = gsap.quickTo(inner, 'rotationX', { duration: .7, ease: 'power3' }),
+          ry = gsap.quickTo(inner, 'rotationY', { duration: .7, ease: 'power3' });
+      var enter = function(){ box = el.getBoundingClientRect(); };
+      var move = function(e){
+        if(!box) box = el.getBoundingClientRect();
+        var px = gsap.utils.clamp(-.5, .5, (e.clientX - box.left) / box.width - .5),
+            py = gsap.utils.clamp(-.5, .5, (e.clientY - box.top) / box.height - .5);
+        ry(px * max * 2); rx(-py * max * 2);
+      };
+      var leave = function(){ box = null; rx(0); ry(0); };
+      el.addEventListener('pointerenter', enter);
+      el.addEventListener('pointermove', move);
+      el.addEventListener('pointerleave', leave);
+      undo.push(function(){
+        el.removeEventListener('pointerenter', enter); el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave);
+        gsap.set(inner, { clearProps: 'transform' });
+      });
+    });
 
     return function(){ undo.forEach(function(f){ f(); }); };
   });
