@@ -1,7 +1,8 @@
 <?php
 /* The product range added in November 2026: English Pokémon TCG sealed product (30th Celebration, Mega Evolution,
    Scarlet & Violet, Sword & Shield), Japanese booster boxes and English One Piece Card Game. New shops get these
-   with the starting data; shops installed earlier get any that are missing, once (content update 10).
+   with the starting data; shops installed earlier get any that are missing, once (content updates 10, 21 and 25; the last adds
+   Japanese One Piece, Japanese ex★ and new English releases).
    Prices come from tools/pricing.py: in-print products at 70-90% of US retail, the rest 10% under market, and 2% under the cheapest competitor found.
    USD; check them in Admin → Products. */
 if(!defined('FK_ROOT')){ http_response_code(404); exit; }
@@ -2295,5 +2296,439 @@ PRB-03 is one of the One Piece Card Game\'s special releases, and its alternate-
 
 This is a preorder: it ships as soon as stock arrives (release to be announced). Preorders are invoiced when stock is allocated, not when you order.
 
-Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'One Piece PRB-03 Premium Booster Box — Preorder', 'seo_desc'=>'Preorder: Sealed English One Piece Card Game PRB-03 Premium Booster Box. From $152.99, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12']
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'One Piece PRB-03 Premium Booster Box — Preorder', 'seo_desc'=>'Preorder: Sealed English One Piece Card Game PRB-03 Premium Booster Box. From $152.99, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12'],
+  ['id'=>'one-piece-dp-13-double-pack-set-vol-13', 'sku'=>'PK-OPDP-001', 'name'=>'One Piece DP-13 — Double Pack Set Vol. 13', 'set'=>'', 'cat'=>'onepiece', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'new', 'release'=>'', 'weight'=>0.08, 'hidden'=>false, 'ladder'=>[[1,8.99],[10,8.49],[36,8.19],[100,7.89]], 'desc'=>'The English One Piece Card Game Double Pack Set Vol. 13 (DP-13): 2 sealed OP-18 booster packs and a DON!! card in a case-style pack.
+
+Double Pack Set Vol. 13 (DP-13) holds 2 sealed OP-18 The Dominance of God booster packs and 1 DON!! card (one of two designs), in packaging that doubles as a card case. English, released November 20, 2026; US retail price $11.99.
+
+Double Pack Sets are a low-cost way to open the newest One Piece set and a popular peg item for shops.
+
+- 2 OP-18 The Dominance of God booster packs
+- 1 DON!! card (one of two designs)
+- Packaging that doubles as a card case
+- English edition, factory sealed
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'One Piece Double Pack Set Vol. 13 DP-13 (English)', 'seo_desc'=>'One Piece DP-13 Double Pack Set: 2 OP-18 booster packs and a DON!! card. English. From $8.99, lower prices from 10+. Ships worldwide.', 'added'=>'2026-12b'],
+  ['id'=>'one-piece-gc-2026-heroines-gift-collection', 'sku'=>'PK-OPGC-001', 'name'=>'One Piece GC-2026 — Heroines Gift Collection', 'set'=>'', 'cat'=>'onepiece', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'new', 'release'=>'', 'weight'=>0.6, 'hidden'=>false, 'ladder'=>[[1,33.69],[4,31.99],[6,30.99],[10,29.59],[24,28.59]], 'desc'=>'The English One Piece Card Game Heroines Gift Collection (GC-2026): 2 EB-05 booster packs, 10 promo cards and 70 sleeves.
+
+The Heroines Gift Collection (GC-2026) holds 2 sealed EB-05 One Piece Heroines Edition Vol. 2 booster packs, 10 promo cards (one of each of ten designs) and 70 card sleeves. English, released November 20, 2026; US retail price $44.99.
+
+A gift box for fans of the One Piece heroines, and a collector favourite for its ten promo cards.
+
+- 2 EB-05 One Piece Heroines Edition Vol. 2 booster packs
+- 10 promo cards, one of each design
+- 70 card sleeves
+- English edition, factory sealed
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'One Piece Heroines Gift Collection GC-2026 (English)', 'seo_desc'=>'One Piece Heroines Gift Collection GC-2026: 2 EB-05 packs, 10 promos, 70 sleeves. English. From $33.69, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12b'],
+  ['id'=>'one-piece-illustration-box-vol-9', 'sku'=>'PK-OPIB-001', 'name'=>'One Piece Illustration Box Vol. 9', 'set'=>'', 'cat'=>'onepiece', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'new', 'release'=>'', 'weight'=>0.3, 'hidden'=>false, 'ladder'=>[[1,17.19],[4,16.29],[6,15.79],[10,15.09],[24,14.59]], 'desc'=>'The English One Piece Card Game Illustration Box Vol. 9: 4 booster packs (2 OP-17 and 2 OP-18) and 2 promo cards.
+
+Illustration Box Vol. 9 holds 2 sealed OP-17 booster packs, 2 sealed OP-18 booster packs and 2 promo cards. English, released December 4, 2026 (December 11 in the US); US retail price $22.99.
+
+Illustration Boxes pair booster packs from the latest sets with promo cards, which makes them a favourite with collectors.
+
+- 2 OP-17 booster packs and 2 OP-18 booster packs
+- 2 promo cards
+- English edition, factory sealed
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'One Piece Card Game Illustration Box Vol. 9 (English)', 'seo_desc'=>'One Piece Illustration Box Vol. 9: 2 OP-17 and 2 OP-18 packs plus 2 promo cards. English. From $17.19, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12b'],
+  ['id'=>'one-piece-illustration-box-vol-10', 'sku'=>'PK-OPIB-002', 'name'=>'One Piece Illustration Box Vol. 10', 'set'=>'', 'cat'=>'onepiece', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'new', 'release'=>'', 'weight'=>0.3, 'hidden'=>false, 'ladder'=>[[1,17.19],[4,16.29],[6,15.79],[10,15.09],[24,14.59]], 'desc'=>'The English One Piece Card Game Illustration Box Vol. 10: 4 booster packs (2 OP-17 and 2 OP-18) and 2 promo cards.
+
+Illustration Box Vol. 10 holds 2 sealed OP-17 booster packs, 2 sealed OP-18 booster packs and 2 promo cards of Shanks and Benn Beckman. English, released December 4, 2026 (December 11 in the US); US retail price $22.99.
+
+Illustration Boxes pair booster packs from the latest sets with promo cards, which makes them a favourite with collectors.
+
+- 2 OP-17 booster packs and 2 OP-18 booster packs
+- 2 promo cards
+- English edition, factory sealed
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'One Piece Card Game Illustration Box Vol. 10 (English)', 'seo_desc'=>'One Piece Illustration Box Vol. 10: 2 OP-17 and 2 OP-18 packs plus 2 promo cards. English. From $17.19, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12b'],
+  ['id'=>'one-piece-st-37-the-desert-princess-and-the-pirates-starter-deck-japanese', 'sku'=>'PK-OPS-008', 'name'=>'One Piece ST-37 — The Desert Princess and the Pirates Starter Deck (Japanese)', 'set'=>'', 'cat'=>'onepiece', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'December 19, 2026', 'weight'=>0.18, 'hidden'=>false, 'ladder'=>[[1,9.69],[10,9.19],[36,8.89],[100,8.49]], 'desc'=>'The Japanese One Piece Card Game ST-37 The Desert Princess and the Pirates Starter Deck: a ready-to-play 51-card deck with its Leader card.
+
+ST-37 is the red and blue Japanese starter deck built around Nefeltari Vivi. It releases in Japan on December 19, 2026 at ¥1,430. The English edition is a separate product.
+
+Starter decks are the way into the One Piece Card Game and a steady seller for shops running tournaments. Japanese starter decks come with a bonus booster pack and a play sheet.
+
+- Ready-to-play 51-card deck (17 card types) with its Leader card
+- 10 DON!! cards
+- 1 bonus booster pack and 1 play sheet
+- Japanese edition, factory sealed
+
+This is a preorder: it ships as soon as stock arrives (release December 19, 2026). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Japanese One Piece ST-37 Desert Princess Starter Deck — Preorder', 'seo_desc'=>'Preorder, out December 19, 2026: Japanese One Piece ST-37 starter deck: 51 cards, 10 DON!!, a bonus pack. From $9.69, lower prices from 10+. Ships worldwide.', 'added'=>'2026-12b'],
+  ['id'=>'one-piece-st-38-baroque-works-starter-deck-japanese', 'sku'=>'PK-OPS-009', 'name'=>'One Piece ST-38 — Baroque Works Starter Deck (Japanese)', 'set'=>'', 'cat'=>'onepiece', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'December 19, 2026', 'weight'=>0.18, 'hidden'=>false, 'ladder'=>[[1,9.69],[10,9.19],[36,8.89],[100,8.49]], 'desc'=>'The Japanese One Piece Card Game ST-38 Baroque Works Starter Deck: a ready-to-play 51-card deck with its Leader card.
+
+ST-38 is the blue and black Japanese starter deck built around Baroque Works. It releases in Japan on December 19, 2026 at ¥1,430. The English edition is a separate product.
+
+Starter decks are the way into the One Piece Card Game and a steady seller for shops running tournaments. Japanese starter decks come with a bonus booster pack and a play sheet.
+
+- Ready-to-play 51-card deck (17 card types) with its Leader card
+- 10 DON!! cards
+- 1 bonus booster pack and 1 play sheet
+- Japanese edition, factory sealed
+
+This is a preorder: it ships as soon as stock arrives (release December 19, 2026). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Japanese One Piece ST-38 Baroque Works Starter Deck — Preorder', 'seo_desc'=>'Preorder, out December 19, 2026: Japanese One Piece ST-38 starter deck: 51 cards, 10 DON!!, a bonus pack. From $9.69, lower prices from 10+. Ships worldwide.', 'added'=>'2026-12b'],
+  ['id'=>'one-piece-premium-card-collection-6-assort-vol-2-japanese', 'sku'=>'PK-OPCC-001', 'name'=>'One Piece Premium Card Collection — 6 Assort Vol. 2 (Japanese)', 'set'=>'', 'cat'=>'onepiece', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'early 2027 (Premium Bandai preorders January 8–17, 2027)', 'weight'=>0.1, 'hidden'=>false, 'ladder'=>[[1,21.59],[4,20.49],[6,19.79],[10,18.99],[24,18.29]], 'desc'=>'The Japanese One Piece Card Game Premium Card Collection -6 assort vol.2-: 6 special-art cards and a booklet, from Japan.
+
+Premium Card Collection -6 assort vol.2- holds 6 special-art cards, one of each design, with characters such as Luffy, Sanji, Shirahoshi and Queen, and a card booklet. It\'s a Bandai Card Games Fest 26-27 product, sold in Japan through Premium Bandai at ¥1,650.
+
+A fixed set of special-art cards, not a booster, so you get all six designs. Japanese Premium Bandai products are hard to buy outside Japan; we source them in Japan and ship them to you sealed.
+
+- 6 special-art cards, one of each design
+- 1 card booklet
+- Japanese edition, factory sealed
+
+This is a preorder: it ships as soon as stock arrives (release early 2027, Premium Bandai preorders January 8–17, 2027). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'One Piece Premium Card Collection 6 Assort Vol. 2 (Japanese) — Preorder', 'seo_desc'=>'Preorder: Japanese One Piece Premium Card Collection 6 Assort Vol. 2: 6 special-art cards. From $21.59, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12b'],
+  ['id'=>'one-piece-playmat-and-card-set-luffy-and-bonney-japanese', 'sku'=>'PK-OPPM-001', 'name'=>'One Piece Playmat & Card Set — Luffy & Bonney (Japanese)', 'set'=>'', 'cat'=>'onepiece', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'early 2027 (Premium Bandai preorders January 8–17, 2027)', 'weight'=>0.5, 'hidden'=>false, 'ladder'=>[[1,62.09],[4,58.89],[6,57.09],[10,54.59],[24,52.69]], 'desc'=>'The Japanese One Piece Card Game Playmat & Card Set -Luffy & Bonney-: an official playmat and a card, from Japan.
+
+The Playmat & Card Set -Luffy & Bonney- holds an official playmat with Luffy and Bonney artwork and 1 card. It\'s a Bandai Card Games Fest 26-27 product; Japanese advance sales on Premium Bandai run January 8–17, 2027, at ¥4,730.
+
+Official One Piece Card Game playmats are made for tournament play and are collected for their artwork. We source this Premium Bandai set in Japan and ship it to you sealed.
+
+- Official playmat with Luffy and Bonney artwork
+- 1 card
+- Japanese edition, factory sealed
+
+This is a preorder: it ships as soon as stock arrives (release early 2027, Premium Bandai preorders January 8–17, 2027). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'One Piece Luffy & Bonney Playmat & Card Set (Japanese) — Preorder', 'seo_desc'=>'Preorder: Japanese One Piece Luffy & Bonney official playmat and card set. From $62.09, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12b'],
+  ['id'=>'pokemon-valentines-box-2027', 'sku'=>'PK-VAL-001', 'name'=>'Pokémon Valentine\'s Box (2027)', 'set'=>'', 'cat'=>'premium', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'January 15, 2027', 'weight'=>0.4, 'hidden'=>false, 'ladder'=>[[1,11.19],[10,10.59],[36,10.29],[100,9.79]], 'desc'=>'The English Pokémon TCG Valentine\'s Box 2027: 20 Collect & Share packs of 3 cards, sticker sheets and a mailbox for swapping cards.
+
+The 2027 Valentine\'s Box holds 20 Collect & Share booster packs of 3 cards, To/From sticker sheets, 3 more sticker sheets and a mailbox for swapping cards. English, releasing January 15, 2027; US retail price $14.99. A display holds 6 boxes.
+
+Valentine\'s boxes are a seasonal best seller for shops and a simple way to share Pokémon cards.
+
+- 20 Collect & Share booster packs, 3 cards each
+- To/From sticker sheets and 3 sticker sheets
+- Mailbox
+- English edition, factory sealed
+
+This is a preorder: it ships as soon as stock arrives (release January 15, 2027). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Pokémon TCG Valentine\'s Box 2027 — 20 Packs — Preorder', 'seo_desc'=>'Preorder, out January 15, 2027: Pokémon Valentine\'s Box 2027: 20 three-card packs, stickers, mailbox. From $11.19, lower prices from 10+. Ships worldwide.', 'added'=>'2026-12b'],
+  ['id'=>'pokemon-wonderful-waters-mini-tin', 'sku'=>'PK-MT-003', 'name'=>'Pokémon Wonderful Waters Mini Tin', 'set'=>'', 'cat'=>'premium', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'January 29, 2027 (UK; US March 6, 2027)', 'weight'=>0.12, 'hidden'=>false, 'ladder'=>[[1,7.49],[10,7.09],[36,6.89],[100,6.59]], 'desc'=>'The Wonderful Waters Mini Tin: booster packs and a art card in a collectible mini tin. English, factory sealed.
+
+Each Wonderful Waters mini tin holds 2 booster packs, a sticker sheet, an art card and a Pokémon TCG Live code card. There are five tin designs, and their five art cards join into one water scene. English, releasing January 29, 2027 in the UK and March 6, 2027 in the US; US retail price $9.99, UK £12.99. Tins ship in assorted designs.
+
+Tins are a year-round best seller: easy to stack, easy to gift and great value per pack.
+
+- Booster packs
+- Art card
+- Collectible mini tin
+- English edition
+
+This is a preorder: it ships as soon as stock arrives (release January 29, 2027, UK; US March 6, 2027). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Wonderful Waters Mini Tin — Pokémon TCG — Preorder', 'seo_desc'=>'Preorder, out January 29, 2027: Wonderful Waters mini tin: 2 booster packs, an art card and stickers. From $7.49, lower prices from 10+. Ships worldwide.', 'added'=>'2026-12b'],
+  ['id'=>'pokemon-wonderful-waters-mini-tin-display-10-tins', 'sku'=>'PK-MTD-001', 'name'=>'Pokémon Wonderful Waters Mini Tin Display — 10 Tins', 'set'=>'', 'cat'=>'premium', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'January 29, 2027 (UK)', 'weight'=>1.4, 'hidden'=>false, 'ladder'=>[[1,68.69],[2,66.59],[4,64.49],[6,62.49]], 'desc'=>'A sealed display of 10 English Pokémon TCG Wonderful Waters mini tins: 20 booster packs, art cards and stickers.
+
+A sealed counter display of 10 Wonderful Waters mini tins, in the distributor\'s assortment of the five designs. Each tin holds 2 booster packs, a sticker sheet, an art card and a Pokémon TCG Live code card, and the five art cards join into one scene. English, releasing January 29, 2027 in the UK.
+
+Mini tin displays are how shops stock tins at the counter, and the lowest price per tin.
+
+- 10 Wonderful Waters mini tins in the distributor\'s assortment
+- Each tin: 2 booster packs, a sticker sheet, an art card and a Pokémon TCG Live code card
+- English edition, factory sealed
+
+This is a preorder: it ships as soon as stock arrives (release January 29, 2027, UK). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Pokémon Wonderful Waters Mini Tin Display — 10 Tins — Preorder', 'seo_desc'=>'Preorder, out January 29, 2027: Display of 10 Wonderful Waters mini tins, 20 booster packs. From $68.69, lower prices from 2+. Ships worldwide.', 'added'=>'2026-12b', 'pack'=>[10,'mini tin']],
+  ['id'=>'one-piece-eb-06-east-blue-extra-booster-box-japanese', 'sku'=>'PK-OPX-010', 'name'=>'One Piece EB-06 — East Blue Extra Booster Box (Japanese)', 'set'=>'', 'cat'=>'onepiece', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'January 30, 2027', 'weight'=>0.6, 'hidden'=>false, 'ladder'=>[[1,56.69],[4,53.79],[6,52.09],[10,49.79],[24,48.09]], 'desc'=>'A factory-sealed Japanese One Piece Card Game EB-06 East Blue Extra Booster Box from Japan: a special Bandai release full of alternate-art and reprint cards.
+
+EB-06 East Blue is a Japanese One Piece Card Game extra booster set. It releases in Japan on January 30, 2027: 24 packs of 6 cards at ¥240 a pack. The English edition is a separate product.
+
+EB-06 is one of the One Piece Card Game\'s special releases, and its alternate-art and reprint cards make it a favourite with collectors and box breakers.
+
+- Sealed EB-06 booster box (24 packs of 6 cards)
+- Japanese edition, factory sealed
+
+This is a preorder: it ships as soon as stock arrives (release January 30, 2027). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Japanese One Piece EB-06 East Blue Extra Booster Box — Preorder', 'seo_desc'=>'Preorder, out January 30, 2027: Japanese One Piece EB-06 East Blue Extra Booster Box, 24 packs. From $56.69, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12b'],
+  ['id'=>'flowing-fists-sleeved-booster-pack', 'sku'=>'PK-SBP-002', 'name'=>'Pokémon Mega Evolution—Flowing Fists Sleeved Booster Pack', 'set'=>'Flowing Fists', 'cat'=>'boxes', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'February 6, 2027', 'weight'=>0.04, 'hidden'=>false, 'ladder'=>[[1,3.29],[10,3.09],[36,2.99],[100,2.89]], 'desc'=>'One English Flowing Fists booster pack in a protective artwork sleeve, factory sealed.
+
+Flowing Fists (ME07) is the seventh main English expansion of the Pokémon TCG Mega Evolution series. It releases on February 6, 2027, with prerelease events from January 23, 2027.
+
+US retail price: $4.49 a pack.
+
+Sleeved booster packs are the classic counter display item for card shops. Each holds one sealed Flowing Fists booster pack of 10 cards.
+
+- 1 Flowing Fists booster pack in an artwork sleeve
+- English edition
+
+This is a preorder: it ships as soon as stock arrives (release February 6, 2027). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Flowing Fists Sleeved Booster Pack — Pokémon TCG — Preorder', 'seo_desc'=>'Preorder, out February 6, 2027: Sleeved English Flowing Fists booster pack, factory sealed. From $3.29, lower prices from 10+. Ships worldwide.', 'added'=>'2026-12b'],
+  ['id'=>'flowing-fists-18-pack-half-booster-display', 'sku'=>'PK-HBD-001', 'name'=>'Pokémon Mega Evolution—Flowing Fists 18-Pack Half Booster Display', 'set'=>'Flowing Fists', 'cat'=>'boxes', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'February 6, 2027', 'weight'=>0.45, 'hidden'=>false, 'ladder'=>[[1,60.59],[4,57.49],[6,55.69],[10,53.29],[24,51.49]], 'desc'=>'A sealed English Flowing Fists 18-pack half booster display: 18 Flowing Fists booster packs for the counter.
+
+Flowing Fists (ME07) is the seventh main English expansion of the Pokémon TCG Mega Evolution series. It releases on February 6, 2027, with prerelease events from January 23, 2027.
+
+18 Flowing Fists booster packs in a half-size counter display, the same packs as the full 36-pack booster box. US retail value: $80.82 (18 × $4.49).
+
+A half display is a smaller way to stock Flowing Fists packs by the pack, or to open the set without a full box.
+
+- 18 Flowing Fists booster packs, 10 cards each
+- Counter display box
+- English edition, factory sealed
+
+This is a preorder: it ships as soon as stock arrives (release February 6, 2027). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Flowing Fists Half Booster Display — 18 Packs, Pokémon TCG — Preorder', 'seo_desc'=>'Preorder, out February 6, 2027: English Flowing Fists half booster display: 18 booster packs. From $60.59, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12b'],
+  ['id'=>'flowing-fists-single-pack-blister-tynamo', 'sku'=>'PK-BL1-001', 'name'=>'Pokémon Mega Evolution—Flowing Fists Single-Pack Blister — Tynamo', 'set'=>'Flowing Fists', 'cat'=>'premium', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'February 6, 2027', 'weight'=>0.05, 'hidden'=>false, 'ladder'=>[[1,3.69],[10,3.49],[36,3.39],[100,3.19]], 'desc'=>'The Flowing Fists Single-Pack Blister with a Tynamo promo: a sealed Flowing Fists booster pack and a Tynamo promo card. English.
+
+Flowing Fists (ME07) is the seventh main English expansion of the Pokémon TCG Mega Evolution series. It releases on February 6, 2027, with prerelease events from January 23, 2027.
+
+Single-pack blisters are the classic impulse buy next to the till.
+
+- 1 Flowing Fists booster pack
+- A Tynamo promo card
+- English edition, factory sealed
+
+This is a preorder: it ships as soon as stock arrives (release February 6, 2027). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Flowing Fists Single-Pack Blister Tynamo — Pokémon — Preorder', 'seo_desc'=>'Preorder, out February 6, 2027: Flowing Fists single-pack blister: 1 booster pack and a Tynamo promo. From $3.69, lower prices from 10+. Ships worldwide.', 'added'=>'2026-12b'],
+  ['id'=>'flowing-fists-3-pack-blister-wimpod', 'sku'=>'PK-BL3-002', 'name'=>'Pokémon Mega Evolution—Flowing Fists 3-Pack Blister — Wimpod', 'set'=>'Flowing Fists', 'cat'=>'premium', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'February 6, 2027', 'weight'=>0.15, 'hidden'=>false, 'ladder'=>[[1,11.19],[10,10.59],[36,10.29],[100,9.79]], 'desc'=>'The Flowing Fists 3-Pack Blister with Wimpod: 3 Flowing Fists booster packs with a foil Wimpod promo card and a coin, factory sealed. English.
+
+Flowing Fists (ME07) is the seventh main English expansion of the Pokémon TCG Mega Evolution series. It releases on February 6, 2027, with prerelease events from January 23, 2027.
+
+US retail price: $14.99.
+
+3-pack blisters are a popular peg item for shops and a low-cost way to open a few packs.
+
+- 3 Flowing Fists booster packs
+- 1 foil Wimpod promo card
+- 1 coin
+- English edition
+
+This is a preorder: it ships as soon as stock arrives (release February 6, 2027). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Flowing Fists 3-Pack Blister Wimpod — Pokémon — Preorder', 'seo_desc'=>'Preorder, out February 6, 2027: Flowing Fists 3-pack blister: 3 booster packs and a Wimpod promo. From $11.19, lower prices from 10+. Ships worldwide.', 'added'=>'2026-12b'],
+  ['id'=>'flowing-fists-premium-checklane-blister-bastiodon', 'sku'=>'PK-PCLB-005', 'name'=>'Pokémon Mega Evolution—Flowing Fists Premium Checklane Blister — Bastiodon', 'set'=>'Flowing Fists', 'cat'=>'premium', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'February 6, 2027', 'weight'=>0.1, 'hidden'=>false, 'ladder'=>[[1,7.49],[10,7.09],[36,6.89],[100,6.59]], 'desc'=>'The Flowing Fists Premium Checklane Blister with Bastiodon: a Flowing Fists booster pack, Shieldon, Bastiodon and Antique Armor Fossil promo cards and an Eevee coin. English, factory sealed.
+
+Flowing Fists (ME07) is the seventh main English expansion of the Pokémon TCG Mega Evolution series. It releases on February 6, 2027, with prerelease events from January 23, 2027.
+
+One of two Premium Checklane Blisters for Flowing Fists, this one featuring Bastiodon. A popular peg item, and collectors buy both for the promo cards.
+
+- 1 Flowing Fists booster pack
+- Shieldon, Bastiodon and Antique Armor Fossil promo cards
+- Eevee coin
+- English edition
+
+This is a preorder: it ships as soon as stock arrives (release February 6, 2027). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Flowing Fists Premium Checklane Blister Bastiodon — Pokémon — Preorder', 'seo_desc'=>'Preorder, out February 6, 2027: Flowing Fists premium checklane blister with Bastiodon promos. From $7.49, lower prices from 10+. Ships worldwide.', 'added'=>'2026-12b'],
+  ['id'=>'flowing-fists-premium-checklane-blister-primarina', 'sku'=>'PK-PCLB-006', 'name'=>'Pokémon Mega Evolution—Flowing Fists Premium Checklane Blister — Primarina', 'set'=>'Flowing Fists', 'cat'=>'premium', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'February 6, 2027', 'weight'=>0.1, 'hidden'=>false, 'ladder'=>[[1,7.49],[10,7.09],[36,6.89],[100,6.59]], 'desc'=>'The Flowing Fists Premium Checklane Blister with Primarina: a Flowing Fists booster pack, Popplio, Brionne and Primarina promo cards and an Eevee coin. English, factory sealed.
+
+Flowing Fists (ME07) is the seventh main English expansion of the Pokémon TCG Mega Evolution series. It releases on February 6, 2027, with prerelease events from January 23, 2027.
+
+One of two Premium Checklane Blisters for Flowing Fists, this one featuring Primarina. A popular peg item, and collectors buy both for the promo cards.
+
+- 1 Flowing Fists booster pack
+- Popplio, Brionne and Primarina promo cards
+- Eevee coin
+- English edition
+
+This is a preorder: it ships as soon as stock arrives (release February 6, 2027). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Flowing Fists Premium Checklane Blister Primarina — Pokémon — Preorder', 'seo_desc'=>'Preorder, out February 6, 2027: Flowing Fists premium checklane blister with Primarina promos. From $7.49, lower prices from 10+. Ships worldwide.', 'added'=>'2026-12b'],
+  ['id'=>'flowing-fists-checklane-blister-charcadet-and-armarouge', 'sku'=>'PK-CLB2-001', 'name'=>'Pokémon Mega Evolution—Flowing Fists Checklane Blister — Charcadet & Armarouge', 'set'=>'Flowing Fists', 'cat'=>'premium', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'February 6, 2027', 'weight'=>0.07, 'hidden'=>false, 'ladder'=>[[1,5.19],[10,4.89],[36,4.69],[100,4.49]], 'desc'=>'The Flowing Fists Checklane Blister with Charcadet & Armarouge: a sealed Flowing Fists booster pack, Charcadet and Armarouge promo cards and an Eevee coin. English.
+
+Flowing Fists (ME07) is the seventh main English expansion of the Pokémon TCG Mega Evolution series. It releases on February 6, 2027, with prerelease events from January 23, 2027.
+
+In the US this blister is sold at Target.
+
+A peg item with two promo cards, collected alongside the other Flowing Fists blisters.
+
+- 1 Flowing Fists booster pack
+- Charcadet and Armarouge promo cards
+- Eevee coin
+- English edition, factory sealed
+
+This is a preorder: it ships as soon as stock arrives (release February 6, 2027). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Flowing Fists Checklane Blister Charcadet & Armarouge — Pokémon — Preorder', 'seo_desc'=>'Preorder, out February 6, 2027: Flowing Fists checklane blister with Charcadet & Armarouge promos. From $5.19, lower prices from 10+. Ships worldwide.', 'added'=>'2026-12b'],
+  ['id'=>'flowing-fists-checklane-blister-type-null-and-silvally', 'sku'=>'PK-CLB2-002', 'name'=>'Pokémon Mega Evolution—Flowing Fists Checklane Blister — Type: Null & Silvally', 'set'=>'Flowing Fists', 'cat'=>'premium', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'February 6, 2027', 'weight'=>0.07, 'hidden'=>false, 'ladder'=>[[1,5.19],[10,4.89],[36,4.69],[100,4.49]], 'desc'=>'The Flowing Fists Checklane Blister with Type: Null & Silvally: a sealed Flowing Fists booster pack, Type: Null and Silvally promo cards and an Eevee coin. English.
+
+Flowing Fists (ME07) is the seventh main English expansion of the Pokémon TCG Mega Evolution series. It releases on February 6, 2027, with prerelease events from January 23, 2027.
+
+In the US this blister is sold at Target.
+
+A peg item with two promo cards, collected alongside the other Flowing Fists blisters.
+
+- 1 Flowing Fists booster pack
+- Type: Null and Silvally promo cards
+- Eevee coin
+- English edition, factory sealed
+
+This is a preorder: it ships as soon as stock arrives (release February 6, 2027). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Flowing Fists Checklane Blister Type: Null & Silvally — Pokémon — Preorder', 'seo_desc'=>'Preorder, out February 6, 2027: Flowing Fists checklane blister with Type: Null & Silvally promos. From $5.19, lower prices from 10+. Ships worldwide.', 'added'=>'2026-12b'],
+  ['id'=>'one-piece-op-19-come-in-world-booster-box-japanese', 'sku'=>'PK-OPB-021', 'name'=>'One Piece OP-19 — Come In, World Booster Box (Japanese)', 'set'=>'', 'cat'=>'onepiece', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'February 27, 2027', 'weight'=>0.7, 'hidden'=>false, 'ladder'=>[[1,55.79],[4,52.99],[6,51.29],[10,49.09],[24,47.39]], 'desc'=>'A factory-sealed Japanese One Piece Card Game OP-19 Come In, World booster box from Japan: 24 packs of 6 cards.
+
+OP-19 Come In, World is the nineteenth main Japanese One Piece Card Game booster set. It releases in Japan on February 27, 2027: 24 packs of 6 cards at ¥240 a pack. The English edition is a separate product.
+
+OP-19 — Come In, World is a Japanese One Piece Card Game booster set from Bandai. A sealed booster box is the best-value way to open the set and chase its Leaders and alternate arts. Japanese boxes are sourced in Japan and ship to you directly, sealed exactly as they left the factory.
+
+- 24 OP-19 booster packs, 6 cards each
+- Japanese edition, factory sealed
+
+This is a preorder: it ships as soon as stock arrives (release February 27, 2027). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Japanese One Piece OP-19 Come In, World Booster Box — Preorder', 'seo_desc'=>'Preorder, out February 27, 2027: Japanese One Piece OP-19 Come In, World Booster Box, 24 packs. From $55.79, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12b'],
+  ['id'=>'one-piece-4th-anniversary-set-japanese', 'sku'=>'PK-OPAS-001', 'name'=>'One Piece 4th Anniversary Set (Japanese)', 'set'=>'', 'cat'=>'onepiece', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'February 2027 (first batch; second batch May 2027)', 'weight'=>1.2, 'hidden'=>false, 'ladder'=>[[1,557.99],[2,529.99],[4,512.99],[6,490.99]], 'desc'=>'The Japanese One Piece Card Game 4th Anniversary Set: 9 promo cards, 70 sleeves, a playmat and a card case. Limited Premium Bandai release.
+
+The One Piece Card Game 4th Anniversary Set holds 9 promo cards, including special Shanks and Nami cards, 70 card sleeves, a playmat and a card case. It was sold in Japan by Premium Bandai lottery at ¥18,700, so stock is limited. The first batch ships in February 2027 and the second in May 2027.
+
+Anniversary sets are among the most collected One Piece Card Game products, and this one was sold in Japan only by lottery. We source it in Japan and ship it to you sealed.
+
+- 9 promo cards, including special Shanks and Nami cards
+- 70 card sleeves
+- 1 playmat
+- 1 card case
+- Japanese edition, factory sealed
+
+This is a preorder: it ships as soon as stock arrives (release February 2027, first batch; second batch May 2027). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'One Piece Card Game 4th Anniversary Set (Japanese) — Preorder', 'seo_desc'=>'Preorder, out February 2027: Japanese One Piece 4th Anniversary Set: 9 promos, playmat, sleeves, case. From $557.99, lower prices from 2+. Ships worldwide.', 'added'=>'2026-12b'],
+  ['id'=>'pokemon-japanese-mega-attack-special-set', 'sku'=>'PK-JSP-001', 'name'=>'Pokémon Japanese MEGA Attack Special Set', 'set'=>'', 'cat'=>'premium', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'March 19, 2027', 'weight'=>0.5, 'hidden'=>false, 'ladder'=>[[1,30.59],[4,28.99],[6,28.09],[10,26.89],[24,25.99]], 'desc'=>'The Japanese Pokémon TCG MEGA Attack Special Set: booster packs and promo cards from the Mega Evolution series. Japanese, factory sealed.
+
+The MEGA Attack Special Set is a Japanese Mega Evolution special set with booster packs and promo cards, releasing in Japan on March 19, 2027 at ¥3,960. Its full contents are still to be announced.
+
+A Japanese-exclusive special set, popular with collectors of Japanese product. We source it in Japan and ship it to you sealed.
+
+- Japanese booster packs
+- Promo cards
+- Japanese edition, factory sealed (full contents to be announced)
+
+This is a preorder: it ships as soon as stock arrives (release March 19, 2027). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Japanese MEGA Attack Special Set — Pokémon TCG — Preorder', 'seo_desc'=>'Preorder, out March 19, 2027: Japanese MEGA Attack Special Set: booster packs and promo cards. From $30.59, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12b'],
+  ['id'=>'one-piece-peb-01-the-drawing-of-your-dreams-premium-extra-booster-box-japanese', 'sku'=>'PK-OPX-011', 'name'=>'One Piece PEB-01 — The Drawing of Your Dreams Premium Extra Booster Box (Japanese)', 'set'=>'', 'cat'=>'onepiece', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'April 24, 2027', 'weight'=>0.6, 'hidden'=>false, 'ladder'=>[[1,178.99],[4,169.99],[6,164.49],[10,157.49],[24,151.99]], 'desc'=>'A factory-sealed Japanese One Piece Card Game PEB-01 The Drawing of Your Dreams Premium Extra Booster Box from Japan: a special Bandai release full of alternate-art and reprint cards.
+
+PEB-01 The Drawing of Your Dreams is the first One Piece Card Game Premium Extra Booster. Every card is foil, in 8-card packs at ¥440 a pack. It releases in Japan on April 24, 2027; the number of packs per box is still to be confirmed. The English edition is a separate product.
+
+PEB-01 is one of the One Piece Card Game\'s special releases, and its alternate-art and reprint cards make it a favourite with collectors and box breakers.
+
+- Sealed PEB-01 booster box (see the box for the pack count)
+- Japanese edition, factory sealed
+
+This is a preorder: it ships as soon as stock arrives (release April 24, 2027). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Japanese One Piece PEB-01 Premium Extra Booster Box — Preorder', 'seo_desc'=>'Preorder, out April 24, 2027: Japanese One Piece PEB-01 The Drawing of Your Dreams box, all-foil packs. From $178.99, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12b'],
+  ['id'=>'pokemon-japanese-magma-heartbeat-booster-box', 'sku'=>'PK-JBB-036', 'name'=>'Pokémon Japanese Magma Heartbeat Booster Box', 'set'=>'Magma Heartbeat', 'cat'=>'boxes', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'May 21, 2027', 'weight'=>0.45, 'hidden'=>false, 'ladder'=>[[1,49.49],[4,46.99],[6,45.49],[10,43.49],[24,41.99]], 'desc'=>'A factory-sealed Japanese Magma Heartbeat booster box from Japan: 5-card packs (box size to be confirmed), in its original shrink wrap.
+
+Magma Heartbeat (ex★ 拡張パック「マグマの鼓動」) is one of the three Japanese expansions that launch the Pokémon TCG ex★ series on May 21, 2027, alongside Lightning Impact and Aurora Ripples. Packs cost ¥230 for 5 cards, after the Japanese price rise for May 2027 products; the box size is still to be confirmed (Japanese expansion boxes usually hold 30 packs).
+
+Japanese Magma Heartbeat is sourced in Japan and ships to you directly, sealed exactly as it left the factory. Japanese boxes are a favourite with collectors and box breakers for their print quality and pull rates.
+
+- Japanese Magma Heartbeat booster box
+- 5-card packs (box size to be confirmed)
+- Japanese edition, factory sealed
+
+This is a preorder: it ships as soon as stock arrives (release May 21, 2027). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Japanese Magma Heartbeat Booster Box — Pokémon TCG — Preorder', 'seo_desc'=>'Preorder, out May 21, 2027: Sealed Japanese Magma Heartbeat booster box from Japan. From $49.49, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12b'],
+  ['id'=>'pokemon-japanese-lightning-impact-booster-box', 'sku'=>'PK-JBB-037', 'name'=>'Pokémon Japanese Lightning Impact Booster Box', 'set'=>'Lightning Impact', 'cat'=>'boxes', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'May 21, 2027', 'weight'=>0.45, 'hidden'=>false, 'ladder'=>[[1,49.49],[4,46.99],[6,45.49],[10,43.49],[24,41.99]], 'desc'=>'A factory-sealed Japanese Lightning Impact booster box from Japan: 5-card packs (box size to be confirmed), in its original shrink wrap.
+
+Lightning Impact (ex★ 拡張パック「イナズマの衝撃」) is one of the three Japanese expansions that launch the Pokémon TCG ex★ series on May 21, 2027, alongside Magma Heartbeat and Aurora Ripples. Packs cost ¥230 for 5 cards, after the Japanese price rise for May 2027 products; the box size is still to be confirmed (Japanese expansion boxes usually hold 30 packs).
+
+Japanese Lightning Impact is sourced in Japan and ships to you directly, sealed exactly as it left the factory. Japanese boxes are a favourite with collectors and box breakers for their print quality and pull rates.
+
+- Japanese Lightning Impact booster box
+- 5-card packs (box size to be confirmed)
+- Japanese edition, factory sealed
+
+This is a preorder: it ships as soon as stock arrives (release May 21, 2027). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Japanese Lightning Impact Booster Box — Pokémon TCG — Preorder', 'seo_desc'=>'Preorder, out May 21, 2027: Sealed Japanese Lightning Impact booster box from Japan. From $49.49, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12b'],
+  ['id'=>'pokemon-japanese-aurora-ripples-booster-box', 'sku'=>'PK-JBB-038', 'name'=>'Pokémon Japanese Aurora Ripples Booster Box', 'set'=>'Aurora Ripples', 'cat'=>'boxes', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'May 21, 2027', 'weight'=>0.45, 'hidden'=>false, 'ladder'=>[[1,49.49],[4,46.99],[6,45.49],[10,43.49],[24,41.99]], 'desc'=>'A factory-sealed Japanese Aurora Ripples booster box from Japan: 5-card packs (box size to be confirmed), in its original shrink wrap.
+
+Aurora Ripples (ex★ 拡張パック「オーロラの波紋」) is one of the three Japanese expansions that launch the Pokémon TCG ex★ series on May 21, 2027, alongside Magma Heartbeat and Lightning Impact. Packs cost ¥230 for 5 cards, after the Japanese price rise for May 2027 products; the box size is still to be confirmed (Japanese expansion boxes usually hold 30 packs).
+
+Japanese Aurora Ripples is sourced in Japan and ships to you directly, sealed exactly as it left the factory. Japanese boxes are a favourite with collectors and box breakers for their print quality and pull rates.
+
+- Japanese Aurora Ripples booster box
+- 5-card packs (box size to be confirmed)
+- Japanese edition, factory sealed
+
+This is a preorder: it ships as soon as stock arrives (release May 21, 2027). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Japanese Aurora Ripples Booster Box — Pokémon TCG — Preorder', 'seo_desc'=>'Preorder, out May 21, 2027: Sealed Japanese Aurora Ripples booster box from Japan. From $49.49, lower prices from 4+. Ships worldwide.', 'added'=>'2026-12b'],
+  ['id'=>'pokemon-japanese-ex-battle-start-deck-decidueye', 'sku'=>'PK-JST-001', 'name'=>'Pokémon Japanese ex★ Battle Start Deck — Decidueye', 'set'=>'', 'cat'=>'premium', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'May 21, 2027', 'weight'=>0.25, 'hidden'=>false, 'ladder'=>[[1,12.59],[10,11.89],[36,11.49],[100,10.99]], 'desc'=>'The Japanese Pokémon TCG ex★ Battle Start Deck — Decidueye: a ready-to-play 60-card deck built around Decidueye. Japanese, factory sealed.
+
+Japanese ex★ Battle Start Decks are ready-to-play 60-card decks that launch with the ex★ series on May 21, 2027, six decks in all: Decidueye, Blaziken, Dondozo, Dedenne, Alcremie and Lucario. Japanese retail price: ¥1,800 each.
+
+Battle Start Decks are the easiest way into the Japanese Pokémon TCG: shuffle and play. Shops buy all six for league nights and new players.
+
+- Ready-to-play 60-card deck featuring Decidueye
+- Japanese edition, factory sealed
+
+This is a preorder: it ships as soon as stock arrives (release May 21, 2027). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Japanese ex★ Battle Start Deck Decidueye — Pokémon TCG — Preorder', 'seo_desc'=>'Preorder, out May 21, 2027: Japanese ex★ Battle Start Deck Decidueye: a ready-to-play 60-card deck. From $12.59, lower prices from 10+. Ships worldwide.', 'added'=>'2026-12b'],
+  ['id'=>'pokemon-japanese-ex-battle-start-deck-blaziken', 'sku'=>'PK-JST-002', 'name'=>'Pokémon Japanese ex★ Battle Start Deck — Blaziken', 'set'=>'', 'cat'=>'premium', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'May 21, 2027', 'weight'=>0.25, 'hidden'=>false, 'ladder'=>[[1,12.59],[10,11.89],[36,11.49],[100,10.99]], 'desc'=>'The Japanese Pokémon TCG ex★ Battle Start Deck — Blaziken: a ready-to-play 60-card deck built around Blaziken. Japanese, factory sealed.
+
+Japanese ex★ Battle Start Decks are ready-to-play 60-card decks that launch with the ex★ series on May 21, 2027, six decks in all: Decidueye, Blaziken, Dondozo, Dedenne, Alcremie and Lucario. Japanese retail price: ¥1,800 each.
+
+Battle Start Decks are the easiest way into the Japanese Pokémon TCG: shuffle and play. Shops buy all six for league nights and new players.
+
+- Ready-to-play 60-card deck featuring Blaziken
+- Japanese edition, factory sealed
+
+This is a preorder: it ships as soon as stock arrives (release May 21, 2027). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Japanese ex★ Battle Start Deck Blaziken — Pokémon TCG — Preorder', 'seo_desc'=>'Preorder, out May 21, 2027: Japanese ex★ Battle Start Deck Blaziken: a ready-to-play 60-card deck. From $12.59, lower prices from 10+. Ships worldwide.', 'added'=>'2026-12b'],
+  ['id'=>'pokemon-japanese-ex-battle-start-deck-dondozo', 'sku'=>'PK-JST-003', 'name'=>'Pokémon Japanese ex★ Battle Start Deck — Dondozo', 'set'=>'', 'cat'=>'premium', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'May 21, 2027', 'weight'=>0.25, 'hidden'=>false, 'ladder'=>[[1,12.59],[10,11.89],[36,11.49],[100,10.99]], 'desc'=>'The Japanese Pokémon TCG ex★ Battle Start Deck — Dondozo: a ready-to-play 60-card deck built around Dondozo. Japanese, factory sealed.
+
+Japanese ex★ Battle Start Decks are ready-to-play 60-card decks that launch with the ex★ series on May 21, 2027, six decks in all: Decidueye, Blaziken, Dondozo, Dedenne, Alcremie and Lucario. Japanese retail price: ¥1,800 each.
+
+Battle Start Decks are the easiest way into the Japanese Pokémon TCG: shuffle and play. Shops buy all six for league nights and new players.
+
+- Ready-to-play 60-card deck featuring Dondozo
+- Japanese edition, factory sealed
+
+This is a preorder: it ships as soon as stock arrives (release May 21, 2027). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Japanese ex★ Battle Start Deck Dondozo — Pokémon TCG — Preorder', 'seo_desc'=>'Preorder, out May 21, 2027: Japanese ex★ Battle Start Deck Dondozo: a ready-to-play 60-card deck. From $12.59, lower prices from 10+. Ships worldwide.', 'added'=>'2026-12b'],
+  ['id'=>'pokemon-japanese-ex-battle-start-deck-dedenne', 'sku'=>'PK-JST-004', 'name'=>'Pokémon Japanese ex★ Battle Start Deck — Dedenne', 'set'=>'', 'cat'=>'premium', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'May 21, 2027', 'weight'=>0.25, 'hidden'=>false, 'ladder'=>[[1,12.59],[10,11.89],[36,11.49],[100,10.99]], 'desc'=>'The Japanese Pokémon TCG ex★ Battle Start Deck — Dedenne: a ready-to-play 60-card deck built around Dedenne. Japanese, factory sealed.
+
+Japanese ex★ Battle Start Decks are ready-to-play 60-card decks that launch with the ex★ series on May 21, 2027, six decks in all: Decidueye, Blaziken, Dondozo, Dedenne, Alcremie and Lucario. Japanese retail price: ¥1,800 each.
+
+Battle Start Decks are the easiest way into the Japanese Pokémon TCG: shuffle and play. Shops buy all six for league nights and new players.
+
+- Ready-to-play 60-card deck featuring Dedenne
+- Japanese edition, factory sealed
+
+This is a preorder: it ships as soon as stock arrives (release May 21, 2027). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Japanese ex★ Battle Start Deck Dedenne — Pokémon TCG — Preorder', 'seo_desc'=>'Preorder, out May 21, 2027: Japanese ex★ Battle Start Deck Dedenne: a ready-to-play 60-card deck. From $12.59, lower prices from 10+. Ships worldwide.', 'added'=>'2026-12b'],
+  ['id'=>'pokemon-japanese-ex-battle-start-deck-alcremie', 'sku'=>'PK-JST-005', 'name'=>'Pokémon Japanese ex★ Battle Start Deck — Alcremie', 'set'=>'', 'cat'=>'premium', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'May 21, 2027', 'weight'=>0.25, 'hidden'=>false, 'ladder'=>[[1,12.59],[10,11.89],[36,11.49],[100,10.99]], 'desc'=>'The Japanese Pokémon TCG ex★ Battle Start Deck — Alcremie: a ready-to-play 60-card deck built around Alcremie. Japanese, factory sealed.
+
+Japanese ex★ Battle Start Decks are ready-to-play 60-card decks that launch with the ex★ series on May 21, 2027, six decks in all: Decidueye, Blaziken, Dondozo, Dedenne, Alcremie and Lucario. Japanese retail price: ¥1,800 each.
+
+Battle Start Decks are the easiest way into the Japanese Pokémon TCG: shuffle and play. Shops buy all six for league nights and new players.
+
+- Ready-to-play 60-card deck featuring Alcremie
+- Japanese edition, factory sealed
+
+This is a preorder: it ships as soon as stock arrives (release May 21, 2027). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Japanese ex★ Battle Start Deck Alcremie — Pokémon TCG — Preorder', 'seo_desc'=>'Preorder, out May 21, 2027: Japanese ex★ Battle Start Deck Alcremie: a ready-to-play 60-card deck. From $12.59, lower prices from 10+. Ships worldwide.', 'added'=>'2026-12b'],
+  ['id'=>'pokemon-japanese-ex-battle-start-deck-lucario', 'sku'=>'PK-JST-006', 'name'=>'Pokémon Japanese ex★ Battle Start Deck — Lucario', 'set'=>'', 'cat'=>'premium', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'preorder', 'release'=>'May 21, 2027', 'weight'=>0.25, 'hidden'=>false, 'ladder'=>[[1,12.59],[10,11.89],[36,11.49],[100,10.99]], 'desc'=>'The Japanese Pokémon TCG ex★ Battle Start Deck — Lucario: a ready-to-play 60-card deck built around Lucario. Japanese, factory sealed.
+
+Japanese ex★ Battle Start Decks are ready-to-play 60-card decks that launch with the ex★ series on May 21, 2027, six decks in all: Decidueye, Blaziken, Dondozo, Dedenne, Alcremie and Lucario. Japanese retail price: ¥1,800 each.
+
+Battle Start Decks are the easiest way into the Japanese Pokémon TCG: shuffle and play. Shops buy all six for league nights and new players.
+
+- Ready-to-play 60-card deck featuring Lucario
+- Japanese edition, factory sealed
+
+This is a preorder: it ships as soon as stock arrives (release May 21, 2027). Preorders are invoiced when stock is allocated, not when you order.
+
+Buying for a shop or a break? The unit price drops at each bulk tier on this page, applied automatically. Ships worldwide from Japan with tracking.', 'seo_title'=>'Japanese ex★ Battle Start Deck Lucario — Pokémon TCG — Preorder', 'seo_desc'=>'Preorder, out May 21, 2027: Japanese ex★ Battle Start Deck Lucario: a ready-to-play 60-card deck. From $12.59, lower prices from 10+. Ships worldwide.', 'added'=>'2026-12b']
 ];

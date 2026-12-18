@@ -137,6 +137,20 @@ m('pokemon-japanese-paradigm-trigger-s12-booster-box', 135, 'v'); m('pokemon-jap
 m('pokemon-japanese-blue-sky-stream-s7r-booster-box', 1628, 'v'); m('pokemon-japanese-mega-x-mega-parade-m7a-booster-box', 90)
 m('one-piece-prb-03-premium-booster-box', 170); m('phantasmal-flames-booster-bundle', 55, 'v'); m('ascended-heroes-booster-bundle', 76, 'v')
 
+# ---- added late December 2026: Japanese editions and new releases (USD at about ¥153) ----
+# Japanese One Piece: kakaku.com lowest price for EB-06 (¥9,700); a US retailer's ask for PEB-01 ($199); Premium Bandai
+# resale for the 4th Anniversary Set (about ¥95,000); Japanese retail for the rest, plus the usual early premium (estimated)
+m('one-piece-eb-06-east-blue-extra-booster-box-japanese', 63, 'v'); m('one-piece-peb-01-the-drawing-of-your-dreams-premium-extra-booster-box-japanese', 199, 'v')
+m('one-piece-op-19-come-in-world-booster-box-japanese', 62)                       # ¥5,760 retail; new Japanese boxes trade at 1.5-1.7x
+m('one-piece-4th-anniversary-set-japanese', 620, 'v')                              # ¥18,700 by lottery, resold at about ¥95,000
+m('one-piece-st-37-the-desert-princess-and-the-pirates-starter-deck-japanese one-piece-st-38-baroque-works-starter-deck-japanese', 10.8)   # ¥1,430 retail
+m('one-piece-premium-card-collection-6-assort-vol-2-japanese', 24)                 # ¥1,650 at Premium Bandai only; listed abroad at CA$38
+m('one-piece-playmat-and-card-set-luffy-and-bonney-japanese', 69)                  # ¥4,730; US retailers ask $69
+# Japanese Pokémon: Japanese retail (¥3,960 special set, ¥230 x 30 packs, ¥1,800 decks) plus the usual early premium (estimated)
+m('pokemon-japanese-mega-attack-special-set', 34)
+m('pokemon-japanese-magma-heartbeat-booster-box pokemon-japanese-lightning-impact-booster-box pokemon-japanese-aurora-ripples-booster-box', 55)
+m(' '.join(f'pokemon-japanese-ex-battle-start-deck-{k}' for k in 'decidueye blaziken dondozo dedenne alcremie lucario'.split()), 14)
+
 # ---- cheapest competitor offers found (late November 2026): id -> [(USD per unit, at quantity, who)] ----
 COMP = {}
 def c(ids, usd, qty, who):
@@ -173,12 +187,14 @@ def comp_offers(p):
     return out
 
 IN_PRINT_SETS = {'Flowing Fists', 'Delta Reign', 'Pitch Black', 'Chaos Rising', 'Perfect Order', 'Phantasmal Flames', 'Mega Evolution', 'Ascended Heroes', '30th Celebration'}
-IN_PRINT_NAMES = ('Pokémon Day 2027', 'Mega Forces Tin', 'Mega Greninja ex League Battle Deck', 'Unova Heavy Hitters', 'Mega Rayquaza ex Premium Tournament',
+IN_PRINT_NAMES = ("Valentine's Box", 'Wonderful Waters', 'Pokémon Day 2027', 'Mega Forces Tin', 'Mega Greninja ex League Battle Deck', 'Unova Heavy Hitters', 'Mega Rayquaza ex Premium Tournament',
                   'Mega Charizard X ex Ultra-Premium', 'Greninja ex Ultra-Premium')
 OP_IN_PRINT = ('One Piece OP-20', 'One Piece OP-13', 'One Piece OP14', 'One Piece OP15', 'One Piece OP-16', 'One Piece OP-17', 'One Piece OP-18', 'One Piece OP-19',
-               'One Piece EB-05', 'One Piece EB-06', 'One Piece ST-')
+               'One Piece EB-05', 'One Piece EB-06', 'One Piece ST-', 'One Piece DP-13', 'One Piece GC-2026', 'One Piece Illustration Box')
 # US retail prices (MSRP) by product type, name contains → price, first match wins; in print = RETAIL_SHARE of these
-MSRP_RULES = [('Pokémon Day 2027 Collection', 14.99), ('30th Celebration Ultra-Premium Collection', 179.99), ('Mega Charizard X ex Ultra-Premium', 249.99), ('Pokémon Center Elite Trainer Box', 59.99), ('Elite Trainer Box', 49.99), ('Booster Display Box', 161.64),
+MSRP_RULES = [("Valentine's Box", 14.99), ('Double Pack Set', 11.99), ('Heroines Gift Collection', 44.99), ('Illustration Box', 22.99),
+  ('Half Booster Display', 18 * 4.49), ('Single-Pack Blister', 4.99), ('Flowing Fists Checklane Blister —', 6.99),   # two-promo Target blisters: estimated
+  ('Pokémon Day 2027 Collection', 14.99), ('30th Celebration Ultra-Premium Collection', 179.99), ('Mega Charizard X ex Ultra-Premium', 249.99), ('Pokémon Center Elite Trainer Box', 59.99), ('Elite Trainer Box', 49.99), ('Booster Display Box', 161.64),
   ('Booster Bundle', 26.94), ('Build & Battle', 21.99), ('Sleeved Booster Pack', 4.49), ('Booster Pack', 4.49),
   ('3-Pack Blister', 14.99), ('2-Pack Blister', 9.99), ('Premium Checklane', 9.99), ('Checklane', 4.99),
   ('Ultra-Premium Collection', 119.99), ('Figure Collection', 29.99), ('Binder Collection', 29.99), ('Poster Collection', 19.99),
@@ -203,10 +219,11 @@ CASES = {'delta-reign-factory-sealed-booster-case': [('delta-reign-booster-displ
          'delta-reign-factory-sealed-etb-case': [('delta-reign-elite-trainer-box', 10)],
          'storm-emeralda-booster-box-case-12-ct': [('storm-emeralda-m6-booster-box', 12)],
          '30th-celebration-elite-trainer-box-case-10-ct': [('30th-celebration-elite-trainer-box', 10)],
+         'pokemon-wonderful-waters-mini-tin-display-10-tins': [('pokemon-wonderful-waters-mini-tin', 10)],
          'pokemon-30th-celebration-upc-factory-sealed-case-configuration': [('pokemon-30th-celebration-ultra-premium-collection-day', 2),
                                                                             ('pokemon-30th-celebration-ultra-premium-collection-night', 2)]}
 # what's in each case, for "per unit" prices on the shop: [units, what one unit is called]
-PACKS = {'flowing-fists-factory-sealed-booster-case': [6, 'booster box'], 'flowing-fists-factory-sealed-etb-case': [10, 'Elite Trainer Box'],
+PACKS = {'pokemon-wonderful-waters-mini-tin-display-10-tins': [10, 'mini tin'], 'flowing-fists-factory-sealed-booster-case': [6, 'booster box'], 'flowing-fists-factory-sealed-etb-case': [10, 'Elite Trainer Box'],
          'delta-reign-factory-sealed-booster-case': [6, 'booster box'], 'delta-reign-factory-sealed-etb-case': [10, 'Elite Trainer Box'],
          'storm-emeralda-booster-box-case-12-ct': [12, 'booster box'], '30th-celebration-elite-trainer-box-case-10-ct': [10, 'Elite Trainer Box'],
          'pokemon-30th-celebration-upc-factory-sealed-case-configuration': [4, 'collection']}

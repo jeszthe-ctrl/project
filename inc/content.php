@@ -445,6 +445,13 @@ MD,
       'seo_desc' => 'Sealed English Pokémon TCG Sword & Shield product: Crown Zenith Elite Trainer Boxes and figure collections, and the Celebrations Ultra-Premium Collection.',
       'intro' => "Sword & Shield sealed product is out of print, which is why collectors keep it sealed. We stock Crown Zenith Elite Trainer Boxes and premium figure collections and the Celebrations Ultra-Premium Collection.",
     ],
+    'exstar' => [
+      'name' => 'ex★ (Japanese)', 'slug' => 'ex-star-japanese',
+      'h1' => 'Japanese Pokémon TCG ex★ sets: booster boxes & Battle Start Decks',
+      'seo_title' => 'Japanese Pokémon ex★ Sets — Magma Heartbeat & More',
+      'seo_desc' => 'Preorder Japanese Pokémon TCG ex★ booster boxes: Magma Heartbeat, Lightning Impact and Aurora Ripples, out May 21, 2027, shipped sealed from Japan.',
+      'intro' => "The Pokémon TCG ex★ series begins in Japan on May 21, 2027 with three expansions released together: [Magma Heartbeat](set:magma-heartbeat), [Lightning Impact](set:lightning-impact) and [Aurora Ripples](set:aurora-ripples), alongside six ex★ Battle Start Decks. Preorder sealed booster boxes now; we ship them from Japan as soon as they release.",
+    ],
     'swsh' => [
       'name' => 'Sword & Shield (Japanese)', 'slug' => 'sword-shield-japanese',
       'h1' => 'Japanese Pokémon TCG Sword & Shield sets',
@@ -558,6 +565,9 @@ MD,
     'Fusion Arts' => ['slug'=>'fusion-arts-s8', 'series'=>'swsh', 'code'=>'S8', 'intro'=>'Fusion Arts (S8) is the Japanese Sword & Shield set led by Mew VMAX. Its cards reached English in [Fusion Strike](set:fusion-strike).'],
     'Blue Sky Stream' => ['slug'=>'blue-sky-stream-s7r', 'series'=>'swsh', 'code'=>'S7R', 'intro'=>'Blue Sky Stream (S7R) is the Japanese set of Dragon-type Pokémon led by Rayquaza VMAX, and one of the most valuable sealed Japanese boxes of the era. Its cards reached English in [Evolving Skies](set:evolving-skies).'],
     'MEGA x MEGA Parade' => ['slug'=>'mega-x-mega-parade-m7a', 'series'=>'mega', 'code'=>'M7a', 'intro'=>'MEGA x MEGA Parade (M7a) is the next Japanese high-class pack of the Mega Evolution series, reported for February 19, 2027 (not yet confirmed). Preorder booster boxes now — preorders are invoiced when stock is allocated, not when you order.'],
+    'Magma Heartbeat' => ['slug'=>'magma-heartbeat', 'series'=>'exstar', 'code'=>'', 'intro'=>'Magma Heartbeat (ex★ 拡張パック「マグマの鼓動」) is one of the three Japanese expansions that launch the Pokémon TCG ex★ series on May 21, 2027, with [Lightning Impact](set:lightning-impact) and [Aurora Ripples](set:aurora-ripples). Packs cost ¥230 for 5 cards. Preorder sealed booster boxes now — preorders are invoiced when stock is allocated, not when you order.'],
+    'Lightning Impact' => ['slug'=>'lightning-impact', 'series'=>'exstar', 'code'=>'', 'intro'=>'Lightning Impact (ex★ 拡張パック「イナズマの衝撃」) is one of the three Japanese expansions that launch the Pokémon TCG ex★ series on May 21, 2027, with [Magma Heartbeat](set:magma-heartbeat) and [Aurora Ripples](set:aurora-ripples). Packs cost ¥230 for 5 cards. Preorder sealed booster boxes now — preorders are invoiced when stock is allocated, not when you order.'],
+    'Aurora Ripples' => ['slug'=>'aurora-ripples', 'series'=>'exstar', 'code'=>'', 'intro'=>'Aurora Ripples (ex★ 拡張パック「オーロラの波紋」) is one of the three Japanese expansions that launch the Pokémon TCG ex★ series on May 21, 2027, with [Magma Heartbeat](set:magma-heartbeat) and [Lightning Impact](set:lightning-impact). Packs cost ¥230 for 5 cards. Preorder sealed booster boxes now — preorders are invoiced when stock is allocated, not when you order.'],
   ],
 
   /* products are included if their id is listed, or their name contains a match term

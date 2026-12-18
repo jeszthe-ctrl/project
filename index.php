@@ -130,7 +130,7 @@ function main_menu(){
       nav_set('prismatic-evolutions', 'Prismatic Evolutions'), nav_set('scarlet-violet-151', '151'), nav_set('destined-rivals', 'Destined Rivals')])]]];
   $m[] = ['Pokémon Japanese', url('catalog', ['lang'=>'japanese']), $page === 'catalog' && $f_lang === 'japanese', [
     ['Products', nav_links([nav_coll('japanese-pokemon-booster-boxes', 'Japanese booster boxes'), nav_cat('singles', 'Single cards & graded'), ['All Japanese products', url('catalog', ['lang'=>'japanese'])]])],
-    ['Series', nav_links([nav_series('mega', 'Mega Evolution'), nav_series('sv', 'Scarlet & Violet'), nav_series('swsh', 'Sword & Shield')])],
+    ['Series', nav_links([nav_series('exstar', 'ex★ (new)'), nav_series('mega', 'Mega Evolution'), nav_series('sv', 'Scarlet & Violet'), nav_series('swsh', 'Sword & Shield')])],
     ['Popular sets', nav_links([nav_set('eevee-heroes-s6a', 'Eevee Heroes'), nav_set('vstar-universe-s12a', 'VSTAR Universe'), nav_set('shiny-treasure-ex-sv4a', 'Shiny Treasure ex'),
       nav_set('151', '151 (SV2a)'), nav_set('storm-emeralda', 'Storm Emeralda'), nav_set('mega-dream-ex', 'Mega Dream ex')])]]];
   if(isset($CATEGORIES['onepiece'])) $m[] = ['One Piece', url('catalog', ['cat'=>'onepiece']), $page === 'catalog' && $cat === 'onepiece', [
@@ -152,7 +152,7 @@ function main_menu(){
 function sets_menu(){
   global $SERIES;
   $cols = [];
-  foreach(['mega-en'=>'EN', 'sv-en'=>'EN', 'swsh-en'=>'EN', 'mega'=>'JP', 'sv'=>'JP', 'swsh'=>'JP'] as $sk=>$lang){
+  foreach(['mega-en'=>'EN', 'sv-en'=>'EN', 'swsh-en'=>'EN', 'exstar'=>'JP', 'mega'=>'JP', 'sv'=>'JP', 'swsh'=>'JP'] as $sk=>$lang){
     if(!isset($SERIES[$sk]) || !($ss = array_values(series_sets($sk)))) continue;
     $fresh = fn($st)=>count(array_filter(set_products($st['name']), fn($p)=>in_array($p['status'], ['new', 'preorder'], true))) ? 0 : 1;
     $ss = array_map(fn($st, $i)=>[$fresh($st), $i, $st], $ss, array_keys($ss)); usort($ss, fn($x, $y)=>[$x[0], $x[1]] <=> [$y[0], $y[1]]);
@@ -174,7 +174,7 @@ function quick_picks($ctx, $n_pre){
       nav_coll('pokemon-build-and-battle-boxes', 'Build & Battle'), nav_coll('pokemon-booster-packs-and-blisters', 'Packs & blisters')] as $r) $add($r);
   } elseif($ctx === 'japanese'){
     $add(['All Japanese', url('catalog', ['lang'=>'japanese'])], !$filtered);
-    foreach([nav_coll('japanese-pokemon-booster-boxes', 'Japanese booster boxes'), nav_cat('singles', 'Single cards'), nav_series('mega', 'Mega Evolution sets'),
+    foreach([nav_coll('japanese-pokemon-booster-boxes', 'Japanese booster boxes'), nav_cat('singles', 'Single cards'), nav_series('exstar', 'ex★ sets'), nav_series('mega', 'Mega Evolution sets'),
       nav_series('sv', 'Scarlet & Violet sets'), nav_series('swsh', 'Sword & Shield sets')] as $r) $add($r);
   } elseif($ctx === 'onepiece'){
     $add(['All One Piece', url('catalog', ['cat'=>'onepiece'])], !$filtered);
@@ -2273,7 +2273,7 @@ h1{font-weight:750}
 .menubtn:active{background:var(--card2)}
 .catbar .mm b a{display:inline;padding:0;font-size:inherit;font-weight:inherit;color:inherit;text-decoration:none}
 .catbar .mm b a:hover{color:var(--indigo)}
-.catbar .mm.wide .mm-in{grid-template-columns:repeat(6,minmax(0,1fr));gap:22px;padding-top:22px}
+.catbar .mm.wide .mm-in{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:20px;padding-top:22px}
 .catbar .mm.wide ul a{font-size:13.5px;padding:5px 0;line-height:1.35}
 .catbar .mm.wide ul li:last-child a[href*="series"]{font-weight:700;color:var(--indigo)}
 .catbar .mm{transform-origin:top center}

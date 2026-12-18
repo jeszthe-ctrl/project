@@ -97,7 +97,7 @@ function store_load(){
    replaced item is checked against the exact default it shipped with. Orders, reviews, payment methods,
    photos, stock status, visibility and anything else set in admin are never changed (version 24 takes off
    two rendered pictures that earlier versions put among the product photos themselves). */
-const CONTENT_VERSION = 24;
+const CONTENT_VERSION = 25;
 function content_upgrade($s, $d, $version){
   $new = array_column($d['guides'], null, 'slug');
   /* replace a guide with today's default, but only if it still matches the default it shipped with */
@@ -428,6 +428,15 @@ function content_upgrade($s, $d, $version){
     /* and the small copies the home page made of the rendered pictures it used to show */
     foreach(['booster-pack', 'elite-trainer-box', 'elite-trainer-box-contents'] as $n)
       foreach(glob(FK_ROOT."/assets/products/thumbs/pokemon-30th-celebration-{$n}-600-*.webp") ?: [] as $t) @unlink($t);
+  }
+  if($version < 25){   /* late December 2026: new releases and Japanese editions (One Piece DP-13, GC-2026, Illustration Boxes,
+                          Japanese ST-37, ST-38, EB-06, OP-19, PEB-01 and 4th Anniversary Set; Flowing Fists packs and blisters;
+                          Wonderful Waters tins; Valentine's Box; Japanese ex★ sets and Battle Start Decks). Added once, so a
+                          product the owner deletes stays deleted; with them the new ex★ series and its sets */
+    $have = array_column($s['products'] ?? [], 'id');
+    foreach(require FK_ROOT.'/inc/catalog.php' as $p) if(($p['added'] ?? '') === '2026-12b' && !in_array($p['id'], $have, true)) $s['products'][] = $p;
+    foreach($d['series'] ?? [] as $k=>$v) if(!isset($s['series'][$k])) $s['series'][$k] = $v;
+    foreach($d['sets'] ?? [] as $name=>$v) if(!isset($s['sets'][$name])) $s['sets'][$name] = $v;
   }
   $s['settings']['content_version'] = CONTENT_VERSION;
   return $s;

@@ -204,6 +204,47 @@ for code, title, typ, pr, status, rel in OP[:2]:
     add(f'One Piece {code} — {title}', typ, '', pr, status=status, release=rel, code=code, title=title)
 for x in P[START_DEC:]: x['added'] = '2026-12'
 
+# ---------------------------------------------------------------- added late December 2026: new releases and Japanese editions
+START_DEC2 = len(P)
+OPJ = dict(lang='Japanese')
+add('One Piece DP-13 — Double Pack Set Vol. 13', 'opdp', '', 11.99, status='new', code='DP-13', title='Double Pack Set Vol. 13')
+add('One Piece GC-2026 — Heroines Gift Collection', 'opgift', '', 44.99, status='new', code='GC-2026', title='Heroines Gift Collection')
+add('One Piece Illustration Box Vol. 9', 'opillus', '', 22.99, status='new', code='', title='Illustration Box Vol. 9')
+add('One Piece Illustration Box Vol. 10', 'opillus', '', 22.99, status='new', code='', title='Illustration Box Vol. 10')
+add('One Piece ST-37 — The Desert Princess and the Pirates Starter Deck (Japanese)', 'opstarter', '', 9.35, status='preorder', release='December 19, 2026',
+    code='ST-37', title='The Desert Princess and the Pirates Starter Deck', **OPJ)
+add('One Piece ST-38 — Baroque Works Starter Deck (Japanese)', 'opstarter', '', 9.35, status='preorder', release='December 19, 2026',
+    code='ST-38', title='Baroque Works Starter Deck', **OPJ)
+add('One Piece Premium Card Collection — 6 Assort Vol. 2 (Japanese)', 'opcoll', '', 10.78, status='preorder',
+    release='early 2027 (Premium Bandai preorders January 8–17, 2027)', code='', title='Premium Card Collection 6 Assort Vol. 2', **OPJ)
+add('One Piece Playmat & Card Set — Luffy & Bonney (Japanese)', 'opmat', '', 30.91, status='preorder',
+    release='early 2027 (Premium Bandai preorders January 8–17, 2027)', code='', title='Playmat & Card Set Luffy & Bonney', **OPJ)
+add("Pokémon Valentine's Box (2027)", 'valentine', '', 14.99, status='preorder', release='January 15, 2027')
+add('Pokémon Wonderful Waters Mini Tin', 'minitin', '', 9.99, status='preorder', release='January 29, 2027 (UK; US March 6, 2027)')
+add('Pokémon Wonderful Waters Mini Tin Display — 10 Tins', 'minitin_display', '', 99.90, status='preorder', release='January 29, 2027 (UK)')
+add('One Piece EB-06 — East Blue Extra Booster Box (Japanese)', 'opextra', '', 37.65, status='preorder', release='January 30, 2027',
+    code='EB-06', title='East Blue Extra Booster Box', **OPJ)
+add('Pokémon Mega Evolution—Flowing Fists Sleeved Booster Pack', 'sleeved', FF, 4.49, status='preorder', release=FFREL)
+add('Pokémon Mega Evolution—Flowing Fists 18-Pack Half Booster Display', 'half_display', FF, 80.82, status='preorder', release=FFREL)
+add('Pokémon Mega Evolution—Flowing Fists Single-Pack Blister — Tynamo', 'blister1', FF, 4.99, status='preorder', release=FFREL, poke='Tynamo')
+add('Pokémon Mega Evolution—Flowing Fists 3-Pack Blister — Wimpod', 'blister3', FF, 14.99, status='preorder', release=FFREL, poke='Wimpod')
+add('Pokémon Mega Evolution—Flowing Fists Premium Checklane Blister — Bastiodon', 'pchecklane', FF, 9.99, status='preorder', release=FFREL, poke='Bastiodon')
+add('Pokémon Mega Evolution—Flowing Fists Premium Checklane Blister — Primarina', 'pchecklane', FF, 9.99, status='preorder', release=FFREL, poke='Primarina')
+add('Pokémon Mega Evolution—Flowing Fists Checklane Blister — Charcadet & Armarouge', 'checklane2', FF, 6.99, status='preorder', release=FFREL, poke='Charcadet & Armarouge')
+add('Pokémon Mega Evolution—Flowing Fists Checklane Blister — Type: Null & Silvally', 'checklane2', FF, 6.99, status='preorder', release=FFREL, poke='Type: Null & Silvally')
+add('One Piece OP-19 — Come In, World Booster Box (Japanese)', 'opbox', '', 37.65, status='preorder', release='February 27, 2027',
+    code='OP-19', title='Come In, World Booster Box', **OPJ)
+add('One Piece 4th Anniversary Set (Japanese)', 'opanniv', '', 122.22, status='preorder',
+    release='February 2027 (first batch; second batch May 2027)', code='', title='4th Anniversary Set', **OPJ)
+add('Pokémon Japanese MEGA Attack Special Set', 'jpspecial', '', 25.88, status='preorder', release='March 19, 2027')
+add('One Piece PEB-01 — The Drawing of Your Dreams Premium Extra Booster Box (Japanese)', 'opextra', '', 199, status='preorder', release='April 24, 2027',
+    code='PEB-01', title='The Drawing of Your Dreams Premium Extra Booster Box', **OPJ)
+for st in ['Magma Heartbeat', 'Lightning Impact', 'Aurora Ripples']:
+    add(f'Pokémon Japanese {st} Booster Box', 'jpbox', st, 45.10, status='preorder', release='May 21, 2027', code='')
+for pk in ['Decidueye', 'Blaziken', 'Dondozo', 'Dedenne', 'Alcremie', 'Lucario']:
+    add(f'Pokémon Japanese ex★ Battle Start Deck — {pk}', 'jpstarter', '', 11.76, status='preorder', release='May 21, 2027', poke=pk)
+for x in P[START_DEC2:]: x['added'] = '2026-12b'
+
 # ---------------------------------------------------------------- facts per set
 ERA = {}
 for s in ['Delta Reign', 'Pitch Black', 'Chaos Rising', 'Perfect Order', 'Ascended Heroes', 'Phantasmal Flames', 'Mega Evolution']: ERA[s] = 'Mega Evolution'
@@ -222,7 +263,8 @@ ETB_PACKS['Crown Zenith'] = 10
 ETB_PACKS.update({'Flowing Fists': 9, 'Paradox Rift': 9, 'Shining Fates': 10, 'Pokémon GO (English)': 10})
 ETB_PACKS.update({s: 8 for s in ['Evolving Skies', 'Lost Origin', 'Brilliant Stars', 'Silver Tempest', 'Astral Radiance', 'Fusion Strike', 'Chilling Reign', 'Battle Styles']})
 HIGH_CLASS = {'Shiny Treasure ex', 'VSTAR Universe', 'Shiny Star V', 'VMAX Climax'}
-JP_PACKS = {'VMAX Climax': '10 packs of 11 cards', 'MEGA x MEGA Parade': '10-card packs (box size to be confirmed)'}   # Japanese high-class sets: 10 packs of 10 cards
+JP_PACKS = {'VMAX Climax': '10 packs of 11 cards', 'MEGA x MEGA Parade': '10-card packs (box size to be confirmed)',
+            'Magma Heartbeat': '5-card packs (box size to be confirmed)', 'Lightning Impact': '5-card packs (box size to be confirmed)', 'Aurora Ripples': '5-card packs (box size to be confirmed)'}   # Japanese high-class sets: 10 packs of 10 cards
 
 # what each December 2026 set is, for the product descriptions (only the products added in December use these)
 SET_FACTS = {
@@ -263,6 +305,44 @@ ABOUT = {
  'One Piece OP-20 — Booster Box': "OP-20 is the next main English One Piece Card Game booster set after OP-19. Retailers expect it in May or June 2027; Bandai has not yet confirmed its name or date. Main One Piece booster boxes hold 24 packs of 12 cards.",
  'One Piece PRB-03 — Premium Booster Box': "PRB-03 is the third One Piece Card Game Premium Booster, after The Best (PRB-01) and The Best Vol. 2 (PRB-02). Premium boosters reprint popular cards with new foil and alternate-art treatments. The English release date is still to be announced.",
 }
+# late December 2026 additions: what each new set and product is (sources: Bandai, Pokémon and retailer announcements, December 2026)
+EXSTAR = ("{s} ({jp}) is one of the three Japanese expansions that launch the Pokémon TCG ex★ series on May 21, 2027, alongside {o}. "
+          "Packs cost ¥230 for 5 cards, after the Japanese price rise for May 2027 products; the box size is still to be confirmed (Japanese expansion boxes usually hold 30 packs).")
+for st, jp, o in [('Magma Heartbeat', 'ex★ 拡張パック「マグマの鼓動」', 'Lightning Impact and Aurora Ripples'),
+                  ('Lightning Impact', 'ex★ 拡張パック「イナズマの衝撃」', 'Magma Heartbeat and Aurora Ripples'),
+                  ('Aurora Ripples', 'ex★ 拡張パック「オーロラの波紋」', 'Magma Heartbeat and Lightning Impact')]:
+    SET_FACTS[st] = EXSTAR.format(s=st, jp=jp, o=o)
+FFPROMO = {'Tynamo': 'a Tynamo promo card', 'Wimpod': 'a Wimpod promo card and a coin',
+           'Bastiodon': 'Shieldon, Bastiodon and Antique Armor Fossil promo cards and an Eevee coin',
+           'Primarina': 'Popplio, Brionne and Primarina promo cards and an Eevee coin',
+           'Charcadet & Armarouge': 'Charcadet and Armarouge promo cards and an Eevee coin',
+           'Type: Null & Silvally': 'Type: Null and Silvally promo cards and an Eevee coin'}
+JPDECK = "Japanese ex★ Battle Start Decks are ready-to-play 60-card decks that launch with the ex★ series on May 21, 2027, six decks in all: Decidueye, Blaziken, Dondozo, Dedenne, Alcremie and Lucario. Japanese retail price: ¥1,800 each."
+ABOUT.update({
+ 'One Piece DP-13 — Double Pack Set Vol. 13': "Double Pack Set Vol. 13 (DP-13) holds 2 sealed OP-18 The Dominance of God booster packs and 1 DON!! card (one of two designs), in packaging that doubles as a card case. English, released November 20, 2026; US retail price $11.99.",
+ 'One Piece GC-2026 — Heroines Gift Collection': "The Heroines Gift Collection (GC-2026) holds 2 sealed EB-05 One Piece Heroines Edition Vol. 2 booster packs, 10 promo cards (one of each of ten designs) and 70 card sleeves. English, released November 20, 2026; US retail price $44.99.",
+ 'One Piece Illustration Box Vol. 9': "Illustration Box Vol. 9 holds 2 sealed OP-17 booster packs, 2 sealed OP-18 booster packs and 2 promo cards. English, released December 4, 2026 (December 11 in the US); US retail price $22.99.",
+ 'One Piece Illustration Box Vol. 10': "Illustration Box Vol. 10 holds 2 sealed OP-17 booster packs, 2 sealed OP-18 booster packs and 2 promo cards of Shanks and Benn Beckman. English, released December 4, 2026 (December 11 in the US); US retail price $22.99.",
+ 'One Piece ST-37 — The Desert Princess and the Pirates Starter Deck (Japanese)': "ST-37 is the red and blue Japanese starter deck built around Nefeltari Vivi. It releases in Japan on December 19, 2026 at ¥1,430. The English edition is a separate product.",
+ 'One Piece ST-38 — Baroque Works Starter Deck (Japanese)': "ST-38 is the blue and black Japanese starter deck built around Baroque Works. It releases in Japan on December 19, 2026 at ¥1,430. The English edition is a separate product.",
+ 'One Piece Premium Card Collection — 6 Assort Vol. 2 (Japanese)': "Premium Card Collection -6 assort vol.2- holds 6 special-art cards, one of each design, with characters such as Luffy, Sanji, Shirahoshi and Queen, and a card booklet. It's a Bandai Card Games Fest 26-27 product, sold in Japan through Premium Bandai at ¥1,650.",
+ 'One Piece Playmat & Card Set — Luffy & Bonney (Japanese)': "The Playmat & Card Set -Luffy & Bonney- holds an official playmat with Luffy and Bonney artwork and 1 card. It's a Bandai Card Games Fest 26-27 product; Japanese advance sales on Premium Bandai run January 8–17, 2027, at ¥4,730.",
+ 'One Piece EB-06 — East Blue Extra Booster Box (Japanese)': "EB-06 East Blue is a Japanese One Piece Card Game extra booster set. It releases in Japan on January 30, 2027: 24 packs of 6 cards at ¥240 a pack. The English edition is a separate product.",
+ 'One Piece OP-19 — Come In, World Booster Box (Japanese)': "OP-19 Come In, World is the nineteenth main Japanese One Piece Card Game booster set. It releases in Japan on February 27, 2027: 24 packs of 6 cards at ¥240 a pack. The English edition is a separate product.",
+ 'One Piece 4th Anniversary Set (Japanese)': "The One Piece Card Game 4th Anniversary Set holds 9 promo cards, including special Shanks and Nami cards, 70 card sleeves, a playmat and a card case. It was sold in Japan by Premium Bandai lottery at ¥18,700, so stock is limited. The first batch ships in February 2027 and the second in May 2027.",
+ 'One Piece PEB-01 — The Drawing of Your Dreams Premium Extra Booster Box (Japanese)': "PEB-01 The Drawing of Your Dreams is the first One Piece Card Game Premium Extra Booster. Every card is foil, in 8-card packs at ¥440 a pack. It releases in Japan on April 24, 2027; the number of packs per box is still to be confirmed. The English edition is a separate product.",
+ "Pokémon Valentine's Box (2027)": "The 2027 Valentine's Box holds 20 Collect & Share booster packs of 3 cards, To/From sticker sheets, 3 more sticker sheets and a mailbox for swapping cards. English, releasing January 15, 2027; US retail price $14.99. A display holds 6 boxes.",
+ 'Pokémon Wonderful Waters Mini Tin': "Each Wonderful Waters mini tin holds 2 booster packs, a sticker sheet, an art card and a Pokémon TCG Live code card. There are five tin designs, and their five art cards join into one water scene. English, releasing January 29, 2027 in the UK and March 6, 2027 in the US; US retail price $9.99, UK £12.99. Tins ship in assorted designs.",
+ 'Pokémon Wonderful Waters Mini Tin Display — 10 Tins': "A sealed counter display of 10 Wonderful Waters mini tins, in the distributor's assortment of the five designs. Each tin holds 2 booster packs, a sticker sheet, an art card and a Pokémon TCG Live code card, and the five art cards join into one scene. English, releasing January 29, 2027 in the UK.",
+ 'Pokémon Mega Evolution—Flowing Fists Sleeved Booster Pack': "US retail price: $4.49 a pack.",
+ 'Pokémon Mega Evolution—Flowing Fists 18-Pack Half Booster Display': "18 Flowing Fists booster packs in a half-size counter display, the same packs as the full 36-pack booster box. US retail value: $80.82 (18 × $4.49).",
+ 'Pokémon Mega Evolution—Flowing Fists 3-Pack Blister — Wimpod': "US retail price: $14.99.",
+ 'Pokémon Mega Evolution—Flowing Fists Checklane Blister — Charcadet & Armarouge': "In the US this blister is sold at Target.",
+ 'Pokémon Mega Evolution—Flowing Fists Checklane Blister — Type: Null & Silvally': "In the US this blister is sold at Target.",
+ 'Pokémon Japanese MEGA Attack Special Set': "The MEGA Attack Special Set is a Japanese Mega Evolution special set with booster packs and promo cards, releasing in Japan on March 19, 2027 at ¥3,960. Its full contents are still to be announced.",
+})
+for pk in ['Decidueye', 'Blaziken', 'Dondozo', 'Dedenne', 'Alcremie', 'Lucario']: ABOUT[f'Pokémon Japanese ex★ Battle Start Deck — {pk}'] = JPDECK
+NEW_TAGS = ('2026-12', '2026-12b')
 ART_VARIES = {'Evolving Skies', 'Chilling Reign', 'Battle Styles'}   # sets whose ETBs were printed in more than one design
 
 def setlabel(s): return '151' if s == 'Scarlet & Violet—151' else s.replace(' (Japanese)', '').replace(' (English)', '')
@@ -283,7 +363,16 @@ TYPES = {  # type: (category, weight kg, sku code, label)
  'jpdeckset': ('premium', 0.8, 'JDS', 'Japanese special deck set'),
  'opbox': ('onepiece', 0.7, 'OPB', 'booster box'), 'opextra': ('onepiece', 0.6, 'OPX', 'booster box'),
  'opstarter': ('onepiece', 0.18, 'OPS', 'starter deck'),
+ 'opdp': ('onepiece', 0.08, 'OPDP', 'double pack set'), 'opgift': ('onepiece', 0.6, 'OPGC', 'gift collection'),
+ 'opillus': ('onepiece', 0.3, 'OPIB', 'illustration box'), 'opcoll': ('onepiece', 0.1, 'OPCC', 'premium card collection'),
+ 'opmat': ('onepiece', 0.5, 'OPPM', 'playmat and card set'), 'opanniv': ('onepiece', 1.2, 'OPAS', 'anniversary set'),
+ 'valentine': ('premium', 0.4, 'VAL', "Valentine's box"), 'minitin_display': ('premium', 1.4, 'MTD', 'mini tin display'),
+ 'half_display': ('boxes', 0.45, 'HBD', 'half booster display'), 'blister1': ('premium', 0.05, 'BL1', 'single-pack blister'),
+ 'checklane2': ('premium', 0.07, 'CLB2', 'checklane blister'), 'jpspecial': ('premium', 0.5, 'JSP', 'Japanese special set'),
+ 'jpstarter': ('premium', 0.25, 'JST', 'Japanese Battle Start Deck'),
 }
+JP_TYPES = ('jpbox', 'jpdeckset', 'jpspecial', 'jpstarter')
+def lang_of(p): return p.get('lang') or ('Japanese' if p['typ'] in JP_TYPES else 'English')
 
 # ---------------------------------------------------------------- pricing (wholesale)
 # Products still in print are priced from their US retail price (MSRP) at wholesale level; out-of-print
@@ -367,14 +456,21 @@ def desc(p):
         lead = f"A single sealed English {sl} booster pack{' from the Pokémon TCG ' + era + ' series' if era else ''}."
         body = f"Loose booster packs are great for pack-opening streams, prize support and filling out orders. Each pack is factory sealed.\n\n- 1 sealed {sl} booster pack\n- English edition"
     elif t == 'blister3':
-        lead = f"The {sl} 3-Pack Blister: 3 {sl} booster packs with a foil promo card and a coin, factory sealed. English."
-        body = f"3-pack blisters are a popular peg item for shops and a low-cost way to open a few packs.\n\n- 3 {sl} booster packs\n- 1 foil promo card\n- 1 coin\n- English edition"
+        pr_ = f'foil {poke} promo card' if poke else 'foil promo card'
+        lead = f"The {sl} 3-Pack Blister{' with ' + poke if poke else ''}: 3 {sl} booster packs with a {pr_} and a coin, factory sealed. English."
+        body = f"3-pack blisters are a popular peg item for shops and a low-cost way to open a few packs.\n\n- 3 {sl} booster packs\n- 1 {pr_}\n- 1 coin\n- English edition"
     elif t == 'checklane':
         lead = f"The {sl} Checklane Blister: a sealed {sl} booster pack with a Pokémon coin. English."
         body = f"Checklane blisters are the classic impulse buy next to the till.\n\n- 1 {sl} booster pack\n- 1 Pokémon coin\n- English edition"
     elif t == 'pchecklane':
         lead = f"The {sl} Premium Checklane Blister with {poke}: {sl} booster packs, a foil {poke} promo card and a coin. English, factory sealed."
-        body = f"One of four Premium Checklane Blisters for {sl}, this one featuring {poke}. A popular peg item, and collectors buy all four for the promo cards.\n\n- {sl} booster packs\n- Foil {poke} promo card\n- Coin\n- English edition"
+        nn = sum(1 for q in P if q['typ'] == 'pchecklane' and q['set'] == s); nw = {2: 'two', 3: 'three', 4: 'four'}.get(nn, str(nn))
+        if poke in FFPROMO:
+            lead = f"The {sl} Premium Checklane Blister with {poke}: a {sl} booster pack, {FFPROMO[poke]}. English, factory sealed."
+            body = (f"One of {nw} Premium Checklane Blisters for {sl}, this one featuring {poke}. A popular peg item, and collectors buy {'both' if nn == 2 else 'all ' + nw} for the promo cards.\n\n"
+                    f"- 1 {sl} booster pack\n- " + FFPROMO[poke].replace(' and an Eevee coin', '').replace(' promo cards', ' promo cards') + "\n- Eevee coin\n- English edition")
+        else:
+            body = f"One of {nw} Premium Checklane Blisters for {sl}, this one featuring {poke}. A popular peg item, and collectors buy all {nw} for the promo cards.\n\n- {sl} booster packs\n- Foil {poke} promo card\n- Coin\n- English edition"
     elif t == 'case_display':
         lead = f"A factory-sealed case of 6 English {sl} booster display boxes: 216 booster packs in the original distributor carton."
         body = (f"The best price per pack for {sl}. A sealed case is how shops stock a new release and how breakers buy for streams.\n\n"
@@ -413,24 +509,83 @@ def desc(p):
         body = "A Japanese-exclusive deck set from the Mega Evolution era, popular with collectors of Japanese product.\n\n- Japanese special deck set: Feraligatr, Dragonite and Gengar\n- Japanese edition, factory sealed"
     elif t == 'jpbox':
         hc = s in HIGH_CLASS
-        lead = f"A factory-sealed Japanese {sl} ({p['code']}) booster box from Japan: {JP_PACKS.get(s) or ('10 packs of 10 cards' if hc else '30 packs of 5 cards')}, in its original shrink wrap."
+        cd = f" ({p['code']})" if p.get('code') else ''
+        lead = f"A factory-sealed Japanese {sl}{cd} booster box from Japan: {JP_PACKS.get(s) or ('10 packs of 10 cards' if hc else '30 packs of 5 cards')}, in its original shrink wrap."
         body = (f"Japanese {sl} is sourced in Japan and ships to you directly, sealed exactly as it left the factory. Japanese boxes are a favourite with collectors and box breakers for their print quality and pull rates.\n\n"
-                f"- Japanese {sl} ({p['code']}) booster box\n- {JP_PACKS.get(s) or ('10 booster packs, 10 cards each (high-class set)' if hc else '30 booster packs, 5 cards each')}\n- Japanese edition, factory sealed")
+                f"- Japanese {sl}{cd} booster box\n- {JP_PACKS.get(s) or ('10 booster packs, 10 cards each (high-class set)' if hc else '30 booster packs, 5 cards each')}\n- Japanese edition, factory sealed")
     elif t == 'opbox':
-        nm = p['title'].replace('Booster Box', '').strip(' —')
-        lead = f"A factory-sealed English One Piece Card Game {p['code']}{' ' + nm if nm else ''} booster box: 24 packs of 12 cards."
-        body = (f"{p['code']}{' — ' + nm if nm else ''} is an English One Piece Card Game booster set from Bandai. A sealed booster box is the best-value way to open the set and chase its Leaders and alternate arts.\n\n"
-                f"- 24 {p['code']} booster packs, 12 cards each\n- English edition, factory sealed")
+        nm = p['title'].replace('Booster Box', '').strip(' —'); L = lang_of(p); k = 6 if L == 'Japanese' else 12
+        lead = f"A factory-sealed {L} One Piece Card Game {p['code']}{' ' + nm if nm else ''} booster box{' from Japan' if L == 'Japanese' else ''}: 24 packs of {k} cards."
+        body = (f"{p['code']}{' — ' + nm if nm else ''} is {'a' if L == 'Japanese' else 'an'} {L} One Piece Card Game booster set from Bandai. A sealed booster box is the best-value way to open the set and chase its Leaders and alternate arts."
+                + (" Japanese boxes are sourced in Japan and ship to you directly, sealed exactly as they left the factory." if L == 'Japanese' else '') + "\n\n"
+                f"- 24 {p['code']} booster packs, {k} cards each\n- {L} edition, factory sealed")
     elif t == 'opextra':
-        lead = f"A factory-sealed English One Piece Card Game {p['code']} {p['title']}: a special Bandai release full of alternate-art and reprint cards."
+        L = lang_of(p)
+        lead = f"A factory-sealed {L} One Piece Card Game {p['code']} {p['title']}{' from Japan' if L == 'Japanese' else ''}: a special Bandai release full of alternate-art and reprint cards."
         body = (f"{p['code']} is one of the One Piece Card Game's special releases, and its alternate-art and reprint cards make it a favourite with collectors and box breakers.\n\n"
-                f"- Sealed {p['code']} booster box (see the box for the pack count)\n- English edition, factory sealed")
+                f"- Sealed {p['code']} booster box ({'24 packs of 6 cards' if p['code'] == 'EB-06' and L == 'Japanese' else 'see the box for the pack count'})\n- {L} edition, factory sealed")
     elif t == 'opstarter':
-        lead = f"The English One Piece Card Game {p['code']} {p['title']}: a ready-to-play 51-card deck with its Leader card."
-        body = f"Starter decks are the way into the One Piece Card Game and a steady seller for shops running tournaments.\n\n- Ready-to-play deck: 1 Leader card and 50 cards\n- DON!! cards\n- English edition, factory sealed"
+        L = lang_of(p)
+        lead = f"The {L} One Piece Card Game {p['code']} {p['title']}: a ready-to-play 51-card deck with its Leader card."
+        if L == 'Japanese':
+            body = ("Starter decks are the way into the One Piece Card Game and a steady seller for shops running tournaments. Japanese starter decks come with a bonus booster pack and a play sheet.\n\n"
+                    "- Ready-to-play 51-card deck (17 card types) with its Leader card\n- 10 DON!! cards\n- 1 bonus booster pack and 1 play sheet\n- Japanese edition, factory sealed")
+        else:
+            body = f"Starter decks are the way into the One Piece Card Game and a steady seller for shops running tournaments.\n\n- Ready-to-play deck: 1 Leader card and 50 cards\n- DON!! cards\n- English edition, factory sealed"
+    elif t == 'opdp':
+        lead = "The English One Piece Card Game Double Pack Set Vol. 13 (DP-13): 2 sealed OP-18 booster packs and a DON!! card in a case-style pack."
+        body = ("Double Pack Sets are a low-cost way to open the newest One Piece set and a popular peg item for shops.\n\n"
+                "- 2 OP-18 The Dominance of God booster packs\n- 1 DON!! card (one of two designs)\n- Packaging that doubles as a card case\n- English edition, factory sealed")
+    elif t == 'opgift':
+        lead = "The English One Piece Card Game Heroines Gift Collection (GC-2026): 2 EB-05 booster packs, 10 promo cards and 70 sleeves."
+        body = ("A gift box for fans of the One Piece heroines, and a collector favourite for its ten promo cards.\n\n"
+                "- 2 EB-05 One Piece Heroines Edition Vol. 2 booster packs\n- 10 promo cards, one of each design\n- 70 card sleeves\n- English edition, factory sealed")
+    elif t == 'opillus':
+        lead = f"The English One Piece Card Game {p['title']}: 4 booster packs (2 OP-17 and 2 OP-18) and 2 promo cards."
+        body = ("Illustration Boxes pair booster packs from the latest sets with promo cards, which makes them a favourite with collectors.\n\n"
+                "- 2 OP-17 booster packs and 2 OP-18 booster packs\n- 2 promo cards\n- English edition, factory sealed")
+    elif t == 'opcoll':
+        lead = "The Japanese One Piece Card Game Premium Card Collection -6 assort vol.2-: 6 special-art cards and a booklet, from Japan."
+        body = ("A fixed set of special-art cards, not a booster, so you get all six designs. Japanese Premium Bandai products are hard to buy outside Japan; we source them in Japan and ship them to you sealed.\n\n"
+                "- 6 special-art cards, one of each design\n- 1 card booklet\n- Japanese edition, factory sealed")
+    elif t == 'opmat':
+        lead = "The Japanese One Piece Card Game Playmat & Card Set -Luffy & Bonney-: an official playmat and a card, from Japan."
+        body = ("Official One Piece Card Game playmats are made for tournament play and are collected for their artwork. We source this Premium Bandai set in Japan and ship it to you sealed.\n\n"
+                "- Official playmat with Luffy and Bonney artwork\n- 1 card\n- Japanese edition, factory sealed")
+    elif t == 'opanniv':
+        lead = "The Japanese One Piece Card Game 4th Anniversary Set: 9 promo cards, 70 sleeves, a playmat and a card case. Limited Premium Bandai release."
+        body = ("Anniversary sets are among the most collected One Piece Card Game products, and this one was sold in Japan only by lottery. We source it in Japan and ship it to you sealed.\n\n"
+                "- 9 promo cards, including special Shanks and Nami cards\n- 70 card sleeves\n- 1 playmat\n- 1 card case\n- Japanese edition, factory sealed")
+    elif t == 'valentine':
+        lead = "The English Pokémon TCG Valentine's Box 2027: 20 Collect & Share packs of 3 cards, sticker sheets and a mailbox for swapping cards."
+        body = ("Valentine's boxes are a seasonal best seller for shops and a simple way to share Pokémon cards.\n\n"
+                "- 20 Collect & Share booster packs, 3 cards each\n- To/From sticker sheets and 3 sticker sheets\n- Mailbox\n- English edition, factory sealed")
+    elif t == 'minitin_display':
+        lead = "A sealed display of 10 English Pokémon TCG Wonderful Waters mini tins: 20 booster packs, art cards and stickers."
+        body = ("Mini tin displays are how shops stock tins at the counter, and the lowest price per tin.\n\n"
+                "- 10 Wonderful Waters mini tins in the distributor's assortment\n- Each tin: 2 booster packs, a sticker sheet, an art card and a Pokémon TCG Live code card\n- English edition, factory sealed")
+    elif t == 'half_display':
+        lead = f"A sealed English {sl} 18-pack half booster display: 18 {sl} booster packs for the counter."
+        body = (f"A half display is a smaller way to stock {sl} packs by the pack, or to open the set without a full box.\n\n"
+                f"- 18 {sl} booster packs, 10 cards each\n- Counter display box\n- English edition, factory sealed")
+    elif t == 'blister1':
+        lead = f"The {sl} Single-Pack Blister with a {poke} promo: a sealed {sl} booster pack and {FFPROMO.get(poke, 'a promo card')}. English."
+        body = f"Single-pack blisters are the classic impulse buy next to the till.\n\n- 1 {sl} booster pack\n- {FFPROMO.get(poke, 'Promo card')[0].upper() + FFPROMO.get(poke, 'Promo card')[1:]}\n- English edition, factory sealed"
+    elif t == 'checklane2':
+        lead = f"The {sl} Checklane Blister with {poke}: a sealed {sl} booster pack, {FFPROMO[poke]}. English."
+        body = (f"A peg item with two promo cards, collected alongside the other {sl} blisters.\n\n- 1 {sl} booster pack\n- "
+                + FFPROMO[poke].replace(' and an Eevee coin', '\n- Eevee coin')[0].upper() + FFPROMO[poke].replace(' and an Eevee coin', '\n- Eevee coin')[1:] + "\n- English edition, factory sealed")
+    elif t == 'jpspecial':
+        lead = "The Japanese Pokémon TCG MEGA Attack Special Set: booster packs and promo cards from the Mega Evolution series. Japanese, factory sealed."
+        body = ("A Japanese-exclusive special set, popular with collectors of Japanese product. We source it in Japan and ship it to you sealed.\n\n"
+                "- Japanese booster packs\n- Promo cards\n- Japanese edition, factory sealed (full contents to be announced)")
+    elif t == 'jpstarter':
+        lead = f"The Japanese Pokémon TCG ex★ Battle Start Deck — {poke}: a ready-to-play 60-card deck built around {poke}. Japanese, factory sealed."
+        body = (f"Battle Start Decks are the easiest way into the Japanese Pokémon TCG: shuffle and play. Shops buy all six for league nights and new players.\n\n"
+                f"- Ready-to-play 60-card deck featuring {poke}\n- Japanese edition, factory sealed")
     else:
         raise Exception(t)
-    if p.get('added') == '2026-12':
+    if p.get('added') in NEW_TAGS:
         extra = [x for x in (SET_FACTS.get(s), ABOUT.get(n)) if x]
         if t == 'etb' and s in ART_VARIES: extra.append(f"{sl} Elite Trainer Boxes were printed with more than one box design; the artwork of the box you receive may vary.")
         if extra: body = '\n\n'.join(extra) + '\n\n' + body
@@ -443,9 +598,22 @@ def seo_title(p):
     elif t == 'display': x = f"{sl} Booster Box — 36 Packs, English Pokémon TCG"
     elif t == 'bundle': x = f"{sl} Booster Bundle — 6 Packs, Pokémon TCG"
     elif t == 'bb': x = f"{sl} Build & Battle Box — Pokémon TCG"
-    elif t == 'jpbox': x = f"Japanese {sl} {p['code']} Booster Box — Pokémon TCG"
+    elif t == 'jpbox': x = f"Japanese {sl}{' ' + p['code'] if p.get('code') else ''} Booster Box — Pokémon TCG"
+    elif t in ('opbox', 'opextra', 'opstarter') and lang_of(p) == 'Japanese':
+        x = f"Japanese One Piece {p['code']} {p['title'].replace('The Drawing of Your Dreams ', '').replace('The Desert Princess and the Pirates', 'Desert Princess')}"
     elif t in ('opbox', 'opextra'): x = f"One Piece {p['code']} {p['title']} (English)"
     elif t == 'opstarter': x = f"One Piece {p['code']} {p['title']} (English)"
+    elif t in ('opdp', 'opgift'): x = f"One Piece {p['title']} {p['code']} (English)"
+    elif t == 'opillus': x = f"One Piece Card Game {p['title']} (English)"
+    elif t == 'opcoll': x = "One Piece Premium Card Collection 6 Assort Vol. 2 (Japanese)"
+    elif t == 'opmat': x = "One Piece Luffy & Bonney Playmat & Card Set (Japanese)"
+    elif t == 'opanniv': x = "One Piece Card Game 4th Anniversary Set (Japanese)"
+    elif t == 'valentine': x = "Pokémon TCG Valentine's Box 2027 — 20 Packs"
+    elif t == 'minitin_display': x = "Pokémon Wonderful Waters Mini Tin Display — 10 Tins"
+    elif t == 'half_display': x = f"{sl} Half Booster Display — 18 Packs, Pokémon TCG"
+    elif t in ('blister1', 'checklane2', 'pchecklane', 'blister3') and p.get('added') == '2026-12b': x = short(p['name']).replace(' — ', ' ') + ' — Pokémon'
+    elif t == 'jpspecial': x = "Japanese MEGA Attack Special Set — Pokémon TCG"
+    elif t == 'jpstarter': x = f"Japanese ex★ Battle Start Deck {p['poke']} — Pokémon TCG"
     else:
         x = short(p['name'])
         if len(x) < 46: x += ' — Pokémon TCG'
@@ -464,14 +632,40 @@ def seo_lead(p):
          'bb': f"{sl} Build & Battle Box: 4 booster packs, a 40-card deck and a promo.",
          'case_display': f"Factory-sealed case of 6 English {sl} booster boxes, 216 packs.",
          'case_etb': f"Factory-sealed case of 10 English {sl} Elite Trainer Boxes.",
-         'jpbox': f"Sealed Japanese {sl} ({p.get('code', '')}) booster box from Japan" + ('' if pre else ', ' + (JP_PACKS.get(s) or ('10 packs of 10 cards' if s in HIGH_CLASS else '30 packs of 5 cards'))) + '.',
+         'jpbox': f"Sealed Japanese {sl}{' (' + p['code'] + ')' if p.get('code') else ''} booster box from Japan" + ('' if pre else ', ' + (JP_PACKS.get(s) or ('10 packs of 10 cards' if s in HIGH_CLASS else '30 packs of 5 cards'))) + '.',
          'opbox': f"Sealed English One Piece Card Game {p.get('code', '')} booster box: 24 packs of 12 cards.",
          'opextra': f"Sealed English One Piece Card Game {p.get('code', '')} {p.get('title', '')}.",
-         'premium': f"{short(p['name'])}, the yearly English Pokémon Day collection."}
+         'premium': f"{short(p['name'])}, the yearly English Pokémon Day collection.",
+         'sleeved': f"Sleeved English {sl} booster pack, factory sealed.",
+         'opdp': "One Piece DP-13 Double Pack Set: 2 OP-18 booster packs and a DON!! card. English.",
+         'opgift': "One Piece Heroines Gift Collection GC-2026: 2 EB-05 packs, 10 promos, 70 sleeves. English.",
+         'opillus': f"One Piece {p.get('title', '')}: 2 OP-17 and 2 OP-18 packs plus 2 promo cards. English.",
+         'opstarter': f"Japanese One Piece {p.get('code', '')} starter deck: 51 cards, 10 DON!!, a bonus pack.",
+         'opcoll': "Japanese One Piece Premium Card Collection 6 Assort Vol. 2: 6 special-art cards.",
+         'opmat': "Japanese One Piece Luffy & Bonney official playmat and card set.",
+         'opanniv': "Japanese One Piece 4th Anniversary Set: 9 promos, playmat, sleeves, case.",
+         'valentine': "Pokémon Valentine's Box 2027: 20 three-card packs, stickers, mailbox.",
+         'minitin': "Wonderful Waters mini tin: 2 booster packs, an art card and stickers.",
+         'minitin_display': "Display of 10 Wonderful Waters mini tins, 20 booster packs.",
+         'half_display': f"English {sl} half booster display: 18 booster packs.",
+         'blister1': f"{sl} single-pack blister: 1 booster pack and a {p.get('poke', '')} promo.",
+         'blister3': f"{sl} 3-pack blister: 3 booster packs and a {p.get('poke', '')} promo.",
+         'pchecklane': f"{sl} premium checklane blister with {p.get('poke', '')} promos.",
+         'checklane2': f"{sl} checklane blister with {p.get('poke', '')} promos.",
+         'jpspecial': "Japanese MEGA Attack Special Set: booster packs and promo cards.",
+         'jpstarter': f"Japanese ex★ Battle Start Deck {p.get('poke', '')}: a ready-to-play 60-card deck."}
+    if p.get('lang') == 'Japanese' and t in ('opbox', 'opextra'):
+        L[t] = f"Japanese One Piece {p.get('code', '')} {p.get('title', '')}" + (', 24 packs.' if p.get('code') in ('OP-19', 'EB-06') else '.')
+        if p.get('code') == 'PEB-01': L[t] = "Japanese One Piece PEB-01 The Drawing of Your Dreams box, all-foil packs."
+    if p.get('added') != '2026-12b':   # products added before keep their snippets
+        for kk in ('sleeved', 'minitin', 'blister3', 'pchecklane', 'opstarter'): L.pop(kk, None)
     if pre:   # shorter, so the release date fits in the snippet
         L.update({'etb': f"{sl} Elite Trainer Box with {k} booster packs, sleeves and dice.", 'pcetb': f"{sl} Pokémon Center ETB: 11 packs and an exclusive promo.",
                   'bb': f"{sl} Build & Battle Box with 4 booster packs and a promo.", 'premium': "Pokémon Day 2027 Collection, the yearly Pokémon Day release.",
                   'opbox': f"English One Piece {p.get('code', '')} booster box, 24 packs."})
+        if p.get('lang') == 'Japanese' and t in ('opbox', 'opextra'):
+            L[t] = f"Japanese One Piece {p.get('code', '')} {p.get('title', '')}" + (', 24 packs.' if p.get('code') in ('OP-19', 'EB-06') else '.')
+            if p.get('code') == 'PEB-01': L[t] = "Japanese One Piece PEB-01 The Drawing of Your Dreams box, all-foil packs."
     x = L.get(t)
     if not x: return None
     if pre:
@@ -482,11 +676,11 @@ def seo_lead(p):
     return x
 
 def seo_desc(p, price, first=None):
-    lead = (seo_lead(p) if p.get('added') == '2026-12' else None) or desc(p).split('\n\n')[0]
+    lead = (seo_lead(p) if p.get('added') in NEW_TAGS else None) or desc(p).split('\n\n')[0]
     lead = re.sub(r'\s+', ' ', lead)
     tail = f" From ${price:,.2f}" + (f", lower prices from {first}+" if first else '') + ". Ships worldwide."
     room = 158 - len(tail)
-    if len(lead) > room and p.get('added') == '2026-12': lead = re.sub(r' (English, factory sealed|Factory sealed)\.$', '', lead)
+    if len(lead) > room and p.get('added') in NEW_TAGS: lead = re.sub(r' (English, factory sealed|Factory sealed)\.$', '', lead)
     if len(lead) > room: lead = lead[:room].rsplit(' ', 1)[0].rstrip(',;:—-') + '…'
     return lead + tail
 
@@ -513,7 +707,7 @@ for p in P:
     assert pid not in existing, pid
     cat, kg, code, _ = TYPES[p['typ']]
     counters[code] = counters.get(code, 0) + 1
-    lang = 'Japanese' if p['typ'] in ('jpbox', 'jpdeckset') else 'English'
+    lang = lang_of(p)
     lad = [[1, p['price']]]                    # priced below, from tools/pricing.py
     srcs.append(p)
     out.append({'id': pid, 'sku': f"PK-{code}-{counters[code]:03d}", 'name': p['name'], 'set': p['set'], 'cat': cat, 'cond': 'Sealed', 'lang': lang,
@@ -533,12 +727,13 @@ for o, p in zip(out, srcs):
 for o in out: assert len(o['seo_desc']) <= 160, (o['id'], len(o['seo_desc']))
 src = ("<?php\n/* The product range added in November 2026: English Pokémon TCG sealed product (30th Celebration, Mega Evolution,\n"
        "   Scarlet & Violet, Sword & Shield), Japanese booster boxes and English One Piece Card Game. New shops get these\n"
-       "   with the starting data; shops installed earlier get any that are missing, once (content update 10).\n"
+       "   with the starting data; shops installed earlier get any that are missing, once (content updates 10, 21 and 25; the last adds\n"
+       "   Japanese One Piece, Japanese ex★ and new English releases).\n"
        "   Prices come from tools/pricing.py: in-print products at 70-90% of US retail, the rest 10% under market, and 2% under the cheapest competitor found.\n"
        "   USD; check them in Admin → Products. */\n"
        "if(!defined('FK_ROOT')){ http_response_code(404); exit; }\n\nreturn [\n")
 import csv
-with open('/tmp/claude-0/-home-user-project/2c990d2c-20a8-59ab-9acc-b81f91eb48d0/scratchpad/pricing_report.csv', 'w', newline='') as fh:
+with open(os.environ.get('PRICING_REPORT', os.devnull), 'w', newline='') as fh:
     w = csv.writer(fh); w.writerow(['name', 'rule', 'market', 'source', 'new price'])
     for o in out: w.writerow([o['name'], o['_rule'], o['_market'] or '', o['_src'], o['ladder'][0][1]])
 for o in out: o.pop('_rule'); o.pop('_market'); o.pop('_src')
