@@ -66,6 +66,27 @@ function new_first($ps){
   $i = 0; $keyed = array_map(function($p) use(&$i, $rank){ return [$rank($p), $i++, $p]; }, $ps);
   sort($keyed); return array_column($keyed, 2);
 }
+/* a meta description of at most 160 characters: whole sentences when they fit, else cut at a word with "…" */
+function meta_desc($d){
+  $d = trim(preg_replace('/\s+/u', ' ', (string)$d));
+  if(mb_strlen($d) <= 160) return $d;
+  $head = mb_substr($d, 0, 160);
+  if(preg_match('/^(.{90,}[.!?])\s/u', $head.' ', $m)) return $m[1];
+  return rtrim(preg_replace('/\s+\S*$/u', '', mb_substr($d, 0, 158)), ' ,;:—–-').'…';
+}
+/* up to $n products that have a photo, newest first, one per set where it can (so a row of photos
+   doesn't show the same set twice); fills up from the rest when there are too few sets */
+function photo_picks($ps, $n){
+  $out = []; $sets = []; $rest = [];
+  foreach(new_first(array_values($ps)) as $p){
+    if(!photos($p['id'])) continue;
+    $k = $p['set'] !== '' ? $p['set'] : $p['id'];
+    if(isset($sets[$k])){ $rest[] = $p; continue; }
+    $sets[$k] = 1; $out[] = $p;
+    if(count($out) >= $n) return $out;
+  }
+  return array_slice(array_merge($out, $rest), 0, $n);
+}
 /* the next cheaper tier above a quantity, or null at the best price */
 function next_tier($p, $qty){ foreach(tiers($p) as $t){ if($t[0] > $qty) return $t; } return null; }
 
@@ -272,14 +293,6 @@ function brand_mark(){
   return strtoupper(substr((string)$CONFIG['brand'], 0, 1));
 }
 
-/* seigaiha (青海波, "waves of the blue sea"): the pattern on the card backs drawn on the home page, as a CSS url().
-   Each circle is filled with the card colour, so every row of waves covers the bottom of the row above */
-function wave_tile($fill, $stroke='#fff', $alpha=.22){
-  $w = '<circle r="19.5" fill="'.$fill.'"/><circle r="15"/><circle r="10.5"/><circle r="6"/>';
-  $svg = '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="20"><g fill="none" stroke="'.$stroke.'" stroke-opacity="'.$alpha.'" stroke-width="1.3">';
-  foreach([[0, 0], [40, 0], [20, 10], [0, 20], [40, 20], [20, 30]] as [$x, $y]) $svg .= '<g transform="translate('.$x.' '.$y.')">'.$w.'</g>';
-  return 'url("data:image/svg+xml,'.rawurlencode($svg.'</g></svg>').'")';
-}
 
 function cat_slug($key){ global $CATEGORIES; return ($CATEGORIES[$key]['slug'] ?? '') ?: slugify($CATEGORIES[$key]['label'] ?? $key); }
 
@@ -1153,7 +1166,7 @@ switch($page){
     break;
   case 'sets':
     $crumbs[] = ['Sets', '', []];
-    $page_title = 'Pokémon Card Sets — English & Japanese, Mega Evolution to Sword & Shield';
+    $page_title = 'English & Japanese Pokémon Card Sets, Mega Evolution to Sword & Shield';
     $page_desc  = 'Every Pokémon card set we stock, English and Japanese: Mega Evolution, Scarlet & Violet and Sword & Shield sets, from Delta Reign and 151 to Eevee Heroes.';
     $h1 = 'Pokémon card sets';
     break;
@@ -1197,8 +1210,8 @@ switch($page){
   case 'customs':
     $cname = $COUNTRIES[$ccode];
     $crumbs[] = ['Shipping & customs', 'shipping', []]; $crumbs[] = [$cname, '', []];
-    $page_title = 'Pokémon Cards Shipped to '.$cname.' from Japan: Delivery, Duty & Tax';
-    $page_desc  = 'Wholesale Pokémon cards shipped to '.$cname.' from Japan with tracking: '.ship_days($STORE, $ccode, 'standard').' by '.ship_methods($STORE)['standard']['label'].'. '.customs_summary($STORE, $ccode, $cname);
+    $page_title = 'Pokémon Cards to '.$cname.' from Japan: Shipping, Duty & Tax';
+    $page_desc  = 'Wholesale Pokémon cards shipped to '.$cname.' from Japan, tracked, in '.ship_days($STORE, $ccode, 'standard').'. Import charges: '.lcfirst(customs_brief($cr_ = customs_rule($STORE, $ccode))).($cr_ && !(isset($cr_['estimate']) && !$cr_['estimate']) ? ', estimated at checkout.' : '.');
     $h1 = 'Pokémon cards shipped to '.$cname;
     break;
   case 'guide':
@@ -1232,6 +1245,15 @@ switch($page){
 if($page_desc === '') $page_desc = 'Wholesale Japanese Pokémon cards shipped worldwide from Japan: sealed booster boxes, Elite Trainer Boxes, premium sets, singles and TCG accessories.';
 /* admin-written titles can use {brand} and the other placeholders, like the page text */
 $page_title = fill($page_title); $page_desc = fill($page_desc); $h1 = fill($h1);
+$page_desc = meta_desc($page_desc);
+/* the <title>: the shop's name after it when the whole still fits in a search result (about 65 characters);
+   a longer title drops the name, then its last " — " part, then "(English)", until it fits */
+$doc_title = $page_title.' | '.$CONFIG['brand'];
+if(mb_strlen($doc_title) > 65){
+  $doc_title = $page_title;
+  while(mb_strlen($doc_title) > 68 && ($cut_ = mb_strrpos($doc_title, ' — ')) !== false && $cut_ > 20) $doc_title = mb_substr($doc_title, 0, $cut_);
+  if(mb_strlen($doc_title) > 68) $doc_title = str_replace(' (English)', '', $doc_title);
+}
 foreach($crumbs as $ci=>$cr) $crumbs[$ci][0] = fill($cr[0]);
 
 /* one canonical URL per page, without filters, currency or search */
@@ -1251,13 +1273,23 @@ $in_stock = array_values(array_filter($PRODUCTS, fn($p)=>!in_array($p['status'],
 <meta charset="utf-8">
 <base href="<?= h($BASE) ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title><?= h($page_title) ?> | <?= h($CONFIG['brand']) ?></title>
+<title><?= h($doc_title) ?></title>
 <meta name="description" content="<?= h($page_desc) ?>">
 <?php if($canonical): ?><link rel="canonical" href="<?= h($canonical) ?>"><?php endif; ?>
 <meta name="robots" content="<?= $noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large' ?>">
 <?php
   $abs_img = fn($f)=>rtrim($CONFIG['domain'], '/').'/'.$f;
-  $og = ($prod ? photos($prod['id']) : []) ?: (photos('hero') ?: (is_file(FK_ROOT.'/'.SITE_SHARE) ? [SITE_SHARE] : [])); ?>
+  /* the products a set, series, collection or category page lists: its link preview shows the first one's photo,
+     and its structured data lists them (an ItemList) */
+  $list_ps = [];
+  if($noindex) $list_ps = [];
+  elseif($page === 'set' && $set) $list_ps = set_products($set['name']);
+  elseif($page === 'series' && $series){ $sn_ = array_column(series_sets($series['key']), 'name'); $list_ps = array_values(array_filter($PRODUCTS, fn($p)=>in_array($p['set'], $sn_, true))); }
+  elseif($page === 'collection' && $coll) $list_ps = collection_products($coll);
+  elseif($page === 'catalog' && $cat !== '' && $f_lang === '') $list_ps = array_values(array_filter($PRODUCTS, fn($p)=>$p['cat'] === $cat));
+  $list_ps = new_first($list_ps);
+  $list_ph = []; foreach($list_ps as $p_) if($list_ph = photos($p_['id'])) break;
+  $og = ($prod ? photos($prod['id']) : []) ?: ($list_ph ?: (photos('hero') ?: (is_file(FK_ROOT.'/'.SITE_SHARE) ? [SITE_SHARE] : []))); ?>
 <meta property="og:type" content="<?= $prod ? 'product' : ($guide ? 'article' : 'website') ?>">
 <meta property="og:site_name" content="<?= h($CONFIG['brand']) ?>">
 <meta property="og:locale" content="en_US">
@@ -1333,6 +1365,12 @@ if($guide){
   $graph[] = ['@type'=>'Article','headline'=>fill($guide['title']),'description'=>$page_desc,'url'=>$canonical,
     'dateModified'=>$guide['updated'] ?? gmdate('Y-m-d'),'inLanguage'=>'en-US',
     'author'=>['@id'=>$org_id],'publisher'=>['@id'=>$org_id],'image'=>$og ? $abs_img($og[0]) : null];
+}
+if($list_ps && $canonical){
+  $graph[] = ['@type'=>'CollectionPage','@id'=>$canonical.'#page','url'=>$canonical,'name'=>$page_title,'description'=>$page_desc,'inLanguage'=>'en-US',
+    'isPartOf'=>['@id'=>$graph[1]['@id']],
+    'mainEntity'=>['@type'=>'ItemList','numberOfItems'=>count($list_ps),'itemListElement'=>array_map(fn($i, $p)=>['@type'=>'ListItem','position'=>$i + 1,
+      'url'=>abs_url('product', ['id'=>$p['id']]),'name'=>$p['name']], array_keys(array_slice($list_ps, 0, 30)), array_slice($list_ps, 0, 30))]];
 }
 if(count($crumbs) > 1){
   $items = [];
@@ -1504,23 +1542,17 @@ h1{font-size:clamp(32px,4.4vw,52px);margin-bottom:18px}
 
 /* featured release */
 .feature{position:relative;overflow:hidden;border-block:1px solid var(--line);background:var(--paper)}
-.fgrid{display:grid;grid-template-columns:230px 1fr 360px;gap:40px;align-items:center}
+.fgrid{display:grid;grid-template-columns:260px 1fr 360px;gap:40px;align-items:center}
 @media(max-width:1060px){.fgrid{grid-template-columns:200px 1fr}.fbox{grid-column:1 / -1}}
-@media(max-width:640px){.fgrid{grid-template-columns:1fr;gap:24px}.f30{max-width:190px;margin:0 auto}}
-/* a drawn "30" card: yellow, with a fine frame and seigaiha waves at the foot */
-.f30{display:block;aspect-ratio:63/88;border-radius:16px;padding:6px;background:#fff;text-decoration:none;color:#0B0F19;transform:rotate(-4deg);
-  box-shadow:0 2px 4px rgba(11,15,25,.08),0 28px 50px -24px rgba(120,80,0,.5);transition:transform .3s var(--ease)}
-.f30:hover{transform:rotate(-2deg) translateY(-4px)}
-.f30:focus-visible{outline:3px solid var(--indigo);outline-offset:4px}
-.f30-in{position:relative;height:100%;border-radius:11px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
-  background:<?= wave_tile('#F2B600', '#0B0F19', .16) ?> center bottom / 30px 15px repeat-x,linear-gradient(168deg,#FFE066 0%,#FFCC00 48%,#F2B600 100%)}
-.f30-in::before{content:"";position:absolute;inset:10px;border:1.5px solid rgba(11,15,25,.75);border-radius:7px}
-.f30-k{position:relative;font-size:11px;font-weight:800;letter-spacing:.24em;margin-right:-.24em;text-transform:uppercase}
-.f30-in b{position:relative;font-size:96px;font-weight:800;line-height:.9;letter-spacing:-.06em;margin:10px 0 2px}
-.f30-in sup{font-size:.3em;letter-spacing:0;vertical-align:top;position:relative;top:.35em;margin-left:.06em}
-.f30-w{position:relative;font-size:21px;font-weight:800;letter-spacing:-.02em}
-.f30-r{position:relative;margin-top:16px;font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:99px;background:#0B0F19;color:#FFCC00}
-@media(max-width:640px){.f30-in b{font-size:84px}}
+@media(max-width:640px){.fgrid{grid-template-columns:1fr;gap:24px}.f30{max-width:240px;margin:0 auto}}
+/* the Elite Trainer Box's photo on a white card */
+.f30{display:grid;place-items:center;aspect-ratio:1;border-radius:20px;padding:18px;background:#fff;border:1px solid var(--line);box-shadow:var(--d1);text-decoration:none;color:var(--ink);
+  transition:box-shadow .3s var(--ease),translate .3s var(--ease)}
+.f30:hover{box-shadow:var(--d2);translate:0 -3px}
+.f30 img{width:100%;height:100%;object-fit:contain}
+.f30-t{font-size:88px;font-weight:800;letter-spacing:-.06em;color:var(--indigo)}
+.f30-t sup{font-size:.3em;letter-spacing:0}
+@media(prefers-reduced-motion:reduce){.f30:hover{translate:none}}
 .kicker{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--ink);padding:5px 12px;border-radius:999px;margin-bottom:14px}
 .ftext h2{font-size:clamp(28px,3.6vw,44px);margin-bottom:14px}
 .ftext p{color:var(--ink2);font-size:16.5px;max-width:52ch}
@@ -2254,10 +2286,8 @@ html[data-view=list] .pgrid .card .buyrow .btn{min-width:84px}
   unicode-range:U+30DD,U+30B1,U+30FB,U+4E00,U+4F1A,U+5378,U+5F0F,U+65E5,U+672C,U+682A,U+6B69,U+7269,U+793E,U+8535}
 @font-face{font-family:"Zen Kaku Gothic New";src:url("assets/fonts/zen-kaku-gothic-new-900-brand.woff2") format("woff2");font-weight:800 900;font-display:swap;
   unicode-range:U+30DD,U+30B1,U+30FB,U+4E00,U+4F1A,U+5378,U+5F0F,U+65E5,U+672C,U+682A,U+6B69,U+7269,U+793E,U+8535}
-@font-face{font-family:"Dela Gothic One";src:url("assets/fonts/dela-gothic-one-brand.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+672C,U+7269,U+8535}
 :root{
   --display:var(--sans);
-  --kanji:"Dela Gothic One","Zen Kaku Gothic New",var(--jp);
   --d1:0 1px 2px rgba(11,15,25,.05),0 2px 6px -2px rgba(11,15,25,.06);
   --d2:0 1px 2px rgba(11,15,25,.05),0 10px 24px -12px rgba(11,15,25,.18),0 24px 48px -32px rgba(29,78,216,.25);
   --d3:0 2px 4px rgba(11,15,25,.06),0 22px 44px -18px rgba(11,15,25,.28),0 48px 80px -48px rgba(29,78,216,.45);
@@ -2328,185 +2358,137 @@ details[open]>summary.dr-top{border-bottom-color:transparent}
 .dr-foot a:hover{border-color:var(--ink)}
 @media (prefers-reduced-motion:reduce){dialog.drawer{transition:none}}
 
-/* ---------- home: hero with a 3D stack ---------- */
-.hero{padding:64px 0 76px;background:radial-gradient(1100px 520px at 88% -12%,#E1E9FF 0%,rgba(225,233,255,0) 62%),linear-gradient(180deg,#F7F9FF 0%,#FFFFFF 100%)}
-.hero::before{inset:auto -20% -1px 28%;height:58%;background-image:linear-gradient(rgba(29,78,216,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(29,78,216,.11) 1px,transparent 1px);
-  background-size:52px 52px;transform:perspective(520px) rotateX(64deg);transform-origin:50% 100%;
-  -webkit-mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.55) 45%,transparent 92%);mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.55) 45%,transparent 92%)}
+/* ---------- home: hero, with one new release and its bulk prices ---------- */
+.hero{padding:64px 0 72px;background:radial-gradient(1100px 520px at 88% -12%,#E1E9FF 0%,rgba(225,233,255,0) 62%),linear-gradient(180deg,#F7F9FF 0%,#FFFFFF 100%)}
+.hero::before{display:none}
 .hgrid{gap:64px}
 .hero h1{font-size:clamp(32px,4.1vw,54px);line-height:1.06}
-.stage{position:relative;padding:22px 30px 34px 14px}
-.st-in{position:relative;transform-style:preserve-3d;perspective:1400px}
-.st-rest{position:relative;transform-style:preserve-3d;transform:rotateY(-12deg) rotateX(6deg)}
-/* three cards at the 63:88 trading-card ratio. Sizes inside them follow the deck's width (cqw), so the
-   whole stack scales as one picture from phone to desktop */
-.deck{position:relative;container-type:inline-size;aspect-ratio:1/.8;transform-style:preserve-3d}
-.deck::before{content:"";position:absolute;left:6%;right:2%;bottom:-3%;height:18%;border-radius:50%;transform:translateZ(-140px);
-  background:radial-gradient(closest-side,rgba(29,52,140,.26),rgba(29,52,140,0))}
-.dk{position:absolute;width:41%;aspect-ratio:63/88;border-radius:2.6cqw;overflow:hidden;display:flex;flex-direction:column;
-  box-shadow:0 1px 2px rgba(11,15,25,.14),0 18px 36px -14px rgba(11,15,25,.4),0 44px 64px -44px rgba(29,78,216,.55);transition:translate .5s var(--ease)}
-.dk::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:radial-gradient(70% 55% at var(--gx,22%) var(--gy,8%),rgba(255,255,255,.3),rgba(255,255,255,0) 70%)}
-.dk-frame{position:absolute;inset:3.2cqw 2.6cqw;border:.32cqw solid rgba(255,255,255,.55);border-radius:1.3cqw;pointer-events:none}
-.dk-back{left:0;top:19%;transform:rotate(-12deg) translateZ(-70px);border:1.1cqw solid #fff;align-items:center;justify-content:center;gap:3cqw;
-  background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,0) 42%,rgba(0,0,0,.22)),<?= wave_tile('#1E46C8') ?> center / 7.4cqw 3.7cqw,#1E46C8}
-.dk-back .dk-frame{inset:1.8cqw}
-.dk-mark{position:relative;width:15cqw;aspect-ratio:1;border-radius:3.6cqw;background:#fff;display:grid;place-items:center;
-  box-shadow:0 0 0 1cqw rgba(255,255,255,.22),0 1.4cqw 3cqw rgba(8,16,60,.45)}
-.dk-mark svg{width:84%;height:84%}
-.dk-mark>span{font-family:var(--jp);font-weight:900;font-size:8cqw;color:#1E46C8;line-height:1}
-.dk-word{position:relative;font-size:2cqw;font-weight:800;letter-spacing:.32em;color:#fff;margin-right:-.32em}
-.dk-gen{left:28.5%;top:1%;transform:rotate(-2.5deg) translateZ(-18px);align-items:center;padding:4.6cqw 4.4cqw 4cqw;color:#0B0F19;
-  background:linear-gradient(168deg,#FFE066 0%,#FFCC00 42%,#F2B600 100%)}
-.dk-gen .dk-frame{border-color:rgba(11,15,25,.78)}
-.dk-gen em{font-style:normal;font-size:1.9cqw;font-weight:800;letter-spacing:.3em;margin-right:-.3em;text-transform:uppercase}
-.dk-gen b{font-family:var(--kanji);font-weight:400;writing-mode:vertical-rl;font-size:12.6cqw;line-height:1.02;margin:auto;letter-spacing:.02em}
-.dk-gen small{align-self:flex-start;font-size:2.05cqw;font-weight:750;line-height:1.3}
-.dk-price{left:58%;top:16%;transform:rotate(7deg) translateZ(60px);background:#fff;color:var(--ink);text-decoration:none;padding:3.6cqw 3.3cqw 3.3cqw;gap:1.9cqw;
-  border:1px solid rgba(11,15,25,.08)}
-.dk-price:hover{translate:0 -1.4cqw}
-.dk-price:focus-visible{outline:3px solid var(--indigo);outline-offset:4px}
-.dkp-k{font-size:max(10px,1.9cqw);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--indigo)}
-.dkp-n{font-size:max(11px,2.55cqw);font-weight:750;line-height:1.25;letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.dkp-rows{display:flex;flex-direction:column;gap:1.25cqw;margin-top:.4cqw}
-.dkp-r{display:grid;grid-template-columns:5.4cqw 1fr auto;align-items:center;gap:1.4cqw;font-size:max(10px,2.15cqw);line-height:1.2}
-.dkp-r>span{font-weight:700;color:var(--muted)}
-.dkp-r i{display:block;height:1.35cqw;width:var(--w);border-radius:99px;background:linear-gradient(90deg,#1D4ED8,#5B82FF)}
-.dkp-r:last-child i{background:linear-gradient(90deg,#0B0F19,#3A4250)}
-.dkp-r b{font-weight:750}
-.dkp-save{margin-top:auto;align-self:flex-start;font-size:max(10px,2cqw);font-weight:800;padding:.9cqw 1.8cqw;border-radius:99px;background:#FFCC00;color:#0B0F19}
-.st-chip{position:absolute;display:flex;align-items:center;gap:11px;padding:9px 16px 9px 9px;border-radius:16px;background:rgba(255,255,255,.94);
-  border:1px solid rgba(255,255,255,.9);box-shadow:var(--d2);font-size:12.5px;line-height:1.25;color:var(--muted);white-space:nowrap;
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.st-chip b{display:block;font-size:14px;font-weight:750;color:var(--ink);letter-spacing:-.01em}
-.st-chip i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--indigo);color:#fff;font-style:normal;
-  box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
-.st-chip i svg{width:18px;height:18px}
-.st-chip.c1{left:2%;bottom:3%;transform:translateZ(50px)}
-.st-chip.c2{right:3%;top:2%;transform:translateZ(70px)}
-@media(max-width:960px){.stage{max-width:520px;margin:0 auto;width:100%}}
+.hfeat{display:flex;flex-direction:column;gap:12px;max-width:560px;width:100%;justify-self:end}
+.hf-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:center;padding:20px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:var(--d3)}
+.hf-ph{display:grid;place-items:center;aspect-ratio:1;border-radius:14px;background:var(--paper);padding:10px}
+.hf-ph img{width:100%;height:100%;object-fit:contain}
+.hf-body{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0}
+.hf-k{font-size:12px;font-weight:750;letter-spacing:.04em;text-transform:uppercase;color:var(--indigo)}
+.hf-n{margin:0;font-size:17px;font-weight:750;line-height:1.3;letter-spacing:-.01em}
+.hf-n a{color:var(--ink);text-decoration:none;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hf-n a:hover{color:var(--indigo)}
+.hf-t{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.hf-t caption{text-align:left;font-size:12px;color:var(--muted);padding-bottom:4px}
+.hf-t th{font-size:11.5px;font-weight:700;color:var(--muted);text-align:right;padding:4px 0;border-bottom:1px solid var(--line)}
+.hf-t td{text-align:right;padding:6px 0;border-bottom:1px solid var(--hair)}
+.hf-t th:first-child,.hf-t td:first-child{text-align:left}
+.hf-t td:nth-child(2){font-weight:750;color:var(--ink)}
+.hf-t td:last-child{color:#047857;font-weight:700}
+.hf-t tr:last-child td{border-bottom:0}
+.hf-body .btn{margin-top:4px}
+.hf-more{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hf-more a{display:flex;align-items:center;gap:10px;height:100%;padding:8px 10px 8px 8px;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:var(--d1);
+  color:var(--ink);text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.hf-more a:hover{border-color:var(--indigo);box-shadow:var(--d2)}
+.hf-mi{flex:none;width:52px;height:52px;border-radius:10px;background:var(--paper);display:grid;place-items:center;padding:4px}
+.hf-mi img{width:100%;height:100%;object-fit:contain}
+.hf-mn{font-size:12.5px;font-weight:650;line-height:1.3;min-width:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hf-mn small{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:2px}
+@media(max-width:960px){.hfeat{justify-self:stretch;max-width:none}}
 @media(max-width:640px){
   .hero{padding:26px 0 34px}
-  .stage{max-width:420px;padding:14px 16px 28px 8px}
-  .st-rest{transform:rotateY(-8deg) rotateX(4deg)}
-  .dk{width:43%}.dk-back{left:-1%}.dk-gen{left:26%}.dk-gen b{font-size:11.5cqw}.dk-price{left:56.5%;padding:3.4cqw 3cqw 3cqw;gap:1.6cqw}
-  .dkp-n{-webkit-line-clamp:2}.dkp-r{grid-template-columns:auto 1fr auto}.dkp-r:nth-child(n+5){display:none}
-  .st-chip{padding:6px 11px 6px 6px;gap:8px;font-size:11px;border-radius:12px}.st-chip b{font-size:12.5px}
-  .st-chip i{width:28px;height:28px;border-radius:8px}.st-chip i svg{width:15px;height:15px}
-  .st-chip.c1{left:0;bottom:-1%}.st-chip.c2{right:0;top:-3%}
+  .hf-card{grid-template-columns:120px minmax(0,1fr);gap:14px;padding:14px;border-radius:18px}
+  .hf-ph{align-self:start}
+  .hf-n{font-size:15px}
+  .hf-t{font-size:13px}
+  .hf-more{grid-template-columns:1fr}
+  .hf-more li:nth-child(n+3){display:none}
 }
-@media(prefers-reduced-motion:reduce){.dk{transition:none}}
 
-/* ---------- home: shop by brand, a bento of 3D tiles ---------- */
+/* ---------- home: shop by brand, a bento of tiles with product photos ---------- */
 .brands{padding-top:68px}
 .bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(216px,auto);gap:16px;grid-auto-flow:dense}
 .bt{position:relative;min-width:0}
 .bt.xl{grid-column:span 2;grid-row:span 2}
 .bt.wide,.bt.half{grid-column:span 2}
 .bt.full{grid-column:1 / -1}
-.bt-in{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;border-radius:22px;overflow:hidden;isolation:isolate;
+.bt-in{position:relative;height:100%;display:flex;flex-direction:column;gap:18px;padding:22px;border-radius:22px;overflow:hidden;
   background:#fff;border:1px solid var(--line);box-shadow:var(--d1);color:var(--ink);
-  transition:box-shadow .35s var(--ease),translate .35s var(--ease),border-color .35s}
-.bt:hover .bt-in{box-shadow:var(--d3);translate:0 -4px}
-.bt-in::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .35s;
-  background:radial-gradient(420px circle at var(--gx,70%) var(--gy,0%),rgba(255,255,255,.38),rgba(255,255,255,0) 46%)}
-.bt:hover .bt-in::after{opacity:1}
-.bt-copy{position:relative;z-index:2;max-width:100%}
+  transition:box-shadow .3s var(--ease),translate .3s var(--ease),border-color .3s}
+.bt:hover .bt-in{box-shadow:var(--d2);translate:0 -3px}
+.bt-copy{position:relative;z-index:2;max-width:100%;padding-right:50px}
 .bt-n{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:750;letter-spacing:.01em;background:var(--tint);color:var(--indigo)}
 .bt h3{font-family:var(--display);font-size:20px;font-weight:750;letter-spacing:-.02em;margin:10px 0 6px;color:inherit}
 .bt h3 a{color:inherit;text-decoration:none}
 .bt h3 a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:22px}
 .bt h3 a:focus-visible{outline:none}
 .bt h3 a:focus-visible::after{outline:3px solid var(--indigo);outline-offset:3px}
-.bt p{font-size:14px;line-height:1.5;color:var(--ink2);max-width:36ch}
+.bt p{font-size:14px;line-height:1.5;color:var(--ink2);max-width:44ch}
 .bt-links{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:2}
 .bt-links a{display:inline-flex;align-items:center;min-height:40px;padding:0 15px;border-radius:999px;font-size:13.5px;font-weight:650;text-decoration:none;
   background:#fff;color:var(--ink);border:1px solid var(--line);transition:background .2s,border-color .2s,color .2s}
 .bt-links a:hover{border-color:var(--ink)}
 .bt-go{position:absolute;top:18px;right:18px;z-index:2;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
-  background:#fff;color:var(--ink);box-shadow:var(--d1);transition:transform .35s var(--ease)}
+  background:#fff;color:var(--ink);box-shadow:var(--d1);transition:transform .3s var(--ease)}
 .bt-go svg{width:20px;height:20px}
 .bt:hover .bt-go{transform:translateX(3px)}
-/* the art: two drawn cards, a seigaiha card back turned behind, the brand's mark in front */
-.bt-art{position:absolute;z-index:1;top:-14%;right:-6%;width:50%;aspect-ratio:1/1;pointer-events:none}
-.pl{position:absolute;width:50%;aspect-ratio:63/88;border-radius:12px;border:5px solid #fff;display:grid;place-items:center;overflow:hidden;
-  box-shadow:0 2px 4px rgba(11,15,25,.08),0 18px 32px -16px rgba(11,15,25,.45);transition:transform .45s var(--ease)}
-.pl.p1{right:30%;top:22%;transform:rotate(-11deg)}
-.pl.p0{right:6%;top:32%;transform:rotate(7deg);background:linear-gradient(165deg,#FFFFFF 0%,#F2F5FB 100%);color:var(--c,#1D4ED8)}
-.pl.p0::before{content:"";position:absolute;inset:7px;border-radius:6px;border:1.5px solid currentColor;opacity:.35}
-.pl.p0 b{position:relative;font-size:22px;font-weight:800;letter-spacing:.02em}
-.pl.p0 b[lang]{font-family:var(--jp);font-weight:900;font-size:21px}
-.bt:hover .pl.p1{transform:rotate(-14deg) translate(-6px,-4px)}
-.bt:hover .pl.p0{transform:rotate(4deg) translate(4px,-6px)}
-@media(prefers-reduced-motion:reduce){.pl{transition:none}}
-<?php foreach(['en'=>['#1E46C8', '#1D4ED8'], 'jp'=>['#C8102E', '#C8102E'], 'op'=>['#E0560B', '#C2410C'], 'pc'=>['#3B5BDB', '#1D4ED8'], 'upc'=>['#5B3FD0', '#4C2FC2'], 'acc'=>['#334155', '#1E293B']] as $k_=>[$c_, $t_])
-  echo '.bt-'.$k_.' .pl.p1{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,0) 45%,rgba(0,0,0,.18)),'.wave_tile($c_).' center / 26px 13px,'.$c_.'}.bt-'.$k_.' .pl.p0{--c:'.$t_."}\n"; ?>
-/* large, wide and half tiles: copy on the left, art on the right */
-.bt.xl .bt-in{justify-content:flex-start;padding:30px}
-.bt.xl .bt-copy{max-width:58%}
-.bt.xl h3{font-size:clamp(26px,2.5vw,36px);margin-top:16px}
+/* the photos: white squares, side by side */
+.bt-ph{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;margin-top:auto}
+.bt-ph span{display:grid;place-items:center;aspect-ratio:1;border-radius:14px;background:#fff;padding:8px;box-shadow:0 1px 2px rgba(11,15,25,.08)}
+.bt-ph img{width:100%;height:100%;object-fit:contain}
+.bt.xl .bt-in{padding:30px}
+.bt.xl h3{font-size:clamp(26px,2.5vw,34px);margin-top:16px}
 .bt.xl p{font-size:15.5px}
-.bt.xl .bt-art{top:auto;bottom:-4%;right:-3%;width:60%}
-.bt.wide .bt-in,.bt.half .bt-in,.bt.full .bt-in{justify-content:center;padding-right:42%}
-.bt.wide .bt-art,.bt.half .bt-art,.bt.full .bt-art{top:50%;right:2%;width:min(40%,300px);translate:0 -46%}
-/* colours */
-.bt-en .bt-in{background:radial-gradient(110% 80% at 100% 100%,#4C7BFF 0%,rgba(76,123,255,0) 58%),linear-gradient(150deg,#1D4ED8 0%,#1E3A8A 100%);border-color:transparent;color:#fff}
-.bt-jp .bt-in{background:#0B0F19;border-color:transparent;color:#fff}
-.bt-jp .bt-in::before{content:"";position:absolute;z-index:0;width:300px;height:300px;right:-50px;top:50%;translate:0 -50%;border-radius:50%;
-  background:radial-gradient(circle at 38% 34%,#FF5A6A 0%,#D3123A 46%,#9E0029 100%);box-shadow:0 0 80px -10px rgba(211,18,58,.6)}
-.bt-en p,.bt-jp p{color:rgba(255,255,255,.82)}
+.bt.xl .bt-ph{gap:14px}
+.bt.xl .bt-ph span{border-radius:16px;padding:12px}
+/* wide, half and full tiles: copy on the left, photos on the right */
+.bt.wide .bt-in,.bt.half .bt-in,.bt.full .bt-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);align-items:center;gap:20px}
+.bt.wide .bt-ph,.bt.half .bt-ph,.bt.full .bt-ph{margin-top:0}
+.bt.wide .bt-go,.bt.half .bt-go,.bt.full .bt-go{top:auto;bottom:auto;top:18px}
+.bt.wide .bt-copy,.bt.half .bt-copy,.bt.full .bt-copy{padding-right:0}
+.bt.wide .bt-in>.bt-go,.bt.half .bt-in>.bt-go,.bt.full .bt-in>.bt-go{display:none}
+/* small tiles: photos on top, copy below */
+.bt:not(.xl,.wide,.half,.full) .bt-in{flex-direction:column-reverse;justify-content:flex-end}
+.bt:not(.xl,.wide,.half,.full) .bt-ph{margin-top:0}
+.bt:not(.xl,.wide,.half,.full) .bt-go{top:auto;bottom:18px}
+/* colours: the two Pokémon ranges in brand blue and ink, the rest on light tints */
+.bt-en .bt-in{background:linear-gradient(150deg,#1D4ED8 0%,#1E3A8A 100%);border-color:transparent;color:#fff}
+.bt-jp .bt-in{background:linear-gradient(150deg,#1F2937 0%,#0B0F19 100%);border-color:transparent;color:#fff}
+.bt-en p,.bt-jp p{color:rgba(255,255,255,.85)}
 .bt-en .bt-n,.bt-jp .bt-n{background:rgba(255,255,255,.14);color:#fff}
+.bt-jp .bt-n{background:#C8102E}
 .bt-en .bt-links a,.bt-jp .bt-links a{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.3)}
 .bt-en .bt-links a:hover,.bt-jp .bt-links a:hover{background:#fff;color:var(--ink);border-color:#fff}
 .bt-en .bt-go,.bt-jp .bt-go{background:rgba(255,255,255,.14);color:#fff;box-shadow:none}
+.bt-en .bt-ph span,.bt-jp .bt-ph span{box-shadow:none}
 .bt-op .bt-in{background:linear-gradient(160deg,#FFF4EA 0%,#FFFFFF 70%)}
 .bt-op .bt-n{background:#FFE4CC;color:#9A3412}
 .bt-pc .bt-in{background:linear-gradient(160deg,#EAF0FF 0%,#FFFFFF 70%)}
 .bt-upc .bt-in{background:linear-gradient(160deg,#F1EDFF 0%,#FFFFFF 70%)}
 .bt-upc .bt-n{background:#E6DFFF;color:#4C2FC2}
-.bt-upc .pl.p0 b{font-size:18px}
 .bt-acc .bt-in{background:linear-gradient(160deg,#F1F5F9 0%,#FFFFFF 70%)}
 .bt-acc .bt-n{background:#E2E8F0;color:#1E293B}
-.bt-acc .pl.p0 b{font-size:30px;font-weight:600}
-/* small tiles: art in the top corner, copy and arrow along the bottom */
-.bt:not(.xl,.wide,.half,.full) .bt-copy{padding-right:44px}
-.bt:not(.xl,.wide,.half,.full) .bt-go{top:auto;bottom:18px}
-.bt:not(.xl,.wide,.half,.full) .bt-art{width:46%;top:-16%;right:-2%}
+.bt-op .bt-ph span,.bt-pc .bt-ph span,.bt-upc .bt-ph span,.bt-acc .bt-ph span{border:1px solid var(--line);box-shadow:none}
 @media(max-width:1023px){
   .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(200px,auto);gap:12px}
   .bt.xl{grid-row:auto;grid-column:1 / -1}
-  .bt.xl .bt-in{min-height:340px}
+  .bt.xl .bt-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+  .bt.xl .bt-ph{margin-top:0}
   .bt.half{grid-column:span 1}
   .bt.half.lone{grid-column:1 / -1}
-  .bt.half:not(.lone) .bt-in{justify-content:flex-end;padding-right:22px}
-  .bt.half:not(.lone) .bt-copy{padding-right:44px}
-  .bt.half:not(.lone) .bt-go{top:auto;bottom:18px}
-  .bt.half:not(.lone) .bt-art{top:-16%;right:-2%;width:46%;translate:none}
+  .bt.half:not(.lone) .bt-in{display:flex;flex-direction:column-reverse;justify-content:flex-end}
 }
 @media(max-width:560px){
   .brands{padding-top:40px}
-  .bento{grid-auto-rows:minmax(176px,auto);gap:10px}
-  .bt-in{padding:16px;border-radius:18px}
-  .bt h3{font-size:16px;margin:8px 0 0}
+  .bento{grid-auto-rows:auto;gap:10px}
+  .bt-in{padding:16px;border-radius:18px;gap:14px}
+  .bt h3{font-size:17px;margin:8px 0 0}
   .bt h3 a::after{border-radius:18px}
   .bt p{display:none}
   .bt-n{min-height:22px;font-size:11px;padding:0 8px}
   .bt-go{width:34px;height:34px;top:12px;right:12px}.bt-go svg{width:16px;height:16px}
-  .bt-art{width:58%;top:-10%}
-  .pl{border-radius:10px;border-width:4px}.pl.p0 b{font-size:17px}.pl.p0 b[lang]{font-size:16px}
-  .bt.xl .bt-in{min-height:300px;padding:20px}
-  .bt.xl .bt-copy{max-width:64%}
-  .bt.xl h3{font-size:26px;margin-top:12px}
-  .bt.xl p{display:block;font-size:14px}
-  .bt.xl .bt-art{width:62%;right:-12%;bottom:-6%}
-  .bt.wide .bt-in,.bt.full .bt-in,.bt.half.lone .bt-in{padding-right:16px;justify-content:flex-end}
-  .bt.wide .bt-art,.bt.full .bt-art,.bt.half.lone .bt-art{top:-6%;right:-2%;width:44%;translate:none}
-  .bt.wide .bt-copy>:not(.bt-links),.bt.full .bt-copy>:not(.bt-links),.bt.half.lone .bt-copy>:not(.bt-links){max-width:58%}
-  .bt.wide p,.bt.full p,.bt.half.lone p{display:block;font-size:13px}
-  .bt.half.lone .bt-copy{padding-right:0}
-  .bt-jp .bt-in::before{width:210px;height:210px;right:-46px;top:34%}
-  .bt:not(.xl,.wide,.half,.full) .bt-art,.bt.half:not(.lone) .bt-art{top:-4%;width:50%}
-  .bt-links{gap:6px;margin-top:12px}.bt-links a{min-height:36px;padding:0 12px;font-size:12.5px}
+  .bt-copy{padding-right:40px}
+  .bt-ph{gap:8px;grid-auto-columns:calc((100% - 16px) / 3)}.bt-ph span{border-radius:10px;padding:5px}
+  .bt.xl .bt-in,.bt.wide .bt-in,.bt.full .bt-in,.bt.half.lone .bt-in{display:flex;flex-direction:column;padding:16px}
+  .bt.xl h3{font-size:24px;margin-top:10px}
+  .bt.xl p,.bt.wide p,.bt.full p,.bt.half.lone p{display:block;font-size:13.5px}
+  .bt.wide .bt-copy,.bt.full .bt-copy,.bt.half.lone .bt-copy{padding-right:0}
+  .bt-links{gap:6px;margin-top:12px}.bt-links a{min-height:38px;padding:0 12px;font-size:12.5px}
 }
 
 /* ---------- home: depth on the rest of the page ---------- */
@@ -2519,7 +2501,7 @@ details[open]>summary.dr-top{border-bottom-color:transparent}
 .spec span:first-child small{display:block;font-size:12px;font-weight:500;color:var(--muted);opacity:.9}
 .spec a{color:var(--link);text-decoration:none}.spec a:hover{text-decoration:underline}
 .hcontent .spec{box-shadow:var(--d2)}
-@media (prefers-reduced-motion:reduce){.bt:hover .bt-in,.mcard:hover,.why .whygrid>div:hover{translate:none}.bt:hover .pl.p1,.bt:hover .pl.p0{transform:none}}
+@media (prefers-reduced-motion:reduce){.bt:hover .bt-in,.mcard:hover,.why .whygrid>div:hover{translate:none}.bt:hover .bt-go{transform:none}}
 
 /* ---------- checkout: three short steps, the summary beside them (above them, folded, on phones) ---------- */
 .co{padding:26px 0 64px}
@@ -2759,47 +2741,40 @@ fieldset.cosec>legend+*{clear:both}
         <div><strong><?= (int)$CONFIG['hold_hours'] ?>h</strong>Dispatch after payment</div>
       </div>
     </div>
-    <?php /* the hero: three trading cards drawn in CSS, no photos. A card back with the shop's mark, a 本物 ("genuine") card,
-       and in front the bulk prices of a product in stock, which links to it. On a mouse or trackpad the
-       stack turns toward the pointer (assets/motion.js) */
-    $lad_ = null;
-    foreach(new_first($in_stock) as $p_) if(empty($p_['pack']) && can_order($p_) && count(tiers($p_)) >= 3){ $lad_ = $p_; break; }
-    $lt_ = $lad_ ? array_slice(tiers($lad_), 0, 5) : [];
-    $lmax_ = $lt_ ? $lt_[0][1] : 0; $lmin_ = $lt_ ? end($lt_)[1] : 0; ?>
-    <div class="stage" data-tilt="5">
-      <div class="st-in" data-tilt-in><div class="st-rest">
-        <div class="deck">
-          <span class="dk dk-back" aria-hidden="true"><span class="dk-frame"></span>
-            <span class="dk-mark"><?= brand_svg('logo-mark', 'dk-logo', 'lg-d') ?: '<span>'.h(brand_mark()).'</span>' ?></span>
-            <span class="dk-word"><?= h($CONFIG['brand']) ?></span></span>
-          <span class="dk dk-gen" aria-hidden="true"><span class="dk-frame"></span>
-            <em>Genuine</em><b lang="ja">本物</b><small>Factory sealed,<br>shipped from Japan</small></span>
-          <?php if($lad_): ?>
-          <a class="dk dk-price" href="<?= h(url('product', ['id'=>$lad_['id']])) ?>">
-            <span class="dkp-k">Bulk prices</span>
-            <span class="dkp-n"><?= h($lad_['name']) ?></span>
-            <span class="dkp-rows"><?php foreach($lt_ as [$q_, $pr_]): ?>
-              <span class="dkp-r"><span><?= (int)$q_ ?>+</span><i style="--w:<?= $lmax_ > $lmin_ ? round(38 + 62 * ($pr_ - $lmin_) / ($lmax_ - $lmin_)) : 100 ?>%"></i><b><?= money($pr_) ?></b></span><?php endforeach; ?>
-            </span>
-            <span class="dkp-save"><?= end($lt_)[2] >= 1 ? 'Save '.(int)end($lt_)[2].'% at '.(int)end($lt_)[0].'+' : 'Lower prices in bulk' ?></span>
-          </a>
-          <?php else: ?>
-          <a class="dk dk-price" href="<?= url('catalog') ?>">
-            <span class="dkp-k">Bulk prices</span>
-            <span class="dkp-n">On every product, applied automatically</span>
-            <span class="dkp-rows"><?php foreach(['4+'=>100, '6+'=>82, '10+'=>64, '24+'=>46] as $q_=>$w_): ?><span class="dkp-r"><span><?= $q_ ?></span><i style="--w:<?= $w_ ?>%"></i><b></b></span><?php endforeach; ?></span>
-            <span class="dkp-save">No account needed</span>
-          </a>
-          <?php endif; ?>
+    <?php /* the hero's right side: one new release in stock, with its photo and bulk prices, and three
+       more below it. Only products with a photo are shown here */
+    $hp_ = array_values(array_filter(new_first($in_stock), fn($p)=>empty($p['pack']) && can_order($p) && photos($p['id'])));
+    $lad_ = null; foreach($hp_ as $p_) if(count(tiers($p_)) >= 3){ $lad_ = $p_; break; }
+    $more_ = photo_picks(array_filter($hp_, fn($p)=>!$lad_ || ($p['id'] !== $lad_['id'] && $p['set'] !== $lad_['set'])), 3);
+    if($lad_): $lt_ = array_slice(tiers($lad_), 0, 4); $lph_ = photos($lad_['id']); ?>
+    <div class="hfeat">
+      <div class="hf-card">
+        <a class="hf-ph" href="<?= h(url('product', ['id'=>$lad_['id']])) ?>" tabindex="-1" aria-hidden="true"><?= img_tag($lph_[0], '', '(max-width:960px) 60vw, 280px', true) ?></a>
+        <div class="hf-body">
+          <span class="hf-k"><?= $lad_['status'] === 'new' ? 'New release' : 'In stock now' ?> · <?= h(product_lang($lad_)) ?></span>
+          <p class="hf-n"><a href="<?= h(url('product', ['id'=>$lad_['id']])) ?>"><?= h($lad_['name']) ?></a></p>
+          <table class="hf-t">
+            <caption>Bulk prices, per unit</caption>
+            <thead><tr><th scope="col">Quantity</th><th scope="col">Each</th><th scope="col">Saving</th></tr></thead>
+            <tbody><?php foreach($lt_ as [$q_, $pr_, $off_]): ?><tr><td><?= (int)$q_ ?>+</td><td><?= money($pr_) ?></td><td><?= $off_ >= 1 ? (int)$off_.'%' : '—' ?></td></tr><?php endforeach; ?></tbody>
+          </table>
+          <a class="btn sm" href="<?= h(url('product', ['id'=>$lad_['id']])) ?>">View product</a>
         </div>
-        <span class="st-chip c1" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 18 10 12l3 3 7-8M15 7h5v5"/></svg></i><span><b><?= $max_off >= 5 ? 'Up to '.$max_off.'% off' : 'Bulk prices' ?></b> from 4+ units</span></span>
-        <span class="st-chip c2" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg></i><span><b>Tracked</b> from Japan</span></span>
-      </div></div>
+      </div>
+      <?php if($more_): ?>
+      <ul class="hf-more">
+        <?php foreach($more_ as $p_): $ph_ = photos($p_['id']); ?>
+        <li><a href="<?= h(url('product', ['id'=>$p_['id']])) ?>"><span class="hf-mi"><?= img_tag($ph_[0], '', '72px') ?></span>
+          <span class="hf-mn"><?= h($p_['name']) ?><small>From <?= money(end($p_['ladder'])[1]) ?> each</small></span></a></li>
+        <?php endforeach; ?>
+      </ul>
+      <?php endif; ?>
     </div>
+    <?php endif; ?>
   </div></section>
 
-  <?php /* shop by brand: a bento of 3D tiles, the two Pokémon ranges largest. Each tile's art is two drawn cards
-     in the brand's colours, a seigaiha card back and a card with the brand's mark: no photos */
+  <?php /* shop by brand: a bento of tiles, the two Pokémon ranges largest. Each tile shows photos of
+     its newest products that have one */
   $lang_ = fn($l)=>array_filter($PRODUCTS, fn($p)=>$p['cat'] !== 'onepiece' && $p['cat'] !== 'accessories' && product_lang($p) === $l);
   $bt_ = [];
   if($ps_ = $lang_('English')) $bt_[] = ['en', 'Pokémon English', url('catalog', ['lang'=>'english']), $ps_, 'Elite Trainer Boxes, booster boxes, bundles and Ultra-Premium Collections, in English.',
@@ -2824,18 +2799,16 @@ fieldset.cosec>legend+*{clear:both}
       <a href="<?= url('catalog') ?>">See everything →</a></div>
     <div class="bento">
       <?php foreach($bt_ as $i_=>[$bk, $bl, $bu, $bps, $bd, $blinks, $bmark]): ?>
-      <article class="bt bt-<?= $bk ?> <?= $size_($i_) ?>" data-tilt="<?= $i_ < 2 ? 4 : 6 ?>" data-rv>
-        <div class="bt-in" data-tilt-in>
+      <?php $bph_ = array_map(fn($p)=>photos($p['id'])[0], photo_picks($bps, str_contains($size_($i_), 'xl') ? 3 : 2)); ?>
+      <article class="bt bt-<?= $bk ?> <?= $size_($i_) ?>" data-rv>
+        <div class="bt-in">
           <div class="bt-copy">
             <span class="bt-n"><?= count($bps) ?> products</span>
             <h3><a href="<?= h($bu) ?>"><?= h($bl) ?></a></h3>
             <p><?= h($bd) ?></p>
             <?php if($blinks): ?><ul class="bt-links"><?php foreach($blinks as [$tl, $tu]): ?><li><a href="<?= h($tu) ?>"><?= h($tl) ?></a></li><?php endforeach; ?></ul><?php endif; ?>
           </div>
-          <div class="bt-art" aria-hidden="true">
-            <span class="pl p1"></span>
-            <span class="pl p0"><b<?= preg_match('/\p{Han}/u', $bmark) ? ' lang="ja"' : '' ?>><?= h($bmark) ?></b></span>
-          </div>
+          <?php if($bph_): ?><div class="bt-ph" aria-hidden="true"><?php foreach($bph_ as $r_): ?><span><?= img_tag($r_, '', '160px') ?></span><?php endforeach; ?></div><?php endif; ?>
           <span class="bt-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
         </div>
       </article>
@@ -2859,7 +2832,9 @@ fieldset.cosec>legend+*{clear:both}
     ['One Piece Card Game', 'English booster boxes from OP-01 Romance Dawn onwards, extra boosters, premium boosters and starter decks.',
       isset($CATEGORIES['onepiece']) ? $orderable(array_filter($PRODUCTS, fn($p)=>$p['cat'] === 'onepiece')) : [], 'All One Piece', isset($CATEGORIES['onepiece']) ? url('catalog', ['cat'=>'onepiece']) : ''],
   ];
-  foreach($rails as $ri_=>$rail_): [$rt, $rs, $rp, $rl, $ru] = $rail_; $rn_ = $rail_[5] ?? count($rp); if(count($rp) < 3) continue; ?>
+  foreach($rails as $ri_=>$rail_): [$rt, $rs, $rp, $rl, $ru] = $rail_; $rn_ = $rail_[5] ?? count($rp); if(count($rp) < 3) continue;
+    /* products with a photo first, in the same order otherwise */
+    $rp = array_merge(array_filter($rp, fn($p)=>photos($p['id'])), array_filter($rp, fn($p)=>!photos($p['id']))); ?>
   <section class="hsec<?= $ri_ % 2 ? '' : ' alt' ?>"><div class="wrap">
     <div class="sechead" data-rv><div><h2><?= h($rt) ?></h2><p><?= h($rs) ?></p></div>
       <?php if($ru !== ''): ?><a href="<?= h($ru) ?>"><?= h($rl) ?> (<?= (int)$rn_ ?>) →</a><?php endif; ?></div>
@@ -2867,12 +2842,12 @@ fieldset.cosec>legend+*{clear:both}
   </div></section>
   <?php endforeach; ?>
 
-  <?php /* the 30th Celebration feature: a drawn "30" card and what's in the Elite Trainer Box, no photos */
+  <?php /* the 30th Celebration feature: the Elite Trainer Box's photo and what's inside it */
   $f30 = set_by_slug('30th-celebration'); $etb30 = product('30th-celebration-elite-trainer-box');
   if($f30): ?>
   <section class="feature"><div class="wrap fgrid" data-rv>
-    <a class="f30" href="<?= h(url('set', ['s'=>$f30['slug']])) ?>" aria-label="Shop the 30th Celebration set">
-      <span class="f30-in" aria-hidden="true"><span class="f30-k">Pokémon TCG</span><b>30<sup>th</sup></b><span class="f30-w">Celebration</span><span class="f30-r">Every pack holds a Pikachu</span></span></a>
+    <?php $f30ph_ = $etb30 ? photos($etb30['id']) : []; ?>
+    <a class="f30" href="<?= h(url('set', ['s'=>$f30['slug']])) ?>" tabindex="-1" aria-hidden="true"><?= $f30ph_ ? img_tag($f30ph_[0], '', '(max-width:640px) 70vw, 260px') : '<span class="f30-t">30<sup>th</sup></span>' ?></a>
     <div class="ftext">
       <span class="kicker">30th anniversary</span>
       <h2>Pokémon TCG: 30th Celebration</h2>

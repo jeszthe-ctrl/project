@@ -1,7 +1,7 @@
 /* Motion for the shop: smooth scrolling (Lenis) on GSAP's clock, sections that rise in as
-   they scroll into view, and the 3D tilt on the hero and brand tiles.
+   they scroll into view.
    Nothing here is needed to use the shop. With "reduce motion" switched on in the
-   device settings there are no reveals and no tilt, and Lenis scrolls natively. */
+   device settings there are no reveals, and Lenis scrolls natively. */
 (function(){
   'use strict';
   if(!window.gsap) return;
@@ -20,7 +20,7 @@
   }
 
   var mm = gsap.matchMedia();
-  mm.add({ motion: '(prefers-reduced-motion: no-preference)', fine: '(hover: hover) and (pointer: fine)' }, function(ctx){
+  mm.add({ motion: '(prefers-reduced-motion: no-preference)' }, function(ctx){
     var c = ctx.conditions;
     if(!c.motion) return;
     var undo = [];
@@ -39,34 +39,7 @@
         document.addEventListener('focusin', onFocus);
         undo.push(function(){ document.removeEventListener('focusin', onFocus); });
       }
-      /* the hero stack drifts up a little slower than the page */
-      var stage = document.querySelector('.stage');
-      if(stage) gsap.to(stage, { yPercent: -6, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .6 } });
     }
-
-    /* 3D tilt on mouse and trackpad only: the inner layer turns toward the pointer */
-    if(c.fine) gsap.utils.toArray('[data-tilt]').forEach(function(el){
-      var inner = el.querySelector('[data-tilt-in]') || el, max = +el.getAttribute('data-tilt') || 6, box = null;
-      gsap.set(inner, { transformPerspective: 1000, transformStyle: 'preserve-3d' });
-      var rx = gsap.quickTo(inner, 'rotationX', { duration: .6, ease: 'power3' }),
-          ry = gsap.quickTo(inner, 'rotationY', { duration: .6, ease: 'power3' });
-      var enter = function(){ box = el.getBoundingClientRect(); };
-      var move = function(e){
-        if(!box) box = el.getBoundingClientRect();
-        var px = (e.clientX - box.left) / box.width - .5, py = (e.clientY - box.top) / box.height - .5;
-        ry(px * max * 2); rx(-py * max * 2);
-        el.style.setProperty('--gx', Math.round((px + .5) * 100) + '%');
-        el.style.setProperty('--gy', Math.round((py + .5) * 100) + '%');
-      };
-      var leave = function(){ box = null; rx(0); ry(0); };
-      el.addEventListener('pointerenter', enter);
-      el.addEventListener('pointermove', move);
-      el.addEventListener('pointerleave', leave);
-      undo.push(function(){
-        el.removeEventListener('pointerenter', enter); el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave);
-        el.style.removeProperty('--gx'); el.style.removeProperty('--gy');
-      });
-    });
 
     return function(){ undo.forEach(function(f){ f(); }); };
   });

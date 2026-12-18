@@ -7,10 +7,6 @@ zen-kaku-gothic-new-700-brand.woff2, zen-kaku-gothic-new-900-brand.woff2
   Zen Kaku Gothic New, by Yoshimichi Ohira. https://fonts.google.com/specimen/Zen+Kaku+Gothic+New
   Subset to the brand words only: ポケ蔵 本物 日本 株式会社 一歩 卸 ・
 
-dela-gothic-one-brand.woff2
-  Dela Gothic One, by artakana. https://fonts.google.com/specimen/Dela+Gothic+One
-  Subset to 本 物 蔵.
-
 To add a Japanese character to a subset, download it again from Google Fonts with the text= parameter, e.g.
 https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&text=ポケ蔵本物日本株式会社一歩卸・
 and add the character to the unicode-range of its @font-face rule in index.php.
