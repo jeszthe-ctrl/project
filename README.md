@@ -13,6 +13,9 @@ POKEKURA (ポケ蔵) is an independent distributor and reseller of authentic Jap
 | `assets/products/` | Product photos uploaded from the admin. Smaller copies for grids are kept in `thumbs/` and rebuilt automatically. |
 | `assets/site/` | Site photos (home page hero, 30th Celebration feature, link-preview image). A fresh install also copies the two 30th Celebration Elite Trainer Box photos to that product; the other products get photos from the admin. |
 | `assets/qrcode.min.js` | Draws the Bitcoin QR code on the payment page (MIT-licensed qrcode-generator). |
+| `assets/motion.js`, `assets/vendor/` | Page motion: smooth scrolling (Lenis), reveals as you scroll and the 3D tilt on the home page (GSAP and ScrollTrigger). Licences in `assets/vendor/LICENSES.txt`. Visitors who ask their device for less motion get none. |
+| `assets/fonts/` | Outfit, the headline font, served from the shop itself (SIL Open Font Licence). |
+| `inc/customs-data.php`, `inc/customs.php` | Import duty and VAT rules for 40 destinations, and the estimate checkout shows. Edited in **Shipping → Import duty & VAT**. |
 
 You shouldn't need to edit any code. Day-to-day changes are made in `admin.php` and saved to `data/`, so uploading a newer version of the code never overwrites your products or orders.
 
@@ -34,7 +37,7 @@ Uploading the files by hand instead:
 2. Make sure PHP can write to `data/` and `assets/products/` (most hosts allow this by default; otherwise set them to 755 or 775).
 3. Open `https://your-domain/admin.php` (or just `/admin`). If the installer was built with a sign-in, use that username and password, and change them under **Sign-in**. Otherwise, **straight away**, create your admin username and password there: the first person to open that page sets them.
 4. In the admin:
-   - **Settings**: your registered company name, full business address, emails and website address. Then **Send a test email** (Settings, bottom) to your business address and to a personal one to check order emails arrive. If they don't, or land in spam, enter your mailbox's SMTP details under **Email**.
+   - **Settings**: your registered company name, full business address, emails and website address, and the company details for the Legal notice (Japanese name, corporate number, person responsible, Tokyo office). Then **Send a test email** (Settings, bottom) to your business address and to a personal one to check order emails arrive. If they don't, or land in spam, enter your mailbox's SMTP details under **Email**.
    - **Shipping**: your real shipping rates, the free-shipping amount and the Shipping & customs / Returns page text. The site ships with starting rates, and the dashboard warns you until you save this page.
    - **Payments**: check the Bitcoin address is yours (it's checked for typos before saving).
    - **Products**: add photos, check prices and add the rest of your range.
@@ -43,15 +46,34 @@ Uploading the files by hand instead:
 
 - **Card language** is shown on every product (a badge on cards, the product details and a quick-answers box). It's automatic — English for Elite Trainer Boxes, Japanese for everything else — or set it per product in **Products → Card language**.
 - **Prices** are set in USD per unit, with bulk tiers (e.g. 1+, 6+, 12+, 24+) in **Products**. Each tier is shown as a one-tap button on product cards and pages ("12+ $267 each −18%"): tapping it adds that quantity. The price updates live as the quantity changes, and the cart offers "Add 6 more → $X each" to reach the next tier. Other currencies are converted using the rates in **Settings**.
-- **Minimum order value** (**Settings**, $100 by default) is not advertised anywhere on the shop. Checkout only mentions it if an order's total falls below it. Set it to 0 to turn it off.
-- **Checkout** asks for name, email, phone (required, for the courier) and shipping address. Company, apartment and notes are optional and folded away; the country is pre-selected from the visitor's browser, and the first available payment method is picked. There is no terms tick-box: the button text says that placing the order accepts the terms and returns policy.
+- **Minimum order value** (**Settings**, $100 by default) isn't advertised on the shop pages. Checkout only mentions it if an order's total falls below it, and the Legal notice lists it under limits on orders, as the law asks. Set it to 0 to turn it off.
+- **Checkout** is one page in three steps: **Ship to** (country first, then name, email, phone for the courier and address), **Delivery** (Standard or Express, with the carrier, the time to that country and the price) and **Payment**. Company, apartment and notes are optional and folded away; the country is pre-selected from the visitor's browser, and the first available payment method is picked. The order summary updates as the country and delivery option change, including import duty and VAT (see below). Mistakes are shown next to each field and listed at the top. There is no terms tick-box: the button text says that placing the order accepts the terms and returns policy.
 - **Wholesale pages**: Sealed cases (`/sealed-cases`), Minimum order quantities (`/minimum-order-quantities`), Request a quote (`/request-a-quote`), Join the B2B list (`/b2b-list`) and Track an order (`/track-order`). Quote requests and B2B sign-ups are emailed to your order address and listed under **Leads** in the admin (the B2B list downloads as CSV). Track an order finds an order by its reference and email; put the courier's tracking number on the order in the admin and it shows there.
-- **Shipping** is by weight, with two options at checkout: **Standard** (3–6 working days) and **Express** (1–2 working days). For each zone and option, the price is the per-order amount + the per-kg rate × the order weight (each product's weight × quantity). It is rounded up to a whole dollar unless you untick that in **Shipping**. Set per-kg to 0 for flat-rate shipping. Countries not in any zone use the "Rest of world" rates. The Shipping tab previews what US customers pay for typical orders.
+- **Shipping** is by weight, with two options at checkout: **Standard** (Japan Post EMS, usually 5–10 working days after dispatch) and **Express** (DHL or FedEx, usually 2–5 working days). The label, carrier and usual time of each are set in **Shipping**, and each country in **Shipping → Import duty & VAT** can have its own times (the United States and Canada, for example, are 4–8 working days by Standard). For each zone and option, the price is the per-order amount + the per-kg rate × the order weight (each product's weight × quantity). It is rounded up to a whole dollar unless you untick that in **Shipping**. Set per-kg to 0 for flat-rate shipping. Countries not in any zone use the "Rest of world" rates. The Shipping tab previews what US customers pay for typical orders.
 - **No stock limits.** Customers can order any quantity (in the product's multiples, from its minimum). To stop orders for a product, set its status to **Sold out**, or tick **Hide from the shop**.
 - **Orders** are saved in `data/orders/` and listed under **Orders** in the admin. Each one is also emailed to your order address and to the customer. Order statuses are: New → Payment details sent → Paid → Shipped (or Cancelled).
-- **Free shipping**: orders whose goods total reaches the amount in **Shipping** ($2,000 by default) get free Standard shipping, and Express costs only the difference. It's shown in the bar at the top of every page, in the cart and at checkout. Set it to 0 to turn it off.
+- **Free shipping**: orders whose goods total reaches the amount in **Shipping** ($2,000 by default) get free Standard shipping, and Express costs only the difference. It's shown in the cart, at checkout and on the Shipping & customs page. Set it to 0 to turn it off.
 - **Payments**: the customer picks a method (each can be limited to certain countries). For ordinary methods you send them the details. **Bitcoin** is paid on the site — see below.
 - **Shipping & customs and Returns pages** (`/shipping`, `/returns`): both come from the one policy text in **Shipping**. Sections headed *If something goes wrong*, *Returns*, *Refunds*, *Cancellations…* and *Authenticity…* show on Returns; everything else on Shipping & customs. The line `{rates}` is where the rate tables go, and questions under `## Questions` written as `### Question` are given to Google as FAQs. The old `/shipping-returns` address redirects.
+
+## Import duty and VAT
+
+Checkout estimates the import charges for the exact order before the customer pays, the same way as on Fudakura: duty and VAT (or GST) at the destination's rates, on the goods and, where that country counts it, the shipping, with the thresholds below which nothing is charged. The customer pays them to the carrier on delivery, and the estimate is shown as "Import charges on delivery, estimated", not added to the total.
+
+- **United States by Standard** (Japan Post EMS) with goods up to US$2,500: the US duty is prepaid. It is added to the order as its own line, included in the total, and the admin order page says to pay it to US customs before dispatch. A clearance fee can be added to it in **Shipping → Import duty & VAT** (US$0 at first: set it to what your carrier charges). By Express, or above US$2,500, the carrier collects it on delivery and checkout says so.
+- **Every country with rules** has its own page, `/shipping/{country}` (for example `/shipping/germany`): delivery times and prices, the duty and VAT rules, a worked example on a real order, the sources and the date they were checked, and questions sent to Google as FAQs. Shipping & customs lists them under *Import duty and VAT by country*, and checkout links to the customer's country.
+- **Countries without rules** get a plain line: duty and tax are set by their customs and collected by the carrier.
+- Each order, its emails and the admin order page keep the estimate the customer saw.
+
+Rates change. The starting rules were checked in November 2026 (each country shows its date); check them before relying on them, and update them in **Shipping → Import duty & VAT**. The UK sets VAT on parcels of £135 or less to be charged by the seller at the point of sale: checkout only tells UK customers this and doesn't charge it.
+
+## Delivery guarantee and Legal notice
+
+- **Delivery guarantee** (`/delivery-guarantee`, Admin → Pages): if a parcel is lost, damaged, short, wrong or not genuine, the customer chooses a replacement package at the shop's cost or a full refund, shipping included. It says what's covered, how to claim, the time limits and what isn't covered. It's linked from checkout, the home page, Shipping & customs, Returns and the footer.
+- **Legal notice** (`/legal-notice`) and its Japanese version, **特定商取引法に基づく表記** (`/ja/legal-notice`): what Japan's Act on Specified Commercial Transactions asks an online seller to publish. It is built from **Settings** (company, corporate number, person responsible, addresses, email, hours, minimum order), the payment methods switched on in **Payments** and the delivery options in **Shipping**, so it changes with them. Change **Legal notice last updated** in Settings when you change it.
+- **Company details** close the About, Contact, Terms, Privacy, Shipping, Returns, Delivery guarantee, Authenticity and country customs pages: the trading name, the corporate number with a link to the National Tax Agency's register, the registered office and the Tokyo office orders ship from. The footer carries the same line with links to both versions of the Legal notice.
+
+These texts are drafts: check them against how you actually work.
 
 ## Product range (November 2026)
 
@@ -63,7 +85,7 @@ Checkout offers every country and territory (242, A–Z; Admin → Settings → 
 
 ## Menu
 
-The top menu is organised by brand: **Shop all · Pokémon English · Pokémon Japanese · One Piece · Accessories · Preorders · Sealed cases · Wholesale**, with **Bulk quote** on the right. On desktop, the brand items open a panel of product types, series and popular sets; on phones they're one swipeable row. "Pokémon English" and "Pokémon Japanese" open landing pages (`/shop?lang=english`, `/shop?lang=japanese`) with their own titles, intro text and one-tap picks for that brand's product types, and are in the sitemap. The home page's "Shop by brand" tiles and the footer's Shop column follow the same order.
+The top menu is organised by brand: **Shop all · Pokémon English · Pokémon Japanese · One Piece · Sets · Accessories · Preorders · Sealed cases · Wholesale**, with **Bulk quote** on the right. On screens 1024px and wider, the brand items open a panel of product types, series and popular sets, and **Sets** opens every set by series, English and Japanese. On phones and tablets the menu button (☰) opens the same menu as a panel from the side. "Pokémon English" and "Pokémon Japanese" open landing pages (`/shop?lang=english`, `/shop?lang=japanese`) with their own titles, intro text and one-tap picks for that brand's product types, and are in the sitemap. The home page's "Shop by brand" tiles (a grid of large and small tiles with product photos, counts and quick links) and the footer's Shop column follow the same order. Sets are in the menu, not on the home page.
 
 ## Customer reviews
 
@@ -71,7 +93,7 @@ Add the reviews customers send you in **Reviews**: their name as they agreed to 
 
 ## Design
 
-White first, blue for buttons and links, black for emphasis (top bar, active tabs, badges). Product lists (shop, categories, sets, series, collections, sealed cases) have a **Grid / Compact / List** switch: Grid shows 4 products a row on desktop and 2 on phones, Compact 6 and 3, and List is a one-row-per-product price list with bulk tiers and quantity. Each visitor's choice is remembered in their browser. The logo files and the link-preview image (`assets/site/share-pokekura.jpg`) are white, blue and black.
+White first, blue for buttons and links, black for emphasis (top bar, active tabs, badges). Headlines use Outfit. The home page hero is a 3D stage (a featured product on layered plates with floating chips) that tilts with the mouse; sections fade in as you scroll and scrolling is smoothed. Phones, tablets and visitors who ask for less motion get the same page without the tilt and motion. Product lists (shop, categories, sets, series, collections, sealed cases) have a **Grid / Compact / List** switch: Grid shows 4 products a row on desktop and 2 on phones, Compact 6 and 3, and List is a one-row-per-product price list with bulk tiers and quantity. Each visitor's choice is remembered in their browser. The logo files and the link-preview image (`assets/site/share-pokekura.jpg`) are white, blue and black.
 
 ## Shopping and content (content update 12)
 

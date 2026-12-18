@@ -96,7 +96,7 @@ function store_load(){
    earlier. It only adds what's missing, and only replaces text and prices the owner hasn't edited: each
    replaced item is checked against the exact default it shipped with. Orders, reviews, payment methods,
    photos, stock status, visibility and anything else set in admin are never changed. */
-const CONTENT_VERSION = 22;
+const CONTENT_VERSION = 23;
 function content_upgrade($s, $d, $version){
   $new = array_column($d['guides'], null, 'slug');
   /* replace a guide with today's default, but only if it still matches the default it shipped with */
@@ -351,6 +351,63 @@ function content_upgrade($s, $d, $version){
   if($version < 22){   /* the home page text covers English, Japanese and One Piece (only if the owner hasn't edited it) */
     if(md5((string)($s['settings']['home_intro'] ?? '')) === '76e319e98e72dcdacd0d5df186d32c51') $s['settings']['home_intro'] = $d['settings']['home_intro'];
   }
+  if($version < 23){   /* December 2026: delivery times from Japan as carriers quote them, import charges estimated at checkout,
+                          the delivery guarantee, the company behind the shop, and payment wording that suits any payment method */
+    $m = &$s['shipping']['methods'];
+    foreach(['standard'=>['3–6 working days', '5–10 working days', 'Japan Post EMS'], 'express'=>['1–2 working days', '2–5 working days', 'DHL or FedEx']] as $k=>[$was, $now, $carrier]){
+      if(!isset($m[$k]) || !is_array($m[$k])) continue;
+      if(($m[$k]['days'] ?? '') === $was) $m[$k]['days'] = $now;
+      if(!isset($m[$k]['carrier'])) $m[$k]['carrier'] = $carrier;
+    }
+    unset($m);
+    foreach(['legal_name'=>['Pokekura', ''], 'address'=>['Japan', '']] as $k=>$was)
+      if(in_array(trim((string)($s['settings'][$k] ?? '')), $was, true)) $s['settings'][$k] = $d['settings'][$k];
+    $have = array_column($s['pages'] ?? [], 'slug');
+    foreach($d['pages'] ?? [] as $pg) if(($pg['slug'] ?? '') === 'delivery-guarantee' && !in_array('delivery-guarantee', $have, true)){
+      $at = array_search('authenticity', $have, true);
+      array_splice($s['pages'], $at === false ? count($have) : $at + 1, 0, [$pg]);
+    }
+    $cut = [
+      '2. **You pay.** Bitcoin is paid on your order page the moment you order. For other methods, we send payment details within {reply_hours} hours.'
+        => '2. **You pay.** Depending on the method you choose, you pay on the next page or we email payment details and your invoice within {reply_hours} hours.',
+      'Your order ships from Japan, so it clears customs in your country. Import duty, VAT/GST, sales tax and carrier clearance fees are **not included** in our prices or shipping, and are paid by the buyer. Your carrier collects them before or on delivery. US orders of any value can be charged import duty and carrier fees.'
+        => 'Your order ships from Japan, so it clears customs in your country. Import duty, VAT/GST, sales tax and carrier clearance fees are **not included** in our prices or shipping, and are paid by the buyer, usually to the carrier on delivery.
+
+**Checkout estimates them for you.** Pick your country and the order summary shows the import duty and VAT or GST you can expect, next to a link to that country\'s customs page. The rules for each country, with a worked example, are under [customs by country](page:shipping#customs-by-country).
+
+**One exception: US parcels by {standard}.** On parcels with goods up to US$2,500 we prepay the US duty before dispatch and add it to your order, so nothing is collected on delivery. By {express}, or above US$2,500, the duty is collected in the usual way.',
+      'Possibly. Import duty, taxes and carrier fees aren\'t included in our prices, and your carrier collects them before or on delivery.'
+        => 'Usually, yes. Import duty, taxes and carrier fees aren\'t included in our prices: checkout shows an estimate for your country, and the carrier collects them on delivery. US parcels by {standard} with goods up to US$2,500 are the exception: we prepay the duty and add it to your order.',
+      'We\'ll replace, credit or refund the damaged items and their shipping.'
+        => 'Our [delivery guarantee](page:delivery-guarantee) covers it: you choose a replacement or a full refund of the damaged items, shipping included.',
+      'If the carrier confirms it\'s lost, we\'ll reship your order or refund it in full.'
+        => 'If the carrier confirms it\'s lost, our [delivery guarantee](page:delivery-guarantee) applies: we send a replacement package or refund your order in full, shipping included. You choose.',
+      'Keep the parcel, the packing and the items, take photos, and email us within 7 days of delivery. We\'ll replace, credit or refund the damaged items.'
+        => 'Keep the parcel, the packing and the items, take photos, and email us within 7 days of delivery. You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
+      'Pay by Bitcoin straight from your wallet on the order page, or choose another method and we send payment details with your invoice within {reply_hours} hours. See [payment methods](page:payment).'
+        => 'Choose how to pay at checkout: the methods offered depend on your country, and where a method needs them we send payment details with your invoice within {reply_hours} hours. See [payment methods](page:payment).',
+      '3. Pay by Bitcoin on the next page, or get payment details by email.'
+        => '3. Pay by the method you chose: on the next page, or with the payment details we email you.',
+      'Orders ship directly from Japan with tracking: {standard} ({standard_days}) or {express} ({express_days}), priced by weight and shown at checkout. Orders over {free_ship} ship free with {standard}. Import duty and taxes are paid by the buyer. See [Shipping & customs](page:shipping).'
+        => 'Orders ship directly from Japan with tracking: {standard} ({standard_days}) or {express} ({express_days}), priced by weight and shown at checkout. Orders over {free_ship} ship free with {standard}. Import duty and taxes are paid by the buyer, and checkout estimates them for your country. See [Shipping & customs](page:shipping).',
+      'Yes. Everything ships from Japan to the USA with tracking. Choose Standard delivery (3–6 working days) or Express (1–2 working days) at checkout; shipping is priced by the weight of your order.'
+        => 'Yes. Everything ships from Japan to the USA with tracking. Choose {standard} delivery by Japan Post EMS (usually 4–8 working days) or {express} by DHL or FedEx (usually 2–5 working days) at checkout; shipping is priced by the weight of your order.',
+      'Choose a method at checkout. Bitcoin is paid on your order page straight after you order: scan the QR code, or copy the amount and address into your wallet. For other methods, we send the details to your email and phone within {reply_hours} hours, together with your invoice.'
+        => 'Choose a method at checkout: the methods offered depend on your country. Some are paid on the next page straight after you order; for the others we email the payment details within {reply_hours} hours, together with your invoice. See our payment methods page for the current list.',
+      'Possibly. US imports of any value can be charged import duty and carrier fees, which your carrier collects on delivery. These are not included in our prices.'
+        => 'Yes: US duty on products of Japan comes to 12.5% of the declared value, and there\'s no duty-free allowance. By {standard} (Japan Post EMS), on parcels with goods up to US$2,500, we prepay the duty and add it to your order, so nothing is collected on delivery. By {express}, the carrier collects the duty and its fee on delivery. Checkout shows the figure before you order.',
+      'Email us within 7 days of delivery with your order reference and photos. If an item is damaged, missing or wrong, we send a replacement or refund it, shipping included. Our Returns page has the details.'
+        => 'Email us within 7 days of delivery with your order reference and photos. If an item is damaged, missing or wrong, you choose: a replacement or a full refund, shipping included. Our delivery guarantee page has the details.',
+      'Orders ship from Japan with tracking, and shipping is calculated at checkout. Orders over {free_ship} (goods total) ship free with Standard delivery. Import duty, taxes and carrier fees charged on delivery are the buyer\'s responsibility. See [Shipping & customs](page:shipping).'
+        => 'Orders ship from Japan with tracking, and shipping is calculated at checkout. Orders over {free_ship} (goods total) ship free with Standard delivery. Import duty, taxes and carrier fees are the buyer\'s responsibility: checkout shows an estimate, and the carrier usually collects them on delivery. The exception is US parcels by {standard} with goods up to US$2,500, where we prepay the US duty and add it to your order. See [Shipping & customs](page:shipping).',
+      'Report damage, shortages or wrong items within seven days of delivery. Returns, refunds and cancellations follow our [returns policy](page:returns).'
+        => 'Report damage, shortages or wrong items within seven days of delivery. Lost, damaged and short deliveries are covered by our [delivery guarantee](page:delivery-guarantee): a replacement or a full refund, your choice. Returns, refunds and cancellations follow our [returns policy](page:returns).',
+      '**Bitcoin** is paid from your order page, straight after you order, to the wallet address shown there. The BTC amount is fixed for a limited time and renewed at the current rate if it runs out before you pay; send the exact amount shown. For **other methods**, we send payment details within {reply_hours} hours: always quote your order reference, and check payment details against our email from {email}. We never ask for card details, passwords or wallet keys.'
+        => 'The payment methods offered at checkout depend on your country and can change; the current list is on our [payment methods](page:payment) page. Some methods are paid on the order page straight after you order, at the amount shown there; for the others we send payment details within {reply_hours} hours. Always quote your order reference, and check payment details against our email from {email}. We never ask for card details, passwords or wallet keys.'];
+    foreach($cut as $a=>$b) $cut[str_replace("\n", "\r\n", $a)] = str_replace("\n", "\r\n", $b);
+    foreach(['settings', 'pages', 'guides', 'faqs'] as $k)
+      if(isset($s[$k]) && is_array($s[$k])) array_walk_recursive($s[$k], function(&$v) use($cut){ if(is_string($v)) $v = strtr($v, $cut); });
+  }
   $s['settings']['content_version'] = CONTENT_VERSION;
   return $s;
 }
@@ -480,8 +537,8 @@ const SHIP_METHODS = ['standard', 'express'];
 /* delivery options shown at checkout, with their names and delivery times */
 function ship_methods($store){
   $m = $store['shipping']['methods'] ?? [];
-  return ['standard'=>($m['standard'] ?? []) + ['label'=>'Standard', 'days'=>'3–6 working days'],
-          'express' =>($m['express'] ?? [])  + ['label'=>'Express',  'days'=>'1–2 working days']];
+  return ['standard'=>($m['standard'] ?? []) + ['label'=>'Standard', 'days'=>'5–10 working days', 'carrier'=>'Japan Post EMS'],
+          'express' =>($m['express'] ?? [])  + ['label'=>'Express',  'days'=>'2–5 working days', 'carrier'=>'DHL or FedEx']];
 }
 
 /* a zone's rates per method (older data had one flat rate: that becomes Standard, Express is double) */
@@ -509,7 +566,7 @@ function free_ship_usd($store){ return max(0, (float)($store['settings']['free_s
 function free_shipping($store, $goods){ $t = free_ship_usd($store); return $t > 0 && round($goods, 2) >= $t; }
 
 /* "3–6 working days" → [3, 6], for Google's delivery-time data */
-function ship_day_range($days){ return preg_match('/(\d+)\D+(\d+)/', (string)$days, $m) ? [(int)$m[1], (int)$m[2]] : [3, 6]; }
+function ship_day_range($days){ return preg_match('/(\d+)\D+(\d+)/', (string)$days, $m) ? [(int)$m[1], (int)$m[2]] : [5, 10]; }
 
 /* ---------------- email ---------------- */
 /* =?UTF-8?B?…?= so names like “Pokémon” and dashes survive in subjects and sender names */
@@ -616,3 +673,5 @@ function orders_all(){
   usort($out, fn($a, $b) => strcmp($b['time_iso'] ?? '', $a['time_iso'] ?? ''));
   return $out;
 }
+
+require FK_ROOT.'/inc/customs.php';

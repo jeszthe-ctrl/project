@@ -137,6 +137,7 @@ function main_menu(){
     ['Products', nav_links([nav_coll('one-piece-booster-boxes', 'Booster boxes'), nav_coll('one-piece-starter-decks', 'Starter decks'),
       nav_cat('onepiece', 'Preorders', ['avail'=>'preorder']), nav_cat('onepiece', 'All One Piece')])],
     ['Learn', nav_links([guide_by_slug('one-piece-card-game-booster-box-guide') ? ['One Piece booster box guide', url('guide', ['g'=>'one-piece-card-game-booster-box-guide'])] : null])]]];
+  $m[] = ['Sets', url('sets'), in_array($page, ['sets', 'set', 'series'], true), sets_menu(), 'wide'];
   if(isset($CATEGORIES['accessories'])) $m[] = ['Accessories', url('catalog', ['cat'=>'accessories']), $page === 'catalog' && $cat === 'accessories', []];
   $m[] = ['Preorders', url('catalog', ['avail'=>'preorder']), $page === 'catalog' && !$cat && $f_avail === 'preorder', []];
   $m[] = ['Sealed cases', url('cases'), $page === 'cases', []];
@@ -146,6 +147,21 @@ function main_menu(){
       ['Minimum order quantities', url('moq')], ['Sealed cases', url('cases')]])],
     ['Get in touch', nav_links([['Request a bulk quote', url('quote')], ['Join the B2B list', url('b2b')], ['Track an order', url('track')], ['Contact', url('contact')]])]]];
   return $m;
+}
+/* the Sets menu: every set we stock, a column per series (English, then Japanese), newest and preorders first */
+function sets_menu(){
+  global $SERIES;
+  $cols = [];
+  foreach(['mega-en'=>'EN', 'sv-en'=>'EN', 'swsh-en'=>'EN', 'mega'=>'JP', 'sv'=>'JP', 'swsh'=>'JP'] as $sk=>$lang){
+    if(!isset($SERIES[$sk]) || !($ss = array_values(series_sets($sk)))) continue;
+    $fresh = fn($st)=>count(array_filter(set_products($st['name']), fn($p)=>in_array($p['status'], ['new', 'preorder'], true))) ? 0 : 1;
+    $ss = array_map(fn($st, $i)=>[$fresh($st), $i, $st], $ss, array_keys($ss)); usort($ss, fn($x, $y)=>[$x[0], $x[1]] <=> [$y[0], $y[1]]);
+    $ss = array_column($ss, 2);
+    $links = array_map(fn($st)=>[set_name($st).(($st['code'] ?? '') !== '' ? ' · '.$st['code'] : ''), url('set', ['s'=>$st['slug']])], array_slice($ss, 0, 7));
+    if(count($ss) > 7) $links[] = ['All '.count($ss).' sets →', url('series', ['s'=>$SERIES[$sk]['slug']])];
+    $cols[] = [preg_replace('/\s*\((English|Japanese)\)$/', '', $SERIES[$sk]['name']).' · '.$lang, $links, url('series', ['s'=>$SERIES[$sk]['slug']])];
+  }
+  return $cols;
 }
 /* one-tap picks above a product list, for the brand being browsed */
 function quick_picks($ctx, $n_pre){
@@ -245,7 +261,8 @@ $BASE = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/index.
 const PAGE_PATHS = ['cart'=>'cart', 'checkout'=>'checkout', 'received'=>'order-received', 'how'=>'how-it-works',
                     'shipping'=>'shipping', 'returns'=>'returns', 'payment'=>'payment-methods', 'faq'=>'faq', 'contact'=>'contact',
                     'cases'=>'sealed-cases', 'moq'=>'minimum-order-quantities', 'quote'=>'request-a-quote', 'b2b'=>'b2b-list',
-                    'track'=>'track-order', 'reviews'=>'reviews', 'sets'=>'sets', 'guides'=>'guides', 'sitemap'=>'sitemap.xml', 'pay'=>'pay', 'paystatus'=>'pay-status'];
+                    'track'=>'track-order', 'reviews'=>'reviews', 'sets'=>'sets', 'guides'=>'guides', 'sitemap'=>'sitemap.xml', 'pay'=>'pay', 'paystatus'=>'pay-status',
+                    'legal'=>'legal-notice', 'legal_ja'=>'ja/legal-notice'];
 /* older addresses that now live on another page: path => [page, #section] */
 const MOVED_PATHS = ['shipping-returns'=>['shipping', '']];
 
@@ -271,6 +288,7 @@ function url($p, $extra=[]){
     case 'collection': $path = 'cards/'.rawurlencode($pull('c')); break;
     case 'guide':      $path = 'guides/'.rawurlencode($pull('g')); break;
     case 'page':       $path = rawurlencode($pull('pg')); break;
+    case 'customs':    $path = 'shipping/'.rawurlencode($pull('c')); break;
     default:           $paths = PAGE_PATHS; $path = $paths[$p] ?? '';
   }
   return ($path === '' ? './' : $path).($extra ? '?'.http_build_query($extra) : '');
@@ -304,6 +322,8 @@ function route_from_path(){
     if($a === 'sets')     return ['p'=>series_by_slug($b) ? 'series' : 'set', 's'=>$b];
     if($a === 'cards')    return ['p'=>'collection', 'c'=>$b];
     if($a === 'guides')   return ['p'=>'guide', 'g'=>$b];
+    if($a === 'shipping') return ['p'=>'customs', 'c'=>$b];
+    if($a === 'ja' && $b === 'legal-notice') return ['p'=>'legal_ja'];
   }
   return ['p'=>'notfound'];
 }
@@ -384,7 +404,7 @@ function link_page($kind, $slug){
   $m = [0, $kind, $slug];
   $pages = ['home'=>'home', 'shop'=>'catalog', 'sets'=>'sets', 'guides'=>'guides', 'faq'=>'faq', 'shipping'=>'shipping',
             'returns'=>'returns', 'payment'=>'payment', 'how'=>'how', 'contact'=>'contact', 'cases'=>'cases', 'moq'=>'moq',
-            'quote'=>'quote', 'b2b'=>'b2b', 'track'=>'track', 'reviews'=>'reviews'];
+            'quote'=>'quote', 'b2b'=>'b2b', 'track'=>'track', 'reviews'=>'reviews', 'legal-notice'=>'legal'];
   switch($m[1]){
     case 'product':  return url('product', ['id'=>$m[2]]);
     case 'category': return url('catalog', ['cat'=>$m[2]]);
@@ -598,6 +618,30 @@ function fill($text){
 }
 
 /* returns which emails went out, so a failure shows up in the admin instead of vanishing */
+/* the import charges on an order, as plain text for emails: what we prepaid is already in the total;
+   what the carrier collects is our estimate (orders placed before estimates existed get the old line) */
+function import_text($o, $pad=''){
+  if(!array_key_exists('import_est', $o)) return $pad."Import duty and taxes are not included.\n";
+  $t = '';
+  if(!empty($o['duty_lines']) && ($o['import_note'] ?? '') === '') $t .= $pad."The prepaid duty above is in the order total, so nothing is collected on delivery.\n";
+  if(!empty($o['import_est'])){
+    $t .= $pad."Import charges on delivery, estimated: about {$o['import_est_total']}, paid by the buyer to the carrier\n";
+    $t .= $pad."or customs, not to us (".implode(', ', array_map(fn($l)=>$l[0].' '.$l[2], $o['import_est'])).").\n";
+  }
+  if(($o['import_note'] ?? '') !== '') $t .= $pad.wordwrap($o['import_note'], 96, "\n".$pad)."\n";
+  return $t ?: $pad."Import duty and taxes are not included.\n";
+}
+/* the same, as a small box under an order's total on the order pages */
+function order_import_note($o){
+  global $STORE, $COUNTRIES;
+  if(!array_key_exists('import_est', $o)) return;
+  $cp = isset($COUNTRIES[$o['country']]) && customs_rule($STORE, $o['country']) ? url('customs', ['c'=>customs_slug($COUNTRIES[$o['country']])]) : url('shipping').'#customs-by-country'; ?>
+  <div class="dcol">
+    <?php if(!empty($o['import_est'])): ?><span>Import charges on delivery, estimated</span><b>≈ <?= h($o['import_est_total']) ?></b>
+      <small>Paid to the carrier or customs, not to us<?= ($o['import_note'] ?? '') !== '' ? '. '.h($o['import_note']) : '' ?> · <a href="<?= h($cp) ?>">details</a></small>
+    <?php else: ?><small style="font-size:12.5px"><?= h(($o['import_note'] ?? '') !== '' ? $o['import_note'] : 'Import duty and taxes are not included.') ?> <a href="<?= h($cp) ?>">Details</a></small><?php endif; ?>
+  </div>
+<?php }
 function send_order_mail($order){
   global $CONFIG;
   $body  = "NEW ORDER  {$order['ref']}\n";
@@ -629,8 +673,9 @@ function send_order_mail($order){
             : ((float)$order['shipping_usd'] == 0 ? 'Free' : $order['shipping'].' (free Standard shipping applied: Express difference only)');
   $body .= "\n  GOODS:    {$order['goods']}\n";
   $body .= "  SHIPPING: $ship_txt ({$order['ship_zone']}, {$order['ship_label']})\n";
+  foreach($order['duty_lines'] ?? [] as $dl) $body .= "  ".strtoupper($dl[0]).": {$dl[2]}\n";
   $body .= "  TOTAL:    {$order['total']} ({$order['currency']})\n";
-  $body .= "  Import duty and taxes are not included.\n\n";
+  $body .= import_text($order, '  ')."\n";
   if($order['notes']) $body .= "NOTES\n  {$order['notes']}\n\n";
   $body .= "Submitted: {$order['time']}\n";
 
@@ -641,7 +686,9 @@ function send_order_mail($order){
   $c .= "Order reference: {$order['ref']}\n";
   $c .= "Goods: {$order['goods']}\n";
   $c .= "Shipping: $ship_txt — {$order['ship_label']}\n";
+  foreach($order['duty_lines'] ?? [] as $dl) $c .= ucfirst($dl[0]).": {$dl[2]}\n";
   $c .= "Order total: {$order['total']} ({$order['currency']})\n";
+  $c .= import_text($order)."\n";
   $c .= "Payment method selected: {$order['payment_label']}\n\n";
   if(!empty($order['btc'])){
     $b = $order['btc'];
@@ -732,27 +779,31 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
         || empty($_SESSION['co_token'])
         || !hash_equals($_SESSION['co_token'], is_string($_POST['token'] ?? null) ? $_POST['token'] : '')
         || time() - ($_SESSION['co_time'] ?? time()) < 2;
+    /* each message is keyed by its field, so the checkout can show it next to that field as well */
     if($bot)                                             $errors[] = 'We could not submit your order. Please check the form and place it again.';
     if(!cart_lines())                                    $errors[] = 'Your order is empty.';
-    if($f['name'] === '')                                $errors[] = 'Enter the name the order ships to.';
-    if(!filter_var($f['email'], FILTER_VALIDATE_EMAIL))  $errors[] = 'Enter a valid email address.';
-    if(strlen(preg_replace('/\D/', '', $f['phone'])) < 6) $errors[] = 'Enter a phone number with its country code. The courier needs it for delivery and customs.';
-    if(!isset($COUNTRIES[$f['country']]))                $errors[] = 'Select your country.';
-    if($f['address1'] === '')                            $errors[] = 'Enter a street address.';
-    if($f['city'] === '')                                $errors[] = 'Enter a city.';
-    if(!isset($PAYMENTS[$f['payment']]))                 $errors[] = 'Choose how you want to pay.';
+    if(!isset($COUNTRIES[$f['country']]))                $errors['country'] = 'Select the country the order ships to.';
+    if($f['name'] === '')                                $errors['name'] = 'Enter the name the order ships to.';
+    if(!filter_var($f['email'], FILTER_VALIDATE_EMAIL))  $errors['email'] = 'Enter a valid email address, like name@example.com.';
+    if(strlen(preg_replace('/\D/', '', $f['phone'])) < 6) $errors['phone'] = 'Enter a phone number with its country code. The courier needs it for delivery and customs.';
+    if($f['address1'] === '')                            $errors['address1'] = 'Enter a street address.';
+    if($f['city'] === '')                                $errors['city'] = 'Enter a city.';
+    if(!isset($PAYMENTS[$f['payment']]))                 $errors['payment'] = 'Choose how you want to pay.';
     elseif(isset($COUNTRIES[$f['country']]) && !payment_ok($f['payment'], $f['country']))
-      $errors[] = $PAYMENTS[$f['payment']]['label'].' is not available for '.$COUNTRIES[$f['country']].'. Choose another payment method.';
+      $errors['payment'] = $PAYMENTS[$f['payment']]['label'].' is not available for '.$COUNTRIES[$f['country']].'. Choose another payment method.';
 
     /* delivery option: Standard or Express */
     $SHIPM = ship_methods($STORE);
     $method = in_array($_POST['ship_method'] ?? '', SHIP_METHODS, true) ? $_POST['ship_method'] : 'standard';
     $f['ship_method'] = $method;
 
-    /* minimum order value counts goods plus shipping */
+    /* import charges: duty we prepay is part of the order; what the carrier collects is an estimate kept with it.
+       The minimum order value counts everything paid to us: goods, shipping and any prepaid duty */
+    $est = ['lines'=>[], 'prepaid'=>[], 'collect_usd'=>0.0, 'prepaid_usd'=>0.0, 'known'=>false, 'none'=>false, 'note'=>''];
     if(isset($COUNTRIES[$f['country']]) && cart_lines()){
       $ship  = shipping_usd($STORE, $f['country'], cart_weight(), $method, cart_total());
-      $grand = round(cart_total() + $ship, 2);
+      $est   = customs_estimate($STORE, $f['country'], cart_total(), $ship, $method);
+      $grand = round(cart_total() + $ship + $est['prepaid_usd'], 2);
       if($grand < $MIN_ORDER)
         $errors[] = 'The minimum order is '.money($MIN_ORDER).' including shipping. Your total is '.money($grand).', so add '.money($MIN_ORDER - $grand).' more to place this order.';
     }
@@ -771,14 +822,21 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
         'country_name'  => $COUNTRIES[$f['country']],
         'payment_label' => $PAYMENTS[$f['payment']]['label'],
         'ship_zone'     => ship_zone($STORE, $f['country'])['name'],
-        'ship_label'    => $SHIPM[$method]['label'].' ('.$SHIPM[$method]['days'].')',
+        'ship_label'    => $SHIPM[$method]['label'].(($SHIPM[$method]['carrier'] ?? '') !== '' ? ' · '.$SHIPM[$method]['carrier'] : '').' ('.ship_days($STORE, $f['country'], $method).')',
         'lines'         => $lines,
         'goods_usd'     => $goods,
         'shipping_usd'  => $ship,
-        'total_usd'     => round($goods + $ship, 2),
+        'duty_usd'      => $est['prepaid_usd'],
+        'duty_lines'    => array_map(fn($l)=>[$l[0], $l[1], money($l[1])], $est['prepaid']),
+        'import_est_usd'=> $est['collect_usd'],
+        'import_est'    => array_map(fn($l)=>[$l[0], $l[1], money($l[1])], $est['lines']),
+        'import_note'   => $est['known'] ? ($est['none'] && !$est['prepaid'] ? ($est['note'] ?: 'No import charges expected.') : $est['note']) : customs_summary($STORE, $f['country'], $COUNTRIES[$f['country']]),
+        'total_usd'     => round($goods + $ship + $est['prepaid_usd'], 2),
         'goods'         => money($goods),
         'shipping'      => money($ship),
-        'total'         => money($goods + $ship),
+        'duty'          => money($est['prepaid_usd']),
+        'import_est_total' => money($est['collect_usd']),
+        'total'         => money($goods + $ship + $est['prepaid_usd']),
         'currency'      => cur_code(),
         'time'          => gmdate('Y-m-d H:i').' UTC',
         'time_iso'      => gmdate('c'),
@@ -916,7 +974,8 @@ if($page === 'rewritecheck' && $from_path){
   exit;
 }
 $PAGES = ['home','catalog','product','sets','set','series','collection','guides','guide','page','cart','checkout','received',
-          'how','shipping','returns','payment','faq','contact','cases','moq','quote','b2b','track','reviews','sitemap','pay','paystatus','notfound'];
+          'how','shipping','returns','payment','faq','contact','cases','moq','quote','b2b','track','reviews','sitemap','pay','paystatus','notfound',
+          'customs','legal','legal_ja'];
 if(!in_array($page, $PAGES, true)) $page = 'notfound';
 
 $gs    = fn($k)=>is_string($_GET[$k] ?? null) ? trim($_GET[$k]) : '';
@@ -941,15 +1000,16 @@ $f_min = is_numeric($gs('min')) ? (float)$gs('min') : null;
 $f_max = is_numeric($gs('max')) ? (float)$gs('max') : null;
 $filtered = $f_set !== '' || $f_cond !== '' || $f_avail !== '' || $f_sort !== '' || $f_min !== null || $f_max !== null || $q !== '';
 
-$prod = $set = $series = $coll = $guide = $info = null;
+$prod = $set = $series = $coll = $guide = $info = $ccode = null;
 if($page === 'product')    $prod   = product($gs('id'));
 if($page === 'set')        $set    = set_by_slug($gs('s'));
 if($page === 'series')     $series = series_by_slug($gs('s'));
 if($page === 'collection') $coll   = collection_by_slug($gs('c'));
 if($page === 'guide')      $guide  = guide_by_slug($gs('g'));
 if($page === 'page')       $info   = info_page($gs('pg'));
+if($page === 'customs')    $ccode  = customs_by_slug($STORE, $COUNTRIES, $gs('c'));
 if(($page === 'product' && !$prod) || ($page === 'set' && !$set) || ($page === 'series' && !$series)
-   || ($page === 'collection' && !$coll) || ($page === 'guide' && !$guide) || ($page === 'page' && !$info)) $page = 'notfound';
+   || ($page === 'collection' && !$coll) || ($page === 'guide' && !$guide) || ($page === 'page' && !$info) || ($page === 'customs' && !$ccode)) $page = 'notfound';
 /* addresses that moved: /shipping-returns → /shipping, and the old ?p=page&pg=returns → /returns */
 if(isset($from_path['moved']) || (($_GET['p'] ?? '') === 'page' && !$info && $gs('pg') === 'returns')){
   $to = $from_path['moved'] ?? null;
@@ -1001,7 +1061,8 @@ if($page === 'sitemap'){
   foreach($COLLECTIONS as $c){ if(collection_products($c)) $urls[] = [abs_url('collection', ['c'=>$c['slug']]), []]; }
   if($GUIDES) $urls[] = [abs_url('guides'), []];
   foreach($GUIDES as $g) $urls[] = [abs_url('guide', ['g'=>$g['slug']]), []];
-  foreach(['how','cases','moq','quote','b2b','shipping','returns','payment','faq','contact'] as $pg) $urls[] = [abs_url($pg), []];
+  foreach(['how','cases','moq','quote','b2b','shipping','returns','payment','faq','contact','legal','legal_ja'] as $pg) $urls[] = [abs_url($pg), []];
+  foreach(customs_countries($STORE, $COUNTRIES) as $cc_=>$cn_) $urls[] = [abs_url('customs', ['c'=>customs_slug($cn_)]), []];
   if($REVIEWS) $urls[] = [abs_url('reviews'), []];
   foreach($INFO_PAGES as $ip) $urls[] = [abs_url('page', ['pg'=>$ip['slug']]), []];
   $x = fn($v)=>htmlspecialchars($v, ENT_XML1|ENT_QUOTES, 'UTF-8');
@@ -1034,14 +1095,16 @@ $fixed = [
   'shipping' => ['Shipping & Customs — Pokémon Cards Shipped from Japan', 'Shipping & customs'],
   'returns'  => ['Returns, Refunds & Cancellations', 'Returns, refunds & cancellations'],
   'pay'      => ['Pay for your order', ''],
-  'payment'  => ['Payment Methods — Bitcoin, Bank Transfer & More', 'Payment methods'],
+  'payment'  => ['Payment Methods — How to Pay for Your Order', 'Payment methods'],
+  'legal'    => ['Legal Notice (Specified Commercial Transactions Act)', 'Legal notice'],
+  'legal_ja' => ['特定商取引法に基づく表記', '特定商取引法に基づく表記'],
   'faq'      => ['FAQ — Buying Japanese Pokémon Cards Wholesale', 'Frequently asked questions'],
   'contact'  => ['Contact Us — Wholesale Pokémon Card Orders', 'Contact'],
   'notfound' => ['Page not found', 'Page not found'],
 ];
 /* where each support page sits in the breadcrumb trail */
 $crumb_parent = ['cases'=>['Wholesale', 'how'], 'moq'=>['Wholesale', 'how'], 'quote'=>['Wholesale', 'how'], 'b2b'=>['Wholesale', 'how'],
-                 'returns'=>['Shipping & customs', 'shipping']];
+                 'returns'=>['Shipping & customs', 'shipping'], 'legal_ja'=>['Legal notice', 'legal']];
 $page_desc = '';
 switch($page){
   case 'home':
@@ -1123,6 +1186,13 @@ switch($page){
     $page_desc  = ($info['seo_desc'] ?? '') ?: plain($info['body'] ?? '');
     $h1 = $info['title'];
     break;
+  case 'customs':
+    $cname = $COUNTRIES[$ccode];
+    $crumbs[] = ['Shipping & customs', 'shipping', []]; $crumbs[] = [$cname, '', []];
+    $page_title = 'Pokémon Cards Shipped to '.$cname.' from Japan: Delivery, Duty & Tax';
+    $page_desc  = 'Wholesale Pokémon cards shipped to '.$cname.' from Japan with tracking: '.ship_days($STORE, $ccode, 'standard').' by '.ship_methods($STORE)['standard']['label'].'. '.customs_summary($STORE, $ccode, $cname);
+    $h1 = 'Pokémon cards shipped to '.$cname;
+    break;
   case 'guide':
     $crumbs[] = ['Guides', 'guides', []]; $crumbs[] = [$guide['title'], '', []];
     $page_title = ($guide['seo_title'] ?? '') ?: $guide['title'];
@@ -1139,14 +1209,16 @@ switch($page){
                     .'Pokémon cards shipped worldwide from Japan with tracking: delivery times, rates by country, customs, import duty and taxes.',
                   'returns'=>'Returns, refunds and cancellations at {brand}: what to do about damaged, missing or wrong items, how refunds are paid, and preorder cancellations.',
                   'faq'=>'Answers to common questions about buying Japanese Pokémon cards wholesale from Japan: bulk pricing, shipping worldwide, payment, duty and returns.',
-                  'how'=>'How wholesale ordering works at {brand}: bulk prices on every listing, no account needed, pay by Bitcoin or invoice, tracked shipping from Japan.',
+                  'how'=>'How wholesale ordering works at {brand}: bulk prices on every listing, no account needed, an invoice by email and tracked shipping from Japan.',
+                  'legal'=>'Legal notice for {brand} under Japan\'s Act on Specified Commercial Transactions: the seller, address, prices, payment, delivery and returns.',
+                  'legal_ja'=>'{brand}（株式会社一歩）の特定商取引法に基づく表記：販売業者、所在地、販売価格、支払方法、引渡時期、返品について。',
                   'cases'=>'Sealed Pokémon booster box cases and Elite Trainer Box cases from Japan, with the price per case and per box falling as you order more.',
                   'moq'=>'Minimum order quantities and case multiples for every Pokémon TCG product at {brand}: booster boxes, Elite Trainer Boxes, premium sets and singles.',
                   'quote'=>'Request a bulk quote for wholesale Pokémon cards: full cases, standing orders and preorder allocations, shipped from Japan. Reply within '.(int)$CONFIG['reply_hours'].' hours.',
                   'b2b'=>'Join the {brand} B2B list for card shops and resellers: new Japanese Pokémon TCG stock, preorder openings and bulk deals by email.',
                   'track'=>'Check the status of your {brand} order with your order reference and email address.',
                   'reviews'=>'What customers say about buying Pokémon cards from {brand}: reviews of our sealed products, bulk orders and worldwide shipping from Japan.',
-                  'payment'=>'How to pay for Japanese Pokémon cards at {brand}: Bitcoin straight from your wallet, or the method that suits you, with an invoice by email.',
+                  'payment'=>'How to pay for Pokémon cards at {brand}: the payment methods for your country, when you pay, and how your invoice and stock hold work.',
                   'contact'=>'Contact {brand} about wholesale Japanese Pokémon card orders, case pricing, shipping from Japan or an existing order. We reply within '.(int)$CONFIG['reply_hours'].' hours.'][$page] ?? '';
 }
 if($page_desc === '') $page_desc = 'Wholesale Japanese Pokémon cards shipped worldwide from Japan: sealed booster boxes, Elite Trainer Boxes, premium sets, singles and TCG accessories.';
@@ -1157,6 +1229,7 @@ foreach($crumbs as $ci=>$cr) $crumbs[$ci][0] = fill($cr[0]);
 /* one canonical URL per page, without filters, currency or search */
 $canon_args = ['product'=>['id'=>$prod['id'] ?? ''], 'set'=>['s'=>$set['slug'] ?? ''], 'series'=>['s'=>$series['slug'] ?? ''],
                'collection'=>['c'=>$coll['slug'] ?? ''], 'guide'=>['g'=>$guide['slug'] ?? ''], 'page'=>['pg'=>$info['slug'] ?? ''],
+               'customs'=>['c'=>$ccode ? customs_slug($COUNTRIES[$ccode]) : ''],
                'catalog'=>($cat ? ['cat'=>$cat] : []) + ($f_lang !== '' ? ['lang'=>$f_lang] : []) + ($pg_num > 1 ? ['page'=>$pg_num] : [])];
 $canonical = in_array($page, ['notfound','pay'], true) ? '' : abs_url($page, $canon_args[$page] ?? []);
 $noindex = in_array($page, ['cart','checkout','received','pay','track','notfound'], true) || ($page === 'catalog' && $filtered);
@@ -1164,7 +1237,7 @@ $noindex = in_array($page, ['cart','checkout','received','pay','track','notfound
 $in_stock = array_values(array_filter($PRODUCTS, fn($p)=>!in_array($p['status'], ['preorder','soldout'], true)));
 ?>
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="<?= $page === 'legal_ja' ? 'ja' : 'en-US' ?>">
 <head>
 <script>try{var pkv=localStorage.getItem('pk_view');if(pkv==='compact'||pkv==='list')document.documentElement.dataset.view=pkv;}catch(e){}</script>
 <meta charset="utf-8">
@@ -1190,18 +1263,21 @@ $in_stock = array_values(array_filter($PRODUCTS, fn($p)=>!in_array($p['status'],
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <?php if($page === 'home'): foreach(['google_verify'=>'google-site-verification', 'bing_verify'=>'msvalidate.01'] as $k=>$nm) if(($CONFIG[$k] ?? '') !== ''): ?><meta name="<?= $nm ?>" content="<?= h($CONFIG[$k]) ?>">
 <?php endif; endif; ?>
 
 <?php
 $org_id = rtrim($CONFIG['domain'], '/').'/#org';
 $graph = [
-  ['@type'=>'Organization','@id'=>$org_id,'name'=>$CONFIG['brand'],'legalName'=>$CONFIG['legal_name'],'alternateName'=>$CONFIG['kanji'],'url'=>abs_url('home'),'email'=>$CONFIG['email'],
+  ['@type'=>'Organization','@id'=>$org_id,'name'=>$CONFIG['brand'],'legalName'=>trim(preg_replace('/\s*[(（].*$/u', '', $CONFIG['legal_name'])) ?: $CONFIG['legal_name'],
+   'alternateName'=>array_values(array_filter([$CONFIG['kanji'], $CONFIG['legal_name_ja'] ?? ''])),'url'=>abs_url('home'),'email'=>$CONFIG['email'],
    'logo'=>rtrim($CONFIG['domain'], '/').'/assets/'.(is_file(FK_ROOT.'/assets/logo-512.png') ? 'logo-512.png' : 'logo.svg'),
    'address'=>['@type'=>'PostalAddress','streetAddress'=>$CONFIG['address'],'addressCountry'=>'JP'],
    'description'=>'Independent wholesale distributor of authentic, factory-sealed English and Japanese Pokémon Trading Card Game and One Piece Card Game products, shipping worldwide from Japan.',
    'knowsAbout'=>['Pokémon Trading Card Game', 'Japanese Pokémon cards', 'Pokémon TCG wholesale', 'Pokémon booster boxes', 'Pokémon Elite Trainer Boxes', 'One Piece Card Game'],
-   'areaServed'=>'Worldwide'] + (info_page('editorial-policy') ? ['publishingPrinciples'=>abs_url('page', ['pg'=>'editorial-policy'])] : []),
+   'areaServed'=>'Worldwide'] + (info_page('editorial-policy') ? ['publishingPrinciples'=>abs_url('page', ['pg'=>'editorial-policy'])] : [])
+   + (($CONFIG['corp_number'] ?? '') !== '' ? ['identifier'=>['@type'=>'PropertyValue','propertyID'=>'Corporate Number (法人番号), National Tax Agency of Japan','value'=>$CONFIG['corp_number']]] : []),
   ['@type'=>'WebSite','@id'=>rtrim($CONFIG['domain'], '/').'/#site','url'=>abs_url('home'),'name'=>$CONFIG['brand'],'inLanguage'=>'en-US',
    'publisher'=>['@id'=>$org_id],
    'potentialAction'=>['@type'=>'SearchAction','target'=>abs_url('catalog', ['q'=>'QUERY']),'query-input'=>'required name=search_term_string']],
@@ -1343,7 +1419,7 @@ select.pick:hover{border-color:var(--indigo)}
   .brand .mk{font-size:16px;letter-spacing:.05em}.brand .kj .x{display:none}
   select.pick{padding:7px 22px 7px 10px;font-size:12.5px;background-position:calc(100% - 12px) 53%,calc(100% - 8px) 53%}
   .cartbtn{padding:8px 10px 8px 12px;font-size:13px}.tools{gap:6px}
-  .strip .st{display:none}.strip .fship~.sl{display:none}.strip .wrap{justify-content:center;min-height:32px}
+  .strip .st{display:none}.strip .wrap{justify-content:center;min-height:32px}
   .catbar a{padding:11px 11px;font-size:13.5px}
 }
 
@@ -1700,6 +1776,7 @@ footer .bl{font-size:14px;color:var(--muted);margin-top:14px;max-width:44ch}
 .popular a{font-size:13px;color:var(--ink2)}
 .catbar a.hl{color:var(--indigo);font-weight:700;margin-left:auto}
 .legal{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:grid;gap:9px}
+.legal a{color:var(--ink2);text-decoration:underline;text-underline-offset:2px}
 .empty{padding:40px 0;color:var(--muted)}
 .empty a{color:var(--link)}
 
@@ -1743,10 +1820,7 @@ footer .bl{font-size:14px;color:var(--muted);margin-top:14px;max-width:44ch}
 .toc a{color:var(--link);text-decoration:none;font-size:14.5px}
 .toc a:hover{text-decoration:underline}
 
-/* free shipping: top bar, cart and checkout */
-.strip .fship{display:inline-flex;align-items:center;gap:7px;color:#fff;font-weight:700;letter-spacing:.01em}
-.strip .fship svg{flex:none}
-.strip .fship:hover span{text-decoration:underline}
+/* free shipping: cart and checkout */
 .fsm{margin:10px 0 12px;max-width:420px;margin-left:auto;text-align:left}
 .fsm .t{font-size:13.5px;color:var(--ink2);margin-bottom:7px}.fsm .t b{color:var(--ink)}
 .fsm .meter{height:8px;border-radius:9px;background:var(--hair);overflow:hidden}
@@ -2090,12 +2164,12 @@ html[data-view=list] .pgrid .card .buyrow .btn{min-width:84px}
 .catbar .mm-cta b{color:var(--ink);text-transform:none;letter-spacing:0;font-size:15px}
 .catbar .mm-cta p{font-size:13.5px;color:var(--ink2);margin:0 0 12px}
 .catbar .mm-cta .btn{display:inline-flex;padding:8px 16px;min-height:38px;color:#fff;font-size:13.5px}
-@media(min-width:901px){
+@media(min-width:1024px){
   .catbar .wrap{overflow:visible}
   .catbar .mi.has:hover>.mm,.catbar .mi.has:focus-within>.mm{display:block}
   .catbar .mi.has:hover>a.top svg{transform:rotate(180deg)}
 }
-@media(max-width:900px){.catbar .mm{display:none!important}.catbar a.top svg{display:none}}
+@media(max-width:1023px){.catbar .mm{display:none!important}.catbar a.top svg{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* ---------- home page: calm rhythm, one grid, light product rows ---------- */
@@ -2118,16 +2192,6 @@ html[data-view=list] .pgrid .card .buyrow .btn{min-width:84px}
 .mcard form{padding:8px 12px 12px}
 .mcard .btn{width:100%;min-height:36px;padding:6px 10px;font-size:13.5px}
 .mcard .flag{top:8px;left:8px}
-.setdir{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.setdir>div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px}
-.setdir h3{font-size:16px;margin-bottom:8px}.setdir h3 a{text-decoration:none;color:var(--ink)}.setdir h3 a:hover{color:var(--indigo)}
-.setdir ul{list-style:none;margin:0;padding:0}
-.setdir li a{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--hair);text-decoration:none;color:var(--ink2);font-size:14.5px}
-.setdir li:first-child a{border-top:none}
-.setdir li a:hover span{color:var(--indigo)}
-.setdir li em{font-style:normal;font-size:12px;font-weight:700;color:var(--muted)}
-.setdir .more{display:inline-block;margin-top:8px;font-size:13.5px;font-weight:700;color:var(--indigo);text-decoration:none}
-.setdir .more.m{display:none}@media(max-width:760px){.setdir .more.m{display:inline-block}}
 .hcontent{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:start;gap:48px}
 .hprose{max-width:none}
 .hprose h2{font-size:clamp(22px,2.4vw,28px);margin:0 0 12px}.hprose h2~h2{margin-top:30px}
@@ -2145,29 +2209,397 @@ html[data-view=list] .pgrid .card .buyrow .btn{min-width:84px}
 .faqlist details[open] summary::after{content:"−"}
 .faqlist details>div{padding:0 18px 16px;font-size:15px;line-height:1.65;color:var(--ink2)}
 .faqlist details>div p+p{margin-top:8px}
-@media(max-width:1100px){.mrail{grid-template-columns:repeat(4,minmax(0,1fr))}.mrail .mcard:nth-child(n+5){display:none}.setdir{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.mrail{grid-template-columns:repeat(4,minmax(0,1fr))}.mrail .mcard:nth-child(n+5){display:none}}
 @media(max-width:860px){.hcontent,.hfaq{grid-template-columns:1fr;gap:28px}.hcontent .spec{position:static}}
 @media(max-width:760px){
   .hsec{padding:38px 0}
   .mrail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:calc(50vw - 50%);gap:10px;margin-inline:calc(50% - 50vw);padding:2px calc(50vw - 50%) 8px;scrollbar-width:none}
   .mrail::-webkit-scrollbar{display:none}
   .mrail .mcard,.mrail .mcard:nth-child(n+5){display:flex;flex:0 0 44%;scroll-snap-align:start}
-  .setdir{grid-template-columns:1fr}.setdir li:nth-child(n+6){display:none}
   .feature .fbox{display:none}
   .hprose p,.hprose li{font-size:15.5px}
 }
+
+/* Lenis smooth scroll: its recommended CSS, from assets/vendor */
+<?= @file_get_contents(FK_ROOT.'/assets/vendor/lenis.css') ?>
+
+/* ================= 2026-12 redesign: header, menu panel, depth ================= */
+@font-face{font-family:"Outfit";src:url("assets/fonts/outfit-latin.woff2") format("woff2");font-weight:500 800;font-style:normal;font-display:swap}
+:root{
+  --display:"Outfit",var(--sans);
+  --d1:0 1px 2px rgba(11,15,25,.05),0 2px 6px -2px rgba(11,15,25,.06);
+  --d2:0 1px 2px rgba(11,15,25,.05),0 10px 24px -12px rgba(11,15,25,.18),0 24px 48px -32px rgba(29,78,216,.25);
+  --d3:0 2px 4px rgba(11,15,25,.06),0 22px 44px -18px rgba(11,15,25,.28),0 48px 80px -48px rgba(29,78,216,.45);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+h1,h2,.sechead h2{font-family:var(--display);letter-spacing:-.025em}
+h1{font-weight:750}
+
+/* menu button: only when the menu row is folded away */
+.menubtn{display:none;flex:none;width:44px;height:44px;place-items:center;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;
+  transition:border-color .15s,background .15s}
+.menubtn:hover{border-color:var(--ink)}
+.menubtn:active{background:var(--card2)}
+.catbar .mm b a{display:inline;padding:0;font-size:inherit;font-weight:inherit;color:inherit;text-decoration:none}
+.catbar .mm b a:hover{color:var(--indigo)}
+.catbar .mm.wide .mm-in{grid-template-columns:repeat(6,minmax(0,1fr));gap:22px;padding-top:22px}
+.catbar .mm.wide ul a{font-size:13.5px;padding:5px 0;line-height:1.35}
+.catbar .mm.wide ul li:last-child a[href*="series"]{font-weight:700;color:var(--indigo)}
+.catbar .mm{transform-origin:top center}
+@media(min-width:1024px){
+  .catbar .mi.has:hover>.mm,.catbar .mi.has:focus-within>.mm{animation:mmIn .18s var(--ease)}
+}
+@keyframes mmIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* phones and tablets: the menu row becomes the menu panel */
+@media(max-width:1023px){
+  .menubtn{display:grid}
+  .catbar{display:none}
+  .bar{gap:10px}
+  .brand .kj .x{display:none}
+}
+@media(min-width:1024px) and (max-width:1180px){
+  .catbar a{padding:12px 7px;font-size:13.5px}
+  .catbar .mi:first-child{display:none}
+}
+@media(max-width:1023px) and (min-width:821px){form.search{max-width:none}}
+
+dialog.drawer{position:fixed;inset:0 auto 0 0;width:min(88vw,390px);max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;
+  background:#fff;color:var(--ink);box-shadow:24px 0 60px -20px rgba(11,15,25,.35);overflow-y:auto;overscroll-behavior:contain;
+  transition:transform .3s var(--ease)}
+dialog.drawer[open]{display:flex;flex-direction:column;transform:none}
+@starting-style{dialog.drawer[open]{transform:translateX(-100%)}}
+dialog.drawer::backdrop{background:rgba(11,15,25,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+html:has(dialog.drawer[open]){overflow:hidden}
+.dr-head{display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}
+.dr-t{font-family:var(--display);font-weight:750;font-size:19px}
+.dr-x{width:44px;height:44px;display:grid;place-items:center;border:0;background:transparent;border-radius:12px;cursor:pointer;color:var(--ink)}
+.dr-x:hover{background:var(--card2)}
+form.search.dr-search{margin:14px 16px 6px;max-width:none;flex:none;order:0}
+.dr-search input{min-height:46px;font-size:16px}
+.dr-nav{display:flex;flex-direction:column;padding:6px 0 10px;flex:1}
+.dr-top{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 20px;font-size:16.5px;font-weight:650;color:var(--ink);text-decoration:none;
+  border-bottom:1px solid var(--hair);cursor:pointer;list-style:none}
+.dr-top::-webkit-details-marker{display:none}
+.dr-top.on{color:var(--indigo)}
+summary.dr-top::after{content:"";width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s var(--ease)}
+details[open]>summary.dr-top::after{transform:rotate(225deg) translate(-2px,-2px)}
+details[open]>summary.dr-top{border-bottom-color:transparent}
+.dr-sub{padding:2px 20px 16px;border-bottom:1px solid var(--hair);background:linear-gradient(180deg,#fff,var(--paper))}
+.dr-all{display:inline-flex;align-items:center;min-height:40px;font-weight:700;color:var(--indigo);text-decoration:none;font-size:15px}
+.dr-col{padding-top:10px}
+.dr-col b{display:block;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:4px 0 2px}
+.dr-col a{display:flex;align-items:center;min-height:42px;font-size:15px;color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--hair)}
+.dr-col a:last-child{border-bottom:0}
+.dr-col a:hover,.dr-top:hover{color:var(--indigo)}
+.dr-foot{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:14px 16px calc(18px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line)}
+.dr-foot a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--ink);text-decoration:none}
+.dr-foot a:hover{border-color:var(--ink)}
+@media (prefers-reduced-motion:reduce){dialog.drawer{transition:none}}
+
+/* ---------- home: hero with a 3D stack ---------- */
+.hero{padding:64px 0 76px;background:radial-gradient(1100px 520px at 88% -12%,#E1E9FF 0%,rgba(225,233,255,0) 62%),linear-gradient(180deg,#F7F9FF 0%,#FFFFFF 100%)}
+.hero::before{inset:auto -20% -1px 28%;height:58%;background-image:linear-gradient(rgba(29,78,216,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(29,78,216,.11) 1px,transparent 1px);
+  background-size:52px 52px;transform:perspective(520px) rotateX(64deg);transform-origin:50% 100%;
+  -webkit-mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.55) 45%,transparent 92%);mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.55) 45%,transparent 92%)}
+.hgrid{gap:64px}
+.hero h1{font-size:clamp(32px,4.1vw,54px);line-height:1.06}
+.stage{position:relative;padding:48px 44px 56px 40px}
+.st-in{position:relative;transform-style:preserve-3d;perspective:1400px}
+.st-rest{position:relative;transform-style:preserve-3d;transform:rotateY(-11deg) rotateX(5deg)}
+.st-card{position:relative;transform:translateZ(0);box-shadow:var(--d3);border-color:#fff}
+.st-plate{position:absolute;border-radius:28px;pointer-events:none}
+.st-plate.p1{inset:-44px -40px 56px 70px;background:radial-gradient(90% 80% at 100% 0%,#8FAEFF 0%,rgba(143,174,255,0) 60%),linear-gradient(140deg,#2F5BEA 0%,#1D4ED8 45%,#1E3A8A 100%);transform:translateZ(-110px) rotate(3deg)}
+.st-plate.p2{inset:64px 80px -40px -38px;background:#0B0F19;transform:translateZ(-55px) rotate(-4deg);
+  background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.16) 1.2px,transparent 0);background-size:16px 16px}
+.st-chip{position:absolute;display:flex;align-items:center;gap:11px;padding:9px 16px 9px 9px;border-radius:16px;background:rgba(255,255,255,.94);
+  border:1px solid rgba(255,255,255,.9);box-shadow:var(--d2);font-size:12.5px;line-height:1.25;color:var(--muted);white-space:nowrap;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.st-chip b{display:block;font-size:14px;font-weight:750;color:var(--ink);letter-spacing:-.01em}
+.st-chip i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--indigo);color:#fff;font-style:normal;
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.st-chip i svg{width:18px;height:18px}
+.st-chip i.kj{font-family:var(--jp);font-size:12px;font-weight:700;background:var(--ink);letter-spacing:.02em}
+.st-chip.c1{left:-8px;bottom:16%;transform:translateZ(80px)}
+.st-chip.c2{right:-6px;top:6%;transform:translateZ(120px)}
+.st-chip.c3{right:12%;bottom:-6px;transform:translateZ(60px)}
+@media(max-width:960px){.stage{max-width:460px;margin:0 auto;width:100%}}
+@media(max-width:640px){
+  .hero{padding:26px 0 34px}
+  .stage{max-width:330px;padding:26px 30px 34px 24px}
+  .st-rest{transform:rotateY(-8deg) rotateX(4deg)}
+  .st-plate{border-radius:22px}.st-plate.p1{inset:-22px -20px 30px 36px}.st-plate.p2{inset:34px 44px -22px -20px}
+  .st-chip{padding:6px 11px 6px 6px;gap:8px;font-size:11px;border-radius:12px}.st-chip b{font-size:12.5px}
+  .st-chip i{width:28px;height:28px;border-radius:8px}.st-chip i svg{width:15px;height:15px}
+  .st-chip.c1{left:-4px}.st-chip.c2{right:-2px}.st-chip.c3{display:none}
+}
+
+/* ---------- home: shop by brand, a bento of 3D tiles ---------- */
+.brands{padding-top:68px}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(216px,auto);gap:16px;grid-auto-flow:dense}
+.bt{position:relative;min-width:0}
+.bt.xl{grid-column:span 2;grid-row:span 2}
+.bt.wide,.bt.half{grid-column:span 2}
+.bt.full{grid-column:1 / -1}
+.bt-in{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;border-radius:22px;overflow:hidden;isolation:isolate;
+  background:#fff;border:1px solid var(--line);box-shadow:var(--d1);color:var(--ink);
+  transition:box-shadow .35s var(--ease),translate .35s var(--ease),border-color .35s}
+.bt:hover .bt-in{box-shadow:var(--d3);translate:0 -4px}
+.bt-in::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(420px circle at var(--gx,70%) var(--gy,0%),rgba(255,255,255,.38),rgba(255,255,255,0) 46%)}
+.bt:hover .bt-in::after{opacity:1}
+.bt-copy{position:relative;z-index:2;max-width:100%}
+.bt-n{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:750;letter-spacing:.01em;background:var(--tint);color:var(--indigo)}
+.bt h3{font-family:var(--display);font-size:20px;font-weight:750;letter-spacing:-.02em;margin:10px 0 6px;color:inherit}
+.bt h3 a{color:inherit;text-decoration:none}
+.bt h3 a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:22px}
+.bt h3 a:focus-visible{outline:none}
+.bt h3 a:focus-visible::after{outline:3px solid var(--indigo);outline-offset:3px}
+.bt p{font-size:14px;line-height:1.5;color:var(--ink2);max-width:36ch}
+.bt-links{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:2}
+.bt-links a{display:inline-flex;align-items:center;min-height:40px;padding:0 15px;border-radius:999px;font-size:13.5px;font-weight:650;text-decoration:none;
+  background:#fff;color:var(--ink);border:1px solid var(--line);transition:background .2s,border-color .2s,color .2s}
+.bt-links a:hover{border-color:var(--ink)}
+.bt-go{position:absolute;top:18px;right:18px;z-index:2;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  background:#fff;color:var(--ink);box-shadow:var(--d1);transition:transform .35s var(--ease)}
+.bt-go svg{width:20px;height:20px}
+.bt:hover .bt-go{transform:translateX(3px)}
+/* the art: two plates, the back one turned, the front one on top */
+.bt-art{position:absolute;z-index:1;top:-14%;right:-6%;width:50%;aspect-ratio:1/1;pointer-events:none}
+.pl{position:absolute;width:64%;aspect-ratio:1/1;border-radius:18px;background:#fff;display:grid;place-items:center;overflow:hidden;
+  box-shadow:0 2px 4px rgba(11,15,25,.08),0 18px 32px -16px rgba(11,15,25,.45);transition:transform .45s var(--ease)}
+.pl img{width:100%;height:100%;object-fit:contain;padding:9%}
+.pl.p1{right:30%;top:22%;transform:rotate(-11deg)}
+.pl.p0{right:6%;top:32%;transform:rotate(7deg)}
+.bt:hover .pl.p1{transform:rotate(-14deg) translate(-6px,-4px)}
+.bt:hover .pl.p0{transform:rotate(4deg) translate(4px,-6px)}
+.pl.blank{aspect-ratio:63/88;width:50%;border:5px solid #fff;background:linear-gradient(155deg,var(--c1,#3B63F0),var(--c2,#1E3A8A))}
+.pl.blank::before{content:"";position:absolute;inset:14%;border-radius:50%;border:2px solid rgba(255,255,255,.35)}
+.pl.blank b{position:relative;font-family:var(--display);font-size:22px;font-weight:800;color:rgba(255,255,255,.95);letter-spacing:.02em}
+/* large, wide and half tiles: copy on the left, art on the right */
+.bt.xl .bt-in{justify-content:flex-start;padding:30px}
+.bt.xl .bt-copy{max-width:58%}
+.bt.xl h3{font-size:clamp(26px,2.5vw,36px);margin-top:16px}
+.bt.xl p{font-size:15.5px}
+.bt.xl .bt-art{top:auto;bottom:-4%;right:-3%;width:60%}
+.bt.wide .bt-in,.bt.half .bt-in,.bt.full .bt-in{justify-content:center;padding-right:42%}
+.bt.wide .bt-art,.bt.half .bt-art,.bt.full .bt-art{top:50%;right:2%;width:min(40%,300px);translate:0 -46%}
+/* colours */
+.bt-en .bt-in{background:radial-gradient(110% 80% at 100% 100%,#4C7BFF 0%,rgba(76,123,255,0) 58%),linear-gradient(150deg,#1D4ED8 0%,#1E3A8A 100%);border-color:transparent;color:#fff}
+.bt-jp .bt-in{background:#0B0F19;border-color:transparent;color:#fff}
+.bt-jp .bt-in::before{content:"";position:absolute;z-index:0;width:300px;height:300px;right:-50px;top:50%;translate:0 -50%;border-radius:50%;
+  background:radial-gradient(circle at 38% 34%,#FF5A6A 0%,#D3123A 46%,#9E0029 100%);box-shadow:0 0 80px -10px rgba(211,18,58,.6)}
+.bt-en p,.bt-jp p{color:rgba(255,255,255,.82)}
+.bt-en .bt-n,.bt-jp .bt-n{background:rgba(255,255,255,.14);color:#fff}
+.bt-en .bt-links a,.bt-jp .bt-links a{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.3)}
+.bt-en .bt-links a:hover,.bt-jp .bt-links a:hover{background:#fff;color:var(--ink);border-color:#fff}
+.bt-en .bt-go,.bt-jp .bt-go{background:rgba(255,255,255,.14);color:#fff;box-shadow:none}
+.bt-en .pl.blank{--c1:#FFFFFF;--c2:#DCE6FF}.bt-en .pl.blank b{color:var(--indigo)}.bt-en .pl.blank::before{border-color:rgba(29,78,216,.25)}
+.bt-jp .pl.blank{--c1:#FFFFFF;--c2:#F1F3F5}.bt-jp .pl.blank b{color:#C8102E;font-family:var(--jp);font-size:20px}.bt-jp .pl.blank::before{border-color:rgba(200,16,46,.3)}
+.bt-op .bt-in{background:linear-gradient(160deg,#FFF4EA 0%,#FFFFFF 70%)}
+.bt-op .bt-n{background:#FFE4CC;color:#9A3412}
+.bt-op .pl.blank{--c1:#F97316;--c2:#9A3412}
+.bt-pc .bt-in{background:linear-gradient(160deg,#EAF0FF 0%,#FFFFFF 70%)}
+.bt-pc .pl.blank{--c1:#5B7CFA;--c2:#1D4ED8}
+.bt-upc .bt-in{background:linear-gradient(160deg,#F1EDFF 0%,#FFFFFF 70%)}
+.bt-upc .bt-n{background:#E6DFFF;color:#4C2FC2}
+.bt-upc .pl.blank{--c1:#8B6CF0;--c2:#4C2FC2}.bt-upc .pl.blank b{font-size:18px}
+.bt-acc .bt-in{background:linear-gradient(160deg,#F1F5F9 0%,#FFFFFF 70%)}
+.bt-acc .bt-n{background:#E2E8F0;color:#1E293B}
+.bt-acc .pl.blank{--c1:#334155;--c2:#0B0F19}.bt-acc .pl.blank b{font-size:30px;font-weight:600}
+/* small tiles: art in the top corner, copy and arrow along the bottom */
+.bt:not(.xl,.wide,.half,.full) .bt-copy{padding-right:44px}
+.bt:not(.xl,.wide,.half,.full) .bt-go{top:auto;bottom:18px}
+.bt:not(.xl,.wide,.half,.full) .bt-art{width:46%;top:-16%;right:-2%}
+@media(max-width:1023px){
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(200px,auto);gap:12px}
+  .bt.xl{grid-row:auto;grid-column:1 / -1}
+  .bt.xl .bt-in{min-height:340px}
+  .bt.half{grid-column:span 1}
+  .bt.half.lone{grid-column:1 / -1}
+  .bt.half:not(.lone) .bt-in{justify-content:flex-end;padding-right:22px}
+  .bt.half:not(.lone) .bt-copy{padding-right:44px}
+  .bt.half:not(.lone) .bt-go{top:auto;bottom:18px}
+  .bt.half:not(.lone) .bt-art{top:-16%;right:-2%;width:46%;translate:none}
+}
+@media(max-width:560px){
+  .brands{padding-top:40px}
+  .bento{grid-auto-rows:minmax(176px,auto);gap:10px}
+  .bt-in{padding:16px;border-radius:18px}
+  .bt h3{font-size:16px;margin:8px 0 0}
+  .bt h3 a::after{border-radius:18px}
+  .bt p{display:none}
+  .bt-n{min-height:22px;font-size:11px;padding:0 8px}
+  .bt-go{width:34px;height:34px;top:12px;right:12px}.bt-go svg{width:16px;height:16px}
+  .bt-art{width:58%;top:-10%}
+  .pl{border-radius:14px}.pl.blank{border-width:4px}.pl.blank b{font-size:17px}
+  .bt.xl .bt-in{min-height:300px;padding:20px}
+  .bt.xl .bt-copy{max-width:64%}
+  .bt.xl h3{font-size:26px;margin-top:12px}
+  .bt.xl p{display:block;font-size:14px}
+  .bt.xl .bt-art{width:62%;right:-12%;bottom:-6%}
+  .bt.wide .bt-in,.bt.full .bt-in,.bt.half.lone .bt-in{padding-right:16px;justify-content:flex-end}
+  .bt.wide .bt-art,.bt.full .bt-art,.bt.half.lone .bt-art{top:-6%;right:-2%;width:44%;translate:none}
+  .bt.wide .bt-copy>:not(.bt-links),.bt.full .bt-copy>:not(.bt-links),.bt.half.lone .bt-copy>:not(.bt-links){max-width:58%}
+  .bt.wide p,.bt.full p,.bt.half.lone p{display:block;font-size:13px}
+  .bt.half.lone .bt-copy{padding-right:0}
+  .bt-jp .bt-in::before{width:210px;height:210px;right:-46px;top:34%}
+  .bt:not(.xl,.wide,.half,.full) .bt-art,.bt.half:not(.lone) .bt-art{top:-4%;width:50%}
+  .bt-links{gap:6px;margin-top:12px}.bt-links a{min-height:36px;padding:0 12px;font-size:12.5px}
+}
+
+/* ---------- home: depth on the rest of the page ---------- */
+.mcard{transition:border-color .25s,box-shadow .3s var(--ease),translate .3s var(--ease)}
+.mcard:hover{translate:0 -3px;box-shadow:var(--d2)}
+.why .wi,.steps .n{box-shadow:inset 0 -3px 0 rgba(0,0,0,.22),0 8px 16px -8px rgba(11,15,25,.55)}
+.why .whygrid>div{transition:box-shadow .3s var(--ease),translate .3s var(--ease)}
+.why .whygrid>div:hover{translate:0 -3px;box-shadow:var(--d2)}
+.why .whygrid span a{color:var(--link)}
+.spec span:first-child small{display:block;font-size:12px;font-weight:500;color:var(--muted);opacity:.9}
+.spec a{color:var(--link);text-decoration:none}.spec a:hover{text-decoration:underline}
+.hcontent .spec{box-shadow:var(--d2)}
+@media (prefers-reduced-motion:reduce){.bt:hover .bt-in,.mcard:hover,.why .whygrid>div:hover{translate:none}.bt:hover .pl.p1,.bt:hover .pl.p0{transform:none}}
+
+/* ---------- checkout: three short steps, the summary beside them (above them, folded, on phones) ---------- */
+.co{padding:26px 0 64px}
+.cohead{margin-bottom:20px}
+.cohead h1{font-size:clamp(28px,3vw,38px);margin-bottom:6px}
+.cohead p{color:var(--ink2);font-size:15px}
+.cogrid{grid-template-columns:minmax(0,1fr) minmax(300px,400px);gap:32px}
+fieldset.cosec{padding:24px 24px 22px;margin:0 0 16px;border-radius:18px;box-shadow:var(--d1)}
+fieldset.cosec>legend{float:left;width:100%;padding:0;margin:0 0 18px;display:flex;align-items:center;gap:12px;font-family:var(--display);font-size:20px;font-weight:750}
+fieldset.cosec>legend+*{clear:both}
+.cosec .num{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--ink);color:#fff;font-size:14px;font-weight:800;font-family:var(--sans);
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+.fld input,.fld select,.fld textarea{min-height:48px;font-size:16px}
+.fld select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 19px) 52%,calc(100% - 14px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:38px}
+.fld.bad input,.fld.bad select{border-color:var(--red);box-shadow:0 0 0 3px rgba(180,35,24,.12)}
+.ferr{display:flex;gap:6px;align-items:flex-start;color:var(--red);font-size:13.5px;font-weight:600;margin-top:6px;line-height:1.4}
+.ferr::before{content:"!";flex:none;width:17px;height:17px;border-radius:50%;background:var(--red);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.errs{border-radius:14px}
+.errs .lnk{display:block;width:100%;background:none;border:0;padding:2px 0;color:#8E1F19;text-decoration:underline;text-underline-offset:2px;cursor:pointer;text-align:left;font-size:14px}
+.pay label{min-height:56px;align-items:center;transition:border-color .15s,background .15s,box-shadow .2s}
+.pay label:has(input:checked){box-shadow:0 0 0 1px var(--indigo),var(--d1)}
+.pay input{margin-top:0;width:18px;height:18px;flex:none}
+.pay.ship label{gap:14px}
+.pay .o-main{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.pay .o-price{font-weight:800;font-size:16px;color:var(--ink);white-space:nowrap}
+.duty{margin-top:14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:14px 16px;font-size:14px;color:var(--ink2)}
+.duty .dh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.duty .dh b{color:var(--ink);font-size:14.5px}
+.duty .dh a{font-size:13.5px;font-weight:650;color:var(--link);text-decoration:none}
+.duty .dh a:hover{text-decoration:underline}
+.duty p{line-height:1.55}
+.duty p.ok{color:var(--green);font-weight:600}
+.drows{margin:4px 0 8px}
+.drows>div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.drows>div:last-child{border-bottom:0}
+.drows .dt{font-weight:750;color:var(--ink)}
+.payhow{font-size:13.5px;line-height:1.55}
+#placeBtn{margin-top:16px;min-height:54px;font-size:16.5px;border-radius:14px}
+.guar{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:12px 14px;border-radius:12px;background:#ECFDF3;color:#05603A;font-size:13.5px;line-height:1.5}
+.guar svg{flex:none;width:22px;height:22px;margin-top:1px}
+.guar b{color:#05603A}.guar a{color:#05603A;font-weight:700}
+.coterms{font-size:12.5px;color:var(--muted);margin-top:10px}
+.coterms a{color:var(--ink2)}
+.coside{position:sticky;top:140px}
+.cosum{border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:var(--d2)}
+.cosum>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px;cursor:pointer;font-family:var(--display);font-size:19px;font-weight:750}
+.cosum>summary::-webkit-details-marker{display:none}
+.cosum>summary .q{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--muted);margin-left:6px}
+.cosum>summary b{font-family:var(--sans);font-size:17px}
+.cosum .summary{border:0;box-shadow:none;position:static;padding:0 20px 18px;border-radius:0 0 18px 18px}
+.cosum .mu{color:var(--muted)}.cosum .sv{color:var(--seal)}
+.cosum .cur{font-size:12.5px;color:var(--muted);margin-top:12px}
+.cosum .edit{display:inline-block;margin-top:10px;font-size:13.5px;font-weight:700;color:var(--brand);text-decoration:none}
+.dcol{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--paper);border:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:13.5px;color:var(--ink2)}
+.dcol b{color:var(--ink);font-size:15px}
+.dcol small{grid-column:1 / -1;font-size:12px;color:var(--muted)}.dcol small a{color:var(--link)}
+.dcol[hidden]{display:none}
+@media(min-width:901px){.cosum>summary{pointer-events:none}.cosum>summary b{display:none}}
+@media(max-width:900px){
+  .cogrid{grid-template-columns:minmax(0,1fr);gap:14px}
+  .coside{position:static;order:-1}
+  .cosum>summary{font-size:16px;padding:14px 16px}
+  .cosum>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-left:4px;transition:transform .2s}
+  .cosum[open]>summary::after{transform:rotate(225deg)}
+  .cosum .summary{padding:0 16px 16px}
+}
+@media(max-width:560px){
+  .co{padding:16px 0 40px}
+  fieldset.cosec{padding:18px 16px 16px;border-radius:16px}
+  fieldset.cosec>legend{font-size:18px;margin-bottom:14px}
+}
+
+/* ---------- customs: a page per destination, and the list of them ---------- */
+.cx{padding:22px 0 56px}
+.cxhead{max-width:860px;margin-bottom:26px}
+.cxhead h1{font-size:clamp(28px,3.4vw,44px);margin-bottom:12px}
+.cxhead .lede{font-size:17px;margin-bottom:22px}
+.cxcards{margin-bottom:8px}
+.cxgrid2{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:start;margin-top:44px}
+.cxbody h2{scroll-margin-top:140px}
+.cxbody .tbl small{color:var(--muted);font-weight:500}
+.cxland tr.sum td{font-weight:800;color:var(--ink);border-top:2px solid var(--line)}
+.cxsrc a{color:var(--link)}
+.cxbody .faqlist{margin-top:8px}
+.cxside{position:sticky;top:140px;display:grid;gap:16px}
+.cxside .spec{box-shadow:var(--d2)}
+.cxother{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;display:flex;flex-wrap:wrap;gap:6px}
+.cxother b{flex-basis:100%;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.cxother a{display:inline-flex;align-items:center;min-height:34px;padding:0 11px;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink2);text-decoration:none}
+.cxother a:hover{border-color:var(--ink);color:var(--ink)}
+.cxother a.all{border-color:transparent;color:var(--link)}
+.cxlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:18px 0 16px}
+.cxlist a{display:flex;flex-direction:column;gap:3px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:#fff;text-decoration:none;color:var(--ink2);
+  transition:border-color .2s,box-shadow .25s var(--ease),translate .25s var(--ease)}
+.cxlist a:hover{border-color:var(--indigo);box-shadow:var(--d2);translate:0 -2px}
+.cxlist b{font-size:15px;color:var(--ink)}
+.cxlist span{font-size:13px;line-height:1.4}
+.cxlist small{font-size:12px;color:var(--muted)}
+.prose .cxlist a{text-decoration:none}
+@media(max-width:960px){.cxgrid2{grid-template-columns:1fr;gap:28px}.cxside{position:static}}
+@media(max-width:560px){.cxlist{grid-template-columns:1fr 1fr;gap:8px}.cxlist a{padding:11px 12px}}
+
+/* company details, at the end of the pages that need them */
+.coblock{display:flex;gap:16px;align-items:flex-start;margin:40px 0 0;padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:var(--paper);font-size:14px;line-height:1.6;color:var(--ink2)}
+.coblock .ic{flex:none;width:40px;height:40px;border-radius:11px;background:var(--ink);color:#fff;display:grid;place-items:center;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.coblock .ic svg{width:21px;height:21px}
+.coblock b{display:block;font-size:15px;color:var(--ink);margin-bottom:4px}
+.coblock p+p{margin-top:6px}
+.coblock a{color:var(--link)}
+@media(max-width:560px){.coblock{padding:16px;gap:12px}.coblock .ic{width:34px;height:34px}}
+/* Legal notice (特定商取引法に基づく表記) */
+.lglpage{max-width:920px}
+.lgk{font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--indigo);margin-bottom:8px}
+.lglpage .lede{margin-bottom:12px;max-width:62ch}
+.lgl{margin:26px 0 0;border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden;box-shadow:0 1px 0 rgba(16,24,40,.03)}
+.lgl>div{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;padding:18px 24px;border-top:1px solid var(--line)}
+.lgl>div:first-child{border-top:0}
+.lgl>div:nth-child(even){background:var(--paper)}
+.lgl dt{font-weight:700;color:var(--ink);font-size:15px;line-height:1.4}
+.lgl dt small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);margin-top:3px}
+.lgl dd{margin:0;font-size:15px;line-height:1.65;color:var(--ink2);overflow-wrap:anywhere}
+.lgl dd p+p,.lgl dd ul+p,.lgl dd p+ul{margin-top:8px}
+.lgl dd ul{margin:0;padding-left:1.1em}
+.lgl dd li+li{margin-top:6px}
+.lgl dd b{color:var(--ink);font-weight:650}
+.lgl dd a{color:var(--link)}
+.lgl .nb{font-size:13.5px;color:var(--muted)}
+@media(max-width:720px){.lgl>div{grid-template-columns:1fr;gap:6px;padding:16px 18px}}
 </style>
 </head>
 <body class="pg-<?= h($page) ?>">
 
 <div class="strip"><div class="wrap">
-  <?php if(free_ship_usd($STORE)): ?><a class="fship" href="<?= url('shipping') ?>"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M3 6.5A1.5 1.5 0 0 1 4.5 5h9A1.5 1.5 0 0 1 15 6.5V8h2.6a1.5 1.5 0 0 1 1.2.6l2.4 3.2c.2.26.3.58.3.9V16a1.5 1.5 0 0 1-1.5 1.5h-.6a2.75 2.75 0 0 1-5.3 0H9.9a2.75 2.75 0 0 1-5.3 0h-.1A1.5 1.5 0 0 1 3 16V6.5Zm12 3V13h4.5l-1.9-2.5a1.5 1.5 0 0 0-1.2-.6H15ZM7.25 18.25a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm9.4 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg><span>Free shipping on orders over <?= money_whole(free_ship_usd($STORE)) ?></span></a><?php endif; ?>
   <span class="st"><b>We ship worldwide</b> · <?= h($CONFIG['strip_text']) ?></span>
   <?php if($CONFIG['strip_link_text']): ?><a class="sl" href="<?= h($CONFIG['strip_link_url'] ?: url('catalog')) ?>"><?= h($CONFIG['strip_link_text']) ?></a><?php endif; ?>
 </div></div>
 
 <header class="site">
   <div class="wrap bar">
+    <button class="menubtn" type="button" aria-controls="mnav" aria-expanded="false" aria-label="Open the menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <a class="brand" href="<?= h(url('home')) ?>" aria-label="<?= h($CONFIG['brand']) ?> home">
       <?= brand_svg('logo-mark', 'logo', 'lg-h') ?: '<span class="logo" aria-hidden="true">'.h(brand_mark()).'</span>' ?>
       <span class="wm"><?= brand_svg('wordmark', 'word') ?: '<span class="mk">'.h($CONFIG['brand']).'</span>' ?><span class="kj"><?= h($CONFIG['kanji']) ?><span class="x"> · Japan wholesale</span></span></span>
@@ -2192,18 +2624,48 @@ html[data-view=list] .pgrid .card .buyrow .btn{min-width:84px}
     </div>
   </div>
   <nav class="catbar" aria-label="Main"><div class="wrap">
-    <?php foreach(main_menu() as [$ml, $mu, $mon, $mcols]): $mcols = array_values(array_filter($mcols, fn($c)=>$c[1])); ?>
+    <?php $MENU = main_menu();
+    foreach($MENU as $mi_): [$ml, $mu, $mon, $mcols] = $mi_; $mwide = ($mi_[4] ?? '') === 'wide'; $mcols = array_values(array_filter($mcols, fn($c)=>$c[1])); ?>
       <div class="mi<?= $mcols ? ' has' : '' ?>">
         <a class="top<?= $mon ? ' on' : '' ?>" href="<?= h($mu) ?>"<?= $mcols ? ' aria-haspopup="true"' : '' ?>><?= h($ml) ?><?php if($mcols): ?><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><?php endif; ?></a>
-        <?php if($mcols): ?><div class="mm"><div class="mm-in">
-          <?php foreach($mcols as [$ct, $cl]): ?><div><b><?= h($ct) ?></b><ul><?php foreach($cl as [$tl, $tu]): ?><li><a href="<?= h($tu) ?>"><?= h($tl) ?></a></li><?php endforeach; ?></ul></div><?php endforeach; ?>
-          <div class="mm-cta"><b>Buying in bulk?</b><p>Bulk prices are on every product. For full cases and standing orders, ask us for a quote.</p><a class="btn" href="<?= url('quote') ?>">Request a quote</a></div>
+        <?php if($mcols): ?><div class="mm<?= $mwide ? ' wide' : '' ?>"><div class="mm-in">
+          <?php foreach($mcols as $col_): [$ct, $cl] = $col_; ?><div><b><?php if(!empty($col_[2])): ?><a href="<?= h($col_[2]) ?>"><?= h($ct) ?></a><?php else: ?><?= h($ct) ?><?php endif; ?></b><ul><?php foreach($cl as [$tl, $tu]): ?><li><a href="<?= h($tu) ?>"><?= h($tl) ?></a></li><?php endforeach; ?></ul></div><?php endforeach; ?>
+          <?php if(!$mwide): ?><div class="mm-cta"><b>Buying in bulk?</b><p>Bulk prices are on every product. For full cases and standing orders, ask us for a quote.</p><a class="btn" href="<?= url('quote') ?>">Request a quote</a></div><?php endif; ?>
         </div></div><?php endif; ?>
       </div>
     <?php endforeach; ?>
     <a href="<?= url('quote') ?>" class="hl top<?= $page==='quote'?' on':'' ?>">Bulk quote</a>
   </div></nav>
 </header>
+
+<?php /* phones and tablets: the whole menu, sets included, in a panel that slides in from the left */ ?>
+<dialog class="drawer" id="mnav" aria-label="Menu" data-lenis-prevent>
+  <div class="dr-head">
+    <span class="dr-t">Menu</span>
+    <button type="button" class="dr-x" data-close aria-label="Close the menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <form class="search dr-search" action="<?= empty($CONFIG['pretty_urls']) ? 'index.php' : 'shop' ?>" method="get" role="search">
+    <?php if(empty($CONFIG['pretty_urls'])): ?><input type="hidden" name="p" value="catalog"><?php endif; ?>
+    <input type="search" name="q" placeholder="Search a set, card or SKU" aria-label="Search products">
+    <button type="submit">Search</button>
+  </form>
+  <nav class="dr-nav" aria-label="Menu">
+    <?php foreach($MENU as [$ml, $mu, $mon, $mcols]): $mcols = array_values(array_filter($mcols, fn($c)=>$c[1]));
+      if(!$mcols): ?><a class="dr-top<?= $mon ? ' on' : '' ?>" href="<?= h($mu) ?>"><?= h($ml) ?></a>
+      <?php else: ?><details<?= $mon ? ' open' : '' ?>><summary class="dr-top<?= $mon ? ' on' : '' ?>"><?= h($ml) ?></summary>
+        <div class="dr-sub"><a class="dr-all" href="<?= h($mu) ?>">All <?= h($ml) ?> →</a>
+          <?php foreach($mcols as $col_): ?><div class="dr-col"><b><?= h($col_[0]) ?></b><?php foreach($col_[1] as [$tl, $tu]): ?><a href="<?= h($tu) ?>"><?= h($tl) ?></a><?php endforeach; ?></div><?php endforeach; ?>
+        </div></details>
+      <?php endif; endforeach; ?>
+    <a class="dr-top" href="<?= url('quote') ?>">Request a bulk quote</a>
+  </nav>
+  <div class="dr-foot">
+    <a href="<?= url('shipping') ?>">Shipping &amp; customs</a>
+    <?php if(info_page('delivery-guarantee')): ?><a href="<?= h(url('page', ['pg'=>'delivery-guarantee'])) ?>">Delivery guarantee</a><?php endif; ?>
+    <a href="<?= url('track') ?>">Track an order</a>
+    <a href="<?= url('contact') ?>">Contact</a>
+  </div>
+</dialog>
 
 <main>
 <?php if(!empty($_SESSION['flash'])): ?>
@@ -2220,7 +2682,7 @@ html[data-view=list] .pgrid .card .buyrow .btn{min-width:84px}
 <?php if($page==='home'): ?>
 
   <section class="hero"><div class="wrap hgrid">
-    <div>
+    <div class="hcopy">
       <div class="eyebrow"><span>Bulk prices on every product</span><span>Shipped from Japan</span><span>No account needed</span></div>
       <h1><?= h($CONFIG['hero_title']) ?></h1>
       <p class="lede"><?= h($CONFIG['hero_lede']) ?></p>
@@ -2236,33 +2698,75 @@ html[data-view=list] .pgrid .card .buyrow .btn{min-width:84px}
         <div><strong><?= (int)$CONFIG['hold_hours'] ?>h</strong>Dispatch after payment</div>
       </div>
     </div>
-    <div class="heroart<?= photos('hero') ? '' : ' light' ?>">
-      <?php $hp = photos('hero');
-      if($hp): ?><?= img_tag($hp[0], 'Sealed Japanese Pokémon booster boxes ready to ship from Japan', '(max-width:960px) 100vw, 600px', true) ?>
-      <?php elseif(is_file(FK_ROOT.'/'.SITE_HERO)): ?><a href="<?= h(url('product', ['id'=>'30th-celebration-elite-trainer-box'])) ?>" class="heroimg"><?= img_tag(SITE_HERO, 'Pokémon TCG 30th Celebration Elite Trainer Box', '(max-width:960px) 100vw, 600px', true) ?></a>
-      <?php else: ?><div class="ph"><span><?= h($CONFIG['kanji']) ?></span><span>Japanese Pokémon cards · shipped from Japan</span></div><?php endif; ?>
+    <?php /* the hero picture on a small 3D stack: two plates behind it, three labels floating in front.
+       On a mouse or trackpad the stack turns toward the pointer (assets/motion.js) */ ?>
+    <div class="stage" data-tilt="5">
+      <div class="st-in" data-tilt-in><div class="st-rest">
+        <span class="st-plate p1" aria-hidden="true"></span>
+        <span class="st-plate p2" aria-hidden="true"></span>
+        <div class="heroart st-card<?= photos('hero') ? '' : ' light' ?>">
+          <?php $hp = photos('hero');
+          if($hp): ?><?= img_tag($hp[0], 'Sealed Japanese Pokémon booster boxes ready to ship from Japan', '(max-width:960px) 100vw, 600px', true) ?>
+          <?php elseif(is_file(FK_ROOT.'/'.SITE_HERO)): ?><a href="<?= h(url('product', ['id'=>'30th-celebration-elite-trainer-box'])) ?>" class="heroimg"><?= img_tag(SITE_HERO, 'Pokémon TCG 30th Celebration Elite Trainer Box', '(max-width:960px) 100vw, 600px', true) ?></a>
+          <?php else: ?><div class="ph"><span><?= h($CONFIG['kanji']) ?></span><span>Japanese Pokémon cards · shipped from Japan</span></div><?php endif; ?>
+        </div>
+        <span class="st-chip c1" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 18 10 12l3 3 7-8M15 7h5v5"/></svg></i><span><b><?= $max_off >= 5 ? 'Up to '.$max_off.'% off' : 'Bulk prices' ?></b> from 4+ units</span></span>
+        <span class="st-chip c2" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg></i><span><b>Tracked</b> from Japan</span></span>
+        <span class="st-chip c3" aria-hidden="true"><i class="kj">本物</i><span><b>Factory sealed</b> never resealed</span></span>
+      </div></div>
     </div>
   </div></section>
 
-  <section class="hsec">
-    <div class="wrap">
-      <div class="sechead"><div><h2>Shop by brand</h2>
-        <p>English and Japanese Pokémon, One Piece Card Game and the accessories to go with them.</p></div>
-        <a href="<?= url('catalog') ?>">See everything →</a></div>
-      <div class="cats">
-        <?php $n_ = fn($fn)=>count(array_filter($PRODUCTS, $fn));
-        $tiles = [['Pokémon English', url('catalog', ['lang'=>'english']), $n_(fn($p)=>$p['cat'] !== 'onepiece' && $p['cat'] !== 'accessories' && product_lang($p) === 'English'), 'Elite Trainer Boxes, Pokémon Center ETBs, booster boxes, bundles and UPCs.'],
-                  ['Pokémon Japanese', url('catalog', ['lang'=>'japanese']), $n_(fn($p)=>$p['cat'] !== 'onepiece' && $p['cat'] !== 'accessories' && product_lang($p) === 'Japanese'), 'Sealed Japanese booster boxes and single cards, shipped from Japan.']];
-        if(isset($CATEGORIES['onepiece'])) $tiles[] = ['One Piece Card Game', url('catalog', ['cat'=>'onepiece']), $n_(fn($p)=>$p['cat'] === 'onepiece'), 'English booster boxes from OP-01, extra boosters and starter decks.'];
-        if($c_ = collection_by_slug('pokemon-center-elite-trainer-boxes')) $tiles[] = ['Pokémon Center ETBs', url('collection', ['c'=>'pokemon-center-elite-trainer-boxes']), count(collection_products($c_)), 'The Pokémon Center exclusive ETB for every recent set.'];
-        if($c_ = collection_by_slug('pokemon-ultra-premium-collections')) $tiles[] = ['Ultra-Premium Collections', url('collection', ['c'=>'pokemon-ultra-premium-collections']), count(collection_products($c_)), 'The top tier of Pokémon sealed product.'];
-        if(isset($CATEGORIES['accessories'])) $tiles[] = ['Accessories', url('catalog', ['cat'=>'accessories']), $n_(fn($p)=>$p['cat'] === 'accessories'), 'Sleeves, binders, deck boxes and playmats.'];
-        foreach($tiles as [$tl, $tu, $tn, $tb]): if(!$tn) continue; ?>
-          <a href="<?= h($tu) ?>"><div class="n"><?= (int)$tn ?> products</div><h3><?= h($tl) ?></h3><p><?= h($tb) ?></p></a>
-        <?php endforeach; ?>
-      </div>
+  <?php /* shop by brand: a bento of 3D tiles, the two Pokémon ranges largest. Each tile shows photos of
+     its newest products when they have one, and plain card backs when not */
+  $pic_ = function($ps){ $out = [];
+    foreach(array_slice(new_first(array_values($ps)), 0, 60) as $p)
+      foreach(['webp', 'jpg', 'jpeg', 'png'] as $e) if(is_file(FK_ROOT."/assets/products/{$p['id']}.$e")){ $out[] = ["assets/products/{$p['id']}.$e", $p['name']]; if(count($out) === 2) return $out; break; }
+    return $out; };
+  $lang_ = fn($l)=>array_filter($PRODUCTS, fn($p)=>$p['cat'] !== 'onepiece' && $p['cat'] !== 'accessories' && product_lang($p) === $l);
+  $bt_ = [];
+  if($ps_ = $lang_('English')) $bt_[] = ['en', 'Pokémon English', url('catalog', ['lang'=>'english']), $ps_, 'Elite Trainer Boxes, booster boxes, bundles and Ultra-Premium Collections, in English.',
+    nav_links([nav_cat('etb', 'Elite Trainer Boxes'), nav_coll('english-pokemon-booster-boxes', 'Booster boxes'), nav_coll('pokemon-booster-bundles', 'Bundles'), nav_coll('pokemon-ultra-premium-collections', 'UPCs')]), 'EN'];
+  if($ps_ = $lang_('Japanese')) $bt_[] = ['jp', 'Pokémon Japanese', url('catalog', ['lang'=>'japanese']), $ps_, 'Sealed Japanese booster boxes and single cards, shipped straight from Japan.',
+    nav_links([nav_coll('japanese-pokemon-booster-boxes', 'Booster boxes'), nav_cat('singles', 'Single cards'), nav_series('mega', 'Mega Evolution sets')]), '日本'];
+  if(isset($CATEGORIES['onepiece']) && ($ps_ = array_filter($PRODUCTS, fn($p)=>$p['cat'] === 'onepiece'))) $bt_[] = ['op', 'One Piece Card Game', url('catalog', ['cat'=>'onepiece']), $ps_, 'English booster boxes from OP-01, extra boosters and starter decks.',
+    nav_links([nav_coll('one-piece-booster-boxes', 'Booster boxes'), nav_coll('one-piece-starter-decks', 'Starter decks')]), 'OP'];
+  if(($c_ = collection_by_slug('pokemon-center-elite-trainer-boxes')) && ($ps_ = collection_products($c_))) $bt_[] = ['pc', 'Pokémon Center ETBs', url('collection', ['c'=>'pokemon-center-elite-trainer-boxes']), $ps_, 'The Pokémon Center exclusive ETB for every recent set.', [], 'PC'];
+  if(($c_ = collection_by_slug('pokemon-ultra-premium-collections')) && ($ps_ = collection_products($c_))) $bt_[] = ['upc', 'Ultra-Premium Collections', url('collection', ['c'=>'pokemon-ultra-premium-collections']), $ps_, 'The top tier of Pokémon sealed product.', [], 'UPC'];
+  if(isset($CATEGORIES['accessories']) && ($ps_ = array_filter($PRODUCTS, fn($p)=>$p['cat'] === 'accessories'))) $bt_[] = ['acc', 'Accessories', url('catalog', ['cat'=>'accessories']), $ps_, 'Sleeves, binders, deck boxes and playmats.', [], '+'];
+  /* where each tile sits on a four-column grid: one large beside two wide, then a row for the rest.
+     On tablets the grid has two columns, and an odd tile out on the last row takes the full width */
+  $nb_ = count($bt_); $rest_ = max(0, $nb_ - 3);
+  $sizes_ = $nb_ <= 2 ? array_fill(0, $nb_, 'xl') : array_merge(['xl', 'wide', 'wide'], [[], ['full'], ['half', 'half'], ['', '', 'half']][$rest_] ?? []);
+  if($rest_ % 2 === 1 && $rest_ > 1) $sizes_[$nb_ - 1] .= ' lone';
+  $size_ = fn($i)=>$sizes_[$i] ?? '';
+  if($bt_): ?>
+  <section class="hsec brands"><div class="wrap">
+    <div class="sechead" data-rv><div><h2>Shop by brand</h2>
+      <p>English and Japanese Pokémon, One Piece Card Game and the accessories to go with them.</p></div>
+      <a href="<?= url('catalog') ?>">See everything →</a></div>
+    <div class="bento">
+      <?php foreach($bt_ as $i_=>[$bk, $bl, $bu, $bps, $bd, $blinks, $bmark]): $bpics = $pic_($bps); ?>
+      <article class="bt bt-<?= $bk ?> <?= $size_($i_) ?>" data-tilt="<?= $i_ < 2 ? 4 : 6 ?>" data-rv>
+        <div class="bt-in" data-tilt-in>
+          <div class="bt-copy">
+            <span class="bt-n"><?= count($bps) ?> products</span>
+            <h3><a href="<?= h($bu) ?>"><?= h($bl) ?></a></h3>
+            <p><?= h($bd) ?></p>
+            <?php if($blinks): ?><ul class="bt-links"><?php foreach($blinks as [$tl, $tu]): ?><li><a href="<?= h($tu) ?>"><?= h($tl) ?></a></li><?php endforeach; ?></ul><?php endif; ?>
+          </div>
+          <div class="bt-art" aria-hidden="true">
+            <?php for($k_ = 1; $k_ >= 0; $k_--): $pp_ = $bpics[$k_] ?? null; ?>
+            <span class="pl p<?= $k_ ?><?= $pp_ ? '' : ' blank' ?>"><?php if($pp_): ?><?= img_tag($pp_[0], '', '(max-width:760px) 40vw, 260px') ?><?php else: ?><b><?= h($bmark) ?></b><?php endif; ?></span>
+            <?php endfor; ?>
+          </div>
+          <span class="bt-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+        </div>
+      </article>
+      <?php endforeach; ?>
     </div>
-  </section>
+  </div></section>
+  <?php endif; ?>
 
   <?php /* product rows: light cards, six across; on phones each row scrolls sideways instead of stacking */
   $coll_ = fn($slug)=>($c_ = collection_by_slug($slug)) ? collection_products($c_) : [];
@@ -2281,15 +2785,15 @@ html[data-view=list] .pgrid .card .buyrow .btn{min-width:84px}
   ];
   foreach($rails as $ri_=>$rail_): [$rt, $rs, $rp, $rl, $ru] = $rail_; $rn_ = $rail_[5] ?? count($rp); if(count($rp) < 3) continue; ?>
   <section class="hsec<?= $ri_ % 2 ? '' : ' alt' ?>"><div class="wrap">
-    <div class="sechead"><div><h2><?= h($rt) ?></h2><p><?= h($rs) ?></p></div>
+    <div class="sechead" data-rv><div><h2><?= h($rt) ?></h2><p><?= h($rs) ?></p></div>
       <?php if($ru !== ''): ?><a href="<?= h($ru) ?>"><?= h($rl) ?> (<?= (int)$rn_ ?>) →</a><?php endif; ?></div>
-    <div class="mrail"><?php foreach(array_slice($rp, 0, 6) as $p) mini_card($p); ?></div>
+    <div class="mrail" data-rv><?php foreach(array_slice($rp, 0, 6) as $p) mini_card($p); ?></div>
   </div></section>
   <?php endforeach; ?>
 
   <?php $f30 = set_by_slug('30th-celebration'); $etb30 = product('30th-celebration-elite-trainer-box');
   if($f30 && is_file(FK_ROOT.'/assets/site/pokemon-30th-celebration-booster-pack.webp')): ?>
-  <section class="feature"><div class="wrap fgrid">
+  <section class="feature"><div class="wrap fgrid" data-rv>
     <a class="fpack" href="<?= h(url('set', ['s'=>$f30['slug']])) ?>"><?= img_tag('assets/site/pokemon-30th-celebration-booster-pack.webp', 'Pokémon TCG 30th Celebration booster pack with Pikachu, Mew and Mewtwo', '(max-width:860px) 55vw, 260px') ?></a>
     <div class="ftext">
       <span class="kicker">30th anniversary</span>
@@ -2309,61 +2813,35 @@ html[data-view=list] .pgrid .card .buyrow .btn{min-width:84px}
 
   <?php if($REVIEWS): ?>
   <section class="hsec revband"><div class="wrap">
-    <div class="sechead"><div><h2>What our customers say</h2><p><?= stars(review_avg($REVIEWS)) ?> <?= number_format(review_avg($REVIEWS), 1) ?> out of 5 from <?= count($REVIEWS) ?> review<?= count($REVIEWS)===1?'':'s' ?></p></div>
+    <div class="sechead" data-rv><div><h2>What our customers say</h2><p><?= stars(review_avg($REVIEWS)) ?> <?= number_format(review_avg($REVIEWS), 1) ?> out of 5 from <?= count($REVIEWS) ?> review<?= count($REVIEWS)===1?'':'s' ?></p></div>
       <a href="<?= url('reviews') ?>">All reviews →</a></div>
-    <div class="revs"><?php foreach(array_slice($REVIEWS, 0, 3) as $r) review_card($r); ?></div>
+    <div class="revs" data-rv><?php foreach(array_slice($REVIEWS, 0, 3) as $r) review_card($r); ?></div>
   </div></section>
   <?php endif; ?>
 
   <section class="hsec why"><div class="wrap">
-    <div class="sechead"><div><h2>Why buy from <?= h($CONFIG['brand']) ?></h2>
+    <div class="sechead" data-rv><div><h2>Why buy from <?= h($CONFIG['brand']) ?></h2>
       <p>A wholesale supplier built for card shops, online sellers and collectors who buy by the box.</p></div>
       <?php if(info_page('authenticity')): ?><a href="<?= h(url('page', ['pg'=>'authenticity'])) ?>">Our authenticity guarantee →</a><?php endif; ?></div>
     <div class="whygrid">
-      <div><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5v-9ZM3.5 7.5 12 12m0 0 8.5-4.5M12 12v9"/></svg></span>
+      <div data-rv><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5v-9ZM3.5 7.5 12 12m0 0 8.5-4.5M12 12v9"/></svg></span>
         <b>Factory sealed</b><span>Straight from distribution. Never resealed, reprinted or fake.</span></div>
-      <div><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 18 10 12l3 3 7-8M15 7h5v5"/></svg></span>
+      <div data-rv><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 18 10 12l3 3 7-8M15 7h5v5"/></svg></span>
         <b>Bulk prices on every product</b><span>Lower prices from 4+, 6+, 10+ and 24+, applied automatically. No account needed.</span></div>
-      <div><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg></span>
-        <b>Worldwide shipping</b><span>To every country, from Japan, with tracking on every parcel.</span></div>
-      <div><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 5h16v11H9l-5 4V5Z"/></svg></span>
+      <div data-rv><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg></span>
+        <b>Tracked and guaranteed</b><span>Every parcel is tracked from Japan. Damaged or lost, you choose a replacement or a full refund<?= info_page('delivery-guarantee') ? ': <a href="'.h(url('page', ['pg'=>'delivery-guarantee'])).'">our delivery guarantee</a>' : '' ?>.</span></div>
+      <div data-rv><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 5h16v11H9l-5 4V5Z"/></svg></span>
         <b>Real people</b><span>Replies within <?= (int)$CONFIG['reply_hours'] ?> hours<?= trim($CONFIG['chat_code'] ?? '') !== '' ? ', or live chat' : '' ?>.</span></div>
     </div>
   </div></section>
 
-  <?php /* set directory: the sets grouped by language and era, a few per group, instead of every set as a tile */
-  $home_sets = sets_all();
-  if($home_sets): $groups_ = [];
-    $fresh_ = fn($st)=>count(array_filter(set_products($st['name']), fn($p)=>in_array($p['status'], ['new', 'preorder'], true))) ? 0 : 1;
-    foreach(['mega-en', 'sv-en', 'swsh-en', 'mega', 'sv', 'swsh'] as $sk) if(isset($SERIES[$sk]) && ($ss_ = series_sets($sk))){
-      $ss_ = array_values($ss_); $ss_ = array_map(fn($st, $i)=>[$fresh_($st), $i, $st], $ss_, array_keys($ss_)); usort($ss_, fn($x, $y)=>[$x[0], $x[1]] <=> [$y[0], $y[1]]); $groups_[] = [$SERIES[$sk], array_column($ss_, 2)]; } ?>
-  <section class="hsec alt"><div class="wrap">
-    <div class="sechead"><div><h2>Shop by set</h2>
-      <p>Every English and Japanese set we stock, newest first. Japanese sets usually release months before their English versions.</p></div>
-      <a href="<?= url('sets') ?>">All <?= count($home_sets) ?> sets →</a></div>
-    <div class="setdir">
-      <?php foreach($groups_ as [$sr_, $ss_]): ?>
-      <div>
-        <h3><a href="<?= h(url('series', ['s'=>$sr_['slug']])) ?>"><?= h($sr_['name']) ?></a></h3>
-        <ul>
-          <?php foreach(array_slice($ss_, 0, 8) as $st_): ?>
-          <li><a href="<?= h(url('set', ['s'=>$st_['slug']])) ?>"><span><?= h(set_name($st_)) ?></span><?php if(($st_['code'] ?? '') !== ''): ?><em><?= h($st_['code']) ?></em><?php endif; ?></a></li>
-          <?php endforeach; ?>
-        </ul>
-        <?php if(count($ss_) > 5): ?><a class="more<?= count($ss_) > 8 ? '' : ' m' ?>" href="<?= h(url('series', ['s'=>$sr_['slug']])) ?>">All <?= count($ss_) ?> sets →</a><?php endif; ?>
-      </div>
-      <?php endforeach; ?>
-    </div>
-  </div></section>
-  <?php endif; ?>
-
   <section class="hsec"><div class="wrap two2 hcontent">
-    <div class="prose hprose">
+    <div class="prose hprose" data-rv>
       <?php if(trim($CONFIG['home_intro'] ?? '') !== ''): ?><?= rich($CONFIG['home_intro']) ?><?php endif; ?>
       <p class="hlinks"><a class="btn" href="<?= url('how') ?>">How ordering works</a>
         <?php if(info_page('how-we-price')): ?><a class="btn g" href="<?= h(url('page', ['pg'=>'how-we-price'])) ?>">How our prices work</a><?php endif; ?></p>
     </div>
-    <aside>
+    <aside data-rv>
       <div class="spec">
         <div class="spech">At a glance</div>
         <div><span>Ranges</span><span>Pokémon English &amp; Japanese · One Piece</span></div>
@@ -2372,20 +2850,22 @@ html[data-view=list] .pgrid .card .buyrow .btn{min-width:84px}
         <div><span>Stock hold on order</span><span><?= (int)$CONFIG['hold_hours'] ?> hours</span></div>
         <div><span>Dispatch after payment</span><span>Within <?= (int)$CONFIG['hold_hours'] ?> hours</span></div>
         <?php if(free_ship_usd($STORE)): ?><div><span>Free shipping</span><span>Orders over <?= money_whole(free_ship_usd($STORE)) ?></span></div><?php endif; ?>
-        <?php $nbtc = count(array_filter($PAYMENTS, 'btc_method')); if($nbtc): ?><div><span>Pay by</span><span>Bitcoin, on the site<?= count($PAYMENTS) > $nbtc ? ' · or '.(count($PAYMENTS) - $nbtc).' other ways' : '' ?></span></div><?php endif; ?>
-        <div><span>Carriers</span><span>EMS · DHL · FedEx</span></div>
-        <?php $SM = ship_methods($STORE); ?><div><span>Delivery</span><span><?= h($SM['standard']['label'].' '.$SM['standard']['days']) ?><br><?= h($SM['express']['label'].' '.$SM['express']['days']) ?></span></div>
+        <?php $SM = ship_methods($STORE); foreach(['standard', 'express'] as $mk_): $m_ = $SM[$mk_]; ?>
+        <div><span><?= h($m_['label']) ?><?= ($m_['carrier'] ?? '') !== '' ? '<small>'.h($m_['carrier']).'</small>' : '' ?></span><span><?= h($m_['days']) ?></span></div>
+        <?php endforeach; ?>
+        <div><span>Import duty &amp; VAT</span><span><a href="<?= h(url('shipping')) ?>#customs-by-country">Estimated at checkout</a></span></div>
+        <?php if(info_page('delivery-guarantee')): ?><div><span>Damaged or lost</span><span><a href="<?= h(url('page', ['pg'=>'delivery-guarantee'])) ?>">Replacement or refund</a></span></div><?php endif; ?>
       </div>
     </aside>
   </div></section>
 
   <section class="hsec alt"><div class="wrap">
-    <div class="sechead"><div><h2>Ordering in bulk, made simple</h2><p>From cart to tracked parcel in four steps.</p></div><a href="<?= url('how') ?>">How it works →</a></div>
+    <div class="sechead" data-rv><div><h2>Ordering in bulk, made simple</h2><p>From cart to tracked parcel in four steps.</p></div><a href="<?= url('how') ?>">How it works →</a></div>
     <?php steps_block($CONFIG); ?>
   </div></section>
 
   <?php /* the questions buyers ask most, answered on the page */
-  $hq_ = []; foreach($STORE['faqs'] ?? [] as $f_) if(preg_match('/minimum order|wholesale account|ship worldwide|import duty|preorder|authentic|English or Japanese|How do I pay/i', $f_[0])) $hq_[] = [fill($f_[0]), fill($f_[1])];
+  $hq_ = []; foreach($STORE['faqs'] ?? [] as $f_) if(preg_match('/minimum order|wholesale account|ship worldwide|import duty|preorder|authentic|English or Japanese|damaged|lost/i', $f_[0])) $hq_[] = [fill($f_[0]), fill($f_[1])];
   if($hq_): ?>
   <section class="hsec"><div class="wrap two2 hfaq">
     <div>
@@ -2393,7 +2873,7 @@ html[data-view=list] .pgrid .card .buyrow .btn{min-width:84px}
       <p class="sub">Straight answers about ordering wholesale from <?= h($CONFIG['brand']) ?>. Can’t find yours? <a href="<?= url('contact') ?>">Ask us</a> — a real person replies within <?= (int)$CONFIG['reply_hours'] ?> hours.</p>
       <p><a class="btn g" href="<?= url('faq') ?>">All questions →</a></p>
     </div>
-    <div class="faqlist">
+    <div class="faqlist" data-rv>
       <?php foreach(array_slice($hq_, 0, 7) as [$q_, $a_]): ?>
       <details><summary><?= h($q_) ?></summary><div><?= rich($a_) ?></div></details>
       <?php endforeach; ?>
@@ -2403,7 +2883,7 @@ html[data-view=list] .pgrid .card .buyrow .btn{min-width:84px}
 
   <?php if($GUIDES): ?>
   <section class="hsec alt"><div class="wrap">
-    <div class="sechead"><div><h2>Buyer guides</h2>
+    <div class="sechead" data-rv><div><h2>Buyer guides</h2>
       <p>Release dates, set values, buying wholesale and getting the most from sealed Pokémon and One Piece product.</p></div>
       <a href="<?= url('guides') ?>">All <?= count($GUIDES) ?> guides →</a></div>
     <?php $hg_ = guides_list(PAGE_GUIDES['home']); if(count($hg_) < 8) $hg_ = array_merge($hg_, array_filter($GUIDES, fn($g)=>!in_array($g['slug'], PAGE_GUIDES['home'], true)));
@@ -2684,56 +3164,62 @@ html[data-view=list] .pgrid .card .buyrow .btn{min-width:84px}
 
 <?php elseif($page==='checkout'): $lines = cart_lines(); $f = $form ?? [];
   $_SESSION['co_token'] = $_SESSION['co_token'] ?? bin2hex(random_bytes(16));
-  $_SESSION['co_time']  = time(); ?>
-  <section style="padding-top:22px"><div class="wrap">
-    <div class="sechead"><div><h1><?= h($h1) ?></h1>
-      <p>Where it ships and how you’ll pay — that’s all. No account needed. We ship worldwide.</p></div></div>
+  $_SESSION['co_time']  = time();
+  $co_country = $f['country'] ?? guess_country(); $SMc = ship_methods($STORE);
+  /* a field's own error goes right under it, tied to it for screen readers */
+  $fa = fn($k)=>isset($errors[$k]) ? ' aria-invalid="true" aria-describedby="e-'.$k.'"' : '';
+  $fm = fn($k)=>isset($errors[$k]) ? '<p class="ferr" id="e-'.$k.'">'.h($errors[$k]).'</p>' : '';
+  $fc = fn($k)=>isset($errors[$k]) ? ' bad' : ''; ?>
+  <section class="co"><div class="wrap">
+    <div class="cohead">
+      <h1><?= h($h1) ?></h1>
+      <p>No account needed. Your stock is held for <?= (int)$CONFIG['hold_hours'] ?> hours once you place the order.</p>
+    </div>
 
     <?php if(!$lines): ?>
       <p class="empty">Your order is empty. <a href="<?= url('catalog') ?>">Browse the catalog →</a></p>
     <?php else: ?>
     <?php if($errors): ?>
-      <div class="errs"><b>Please fix the following:</b><ul><?php foreach($errors as $e) echo '<li>'.h($e).'</li>'; ?></ul></div>
+      <div class="errs" role="alert"><b><?= count($errors) === 1 ? 'One thing to fix before we can place your order:' : 'A few things to fix before we can place your order:' ?></b>
+        <ul><?php foreach($errors as $k=>$e) echo '<li>'.(is_string($k) ? '<button type="button" class="lnk" data-focus="'.h($k).'">'.h($e).'</button>' : h($e)).'</li>'; ?></ul></div>
     <?php endif; ?>
 
-    <form method="post" action="index.php" class="cogrid">
+    <form method="post" action="index.php" class="cogrid" id="coForm">
       <input type="hidden" name="action" value="order">
       <input type="hidden" name="token" value="<?= h($_SESSION['co_token']) ?>">
       <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label>
         <input id="website" name="website" tabindex="-1" autocomplete="off"></div>
-      <div>
-        <fieldset>
-          <legend>Ship to</legend>
-          <div class="two">
-            <div class="fld"><label for="name">Full name</label>
-              <input id="name" name="name" required autocomplete="name" value="<?= h($f['name']??'') ?>"></div>
-            <div class="fld"><label for="email">Email</label>
-              <input id="email" name="email" type="email" required autocomplete="email" inputmode="email" value="<?= h($f['email']??'') ?>"></div>
-          </div>
-          <div class="two">
-          <div class="fld"><label for="phone">Phone <span class="opt">— with country code, for the courier</span></label>
-            <input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="+1 555 123 4567" value="<?= h($f['phone']??'') ?>"></div>
-          <div class="fld"><label for="country">Country</label>
-            <select id="country" name="country" required autocomplete="country" onchange="filterPay(this.value)">
+
+      <div class="comain">
+        <fieldset class="cosec">
+          <legend><span class="num" aria-hidden="true">1</span>Ship to</legend>
+          <div class="fld<?= $fc('country') ?>"><label for="country">Country</label>
+            <select id="country" name="country" required autocomplete="country"<?= $fa('country') ?>>
               <option value="">Select your country…</option>
-              <?php $co_country = $f['country'] ?? guess_country();
-              foreach($COUNTRIES as $code=>$nm): ?>
+              <?php foreach($COUNTRIES as $code=>$nm): ?>
                 <option value="<?= h($code) ?>" <?= $co_country===$code?'selected':'' ?>><?= h($nm) ?></option>
               <?php endforeach; ?>
-            </select></div>
+            </select><?= $fm('country') ?></div>
+          <div class="two">
+            <div class="fld<?= $fc('name') ?>"><label for="name">Full name</label>
+              <input id="name" name="name" required autocomplete="name" value="<?= h($f['name']??'') ?>"<?= $fa('name') ?>><?= $fm('name') ?></div>
+            <div class="fld<?= $fc('email') ?>"><label for="email">Email</label>
+              <input id="email" name="email" type="email" required autocomplete="email" inputmode="email" value="<?= h($f['email']??'') ?>"<?= $fa('email') ?>><?= $fm('email') ?></div>
           </div>
-          <div class="fld"><label for="address1">Street address</label>
-            <input id="address1" name="address1" required autocomplete="address-line1" value="<?= h($f['address1']??'') ?>"></div>
+          <div class="fld<?= $fc('phone') ?>"><label for="phone">Phone <span class="opt">with country code, for the courier</span></label>
+            <input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="+1 555 123 4567" value="<?= h($f['phone']??'') ?>"<?= $fa('phone') ?>><?= $fm('phone') ?></div>
+          <div class="fld<?= $fc('address1') ?>"><label for="address1">Street address</label>
+            <input id="address1" name="address1" required autocomplete="address-line1" value="<?= h($f['address1']??'') ?>"<?= $fa('address1') ?>><?= $fm('address1') ?></div>
           <div class="three">
-            <div class="fld"><label for="city">City</label>
-              <input id="city" name="city" required autocomplete="address-level2" value="<?= h($f['city']??'') ?>"></div>
+            <div class="fld<?= $fc('city') ?>"><label for="city">City</label>
+              <input id="city" name="city" required autocomplete="address-level2" value="<?= h($f['city']??'') ?>"<?= $fa('city') ?>><?= $fm('city') ?></div>
             <div class="fld"><label for="region">State / region</label>
               <input id="region" name="region" autocomplete="address-level1" value="<?= h($f['region']??'') ?>"></div>
             <div class="fld"><label for="postcode">Postal code</label>
               <input id="postcode" name="postcode" autocomplete="postal-code" value="<?= h($f['postcode']??'') ?>"></div>
           </div>
           <details class="more"<?= ($f['company'] ?? '') !== '' || ($f['address2'] ?? '') !== '' || ($f['notes'] ?? '') !== '' ? ' open' : '' ?>>
-            <summary>Add company, apartment or order notes</summary>
+            <summary>Add a company, apartment or order notes</summary>
             <div class="two">
               <div class="fld"><label for="company">Company</label>
                 <input id="company" name="company" autocomplete="organization" value="<?= h($f['company']??'') ?>"></div>
@@ -2745,22 +3231,27 @@ html[data-view=list] .pgrid .card .buyrow .btn{min-width:84px}
           </details>
         </fieldset>
 
-        <fieldset>
-          <legend>Delivery</legend>
-          <div class="pay" id="shipList">
-            <?php foreach(ship_methods($STORE) as $mk=>$mm): ?>
+        <fieldset class="cosec">
+          <legend><span class="num" aria-hidden="true">2</span>Delivery</legend>
+          <div class="pay ship" id="shipList">
+            <?php foreach($SMc as $mk=>$mm): ?>
               <label>
                 <input type="radio" name="ship_method" value="<?= h($mk) ?>" <?= ($f['ship_method'] ?? 'standard')===$mk?'checked':'' ?>>
-                <span style="flex:1"><span class="t"><?= h($mm['label']) ?></span><br><span class="n"><?= h($mm['days']) ?>, tracked from Japan</span></span>
-                <span class="t" data-ship-price="<?= h($mk) ?>"><?php if(isset($COUNTRIES[$co_country])){ $sv = shipping_usd($STORE, $co_country, cart_weight(), $mk, cart_total()); echo $sv > 0 ? money($sv) : 'Free'; } ?></span>
+                <span class="o-main"><span class="t"><?= h($mm['label']) ?></span>
+                  <span class="n"><span data-ship-days="<?= h($mk) ?>"><?= h(ship_days($STORE, isset($COUNTRIES[$co_country]) ? $co_country : '', $mk)) ?></span><?= ($mm['carrier'] ?? '') !== '' ? ' · '.h($mm['carrier']) : '' ?> · tracked</span></span>
+                <span class="o-price" data-ship-price="<?= h($mk) ?>"><?php if(isset($COUNTRIES[$co_country])){ $sv = shipping_usd($STORE, $co_country, cart_weight(), $mk, cart_total()); echo $sv > 0 ? money($sv) : 'Free'; } ?></span>
               </label>
             <?php endforeach; ?>
           </div>
           <?php free_ship_meter(cart_total(), true); ?>
+          <div class="duty" id="dutyBox" aria-live="polite">
+            <div class="dh"><b>Import duty &amp; VAT</b><a href="<?= h(url('shipping')) ?>#customs-by-country">Rates by country →</a></div>
+            <p>Choose your country and we estimate what, if anything, is due when your parcel arrives.</p>
+          </div>
         </fieldset>
 
-        <fieldset>
-          <legend>Payment</legend>
+        <fieldset class="cosec">
+          <legend><span class="num" aria-hidden="true">3</span>Payment</legend>
           <div class="pay" id="payList">
             <?php $pay_pick = $f['payment'] ?? ''; $first_ok = true;
             foreach($PAYMENTS as $key=>$m):
@@ -2769,45 +3260,64 @@ html[data-view=list] .pgrid .card .buyrow .btn{min-width:84px}
               $on   = $ok && ($pay_pick === $key || ($pay_pick === '' && $first_ok)); if($ok) $first_ok = false; ?>
               <label data-countries="<?= h($data) ?>" <?= $ok?'':'hidden' ?>>
                 <input type="radio" name="payment" value="<?= h($key) ?>" <?= $on?'checked':'' ?>>
-                <span><span class="t"><?= h($m['label']) ?></span><br><span class="n"><?= h($m['note']) ?></span></span>
+                <span><span class="t"><?= h($m['label']) ?></span><?php if(trim($m['note'] ?? '') !== ''): ?><br><span class="n"><?= h($m['note']) ?></span><?php endif; ?></span>
               </label>
             <?php endforeach; ?>
           </div>
-          <p class="payhow"><?= array_filter($PAYMENTS, 'btc_method') ? 'Bitcoin is paid on the next page with a QR code. For other methods we email the payment details and invoice within '.(int)$CONFIG['reply_hours'].' hours.' : 'We email the payment details and invoice within '.(int)$CONFIG['reply_hours'].' hours.' ?> Stock is held for you for <?= (int)$CONFIG['hold_hours'] ?> hours. We never ask for card details or passwords.</p>
+          <?= $fm('payment') ?>
+          <p class="payhow">Once you place the order we show you how to pay, or email the payment details and invoice within <?= (int)$CONFIG['reply_hours'] ?> hours. We never ask for card details on this site.</p>
           <div class="minwarn" id="minWarn" hidden></div>
-          <button class="btn wide" id="placeBtn" type="submit" style="margin-top:14px" data-btc-label="Place order and pay with Bitcoin">Place order</button>
-          <p style="font-size:12.5px;color:var(--muted);margin-top:10px">
-            By placing your order you agree to our <a href="<?= h(url('page', ['pg'=>'terms'])) ?>" target="_blank">terms of service</a> and <a href="<?= h(url('returns')) ?>" target="_blank">returns policy</a>. Import duty and taxes are not included.</p>
+          <button class="btn wide" id="placeBtn" type="submit" data-btc-label="Place order and pay with Bitcoin">Place order</button>
+          <?php if(info_page('delivery-guarantee')): ?>
+          <p class="guar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6L12 3Z"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m8.8 12.2 2.2 2.2 4.3-4.6"/></svg>
+            <span><b>Covered by our delivery guarantee.</b> If your parcel arrives damaged or goes missing, you choose a replacement or a full refund. <a href="<?= h(url('page', ['pg'=>'delivery-guarantee'])) ?>" target="_blank">How it works</a></span></p>
+          <?php endif; ?>
+          <p class="coterms">By placing your order you agree to our <a href="<?= h(url('page', ['pg'=>'terms'])) ?>" target="_blank">terms of service</a> and <a href="<?= h(url('returns')) ?>" target="_blank">returns policy</a>.</p>
         </fieldset>
       </div>
 
-      <div>
-        <div class="summary">
-          <h3>Order summary</h3>
-          <?php foreach($lines as $l): ?>
-            <div class="sl"><span><?= h($l['p']['name']) ?><br><span class="q"><?= h($l['qty']) ?> × <?= money($l['unit']) ?></span></span>
-              <span><?= money($l['total']) ?></span></div>
-          <?php endforeach; ?>
-          <?php if(cart_saved()>0): ?>
-            <div class="sl"><span style="color:var(--muted)">Quantity-break saving</span>
-              <span style="color:var(--seal)">− <?= money(cart_saved()) ?></span></div>
-          <?php endif; ?>
-          <div class="sl"><span style="color:var(--muted)">Goods</span><span><?= money(cart_total()) ?></span></div>
-          <div class="sl"><span style="color:var(--muted)" id="shipLabel">Shipping</span><span id="shipCost" style="color:var(--muted)">Select your country</span></div>
-          <div class="tot"><span>Order total</span><span id="grandTotal"><?= money(cart_total()) ?></span></div>
-          <?php
-          /* per-country shipping for this cart, so the summary updates as the country changes */
-          $cm = $CURRENCIES[cur_code()]; $kg = cart_weight(); $ship_by = [];
-          foreach($COUNTRIES as $code=>$nm) foreach(SHIP_METHODS as $mk) $ship_by[$code][$mk] = shipping_usd($STORE, $code, $kg, $mk, cart_total());
-          $labels = array_map(fn($m)=>$m['label'], ship_methods($STORE));
-          $co_data = ['ship'=>$ship_by, 'labels'=>$labels, 'goods'=>cart_total(), 'min'=>$MIN_ORDER,
-                      'btc'=>array_keys(array_filter($PAYMENTS, 'btc_method')),
-                      'rate'=>$cm['rate'], 'sym'=>$cm['sym'], 'dec'=>$cm['dec']]; ?>
-          <script>window.CO = <?= json_encode($co_data, JSON_HEX_TAG|JSON_HEX_AMP) ?>;</script>
-          <p style="font-size:12.5px;color:var(--muted);margin-top:12px">Shown in <?= cur_code() ?>. Your invoice is issued in the same currency.</p>
-          <p style="margin-top:12px"><a href="<?= url('cart') ?>" style="font-size:13.5px;font-weight:700;color:var(--brand);text-decoration:none">← Edit order</a></p>
-        </div>
-      </div>
+      <aside class="coside">
+        <details class="cosum" id="coSum" open>
+          <summary><span>Order summary <span class="q"><?= cart_units() ?> item<?= cart_units()===1?'':'s' ?></span></span><b id="sumTot"><?= money(cart_total()) ?></b></summary>
+          <div class="summary">
+            <?php foreach($lines as $l): ?>
+              <div class="sl"><span><?= h($l['p']['name']) ?><br><span class="q"><?= h($l['qty']) ?> × <?= money($l['unit']) ?></span></span>
+                <span><?= money($l['total']) ?></span></div>
+            <?php endforeach; ?>
+            <?php if(cart_saved()>0): ?>
+              <div class="sl"><span class="mu">Bulk saving</span><span class="sv">− <?= money(cart_saved()) ?></span></div>
+            <?php endif; ?>
+            <div class="sl"><span class="mu">Goods</span><span><?= money(cart_total()) ?></span></div>
+            <div class="sl"><span class="mu" id="shipLabel">Shipping</span><span id="shipCost" class="mu">Select your country</span></div>
+            <div id="dutyPre"></div>
+            <div class="tot"><span>Order total</span><span id="grandTotal"><?= money(cart_total()) ?></span></div>
+            <div class="dcol" id="dutyCol" hidden></div>
+            <?php
+            /* everything the page needs to follow the country and delivery choice: shipping, delivery days and the
+               import estimate for this cart, per country. The server works it all out again when the order is placed */
+            $cm = $CURRENCIES[cur_code()]; $kg = cart_weight(); $ship_by = []; $duty_by = []; $days_by = [];
+            foreach($COUNTRIES as $code=>$nm) foreach(SHIP_METHODS as $mk) $ship_by[$code][$mk] = shipping_usd($STORE, $code, $kg, $mk, cart_total());
+            foreach(customs_countries($STORE, $COUNTRIES) as $code=>$nm){
+              $d_ = ['u'=>url('customs', ['c'=>customs_slug($nm)]), 's'=>customs_summary($STORE, $code, $nm), 'm'=>[]];
+              foreach(SHIP_METHODS as $mk){
+                $e_ = customs_estimate($STORE, $code, cart_total(), $ship_by[$code][$mk], $mk);
+                $d_['m'][$mk] = ['k'=>$e_['known'], 'n'=>$e_['none'], 'l'=>$e_['lines'], 'p'=>$e_['prepaid'], 'c'=>$e_['collect_usd'], 'pp'=>$e_['prepaid_usd'], 'note'=>$e_['note']];
+                $days_by[$code][$mk] = ship_days($STORE, $code, $mk);
+              }
+              $duty_by[$code] = $d_;
+            }
+            $duty_by['JP'] = $duty_by['JP'] ?? ['u'=>'', 's'=>'', 'm'=>array_fill_keys(SHIP_METHODS, ['k'=>true, 'n'=>true, 'l'=>[], 'p'=>[], 'c'=>0, 'pp'=>0, 'note'=>'Delivery within Japan: no import duty or tax.'])];
+            $co_data = ['ship'=>$ship_by, 'duty'=>$duty_by, 'days'=>$days_by, 'mdays'=>array_map(fn($m)=>$m['days'], $SMc),
+                        'labels'=>array_map(fn($m)=>$m['label'], $SMc), 'goods'=>cart_total(), 'min'=>$MIN_ORDER,
+                        'customs'=>url('shipping').'#customs-by-country',
+                        'btc'=>array_keys(array_filter($PAYMENTS, 'btc_method')),
+                        'rate'=>$cm['rate'], 'sym'=>$cm['sym'], 'dec'=>$cm['dec']]; ?>
+            <script>window.CO = <?= json_encode($co_data, JSON_HEX_TAG|JSON_HEX_AMP|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES) ?>;</script>
+            <p class="cur">Shown in <?= cur_code() ?>. Your invoice is issued in the same currency.</p>
+            <p><a class="edit" href="<?= url('cart') ?>">← Edit order</a></p>
+          </div>
+        </details>
+      </aside>
     </form>
     <?php endif; ?>
   </div></section>
@@ -2834,8 +3344,10 @@ html[data-view=list] .pgrid .card .buyrow .btn{min-width:84px}
         <hr style="border:none;border-top:1px solid var(--hair);margin:20px 0">
         <div class="sl" style="border:none;padding:0"><span>Goods</span><span><?= h($o['goods']) ?></span></div>
         <div class="sl" style="border:none;padding:4px 0 0"><span>Shipping<?= !empty($o['ship_label']) ? ' · '.h($o['ship_label']) : '' ?></span><span><?= h($o['shipping']) ?></span></div>
+        <?php foreach($o['duty_lines'] ?? [] as $dl): ?><div class="sl" style="border:none;padding:4px 0 0"><span><?= h(ucfirst($dl[0])) ?></span><span><?= h($dl[2]) ?></span></div><?php endforeach; ?>
         <div class="sl" style="border:none;padding:4px 0 0"><span>Order total</span><b><?= h($o['total']) ?> <?= h($o['currency']) ?></b></div>
         <div class="sl" style="border:none;padding:4px 0 0"><span>Shipping to</span><span><?= h($o['city']) ?>, <?= h($o['country_name']) ?></span></div>
+        <?php order_import_note($o); ?>
         <p style="font-size:13.5px;color:var(--muted);margin-top:16px">
           Nothing heard within <?= (int)$CONFIG['reply_hours'] ?> hours? Check your spam folder, then email
           <a href="mailto:<?= h($CONFIG['email']) ?>"><?= h($CONFIG['email']) ?></a> quoting <?= h($o['ref']) ?>.</p>
@@ -2920,7 +3432,9 @@ html[data-view=list] .pgrid .card .buyrow .btn{min-width:84px}
         <?php endforeach; ?>
         <div class="sl"><span style="color:var(--muted)">Goods</span><span><?= h($o['goods']) ?></span></div>
         <div class="sl"><span style="color:var(--muted)">Shipping · <?= h($o['ship_label']) ?></span><span><?= !empty($o['free_shipping']) && (float)$o['shipping_usd'] == 0 ? 'Free' : h($o['shipping']) ?></span></div>
+        <?php foreach($o['duty_lines'] ?? [] as $dl): ?><div class="sl"><span style="color:var(--muted)"><?= h(ucfirst($dl[0])) ?></span><span><?= h($dl[2]) ?></span></div><?php endforeach; ?>
         <div class="tot"><span>Order total</span><span><?= h($o['total']) ?></span></div>
+        <?php order_import_note($o); ?>
         <p class="n">Ships to <?= h($o['city']) ?>, <?= h($o['country_name']) ?>.<?= $o['currency'] !== 'USD' ? ' The BTC amount is worked out from the US-dollar total, $'.number_format($o['total_usd'], 2).'.' : '' ?></p>
         <p class="n">Questions? <a href="mailto:<?= h($CONFIG['email']) ?>?subject=<?= rawurlencode('Order '.$o['ref']) ?>"><?= h($CONFIG['email']) ?></a></p>
       </aside>
@@ -2938,7 +3452,7 @@ html[data-view=list] .pgrid .card .buyrow .btn{min-width:84px}
       <a href="<?= url('moq') ?>"><h3>Minimum order quantities</h3><p>Minimums, pack sizes and best prices for every product.</p></a>
       <a href="<?= url('quote') ?>"><h3>Request a quote</h3><p>Volumes above our top tier, standing orders, preorders.</p></a>
       <a href="<?= url('shipping') ?>"><h3>Shipping &amp; customs</h3><p>Rates, delivery times, duty and taxes.</p></a>
-      <a href="<?= url('payment') ?>"><h3>Payment methods</h3><p>Bitcoin, bank transfer and more.</p></a>
+      <a href="<?= url('payment') ?>"><h3>Payment methods</h3><p>The ways to pay open to your country, and when you pay.</p></a>
     </div>
   </div></section>
 
@@ -2976,6 +3490,116 @@ html[data-view=list] .pgrid .card .buyrow .btn{min-width:84px}
     <p style="font-size:14px;color:var(--ink2);margin-top:18px">Invoices are issued in the currency you had selected at checkout. Shipping is calculated at checkout. Prices exclude import duty, VAT or GST and customs clearance fees.</p>
   </div></section>
 
+<?php elseif($page==='customs'):
+  /* one destination: delivery times, shipping by weight, a worked landed-cost example and the customs
+     rules behind the checkout estimate, with where they come from */
+  $cname = $COUNTRIES[$ccode]; $cr = customs_rule($STORE, $ccode); $SM = ship_methods($STORE); $fs = free_ship_usd($STORE);
+  $cfg_ = customs_cfg($STORE);
+  $carrier_ = fn($mk)=>($SM[$mk]['carrier'] ?? '') !== '' ? $SM[$mk]['carrier'] : $SM[$mk]['label'];
+  $ex_ = null;   /* the worked example: six of a popular sealed box at the six-unit price */
+  foreach(array_merge(($c_ = collection_by_slug('japanese-pokemon-booster-boxes')) ? collection_products($c_) : [], $in_stock) as $p_)
+    if(can_order($p_) && (float)($p_['weight'] ?? 0) > 0 && $p_['status'] !== 'preorder'){ $ex_ = $p_; break; }
+  $cx_qty = $ex_ ? max(6, (int)$ex_['moq']) : 0;
+  $cx_goods = $ex_ ? round(unit_price($ex_, $cx_qty) * $cx_qty, 2) : 0;
+  $cx_kg = $ex_ ? (float)$ex_['weight'] * $cx_qty : 0;
+  $rail_ = array_slice(new_first(array_values(array_filter($in_stock, 'can_order'))), 0, 6);
+  $faq_ = [
+    ['How long does delivery to '.$cname.' take?', $SM['standard']['label'].' by '.$carrier_('standard').' takes '.ship_days($STORE, $ccode, 'standard').', and '.$SM['express']['label'].' by '.$carrier_('express').' '.ship_days($STORE, $ccode, 'express').', counted from dispatch. We dispatch within '.(int)$CONFIG['hold_hours'].' hours of payment, and customs can add a day or two.'],
+    ['Do I pay import duty or VAT in '.$cname.'?', customs_summary($STORE, $ccode, $cname).(trim($cr['note'] ?? '') !== '' ? ' '.trim($cr['note']) : '')],
+    ['Can I see the import charges before I order?', 'Yes. Choose '.$cname.' at checkout and we estimate the duty and tax for your exact order, next to the delivery options, before you pay. It is an estimate in US dollars: customs converts at its own rate and the carrier may add a clearance fee.'],
+    ['What if my parcel arrives damaged or goes missing?', 'Every parcel is tracked. If it arrives damaged or is lost in transit, you choose a replacement package at our cost or a full refund.'.(info_page('delivery-guarantee') ? ' Our delivery guarantee explains how to claim.' : '')],
+  ]; ?>
+  <section class="cx"><div class="wrap">
+    <div class="cxhead">
+      <h1><?= h($h1) ?></h1>
+      <p class="lede">We ship sealed English and Japanese Pokémon cards<?= isset($CATEGORIES['onepiece']) ? ' and One Piece Card Game' : '' ?> to <?= h($cname) ?> from Japan, tracked door to door.
+        <?= h($SM['standard']['label']) ?> by <?= h($carrier_('standard')) ?> takes <?= h(ship_days($STORE, $ccode, 'standard')) ?>; <?= h($SM['express']['label']) ?> by <?= h($carrier_('express')) ?> <?= h(ship_days($STORE, $ccode, 'express')) ?>.
+        <?= h(customs_summary($STORE, $ccode, $cname)) ?></p>
+      <div class="hero-cta"><a class="btn" href="<?= url('catalog') ?>">Shop all products</a><a class="btn g" href="<?= url('quote') ?>">Request a bulk quote</a></div>
+    </div>
+
+    <div class="srcards cxcards">
+      <div class="k2"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></span><b><?= h(ship_days($STORE, $ccode, 'standard')) ?></b><span><?= h($SM['standard']['label'].' · '.$carrier_('standard')) ?></span></div>
+      <div class="k3"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 2 4 13.5h6.5L9.5 22 20 9.5h-6.6L13.5 2Z"/></svg></span><b><?= h(ship_days($STORE, $ccode, 'express')) ?></b><span><?= h($SM['express']['label'].' · '.$carrier_('express')) ?></span></div>
+      <div class="k4"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 7h16v12H4zM4 7l2-3h12l2 3M9 11h6"/></svg></span><b><?= h(customs_brief($cr)) ?></b><span>Import charges, estimated at checkout</span></div>
+      <div class="k1"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6L12 3Z"/></svg></span><b>Replacement or refund</b><span>If it arrives damaged or goes missing</span></div>
+    </div>
+
+    <?php if(count($rail_) >= 4): ?>
+    <div class="sechead" style="margin-top:40px"><div><h2>In stock now, ready to ship to <?= h($cname) ?></h2><p>Factory sealed, with bulk prices on every product.</p></div><a href="<?= url('catalog') ?>">Shop all →</a></div>
+    <div class="mrail"><?php foreach($rail_ as $p) mini_card($p); ?></div>
+    <?php endif; ?>
+
+    <div class="cxgrid2">
+      <article class="prose cxbody">
+        <h2 id="shipping-rates">Shipping from Japan to <?= h($cname) ?></h2>
+        <p>Priced by the packed weight of your order and charged at checkout. Delivery times count working days from dispatch and don’t include time held in customs.</p>
+        <div class="tblwrap"><table class="tbl">
+          <thead><tr><th>Option</th><th>Delivery</th><?php foreach([1, 2, 5, 10] as $kg_): ?><th class="r">Up to <?= $kg_ ?> kg</th><?php endforeach; ?></tr></thead>
+          <tbody><?php foreach($SM as $mk=>$mm): ?><tr><td class="nm"><?= h($mm['label']) ?><br><small><?= h($carrier_($mk)) ?></small></td><td><?= h(ship_days($STORE, $ccode, $mk)) ?></td>
+            <?php foreach([1, 2, 5, 10] as $kg_): ?><td class="r"><?= money(shipping_usd($STORE, $ccode, $kg_, $mk, 0)) ?></td><?php endforeach; ?></tr><?php endforeach; ?></tbody>
+        </table></div>
+        <?php if($fs): ?><p class="small">Orders over <?= money_whole($fs) ?> ship free by <?= h($SM['standard']['label']) ?>; <?= h($SM['express']['label']) ?> then costs only the difference.</p><?php endif; ?>
+
+        <?php if($ex_ && $cr): $cols_ = [];
+          foreach($SM as $mk=>$mm){ $sh_ = shipping_usd($STORE, $ccode, $cx_kg, $mk, $cx_goods); $cols_[$mk] = [$sh_, customs_estimate($STORE, $ccode, $cx_goods, $sh_, $mk)]; } ?>
+        <h2 id="landed-cost">What an order costs, landed in <?= h($cname) ?></h2>
+        <p><?= $cx_qty ?> × <?= h($ex_['name']) ?> at <?= money(unit_price($ex_, $cx_qty)) ?> each, about <?= rtrim(rtrim(number_format($cx_kg, 1), '0'), '.') ?> kg packed. Figures in <?= cur_code() ?>, worked out the same way as at checkout.</p>
+        <div class="tblwrap"><table class="tbl cxland">
+          <thead><tr><th></th><?php foreach($SM as $mk=>$mm): ?><th class="r"><?= h($mm['label']) ?></th><?php endforeach; ?></tr></thead>
+          <tbody>
+            <tr><td>Goods</td><?php foreach($cols_ as $c__): ?><td class="r"><?= money($cx_goods) ?></td><?php endforeach; ?></tr>
+            <tr><td>Shipping</td><?php foreach($cols_ as [$sh_, $e_]): ?><td class="r"><?= $sh_ > 0 ? money($sh_) : 'Free' ?></td><?php endforeach; ?></tr>
+            <?php if(array_filter($cols_, fn($c__)=>$c__[1]['prepaid_usd'] > 0)): ?><tr><td>Duty prepaid with the order</td><?php foreach($cols_ as [$sh_, $e_]): ?><td class="r"><?= $e_['prepaid_usd'] > 0 ? money($e_['prepaid_usd']) : '—' ?></td><?php endforeach; ?></tr><?php endif; ?>
+            <tr><td>Duty and tax on delivery, estimated</td><?php foreach($cols_ as [$sh_, $e_]): ?><td class="r"><?= !$e_['known'] ? 'Not estimated' : ($e_['collect_usd'] > 0 ? money($e_['collect_usd']) : '—') ?></td><?php endforeach; ?></tr>
+            <tr class="sum"><td>Landed cost</td><?php foreach($cols_ as [$sh_, $e_]): $lc_ = $cx_goods + $sh_ + $e_['prepaid_usd'] + $e_['collect_usd']; ?><td class="r"><?= money($lc_) ?></td><?php endforeach; ?></tr>
+            <tr><td>Per unit</td><?php foreach($cols_ as [$sh_, $e_]): $lc_ = $cx_goods + $sh_ + $e_['prepaid_usd'] + $e_['collect_usd']; ?><td class="r"><?= money($lc_ / $cx_qty) ?></td><?php endforeach; ?></tr>
+          </tbody>
+        </table></div>
+        <?php $e0_ = reset($cols_)[1]; $bd_ = array_merge($e0_['prepaid'], $e0_['lines']);
+        if($bd_): ?><p class="small">By <?= h($SM['standard']['label']) ?>: <?= h(implode(' · ', array_map(fn($l)=>$l[0].' '.money($l[1]), $bd_))) ?>. <?= h($e0_['note']) ?></p>
+        <?php elseif($e0_['note'] !== ''): ?><p class="small"><?= h($e0_['note']) ?></p><?php endif; ?>
+        <p class="small">An estimate, not a customs assessment. The carrier’s own clearance or handling fee, where it charges one, is extra.</p>
+        <?php endif; ?>
+
+        <h2 id="customs">Customs in <?= h($cname) ?>: duty and import tax</h2>
+        <?php if($cr): ?>
+          <p><?= h(customs_summary($STORE, $ccode, $cname)) ?></p>
+          <?php if(trim($cr['facts'] ?? '') !== ''): ?><?= rich($cr['facts']) ?><?php endif; ?>
+          <?php if(trim($cr['pref'] ?? '') !== '' && trim($cr['facts'] ?? '') === ''): ?><p><?= h(trim($cr['pref'])) ?></p><?php endif; ?>
+          <?php if(trim($cr['note'] ?? '') !== ''): ?><p><?= h(trim($cr['note'])) ?></p><?php endif; ?>
+          <p class="small cxsrc"><?= ($cr['checked'] ?? '') !== '' ? 'Rates checked '.h(date('j F Y', strtotime($cr['checked']))).'.' : 'Standard rates for '.h($cname).'; check with its customs before a large import.' ?>
+            Rules and rates change: the customs authority of <?= h($cname) ?> has the final word.<?php if(trim($cr['sources'] ?? '') !== ''): ?> Sources: <?= rich_inline($cr['sources']) ?><?php endif; ?></p>
+        <?php else: ?>
+          <p><?= h(customs_summary($STORE, $ccode, $cname)) ?></p>
+        <?php endif; ?>
+
+        <h2 id="questions">Questions about shipping to <?= h($cname) ?></h2>
+        <div class="faqlist">
+          <?php foreach($faq_ as [$q_, $a_]): ?><details><summary><?= h($q_) ?></summary><div><p><?= h($a_) ?></p></div></details><?php endforeach; ?>
+        </div>
+      </article>
+      <aside class="cxside">
+        <div class="spec">
+          <div class="spech"><?= h($cname) ?> at a glance</div>
+          <?php foreach($SM as $mk=>$mm): ?><div><span><?= h($mm['label']) ?><small><?= h($carrier_($mk)) ?></small></span><span><?= h(ship_days($STORE, $ccode, $mk)) ?></span></div><?php endforeach; ?>
+          <div><span>Import charges</span><span><?= h(customs_brief($cr)) ?></span></div>
+          <?php if($ccode === 'US' && !empty($cfg_['us_prepay']['on'])): ?><div><span>US duty</span><span>Prepaid by us by <?= h($SM['standard']['label']) ?>, up to US$<?= number_format((float)$cfg_['us_prepay']['limit_usd']) ?> of goods</span></div><?php endif; ?>
+          <div><span>Tracking</span><span>Every parcel</span></div>
+          <div><span>Dispatch</span><span>Within <?= (int)$CONFIG['hold_hours'] ?> hours of payment</span></div>
+        </div>
+        <?php $oth_ = customs_countries($STORE, $COUNTRIES); unset($oth_[$ccode]); asort($oth_); if($oth_): ?>
+        <nav class="cxother" aria-label="Other destinations"><b>Other destinations</b>
+          <?php foreach($oth_ as $oc=>$on): ?><a href="<?= h(url('customs', ['c'=>customs_slug($on)])) ?>"><?= h($on) ?></a><?php endforeach; ?>
+          <a class="all" href="<?= h(url('shipping')) ?>#customs-by-country">All countries →</a></nav>
+        <?php endif; ?>
+      </aside>
+    </div>
+    <?php company_block(); ?>
+  </div></section>
+  <script type="application/ld+json"><?= json_encode(['@context'=>'https://schema.org','@type'=>'FAQPage','mainEntity'=>array_map(fn($x)=>
+    ['@type'=>'Question','name'=>$x[0],'acceptedAnswer'=>['@type'=>'Answer','text'=>$x[1]]], $faq_)], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_HEX_TAG) ?></script>
+
 <?php elseif($page==='shipping' || $page==='returns'):
   $SM = ship_methods($STORE); $fs = free_ship_usd($STORE);
   $policy = policy_split()[$page === 'returns' ? 'ret' : 'ship'];
@@ -2991,8 +3615,8 @@ html[data-view=list] .pgrid .card .buyrow .btn{min-width:84px}
     <?php if($page === 'shipping'): ?>
     <div class="srcards">
       <?php if($fs): ?><div class="k1"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 6.5A1.5 1.5 0 0 1 4.5 5h9A1.5 1.5 0 0 1 15 6.5V8h2.6a1.5 1.5 0 0 1 1.2.6l2.4 3.2c.2.26.3.58.3.9V16a1.5 1.5 0 0 1-1.5 1.5h-.6a2.75 2.75 0 0 1-5.3 0H9.9a2.75 2.75 0 0 1-5.3 0h-.1A1.5 1.5 0 0 1 3 16V6.5Zm12 3V13h4.5l-1.9-2.5a1.5 1.5 0 0 0-1.2-.6H15ZM7.25 18.25a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm9.4 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg></span><b>Free shipping</b><span>On orders over <?= money_whole($fs) ?></span></div><?php endif; ?>
-      <div class="k2"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></span><b><?= h($SM['standard']['label']) ?></b><span><?= h($SM['standard']['days']) ?>, tracked</span></div>
-      <div class="k3"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 2 4 13.5h6.5L9.5 22 20 9.5h-6.6L13.5 2Z"/></svg></span><b><?= h($SM['express']['label']) ?></b><span><?= h($SM['express']['days']) ?>, tracked</span></div>
+      <div class="k2"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></span><b><?= h($SM['standard']['label']) ?></b><span><?= h((($SM['standard']['carrier'] ?? '') !== '' ? $SM['standard']['carrier'].' · ' : '').$SM['standard']['days']) ?></span></div>
+      <div class="k3"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 2 4 13.5h6.5L9.5 22 20 9.5h-6.6L13.5 2Z"/></svg></span><b><?= h($SM['express']['label']) ?></b><span><?= h((($SM['express']['carrier'] ?? '') !== '' ? $SM['express']['carrier'].' · ' : '').$SM['express']['days']) ?></span></div>
       <div class="k4"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5v-9ZM3.5 7.5 12 12m0 0 8.5-4.5M12 12v9"/></svg></span><b>Dispatched fast</b><span>Within <?= (int)$CONFIG['hold_hours'] ?> hours of payment</span></div>
     </div>
     <?php endif; ?>
@@ -3005,6 +3629,7 @@ html[data-view=list] .pgrid .card .buyrow .btn{min-width:84px}
       <article class="prose sr">
         <?= rich($parts[0]) ?>
         <?php if(count($parts) === 2): ship_rates_block(); echo rich($parts[1]); endif; ?>
+        <?php if($page === 'shipping') customs_grid(); ?>
         <p class="small"><?= $page === 'returns' ? 'Delivery times, rates and customs are on <a href="'.h(url('shipping')).'">Shipping &amp; customs</a>.' : 'Damaged, missing or wrong items, refunds and cancellations are on <a href="'.h(url('returns')).'">Returns</a>.' ?></p>
         <div class="srcontact">
           <div><b>Still have a question?</b><span>We reply within <?= (int)$CONFIG['reply_hours'] ?> hours. See the <a href="<?= url('faq') ?>">FAQ</a> or <a href="<?= url('contact') ?>">contact us</a>.</span></div>
@@ -3015,6 +3640,7 @@ html[data-view=list] .pgrid .card .buyrow .btn{min-width:84px}
         </div>
       </article>
     </div>
+    <?php company_block(); ?>
   </div></section>
   <?php $qa = policy_questions($policy);
   if($qa): ?><script type="application/ld+json"><?= json_encode(['@context'=>'https://schema.org','@type'=>'FAQPage','mainEntity'=>array_map(fn($x)=>
@@ -3244,6 +3870,7 @@ html[data-view=list] .pgrid .card .buyrow .btn{min-width:84px}
       </tbody>
     </table>
     <p style="margin-top:22px;font-size:14.5px;color:var(--ink2)">For standing orders, full-case volumes or allocation on an upcoming release, email us with the sets and quantities you want and we will come back with pricing.</p>
+    <?php company_block(); ?>
   </div></section>
 
 <?php elseif($page==='sets'): ?>
@@ -3329,10 +3956,13 @@ html[data-view=list] .pgrid .card .buyrow .btn{min-width:84px}
       <div class="prose" style="margin-top:18px"><?= rich($info['body'] ?? '') ?></div>
     </article>
     <?php if(($info['slug'] ?? '') === 'wholesale') guide_links(PAGE_GUIDES['shop'], 'Guides for buyers'); ?>
+    <?php if(in_array($info['slug'] ?? '', ['about', 'terms', 'privacy-policy', 'delivery-guarantee', 'authenticity'], true)): ?><div class="article"><?php company_block(); ?></div><?php endif; ?>
   </div></section>
   <?php $qa = policy_questions($info['body'] ?? '');
   if($qa): ?><script type="application/ld+json"><?= json_encode(['@context'=>'https://schema.org','@type'=>'FAQPage','mainEntity'=>array_map(fn($x)=>
     ['@type'=>'Question','name'=>$x[0],'acceptedAnswer'=>['@type'=>'Answer','text'=>$x[1]]], $qa)], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_HEX_TAG) ?></script><?php endif; ?>
+
+<?php elseif($page==='legal' || $page==='legal_ja'): legal_notice($page==='legal_ja'); ?>
 
 <?php elseif($page==='notfound'): ?>
   <section class="top"><div class="wrap" style="max-width:720px">
@@ -3380,6 +4010,7 @@ html[data-view=list] .pgrid .card .buyrow .btn{min-width:84px}
       <?php foreach(['about'=>'About '.$CONFIG['brand'], 'terms'=>'Terms of service', 'privacy-policy'=>'Privacy policy'] as $pg_=>$lb_):
         if(info_page($pg_)): ?><li><a href="<?= h(url('page', ['pg'=>$pg_])) ?>"><?= h($lb_) ?></a></li><?php endif; endforeach; ?>
       <?php foreach($INFO_PAGES as $ip): if(in_array($ip['slug'] ?? '', ['about','wholesale','terms','privacy-policy'], true)) continue; ?><li><a href="<?= h(url('page', ['pg'=>$ip['slug']])) ?>"><?= h(fill($ip['title'])) ?></a></li><?php endforeach; ?>
+      <li><a href="<?= h(url('legal')) ?>">Legal notice</a></li>
       <li><a href="mailto:<?= h($CONFIG['email']) ?>"><?= h($CONFIG['email']) ?></a></li>
     </ul></nav>
   </div>
@@ -3393,6 +4024,8 @@ html[data-view=list] .pgrid .card .buyrow .btn{min-width:84px}
   <div class="legal">
     <div>Shipped from Japan — import duties and taxes are the buyer's responsibility.</div>
     <div><?= h($CONFIG['legal_name']) ?> is an independent reseller of genuine product. We are not affiliated with, endorsed by or licensed by The Pokémon Company, Nintendo, Creatures Inc., GAME FREAK Inc., Bandai or the owners of One Piece. All product names and trademarks are the property of their respective owners.</div>
+    <?php if(trim($CONFIG['corp_number'] ?? '') !== ''): ?><div><?= h($CONFIG['brand']) ?> is the trading name of <?= h($CONFIG['legal_name']) ?>, a company registered in Japan. Corporate number <?= h($CONFIG['corp_number']) ?> ·
+      <a href="<?= h(url('legal')) ?>">Legal notice</a> · <a href="<?= h(url('legal_ja')) ?>" lang="ja" hreflang="ja">特定商取引法に基づく表記</a></div><?php endif; ?>
     <div>© <?= date('Y') ?> <?= h($CONFIG['legal_name']) ?>.</div>
   </div>
 </div></footer>
@@ -3403,6 +4036,17 @@ html[data-view=list] .pgrid .card .buyrow .btn{min-width:84px}
 <script>window.Tawk_API = window.Tawk_API || {}; Tawk_API.visitor = <?= json_encode(['name'=>$who['name'], 'email'=>$who['email']], JSON_HEX_TAG|JSON_HEX_AMP) ?>;</script>
 <?php endif; endif; ?>
 <script>
+/* menu panel (phones and tablets): a modal dialog, so focus stays inside and Esc closes it */
+(function(){
+  const d = document.getElementById('mnav'), b = document.querySelector('.menubtn');
+  if(!d || !b) return;
+  const open = () => { if(d.showModal) d.showModal(); else d.setAttribute('open', ''); b.setAttribute('aria-expanded', 'true'); if(window.lenis) window.lenis.stop(); };
+  const shut = () => { if(d.close) d.close(); else { d.removeAttribute('open'); d.dispatchEvent(new Event('close')); } };
+  b.addEventListener('click', open);
+  d.addEventListener('close', () => { b.setAttribute('aria-expanded', 'false'); if(window.lenis) window.lenis.start(); });
+  d.addEventListener('click', e => { if(e.target === d || e.target.closest('[data-close]')) shut(); });
+  matchMedia('(min-width:1024px)').addEventListener('change', e => { if(e.matches && d.open) shut(); });
+})();
 /* on phones the filters start folded away (unless some are in use), so products come first */
 (function(){ const fb = document.getElementById('filterbox'); if(fb && !fb.hasAttribute('data-keep') && matchMedia('(max-width:700px)').matches) fb.open = false; })();
 /* product view switch: Grid / Compact / List, remembered in this browser */
@@ -3458,19 +4102,42 @@ function fmt(usd){
   return CO.sym + (usd * CO.rate).toLocaleString('en-US', {minimumFractionDigits: CO.dec, maximumFractionDigits: CO.dec});
 }
 function fmtShip(usd){ return usd > 0 ? fmt(usd) : 'Free'; }
-/* shipping, total and the minimum-order check follow the selected country; the server re-checks all of it */
+/* shipping, delivery days, import charges, total and the minimum-order check follow the country and
+   delivery choice; the server works all of it out again when the order is placed */
+function esc(t){ return String(t).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[ch]); }
 function updateTotals(country){
   if(!window.CO) return;
   const rates = CO.ship[country], warn = document.getElementById('minWarn'), btn = document.getElementById('placeBtn');
-  const cost = document.getElementById('shipCost');
+  const cost = document.getElementById('shipCost'), pre = document.getElementById('dutyPre'), col = document.getElementById('dutyCol'), box = document.getElementById('dutyBox');
   const picked = (document.querySelector('input[name=ship_method]:checked') || {}).value || 'standard';
+  const cSel = document.getElementById('country'), cName = cSel && cSel.selectedIndex > 0 ? cSel.options[cSel.selectedIndex].text : '';
   document.querySelectorAll('[data-ship-price]').forEach(el => { el.textContent = rates ? fmtShip(rates[el.dataset.shipPrice]) : ''; });
+  document.querySelectorAll('[data-ship-days]').forEach(el => { const m = el.dataset.shipDays; el.textContent = (CO.days[country] || {})[m] || CO.mdays[m]; });
   document.getElementById('shipLabel').textContent = 'Shipping · ' + (CO.labels[picked] || '');
-  if(rates === undefined){ cost.textContent = 'Select your country'; document.getElementById('grandTotal').textContent = fmt(CO.goods); warn.hidden = true; btn.disabled = false; return; }
+  const d = CO.duty[country], e = d ? d.m[picked] : null;
+  /* the import box under the delivery options */
+  let h = '<div class="dh"><b>Import duty &amp; VAT' + (cName ? ' · ' + esc(cName) : '') + '</b>'
+        + '<a href="' + esc(d && d.u ? d.u : CO.customs) + '" target="_blank">' + (d && d.u ? 'How it works for ' + esc(cName) : 'Rates by country') + ' →</a></div>';
+  if(rates === undefined) h += '<p>Choose your country and we estimate what, if anything, is due when your parcel arrives.</p>';
+  else if(!e || !e.k) h += '<p>' + esc(d ? (e && e.note ? e.note + ' ' : '') + d.s : 'Import duty, taxes and clearance fees for ' + cName + ' are set by its customs and paid by you, usually to the carrier on delivery. They are not in our prices.') + '</p>';
+  else if(e.p.length) h += '<div class="drows">' + e.p.map(l => '<div><span>' + esc(l[0]) + '</span><span>' + fmt(l[1]) + '</span></div>').join('') + '</div>'
+        + '<p class="ok">Added to your order total. ' + esc(e.note) + '</p>';
+  else if(e.n || !e.l.length) h += '<p class="ok">Nothing to pay at the border for this order.</p>' + (e.note && !/^No import duty or tax/.test(e.note) ? '<p>' + esc(e.note) + '</p>' : '');
+  else h += '<div class="drows">' + e.l.map(l => '<div><span>' + esc(l[0]) + '</span><span>' + fmt(l[1]) + '</span></div>').join('')
+        + '<div class="dt"><span>Estimated on delivery</span><span>' + fmt(e.c) + '</span></div></div>'
+        + '<p>Paid to the carrier or customs when the parcel arrives, not to us.' + (e.note ? ' ' + esc(e.note) : '') + '</p>';
+  if(box) box.innerHTML = h;
+  /* the summary: prepaid duty is part of the total, the rest is shown under it as an estimate */
+  const pp = rates !== undefined && e && e.k ? e.pp : 0;
+  pre.innerHTML = pp ? e.p.map(l => '<div class="sl"><span class="mu">' + esc(l[0]) + '</span><span>' + fmt(l[1]) + '</span></div>').join('') : '';
+  const coll = rates !== undefined && e && e.k && !e.p.length ? e.c : 0;
+  col.hidden = !coll;
+  if(coll) col.innerHTML = '<span>Import charges on delivery, estimated</span><b>≈ ' + fmt(coll) + '</b><small>Paid to the carrier, not to us · <a href="' + esc(d.u) + '" target="_blank">details</a></small>';
+  if(rates === undefined){ cost.textContent = 'Select your country'; cost.classList.add('mu'); document.getElementById('grandTotal').textContent = document.getElementById('sumTot').textContent = fmt(CO.goods); warn.hidden = true; btn.disabled = false; return; }
   const ship = rates[picked];
-  const total = Math.round((CO.goods + ship) * 100) / 100;
-  cost.textContent = fmtShip(ship); cost.style.color = '';
-  document.getElementById('grandTotal').textContent = fmt(total);
+  const total = Math.round((CO.goods + ship + pp) * 100) / 100;
+  cost.textContent = fmtShip(ship); cost.classList.remove('mu');
+  document.getElementById('grandTotal').textContent = document.getElementById('sumTot').textContent = fmt(total);
   const short = total < CO.min;
   warn.hidden = !short; btn.disabled = short;
   if(short) warn.textContent = 'The minimum order is ' + fmt(CO.min) + ' including shipping. Your total is ' + fmt(total) + ', so add ' + fmt(CO.min - total) + ' more to place this order.';
@@ -3501,8 +4168,21 @@ function filterPay(country){
   if(!picked && first){ first.checked = true; first.dispatchEvent(new Event('change')); }
 }
 const c = document.getElementById('country');
-if(c){ c.addEventListener('change', ()=>updateTotals(c.value)); if(c.value){ filterPay(c.value); updateTotals(c.value); } }
+if(c && window.CO){ c.addEventListener('change', () => { filterPay(c.value); updateTotals(c.value); }); filterPay(c.value); updateTotals(c.value); }
 document.querySelectorAll('input[name=ship_method]').forEach(r => r.addEventListener('change', ()=>updateTotals(c ? c.value : '')));
+/* checkout: on phones the summary starts folded to one line with the total; error links jump to their field */
+(function(){
+  const sum = document.getElementById('coSum');
+  if(sum && matchMedia('(max-width:900px)').matches) sum.open = false;
+  document.querySelectorAll('[data-focus]').forEach(b => b.addEventListener('click', () => {
+    const el = document.getElementById(b.dataset.focus) || document.querySelector('[name="' + b.dataset.focus + '"]:not([hidden] *)');
+    if(!el) return; el.scrollIntoView({block: 'center'}); el.focus({preventScroll: true});
+  }));
+  /* a field marked wrong clears its message once it's changed */
+  document.querySelectorAll('.fld.bad input, .fld.bad select').forEach(el => el.addEventListener('input', () => {
+    el.removeAttribute('aria-invalid'); el.closest('.fld').classList.remove('bad'); const m = document.getElementById('e-' + el.id); if(m) m.remove();
+  }, {once: true}));
+})();
 /* the button says what happens next when Bitcoin is chosen */
 document.querySelectorAll('input[name=payment]').forEach(r => r.addEventListener('change', () => {
   const b = document.getElementById('placeBtn'); if(!b || !window.CO) return;
@@ -3566,6 +4246,10 @@ document.querySelectorAll('input[name=payment]').forEach(r => r.addEventListener
   if(document.readyState === 'complete') later(); else addEventListener('load', later);
 })();
 </script>
+<script src="assets/vendor/gsap.min.js?v=<?= @filemtime(FK_ROOT.'/assets/vendor/gsap.min.js') ?>" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js?v=<?= @filemtime(FK_ROOT.'/assets/vendor/ScrollTrigger.min.js') ?>" defer></script>
+<script src="assets/vendor/lenis.min.js?v=<?= @filemtime(FK_ROOT.'/assets/vendor/lenis.min.js') ?>" defer></script>
+<script src="assets/motion.js?v=<?= @filemtime(FK_ROOT.'/assets/motion.js') ?>" defer></script>
 </body>
 </html>
 
@@ -3639,14 +4323,185 @@ function mini_card($p){
 
 /* quantity stepper; $min is the input floor (0 in the cart so a line can be cleared) */
 /* Shipping & Returns: delivery options, rates by destination and worked examples (the {rates} line in the page text) */
+/* the company behind the shop, at the end of the pages that need it (about, contact, terms, privacy,
+   shipping, returns, delivery guarantee and the customs pages; the legal notice has it all in its own table) */
+function company_block(){
+  global $CONFIG;
+  $ln = trim($CONFIG['legal_name'] ?? ''); $cn = trim($CONFIG['corp_number'] ?? ''); if($ln === '') return; ?>
+  <aside class="coblock" aria-label="Company details">
+    <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 21V8l8-5 8 5v13M9 21v-6h6v6M3 21h18"/></svg></span>
+    <div>
+      <b>Company details</b>
+      <p><?= h($CONFIG['brand']) ?> is the trading name of <?= h($ln) ?>, a company registered in Japan<?= $cn !== '' ? ', corporate number '.h($cn) : '' ?>.
+        <?= trim($CONFIG['address'] ?? '') !== '' ? 'Registered office: '.h($CONFIG['address']).'.' : '' ?></p>
+      <?php if($cn !== ''): ?><p>You can check these details on the <a href="https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=<?= h(rawurlencode($cn)) ?>" target="_blank" rel="noopener">company register of Japan’s National Tax Agency</a>.
+        The register is in Japanese<?= trim($CONFIG['legal_name_ja'] ?? '') !== '' ? ' and lists the company as <span lang="ja">'.h($CONFIG['legal_name_ja']).'</span>' : '' ?>.</p><?php endif; ?>
+      <p>Orders ship from Japan.<?= trim($CONFIG['ship_from'] ?? '') !== '' ? ' Our Tokyo office, '.h($CONFIG['ship_from']).', is one of the places they ship from.' : '' ?>
+        <a href="<?= h(url('legal')) ?>">Legal notice</a></p>
+    </div>
+  </aside>
+<?php }
+
+/* Legal notice (特定商取引法に基づく表記), in English ($ja false) or Japanese ($ja true). Built from Admin → Settings
+   (company, addresses, email, hold and reply hours, minimum order), the enabled payment methods and the delivery
+   options, so it stays in step with the shop when those change. */
+function legal_notice($ja){
+  global $CONFIG, $PAYMENTS, $STORE, $MIN_ORDER;
+  $e = fn($s)=>h((string)$s);
+  $usd = fn($v)=>'US$'.number_format((float)$v, fmod((float)$v, 1) ? 2 : 0);
+  $a = fn($u, $t, $x = '')=>'<a href="'.h($u).'"'.$x.'>'.$t.'</a>';
+  $cn = trim($CONFIG['corp_number'] ?? ''); $nta = 'https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo='.rawurlencode($cn);
+  $ext = ' target="_blank" rel="noopener"';
+  $hold = (int)$CONFIG['hold_hours']; $reply = (int)$CONFIG['reply_hours'];
+  $mail = $a('mailto:'.$CONFIG['email'], $e($CONFIG['email']));
+  $SM = ship_methods($STORE); $fs = free_ship_usd($STORE); $pp = customs_cfg($STORE)['us_prepay'] ?? [];
+  $site = preg_replace('~^https?://~', '', rtrim($CONFIG['domain'] ?? '', '/'));
+  $upd = trim($CONFIG['legal_updated'] ?? ''); $updt = $upd !== '' ? strtotime($upd) : false;
+  /* payment methods as their plain names ("Bitcoin (BTC) — pay now" → "Bitcoin (BTC)") */
+  $pays = array_values(array_unique(array_filter(array_map(fn($m)=>trim(preg_replace('/\s+[—–-]\s+.*$/u', '', $m['label'] ?? '')), $PAYMENTS))));
+  $ln_en = trim(preg_replace('/\s*[(（].*$/u', '', $CONFIG['legal_name'])) ?: $CONFIG['legal_name'];
+  $ln_ja = trim($CONFIG['legal_name_ja'] ?? '');
+  $ow = trim($CONFIG['owner'] ?? ''); $ow_ja = trim($CONFIG['owner_ja'] ?? '');
+  $sf = trim($CONFIG['ship_from'] ?? ''); $sf_ja = trim($CONFIG['ship_from_ja'] ?? '');
+  $ad_ja = trim($CONFIG['address_ja'] ?? '') ?: $CONFIG['address'];
+  $phone = trim($CONFIG['phone'] ?? '');
+  /* "5–10 working days" → "5〜10営業日" */
+  $jdays = fn($d)=>strtr(preg_replace(['/\s*working days?/i', '/\s*business days?/i', '/\s*days?/i'], ['営業日', '営業日', '日'], (string)$d), ['–'=>'〜', '-'=>'〜']);
+  $jl = fn($l)=>['Standard'=>'スタンダード', 'Express'=>'エクスプレス'][$l] ?? $l;   /* delivery option names in Japanese */
+  $other = $ja ? url('legal') : url('legal_ja');
+
+  if(!$ja){
+    $rows = [
+      ['Seller', '販売業者', '<p>'.$e($CONFIG['legal_name']).', trading as '.$e($CONFIG['brand']).($CONFIG['kanji'] ? ' (<span lang="ja">'.$e($CONFIG['kanji']).'</span>)' : '').'.</p>'],
+      $cn !== '' ? ['Corporate number', '法人番号', '<p>'.$e($cn).', on the '.$a($nta, 'company register of Japan’s National Tax Agency', $ext).'. The register is in Japanese'.($ln_ja !== '' ? ' and lists the company as <span lang="ja">'.$e($ln_ja).'</span>' : '').'.</p>'] : null,
+      $ow !== '' ? ['Owner and person responsible for sales', '運営統括責任者', '<p>'.$e($ow).($ow_ja !== '' ? ' (<span lang="ja">'.$e($ow_ja).'</span>)' : '').'</p>'] : null,
+      ['Address', '所在地', '<p><b>Registered office:</b> '.$e($CONFIG['address']).'</p>'
+        .($sf !== '' ? '<p><b>Tokyo office</b>, one of the places orders ship from: '.$e($sf).'</p>' : '')
+        .'<p class="nb">Please don’t send anything to these addresses without agreeing it with us first. If we accept a return, we email you the address to send it to.</p>'],
+      ['Telephone', '電話番号', $phone !== ''
+        ? '<p>'.$e($phone).'</p><p class="nb">For questions about an order, email is the fastest way to reach us.</p>'
+        : '<p>We disclose it by email without delay on request to '.$mail.'. For questions about an order, email is the fastest way to reach us.</p>'],
+      ['Email', 'メールアドレス', '<p>'.$mail.'</p><p class="nb">We reply within '.$reply.' hours.</p>'],
+      $site !== '' ? ['Website', 'ウェブサイト', '<p>'.$a(abs_url('home'), $e($site)).'</p>'] : null,
+      ['Selling price', '販売価格', '<p>Shown on each product page. Prices are set in US dollars (USD); when you choose another currency, the price is converted from USD at the rate shown on the site.</p>'
+        .'<p>Lower bulk prices by quantity are shown on each product page, and your cart shows exactly what you will be invoiced.</p>'],
+      ['Costs besides the price', '商品代金以外の必要料金', '<ul>'
+        .'<li><b>Shipping</b>, worked out from the destination, the weight of the order and the delivery option, and shown in your cart and at checkout before you order. '.$a(url('shipping'), 'Shipping rates').'.'
+          .($fs > 0 ? ' '.$e($SM['standard']['label']).' shipping is free on orders with goods of '.$usd($fs).' or more.' : '').'</li>'
+        .'<li><b>Payment fees</b> charged by your bank, payment app or crypto network when you pay.</li>'
+        .'<li><b>Import duty, import VAT or GST and clearance fees</b> in the country you ship to, outside Japan. You pay them as the importer, usually to the carrier when the parcel arrives. Checkout shows an estimate for your order before you pay.'
+          .(!empty($pp['on']) ? ' The exception: on orders to the United States by '.$e($SM['standard']['label']).(($SM['standard']['carrier'] ?? '') !== '' ? ' ('.$e($SM['standard']['carrier']).')' : '').' with goods of up to '.$usd($pp['limit_usd'] ?? 2500).', we prepay the US duty and add it to your order as a separate line.' : '')
+          .' '.$a(url('shipping').'#customs-by-country', 'Import duty and VAT by country').'.</li>'
+        .'<li><b>Return shipping</b> on a change-of-mind return that we agree to.</li>'
+        .'</ul>'],
+      ['Payment methods', 'お支払い方法', ($pays ? '<p>'.$e(implode(', ', $pays)).'.</p>' : '')
+        .'<p>Which methods you can use depends on your country; checkout shows the ones open to you. See '.$a(url('payment'), 'payment methods').'.</p>'],
+      ['When you pay', 'お支払い時期', '<p>In advance, before we dispatch. After you order, we either show you how to pay on the next page or email the payment details and invoice within '.$reply.' hours. We hold your stock for '.$hold.' hours while we wait for payment.</p>'
+        .'<p>Preorders are invoiced when stock is allocated, not when you order.</p>'],
+      ['How long an order stays open', 'お申込みの有効期限', '<p>If payment hasn’t arrived within '.$hold.' hours of your order, or of the invoice for a preorder, we may cancel the order and release the stock.</p>'],
+      ['Delivery time', '商品の引渡時期', '<p>In-stock items are dispatched within '.$hold.' hours of your payment clearing. Preorders ship when stock arrives, usually on or just after the Japanese release date shown on the product page.</p>'
+        .'<ul>'.implode('', array_map(fn($m)=>'<li><b>'.$e($m['label']).'</b>'.(($m['carrier'] ?? '') !== '' ? ' ('.$e($m['carrier']).')' : '').': usually '.$e($m['days']).' after dispatch.</li>', $SM)).'</ul>'
+        .'<p>Times differ by country: checkout and your '.$a(url('shipping').'#customs-by-country', 'country’s shipping page').' show the time for your address. Customs clearance can add a day or two.</p>'],
+      ['Returns and exchanges', '返品・交換', '<ul>'
+        .'<li><b>Lost, damaged, short, wrong or not genuine:</b> our '.$a(url('page', ['pg'=>'delivery-guarantee']), 'delivery guarantee').' applies. Email us within 7 days of delivery with your order reference and photos (for a lost parcel, the guarantee gives the timings). You choose a replacement package at our cost or a full refund, shipping included.</li>'
+        .'<li><b>Change of mind:</b> email us within 7 days of delivery, before sending anything. Only unopened sealed product in its original shrink wrap can come back, at our discretion. You pay the return shipping, and we refund the goods once they are back and checked. Opened product can’t be returned.</li>'
+        .'<li><b>Cancellation:</b> free of charge any time before your order is dispatched.</li>'
+        .'<li><b>Refunds</b> are sent within 5 working days of approval, the same way you paid.</li>'
+        .'</ul><p>Full terms: '.$a(url('returns'), 'returns policy').'.</p>'],
+      ['Limits on orders', '販売数量の制限など', '<ul>'
+        .($MIN_ORDER > 0 ? '<li>The minimum order is '.$usd($MIN_ORDER).', shipping included.</li>' : '')
+        .'<li>Some products have a minimum quantity or sell in case multiples, shown on the product page. See '.$a(url('moq'), 'minimum order quantities').'.</li>'
+        .'<li>We may limit quantities on allocated new releases.</li>'
+        .'</ul>'],
+    ];
+  } else {
+    $rows = [
+      ['販売業者', 'Seller', '<p>'.$e($ln_ja !== '' ? $ln_ja : $CONFIG['legal_name']).($ln_ja !== '' ? '（'.$e($ln_en).'）' : '').'　ショップ名：'.$e($CONFIG['brand']).($CONFIG['kanji'] ? '（'.$e($CONFIG['kanji']).'）' : '').'</p>'],
+      $cn !== '' ? ['法人番号', 'Corporate number', '<p>'.$e($cn).'（'.$a($nta, '国税庁法人番号公表サイト', $ext).'でご確認いただけます）</p>'] : null,
+      ($ow_ja !== '' || $ow !== '') ? ['運営統括責任者', 'Person responsible for sales', '<p>'.$e($ow_ja !== '' ? $ow_ja : $ow).'</p>'] : null,
+      ['所在地', 'Address', '<p><b>本店所在地：</b>'.$e($ad_ja).'</p>'
+        .(($sf_ja !== '' || $sf !== '') ? '<p><b>東京オフィス（発送拠点のひとつ）：</b>'.$e($sf_ja !== '' ? $sf_ja : $sf).'</p>' : '')
+        .'<p class="nb">事前のご連絡なく商品をお送りいただいても、お受けできません。返品をお受けする場合は、送付先をメールでご案内します。</p>'],
+      ['電話番号', 'Telephone', $phone !== ''
+        ? '<p>'.$e($phone).'</p><p class="nb">ご注文に関するお問い合わせは、メールが最も早くお答えできます。</p>'
+        : '<p>'.$mail.' までご請求をいただければ、遅滞なくメールで開示いたします。ご注文に関するお問い合わせは、メールが最も早くお答えできます。</p>'],
+      ['メールアドレス', 'Email', '<p>'.$mail.'</p><p class="nb">'.$reply.'時間以内にご返信します。</p>'],
+      $site !== '' ? ['ウェブサイト', 'Website', '<p>'.$a(abs_url('home'), $e($site)).'</p>'] : null,
+      ['販売価格', 'Selling price', '<p>各商品ページに表示しています。価格は米ドル（USD）で設定しており、ほかの通貨を選んだ場合は、サイトに表示するレートで米ドルから換算した金額を表示します。</p>'
+        .'<p>数量に応じた卸価格も各商品ページに表示しています。ご請求額はカートに表示される金額のとおりです。</p>'],
+      ['商品代金以外の必要料金', 'Costs besides the price', '<ul>'
+        .'<li><b>送料</b>（お届け先、ご注文の重量、配送方法に応じて算出し、ご注文前にカートと注文手続きの画面に表示します）。'.($fs > 0 ? '商品代金が'.$usd($fs).'以上のご注文は、'.$e($jl($SM['standard']['label'])).'配送の送料が無料です。' : '').$a(url('shipping'), '送料一覧（英語）').'</li>'
+        .'<li><b>お支払いの手数料</b>（お支払いの際に、銀行、決済アプリ、暗号資産ネットワークで発生するもの）。</li>'
+        .'<li><b>関税、輸入付加価値税（VAT・GST）、通関手数料</b>（日本国外へのお届けの場合）。輸入者であるお客様のご負担で、通常はお届けの際に配送業者へお支払いいただきます。注文手続きの画面で、ご注文ごとの概算をお支払い前に表示します。'
+          .(!empty($pp['on']) ? '例外として、米国宛てに'.$e($jl($SM['standard']['label'])).(($SM['standard']['carrier'] ?? '') !== '' ? '（'.$e(strtr($SM['standard']['carrier'], ['Japan Post EMS'=>'日本郵便EMS'])).'）' : '').'でお届けする商品代金'.$usd($pp['limit_usd'] ?? 2500).'以下のご注文は、米国の関税を当店が立て替えて納付し、ご注文に別項目として加算します。' : '')
+          .'詳しくは'.$a(url('shipping').'#customs-by-country', '国別の関税・VAT（英語）').'をご覧ください。</li>'
+        .'<li><b>返品の返送料</b>（当店が承諾したお客様都合の返品の場合）。</li>'
+        .'</ul>'],
+      ['お支払い方法', 'Payment methods', ($pays ? '<p>'.$e(implode('、', $pays)).'</p>' : '')
+        .'<p>ご利用いただける方法はお届け先の国によって異なり、注文手続きの画面に表示されます。'.$a(url('payment'), 'お支払い方法（英語）').'もご覧ください。</p>'],
+      ['お支払い時期', 'When you pay', '<p>前払いです。ご注文後、次の画面でお支払い方法をご案内するか、'.$reply.'時間以内にお支払い情報と請求書をメールでお送りします。お支払いをお待ちする間、在庫を'.$hold.'時間確保します。</p>'
+        .'<p>予約商品は、ご注文時ではなく、在庫の割り当て時にご請求します。</p>'],
+      ['お申込みの有効期限', 'How long an order stays open', '<p>ご注文（予約商品の場合はご請求）から'.$hold.'時間以内にお支払いが確認できない場合、ご注文をキャンセルし、確保した在庫を解放することがあります。</p>'],
+      ['商品の引渡時期', 'Delivery time', '<p>在庫商品は、ご入金の確認後'.$hold.'時間以内に発送します。予約商品は入荷後、通常は商品ページに記載の日本での発売日当日またはその直後に発送します。</p>'
+        .'<ul>'.implode('', array_map(fn($m)=>'<li><b>'.$e($jl($m['label'])).'</b>'.(($m['carrier'] ?? '') !== '' ? '（'.$e(strtr($m['carrier'], ['Japan Post EMS'=>'日本郵便EMS', ' or '=>'・'])).'）' : '').'：発送後、通常'.$e($jdays($m['days'])).'</li>', $SM)).'</ul>'
+        .'<p>配送日数はお届け先の国によって異なり、注文手続きの画面と'.$a(url('shipping').'#customs-by-country', '国別の配送ページ（英語）').'に表示します。通関で1〜2日かかることがあります。</p>'],
+      ['返品・交換', 'Returns and exchanges', '<ul>'
+        .'<li><b>紛失、破損、数量不足、誤配送、正規品でない場合：</b>'.$a(url('page', ['pg'=>'delivery-guarantee']), '配送保証（英語）').'が適用されます。商品の到着後7日以内に、注文番号と写真を添えてメールでご連絡ください（紛失の場合の期限は配送保証をご覧ください）。代替品の再送（送料は当店負担）か、送料を含む全額返金のいずれかをお選びいただけます。</li>'
+        .'<li><b>お客様のご都合による返品：</b>商品の到着後7日以内に、商品を送る前にメールでご連絡ください。未開封でシュリンク包装のままの商品に限り、当店の判断でお受けします。返送料はお客様のご負担で、商品の到着と確認の後に返金します。開封済みの商品は返品できません。</li>'
+        .'<li><b>キャンセル：</b>発送前であれば、いつでも無料でキャンセルできます。</li>'
+        .'<li><b>返金：</b>承認から5営業日以内に、お支払いと同じ方法でお送りします。</li>'
+        .'</ul><p>詳しい条件は'.$a(url('returns'), '返品ポリシー（英語）').'をご覧ください。</p>'],
+      ['販売数量の制限など', 'Limits on orders', '<ul>'
+        .($MIN_ORDER > 0 ? '<li>ご注文は、送料を含めて'.$usd($MIN_ORDER).'以上から承ります。</li>' : '')
+        .'<li>商品によっては、最小注文数やケース単位を商品ページに表示しています。'.$a(url('moq'), '最小注文数（英語）').'もご覧ください。</li>'
+        .'<li>割り当て制の新商品は、数量を制限することがあります。</li>'
+        .'</ul>'],
+    ];
+  }
+  $rows = array_values(array_filter($rows)); ?>
+  <section class="top"><div class="wrap">
+    <article class="article lglpage"<?= $ja ? ' lang="ja"' : '' ?>>
+      <p class="lgk"><?= $ja ? 'Legal notice' : '<span lang="ja">特定商取引法に基づく表記</span>' ?></p>
+      <h1><?= $ja ? '特定商取引法に基づく表記' : 'Legal notice' ?></h1>
+      <p class="lede"><?= $ja ? '特定商取引に関する法律第11条に基づき、通信販売に関する事項を以下のとおり表示します。'
+        : 'What Japan’s Act on Specified Commercial Transactions (<span lang="ja">特定商取引法</span>) asks an online seller to publish, in one place.' ?></p>
+      <p class="meta"><?php if($updt): ?><?= $ja ? '最終更新日 <time datetime="'.h($upd).'">'.date('Y年n月j日', $updt).'</time>' : 'Last updated <time datetime="'.h($upd).'">'.date('j F Y', $updt).'</time>' ?> · <?php endif; ?>
+        <?= $ja ? 'この表記は日本語と英語で公開しています。<a href="'.h($other).'" hreflang="en" lang="en">English version</a>'
+          : 'This notice is published in English and Japanese. <a href="'.h($other).'" hreflang="ja" lang="ja">日本語版はこちら</a>' ?></p>
+      <dl class="lgl">
+        <?php foreach($rows as [$t, $alt, $body]): ?>
+          <div><dt><?= h($t) ?><small<?= $ja ? ' lang="en"' : ' lang="ja"' ?>><?= h($alt) ?></small></dt><dd><?= $body ?></dd></div>
+        <?php endforeach; ?>
+      </dl>
+    </article>
+  </div></section>
+<?php }
+
+/* every destination with its own customs page, as a grid of cards (Shipping & customs) */
+function customs_grid(){
+  global $STORE, $COUNTRIES;
+  $cc = customs_countries($STORE, $COUNTRIES); if(!$cc) return; asort($cc);
+  $cfg = customs_cfg($STORE); $SM = ship_methods($STORE); ?>
+  <h2 id="customs-by-country">Import duty and VAT by country</h2>
+  <p>Import duty, VAT and clearance fees are set by the country you ship to. They are paid by you, usually to the carrier when the parcel arrives, and they are not in our prices.
+    Checkout estimates them for your exact order before you pay<?= !empty($cfg['us_prepay']['on']) ? ', and for the United States by '.h($SM['standard']['label']).' we prepay the duty and add it to your order' : '' ?>.
+    Pick your country for delivery times, shipping prices, a worked example and the rules behind the estimate.</p>
+  <div class="cxlist">
+    <?php foreach($cc as $code=>$nm): $r = customs_rule($STORE, $code); ?>
+      <a href="<?= h(url('customs', ['c'=>customs_slug($nm)])) ?>"><b><?= h($nm) ?></b><span><?= h(customs_brief($r)) ?></span><small><?= h(ship_days($STORE, $code, 'standard')) ?></small></a>
+    <?php endforeach; ?>
+  </div>
+  <p class="small">Not listed? Duty and tax work the same way: your country’s customs sets them and the carrier collects them on delivery. <a href="<?= h(url('contact')) ?>">Ask us</a> and we’ll tell you what we know.</p>
+<?php }
+
 function ship_rates_block(){
   global $STORE, $CONFIG;
   $SM = ship_methods($STORE); $fs = free_ship_usd($STORE);
   $cell = fn($r)=>money($r['base']).($r['per_kg'] > 0 ? ' <small>+ '.money($r['per_kg']).'/kg</small>' : ''); ?>
   <div class="tblwrap"><table class="tbl">
-    <thead><tr><th>Option</th><th>Delivery time</th><th>Tracking</th></tr></thead>
+    <thead><tr><th>Option</th><th>Carrier</th><th>Delivery time</th><th>Tracking</th></tr></thead>
     <tbody>
-      <?php foreach($SM as $mm): ?><tr><td class="nm"><?= h($mm['label']) ?></td><td><?= h($mm['days']) ?> after dispatch</td><td>Door to door</td></tr><?php endforeach; ?>
+      <?php foreach($SM as $mm): ?><tr><td class="nm"><?= h($mm['label']) ?></td><td data-label="Carrier"><?= h($mm['carrier'] ?? '') ?></td><td data-label="Delivery time"><?= h($mm['days']) ?> after dispatch</td><td data-label="Tracking">Door to door</td></tr><?php endforeach; ?>
     </tbody>
   </table></div>
   <p>We ship with Japan Post EMS, DHL Express and FedEx, choosing the best carrier for your parcel's weight, destination and delivery option. Shipping is priced by the weight of your order and where it's going: a price per order plus a price per kilogram, rounded up to the next whole dollar.<?php if($fs): ?> Orders over <?= money_whole($fs) ?> ship free with <?= h($SM['standard']['label']) ?>.<?php endif; ?></p>
@@ -3804,13 +4659,13 @@ function guide_cards($guides){ ?>
 <?php }
 
 function steps_block($CONFIG){ ?>
-  <div class="steps">
+  <div class="steps" data-rv>
     <div><div class="n">01</div><h3>Pick your tier</h3>
       <p>Every product has bulk prices from 4+, 6+, 10+ and 24+. Pick your quantity and the lower price applies straight away. No account needed.</p></div>
     <div><div class="n">02</div><h3>Check out in a minute</h3>
       <p>Name, email and shipping address — that’s it. Your stock is set aside for <?= (int)$CONFIG['hold_hours'] ?> hours while you pay.</p></div>
-    <div><div class="n">03</div><h3>Pay how you like</h3>
-      <p>Bitcoin on the next page with a QR code, or we email an invoice for another method within <?= (int)$CONFIG['reply_hours'] ?> hours.</p></div>
+    <div><div class="n">03</div><h3>Pay your way</h3>
+      <p>Pick a payment method at checkout. Some you pay straight away on the site; for the others we email an invoice within <?= (int)$CONFIG['reply_hours'] ?> hours.</p></div>
     <div><div class="n">04</div><h3>Tracked from Japan</h3>
       <p>We pack and send your order within <?= (int)$CONFIG['hold_hours'] ?> hours of payment by EMS, DHL or FedEx, with a tracking number by email.</p></div>
   </div>

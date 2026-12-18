@@ -9,8 +9,17 @@ $d = [
     'brand'         => 'POKEKURA',
     'kanji'         => 'ポケ蔵',
     'tagline'       => 'Japanese Pokémon TCG wholesale, shipped worldwide from Japan',
-    'legal_name'    => 'Pokekura',
-    'address'       => 'Japan',
+    'legal_name'    => 'Ippo Co., Ltd. (株式会社一歩)',
+    'address'       => '4-7-1 Hakusancho, Tajimi-shi, Gifu 507-0038, Japan',
+    /* the company behind the shop, for the Legal notice (特定商取引法に基づく表記), the footer and the company details on policy pages */
+    'legal_name_ja' => '株式会社一歩',
+    'corp_number'   => '6200001022959',   /* 法人番号 on the National Tax Agency's register */
+    'owner'         => 'Okubo Shingo',
+    'owner_ja'      => '大久保 真吾',
+    'address_ja'    => '〒507-0038 岐阜県多治見市白山町4丁目7番地の1',
+    'ship_from'     => '4-chōme Sotokanda, Chiyoda-ku, Tokyo 101-0021, Japan',
+    'ship_from_ja'  => '〒101-0021 東京都千代田区外神田4丁目',
+    'legal_updated' => '2026-11-27',
     'email'         => 'support@pokekura.com',
     'phone'         => '',
     'order_email'   => 'support@pokekura.com',
@@ -28,7 +37,7 @@ $d = [
     'pretty_urls'   => false,            /* clean addresses like /products/151-booster-box: switched on by themselves when the host supports them */
     'pretty_auto'   => false,            /* set once that automatic switch has happened, so turning them off in the admin sticks */
     'free_ship_usd' => 2000,             /* free Standard shipping from this goods total (USD); 0 = off */
-    'content_version' => 22,              /* set by the shop: which built-in content updates are applied */
+    'content_version' => 23,              /* set by the shop: which built-in content updates are applied */
     'moved_to'      => '',               /* an old domain running this code can send every visitor here (301) */
     'google_verify' => '', 'bing_verify' => '',   /* Search Console / Bing verification codes (Admin → Settings) */
     /* SMTP for order emails (Admin → Settings → Email); blank host = the web host's mail() */
@@ -666,8 +675,9 @@ Terastal Festival ex is built around Terastal Pokémon and all of the Eevee evol
      to whole dollars. A single card to the US comes to $12 Standard — TCGplayer's $11.99 international flat rate,
      rounded up — and heavier orders add per kg. Check these against your carrier's real costs from Japan. */
   'shipping' => [
-    'methods'  => ['standard'=>['label'=>'Standard', 'days'=>'3–6 working days'],
-                   'express' =>['label'=>'Express',  'days'=>'1–2 working days']],
+    /* days: the usual time after dispatch (each destination can have its own, in Admin → Shipping → Customs) */
+    'methods'  => ['standard'=>['label'=>'Standard', 'days'=>'5–10 working days', 'carrier'=>'Japan Post EMS'],
+                   'express' =>['label'=>'Express',  'days'=>'2–5 working days',  'carrier'=>'DHL or FedEx']],
     'round_up' => true,
     'zones' => [
       ['name'=>'United States',  'countries'=>['US'], 'standard'=>['base'=>11, 'per_kg'=>8], 'express'=>['base'=>22, 'per_kg'=>16]],
@@ -686,6 +696,7 @@ Terastal Festival ex is built around Terastal Pokémon and all of the Eevee evol
 ];
 
 $d['reviews'] = [];   /* customer reviews, added in the admin (Reviews) */
+$d['customs'] = require __DIR__.'/customs-data.php';   /* import duty and tax by destination (Admin → Shipping → Customs) */
 $c = require __DIR__.'/content.php';
 $d['settings']    = $c['settings'] + $d['settings'];
 $d['categories']  = $c['categories'];

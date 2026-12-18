@@ -59,7 +59,7 @@ The threshold counts the goods in your order (after quantity breaks, before ship
 ## From order to doorstep
 
 1. **You place your order** and get an email with your order reference straight away.
-2. **You pay.** Bitcoin is paid on your order page the moment you order. For other methods, we send payment details within {reply_hours} hours.
+2. **You pay.** Depending on the method you choose, you pay on the next page or we email payment details and your invoice within {reply_hours} hours.
 3. **Your payment clears** and your stock is allocated to you.
 4. **We pack and dispatch** your order from Japan within {hold_hours} hours.
 5. **We email your tracking number** as soon as the label is created.
@@ -87,7 +87,11 @@ Planning a store launch, a release event or a stream? Choose {express} and give 
 
 ## Customs, duty and taxes
 
-Your order ships from Japan, so it clears customs in your country. Import duty, VAT/GST, sales tax and carrier clearance fees are **not included** in our prices or shipping, and are paid by the buyer. Your carrier collects them before or on delivery. US orders of any value can be charged import duty and carrier fees.
+Your order ships from Japan, so it clears customs in your country. Import duty, VAT/GST, sales tax and carrier clearance fees are **not included** in our prices or shipping, and are paid by the buyer, usually to the carrier on delivery.
+
+**Checkout estimates them for you.** Pick your country and the order summary shows the import duty and VAT or GST you can expect, next to a link to that country's customs page. The rules for each country, with a worked example, are under [customs by country](page:shipping#customs-by-country).
+
+**One exception: US parcels by {standard}.** On parcels with goods up to US$2,500 we prepay the US duty before dispatch and add it to your order, so nothing is collected on delivery. By {express}, or above US$2,500, the duty is collected in the usual way.
 
 We declare every parcel honestly, with its true contents and value. We can't mark orders as gifts or declare a lower value.
 
@@ -121,7 +125,7 @@ If anything is wrong, **keep everything**: the outer box and its label, the pack
 
 ### Damaged in transit
 
-Email [{email}](mailto:{email}) within **7 days of delivery** with your order reference and photos of the parcel (all sides, and the label), the packing and the damage. We'll replace, credit or refund the damaged items and their shipping.
+Email [{email}](mailto:{email}) within **7 days of delivery** with your order reference and photos of the parcel (all sides, and the label), the packing and the damage. Our [delivery guarantee](page:delivery-guarantee) covers it: you choose a replacement or a full refund of the damaged items, shipping included.
 
 Light shelf wear on sealed boxes, such as a small dent, scuff or crease in the shrink wrap from factory and distributor handling, is normal and isn't transit damage. If you're not sure, send us photos and ask.
 
@@ -131,7 +135,7 @@ Compare what arrived with your order confirmation. If something is missing, or y
 
 ### Lost in transit
 
-If your parcel hasn't arrived 10 working days after the latest delivery estimate, or tracking hasn't moved for 7 working days, email us and we'll open a trace with the carrier. If the carrier confirms it's lost, we'll reship your order or refund it in full.
+If your parcel hasn't arrived 10 working days after the latest delivery estimate, or tracking hasn't moved for 7 working days, email us and we'll open a trace with the carrier. If the carrier confirms it's lost, our [delivery guarantee](page:delivery-guarantee) applies: we send a replacement package or refund your order in full, shipping included. You choose.
 
 ### Marked delivered but not received
 
@@ -191,11 +195,11 @@ We email your tracking number when your order ships. New tracking numbers can ta
 
 ### Will I pay import duty or taxes?
 
-Possibly. Import duty, taxes and carrier fees aren't included in our prices, and your carrier collects them before or on delivery.
+Usually, yes. Import duty, taxes and carrier fees aren't included in our prices: checkout shows an estimate for your country, and the carrier collects them on delivery. US parcels by {standard} with goods up to US$2,500 are the exception: we prepay the duty and add it to your order.
 
 ### My order arrived damaged. What do I do?
 
-Keep the parcel, the packing and the items, take photos, and email us within 7 days of delivery. We'll replace, credit or refund the damaged items.
+Keep the parcel, the packing and the items, take photos, and email us within 7 days of delivery. You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).
 
 ### Can I return a booster box I've opened?
 
@@ -2197,11 +2201,11 @@ Check any price with our [Pokémon card price checker](guide:pokemon-card-price-
 
 ## Worldwide shipping from Japan
 
-Orders ship directly from Japan with tracking: {standard} ({standard_days}) or {express} ({express_days}), priced by weight and shown at checkout. Orders over {free_ship} ship free with {standard}. Import duty and taxes are paid by the buyer. See [Shipping & customs](page:shipping).
+Orders ship directly from Japan with tracking: {standard} ({standard_days}) or {express} ({express_days}), priced by weight and shown at checkout. Orders over {free_ship} ship free with {standard}. Import duty and taxes are paid by the buyer, and checkout estimates them for your country. See [Shipping & customs](page:shipping).
 
 ## Paying for wholesale orders
 
-Pay by Bitcoin straight from your wallet on the order page, or choose another method and we send payment details with your invoice within {reply_hours} hours. See [payment methods](page:payment).
+Choose how to pay at checkout: the methods offered depend on your country, and where a method needs them we send payment details with your invoice within {reply_hours} hours. See [payment methods](page:payment).
 
 ## Preorders and allocations
 
@@ -2215,7 +2219,7 @@ Everything comes through Japanese distribution and reaches you in its untouched 
 
 1. Add products to your order in the quantities you need: the unit price updates at each break.
 2. Enter your company name and shipping address at checkout.
-3. Pay by Bitcoin on the next page, or get payment details by email.
+3. Pay by the method you chose: on the next page, or with the payment details we email you.
 4. We dispatch within {hold_hours} hours of payment, from Japan, with tracking.
 
 More detail in [how ordering works](page:how).
@@ -2292,7 +2296,7 @@ Placing an order reserves stock for {hold_hours} hours while we send payment det
 
 ## Payment
 
-**Bitcoin** is paid from your order page, straight after you order, to the wallet address shown there. The BTC amount is fixed for a limited time and renewed at the current rate if it runs out before you pay; send the exact amount shown. For **other methods**, we send payment details within {reply_hours} hours: always quote your order reference, and check payment details against our email from {email}. We never ask for card details, passwords or wallet keys.
+The payment methods offered at checkout depend on your country and can change; the current list is on our [payment methods](page:payment) page. Some methods are paid on the order page straight after you order, at the amount shown there; for the others we send payment details within {reply_hours} hours. Always quote your order reference, and check payment details against our email from {email}. We never ask for card details, passwords or wallet keys.
 
 ## Preorders
 
@@ -2300,11 +2304,11 @@ Preorders are invoiced when stock is allocated, not when you order.
 
 ## Shipping and duties
 
-Orders ship from Japan with tracking, and shipping is calculated at checkout. Orders over {free_ship} (goods total) ship free with Standard delivery. Import duty, taxes and carrier fees charged on delivery are the buyer's responsibility. See [Shipping & customs](page:shipping).
+Orders ship from Japan with tracking, and shipping is calculated at checkout. Orders over {free_ship} (goods total) ship free with Standard delivery. Import duty, taxes and carrier fees are the buyer's responsibility: checkout shows an estimate, and the carrier usually collects them on delivery. The exception is US parcels by {standard} with goods up to US$2,500, where we prepay the US duty and add it to your order. See [Shipping & customs](page:shipping).
 
 ## Damage and shortages
 
-Report damage, shortages or wrong items within seven days of delivery. Returns, refunds and cancellations follow our [returns policy](page:returns).
+Report damage, shortages or wrong items within seven days of delivery. Lost, damaged and short deliveries are covered by our [delivery guarantee](page:delivery-guarantee): a replacement or a full refund, your choice. Returns, refunds and cancellations follow our [returns policy](page:returns).
 
 ## Authenticity and trademarks
 
@@ -2344,6 +2348,81 @@ Our guides explain [how to spot a resealed booster box or ETB](guide:how-to-spot
 ## Independent
 
 {company} is an independent business. We're not affiliated with, endorsed by or licensed by The Pokémon Company, Nintendo, Creatures Inc., GAME FREAK Inc. or Bandai.
+MD],
+    ['slug'=>'delivery-guarantee', 'title'=>'Delivery guarantee',
+     'seo_title'=>'Delivery Guarantee: Replacement Package or Full Refund',
+     'seo_desc'=>'If a {brand} order is lost, damaged, short or wrong, you choose a replacement package at our cost or a full refund, shipping included. How to claim.',
+     'body'=><<<'MD'
+Every {brand} order is covered from the moment it leaves Japan until it's in your hands. If something goes wrong on the way, you don't have to argue with a carrier or wait for an insurance claim: **you choose a replacement package or a full refund, and we deal with the rest.**
+
+## What's covered
+
+- **Lost in transit.** Tracking stops moving, or the carrier confirms the parcel is lost.
+- **Damaged in transit.** The parcel arrives crushed, torn or wet, and the products inside are damaged.
+- **Short or missing items.** Something on your order confirmation isn't in the parcel.
+- **Wrong items.** A different product, language or quantity from the one you ordered.
+- **Not genuine or not factory sealed.** Anything that isn't exactly as it left the manufacturer. See our [authenticity guarantee](page:authenticity).
+- **Marked delivered but never received**, once the checks below have been done.
+
+## Your remedy: you choose
+
+- **A replacement package.** We send the lost, damaged, missing or wrong items again from Japan at our cost, tracked, by the same delivery option. It leaves within {hold_hours} hours of your claim being approved.
+- **A full refund.** We refund the affected items and the shipping you paid for them, or the whole order if the parcel is lost, within 5 working days of approving your claim, the same way you paid.
+
+If an item has sold out and can't be replaced, we refund it in full. You never pay to ship a replacement, and you don't send damaged product back unless we ask for it; if we do, we pay for the return.
+
+## How to make a claim
+
+1. **Email [{email}](mailto:{email})** with your order reference.
+2. **Tell us what went wrong** and which items are affected.
+3. **Add photos** for damaged, short or wrong items: the outer box on all sides with its label, the packing, and the items. Keep everything until the claim is settled.
+4. **We reply within {reply_hours} hours** to confirm your claim or ask for anything missing.
+5. **You choose** a replacement package or a full refund, and we send it.
+
+## Time limits
+
+- **Damaged, short or wrong items:** tell us within **7 days of delivery**.
+- **Lost parcels:** tell us if your parcel hasn't arrived 10 working days after the latest delivery estimate, or if tracking hasn't moved for 7 working days. We open a trace with the carrier the same day. If the parcel hasn't been found 10 working days after that, we treat it as lost and you choose a replacement or a refund, without waiting for the carrier's own claim to finish.
+- **Marked delivered but not received:** first check with neighbours and your building's reception or mailroom, and look for a delivery photo or signature on the tracking page. Then tell us within 14 days of the delivery scan, and we open a claim with the carrier.
+
+## What isn't covered
+
+- A delivery address that was wrong or incomplete at checkout, or a parcel that wasn't collected. See [returned to sender](page:shipping#returned-to-sender).
+- Parcels returned or held because import duty or tax wasn't paid on delivery.
+- Light shelf wear on sealed boxes, such as a small dent, scuff or crease in the shrink wrap from factory and distributor handling. Not sure? Send us photos and ask.
+- What's inside sealed packs and boxes: pull rates are random.
+- A delay on its own, when the parcel arrives complete and undamaged. Delivery times are estimates; see [delivery times and delays](page:shipping#delivery-times-and-delays).
+- A change of mind. That's covered by our [returns policy](page:returns).
+
+## Import charges on a replacement
+
+We send a replacement with paperwork that shows it replaces goods you've already paid for. If customs still charges import duty or tax on it, send us the carrier's receipt and we refund those charges too.
+
+## Questions
+
+### Do I have to accept a replacement?
+
+No. You choose a replacement package or a full refund. If you'd rather have part of each, for example a refund for one item and a replacement for another, just say so.
+
+### Who pays to ship the replacement?
+
+We do, every time. A replacement never costs you anything.
+
+### How quickly will I get my refund?
+
+Within 5 working days of approving your claim, by the same method you paid with. Your bank, card or wallet may take a few more days to show it.
+
+### Do I need to send the damaged product back?
+
+Usually not. Photos are enough. If the carrier needs to inspect it for their claim, we tell you and pay for any return.
+
+### What if only part of my order is damaged?
+
+The guarantee covers each affected item. You choose a replacement or a refund for those items, and the rest of your order stays as it is.
+
+### Is my order insured?
+
+You don't need to think about it: whether or not the carrier pays us, this guarantee is ours, and we put it right for you.
 MD],
     ['slug'=>'how-we-price', 'title'=>'How our prices work',
      'seo_title'=>'How Our Wholesale Prices Work: Bulk Tiers & Cases',
@@ -2434,18 +2513,18 @@ MD],
     ['Which countries do you ship to?', 'We ship worldwide from Japan, to every country, with tracking on every parcel. The full list and the rates are on our Shipping & customs page, and checkout shows your exact shipping price before you pay. Don\'t see your country? Email {email} and we\'ll quote it.'],
     ['How long does delivery take?', 'We send your order from Japan within {hold_hours} hours of payment. {standard} delivery then takes {standard_days} and {express} takes {express_days}, door to door with tracking.'],
     ['How do I track my order?', 'We email your tracking number as soon as your order ships. You can also check your order any time on our Track an order page with your order reference and email address.'],
-    ['Do you ship Japanese Pokémon cards to the USA?', 'Yes. Everything ships from Japan to the USA with tracking. Choose Standard delivery (3–6 working days) or Express (1–2 working days) at checkout; shipping is priced by the weight of your order.'],
+    ['Do you ship Japanese Pokémon cards to the USA?', 'Yes. Everything ships from Japan to the USA with tracking. Choose {standard} delivery by Japan Post EMS (usually 4–8 working days) or {express} by DHL or FedEx (usually 2–5 working days) at checkout; shipping is priced by the weight of your order.'],
     ['Do I need a wholesale account to see pricing?', 'No. Every product shows its minimum order quantity, case multiple and full quantity-break ladder publicly, so you can price a complete order before contacting anyone. There is no application form and no approval wait.'],
     ['Who do you sell to?', 'Local card shops, online retailers, tournament organizers and independent distributors, as well as collectors who buy by the box. Wholesale terms are on every listing, with no registration needed.'],
     ['Do you ship worldwide?', 'Yes. We ship worldwide: every order leaves Japan with tracking, by Standard or Express delivery, priced by weight and shown at checkout.'],
     ['What is the minimum order?', 'Each product has its own minimum quantity, shown on the listing. Sealed product is sold in cases (usually multiples of four or six); single cards start at one.'],
     ['Are Japanese Pokémon cards the same size as English cards?', 'Yes. Both are 63 × 88 mm (about 2.5 × 3.5 inches), so they fit standard sleeves, toploaders and binders.'],
-    ['How do I pay?', 'Choose a method at checkout. Bitcoin is paid on your order page straight after you order: scan the QR code, or copy the amount and address into your wallet. For other methods, we send the details to your email and phone within {reply_hours} hours, together with your invoice.'],
+    ['How do I pay?', 'Choose a method at checkout: the methods offered depend on your country. Some are paid on the next page straight after you order; for the others we email the payment details within {reply_hours} hours, together with your invoice. See our payment methods page for the current list.'],
     ['Do you offer free shipping?', 'Yes. Orders with a goods total over {free_ship} ship free with Standard delivery to every country we ship to, applied automatically at checkout. Choose Express and you pay only the difference.'],
     ['When is my stock allocated?', 'As soon as you place your order, we set your stock aside for {hold_hours} hours. When your payment arrives it\'s yours, and we send it within {hold_hours} hours. If payment doesn\'t arrive in time, the stock goes back on sale.'],
-    ['Will I pay import duty in the USA?', 'Possibly. US imports of any value can be charged import duty and carrier fees, which your carrier collects on delivery. These are not included in our prices.'],
+    ['Will I pay import duty in the USA?', 'Yes: US duty on products of Japan comes to 12.5% of the declared value, and there\'s no duty-free allowance. By {standard} (Japan Post EMS), on parcels with goods up to US$2,500, we prepay the duty and add it to your order, so nothing is collected on delivery. By {express}, the carrier collects the duty and its fee on delivery. Checkout shows the figure before you order.'],
     ['Can I preorder an upcoming set?', 'Yes. Preorder at the listed bulk prices to secure stock before release. We invoice preorders when the stock reaches us, not when you order.'],
     ['Are your Pokémon cards authentic?', 'Yes. Everything comes through Japanese distribution and reaches you in its untouched factory shrink wrap. Nothing we sell is resealed, reprinted or fake.'],
-    ['What if something arrives damaged or short?', 'Email us within 7 days of delivery with your order reference and photos. If an item is damaged, missing or wrong, we send a replacement or refund it, shipping included. Our Returns page has the details.'],
+    ['What if something arrives damaged or short?', 'Email us within 7 days of delivery with your order reference and photos. If an item is damaged, missing or wrong, you choose: a replacement or a full refund, shipping included. Our delivery guarantee page has the details.'],
   ],
 ];

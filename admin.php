@@ -450,7 +450,8 @@ if(is_admin() && $_SERVER['REQUEST_METHOD'] === 'POST'){
     $methods = [];
     foreach(ship_methods($STORE) as $m=>$old){
       $row = in_arr('methods')[$m] ?? [];
-      $methods[$m] = ['label'=>str($row['label'] ?? '') ?: $old['label'], 'days'=>str($row['days'] ?? '') ?: $old['days']];
+      $methods[$m] = ['label'=>str($row['label'] ?? '') ?: $old['label'], 'days'=>str($row['days'] ?? '') ?: $old['days'],
+                      'carrier'=>array_key_exists('carrier', $row) ? str($row['carrier']) : ($old['carrier'] ?? '')];
     }
     $STORE['shipping'] = ['methods'=>$methods, 'round_up'=>!empty($_POST['round_up']), 'zones'=>$zones, 'rest'=>$rest];
     $STORE['settings']['shipping_reviewed'] = true;
@@ -461,6 +462,39 @@ if(is_admin() && $_SERVER['REQUEST_METHOD'] === 'POST'){
     else note('The Shipping & customs / Returns text was empty, so the old text was kept.', 'err');
     if($policy !== '' && strpos($policy, '{rates}') === false) note('The shipping text has no {rates} line, so the rate tables won’t show on Shipping & customs.', 'err');
     save('Shipping rates saved.');
+    go('shipping');
+  }
+
+  /* ----- import duty & VAT: the rules behind the checkout estimate and the "Shipping to …" pages ----- */
+  if($do === 'customs_save'){
+    /* the form ends with "complete": if it's missing, PHP cut the form short (max_input_vars), and saving would drop the later countries */
+    if(empty($_POST['complete'])){ note('The form arrived incomplete (the host limits how many fields one form can send), so nothing was saved. Ask your host to raise PHP’s max_input_vars to 3000.', 'err'); go('shipping'); }
+    $cfg = customs_cfg($STORE); $rules = [];
+    $pct_ = function($v, $what) { $v = str($v); if($v === '') return 0.0; $n = num(str_replace('%', '', $v), 0); if($n === null || $n > 100){ note("$what: enter a percentage from 0 to 100. It was set to 0.", 'err'); return 0.0; } return round($n, 2); };
+    foreach(in_arr('rules') as $row){
+      if(!is_array($row) || !empty($row['delete'])) continue;
+      $cc = strtoupper(str($row['cc'] ?? ''));
+      if($cc === '') continue;
+      if(!isset($STORE['countries'][$cc])){ note("$cc isn’t in your country list (Settings), so its customs rule was left out.", 'err'); continue; }
+      $name = $STORE['countries'][$cc];
+      $r = ['tax'=>str($row['tax'] ?? ''), 'tax_rate'=>$pct_($row['tax_rate'] ?? '', "$name tax"), 'duty'=>$pct_($row['duty'] ?? '', "$name duty"),
+            'duty_ship'=>!empty($row['duty_ship']), 'tax_ship'=>!empty($row['tax_ship'])];
+      if(($u = $pct_($row['uplift'] ?? '', "$name uplift")) > 0) $r['uplift'] = $u;
+      if(($f = $pct_($row['flat'] ?? '', "$name flat rate")) > 0){ $r['flat'] = $f; $r['flat_limit'] = num(str($row['flat_limit'] ?? ''), 0) ?? 0; $r['flat_label'] = str($row['flat_label'] ?? '') ?: 'Duty and tax'; }
+      if(($b = num(str($row['below_usd'] ?? ''), 0)) > 0){ $r['below_usd'] = round($b, 2); if(($bn = str($row['below_note'] ?? '')) !== '') $r['below_note'] = $bn; }
+      if(empty($row['estimate'])) $r['estimate'] = false;
+      foreach(['note', 'pref'] as $k) if(($t = str($row[$k] ?? '')) !== '') $r[$k] = $t;
+      $r['days'] = ['standard'=>str($row['days_standard'] ?? ''), 'express'=>str($row['days_express'] ?? '')];
+      $ck = str($row['checked'] ?? '');
+      $r['checked'] = preg_match('/^\d{4}-\d{2}-\d{2}$/', $ck) ? $ck : '';
+      if($ck !== '' && $r['checked'] === '') note("$name: the checked date should look like 2026-11-13. It was cleared.", 'err');
+      foreach(['facts', 'sources'] as $k) $r[$k] = str_replace("\r", '', str($row[$k] ?? ''));
+      if(isset($rules[$cc])) note("$name has two customs rules; the first was kept.", 'err'); else $rules[$cc] = $r;
+    }
+    $pp = in_arr('us_prepay');
+    $STORE['customs'] = ['checked'=>$cfg['checked'], 'rules'=>$rules, 'us_prepay'=>[
+      'on'=>!empty($pp['on']), 'limit_usd'=>num(str($pp['limit_usd'] ?? ''), 0) ?? $cfg['us_prepay']['limit_usd'], 'fee_usd'=>round(num(str($pp['fee_usd'] ?? ''), 0) ?? 0, 2)]];
+    save('Import duty & VAT saved.');
     go('shipping');
   }
 
@@ -496,7 +530,12 @@ if(is_admin() && $_SERVER['REQUEST_METHOD'] === 'POST'){
       if(in_str($k) !== '' && !filter_var(in_str($k), FILTER_VALIDATE_EMAIL)){ note("“".in_str($k)."” isn’t a valid email address, so the old one was kept.", 'err'); $_POST[$k] = $s[$k]; }
     }
     foreach(['brand','kanji','tagline','legal_name','address','email','phone','order_email','domain',
+             'legal_name_ja','owner','owner_ja','address_ja','ship_from','ship_from_ja',
              'strip_text','strip_link_text','strip_link_url','hero_title','hero_lede','footer_blurb'] as $k) $s[$k] = in_str($k);
+    $cn = preg_replace('/\D/', '', in_str('corp_number'));
+    if($cn === '' || strlen($cn) === 13) $s['corp_number'] = $cn; else note('A corporate number (法人番号) has 13 digits, so the old one was kept.', 'err');
+    $lu = in_str('legal_updated');
+    if($lu === '' || (preg_match('/^\d{4}-\d{2}-\d{2}$/', $lu) && strtotime($lu))) $s['legal_updated'] = $lu; else note('“Legal notice last updated” needs a date, so the old one was kept.', 'err');
     $s['domain'] = rtrim($s['domain'], '/');
     $mv = rtrim(in_str('moved_to'), '/');
     if($mv === '' || preg_match('#^https?://[a-z0-9.-]+(:\d+)?$#i', $mv)) $s['moved_to'] = $mv;
@@ -534,7 +573,7 @@ if(is_admin() && $_SERVER['REQUEST_METHOD'] === 'POST'){
     $STORE['currencies'] = $curs;
 
     $countries = [];
-    foreach(preg_split('/\R/', (string)($_POST['countries'] ?? '')) as $line){
+    foreach(preg_split('/\r\n|\r|\n/', (string)($_POST['countries'] ?? '')) as $line){
       if(preg_match('/^\s*([A-Za-z]{2})\s*[=:,]\s*(.+?)\s*$/', $line, $m)) $countries[strtoupper($m[1])] = $m[2];
     }
     if($countries) $STORE['countries'] = $countries; else note('The country list was empty, so the old list was kept.', 'err');
@@ -726,6 +765,11 @@ h1{font-size:24px;margin-bottom:6px}
 .btn.s{padding:5px 10px;font-size:13px;font-weight:600}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 14px}
+@media(max-width:900px){.grid4{grid-template-columns:1fr 1fr}}
+details.cxrule{border-top:1px solid var(--line);padding:10px 0}
+details.cxrule>summary{cursor:pointer;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;padding:4px 0}
+details.cxrule[open]>summary{margin-bottom:10px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 @media(max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
 label.f{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:4px}
@@ -938,8 +982,11 @@ dl.kv dt{color:var(--muted)} dl.kv dd{margin:0;word-break:break-word}
     <?php endforeach; ?>
       <tr><td colspan="4" class="r">Goods</td><td class="r"><?= usd($o['goods_usd']) ?></td><td class="r muted"><?= h($o['goods']) ?></td></tr>
       <tr><td colspan="4" class="r">Shipping (<?= h($o['ship_zone']) ?><?= !empty($o['ship_label']) ? ' · '.h($o['ship_label']) : '' ?>)</td><td class="r"><?= usd($o['shipping_usd']) ?></td><td class="r muted"><?= h($o['shipping']) ?></td></tr>
+      <?php foreach($o['duty_lines'] ?? [] as $dl): ?><tr><td colspan="4" class="r"><?= h(ucfirst($dl[0])) ?> <span class="muted small">— pay this to US customs before dispatch</span></td><td class="r"><?= usd($dl[1]) ?></td><td class="r muted"><?= h($dl[2]) ?></td></tr><?php endforeach; ?>
       <tr><td colspan="4" class="r"><b>Order total</b></td><td class="r"><b><?= usd($o['total_usd']) ?></b></td><td class="r"><b><?= h($o['total']) ?></b></td></tr>
-    </tbody></table></div></div>
+      <?php if(!empty($o['import_est'])): ?><tr><td colspan="4" class="r muted">Import charges the carrier collects from the customer, estimated (<?= h(implode(', ', array_map(fn($l)=>$l[0], $o['import_est']))) ?>)</td><td class="r muted"><?= usd($o['import_est_usd']) ?></td><td class="r muted"><?= h($o['import_est_total']) ?></td></tr><?php endif; ?>
+    </tbody></table></div>
+    <?php if(($o['import_note'] ?? '') !== ''): ?><p class="muted small" style="margin-top:8px">Import note shown to the customer: <?= h($o['import_note']) ?></p><?php endif; ?></div>
   <form method="post" onsubmit="return confirm('Delete order <?= h($o['ref']) ?> permanently?')"><?= csrf_field() ?>
     <input type="hidden" name="do" value="order_delete"><input type="hidden" name="ref" value="<?= h($o['ref']) ?>">
     <button class="btn d s" type="submit">Delete order</button> <span class="muted small">Only for test or spam orders.</span></form>
@@ -1249,6 +1296,7 @@ dl.kv dt{color:var(--muted)} dl.kv dd{margin:0;word-break:break-word}
         <div class="grid2" style="gap:10px">
           <div class="fld"><label class="f">Name</label><input type="text" name="methods[<?= h($m) ?>][label]" value="<?= h($mm['label']) ?>"></div>
           <div class="fld"><label class="f">Delivery time</label><input type="text" name="methods[<?= h($m) ?>][days]" value="<?= h($mm['days']) ?>"></div>
+          <div class="fld" style="grid-column:1 / -1"><label class="f">Carrier</label><input type="text" name="methods[<?= h($m) ?>][carrier]" value="<?= h($mm['carrier'] ?? '') ?>" placeholder="e.g. Japan Post EMS"></div>
         </div>
         <?php endforeach; ?>
       </div>
@@ -1257,7 +1305,7 @@ dl.kv dt{color:var(--muted)} dl.kv dd{margin:0;word-break:break-word}
     <div class="card"><h2>Free shipping</h2>
       <div class="fld" style="max-width:320px"><label class="f" for="free_ship_usd">Free <?= h($SM['standard']['label']) ?> shipping on orders over (USD)</label>
         <input type="number" id="free_ship_usd" name="free_ship_usd" min="0" step="1" value="<?= h($S['free_ship_usd'] ?? 0) ?>">
-        <div class="hint">Counts the goods total, before shipping. <?= h($SM['express']['label']) ?> then costs only the difference. 0 turns it off. It shows in the bar at the top of every page.</div></div>
+        <div class="hint">Counts the goods total, before shipping. <?= h($SM['express']['label']) ?> then costs only the difference. 0 turns it off. It shows in the cart and at checkout.</div></div>
     </div>
     <div class="card scroll"><table class="t">
       <thead><tr><th>Zone name</th><th>Country codes</th>
@@ -1295,6 +1343,60 @@ dl.kv dt{color:var(--muted)} dl.kv dd{margin:0;word-break:break-word}
       <div class="hint small muted"><?= h(FORMAT_HELP) ?></div>
     </div>
     <button class="btn" type="submit">Save shipping</button>
+  </form>
+
+  <?php /* import duty & VAT: one rule per destination, each with its own "Shipping to …" page */
+  $cu = customs_cfg($STORE); $rules_ = $cu['rules']; $rules_[''] = []; ?>
+  <form method="post" id="customs"><?= csrf_field() ?><input type="hidden" name="do" value="customs_save">
+    <div class="card"><h2>Import duty &amp; VAT</h2>
+      <p class="small muted" style="margin-top:0">These rules give the estimate at checkout and the <a href="<?= h('index.php?p=shipping') ?>#customs-by-country" target="_blank" rel="noopener">Shipping to …</a> page for each country.
+        Rates are percentages. Duty is worked on goods (plus shipping when ticked); tax on goods (plus shipping when ticked), raised by the uplift, plus duty.
+        Under “Nothing due below” no charges are shown. A flat rate replaces duty and tax. Untick “Estimate at checkout” where the charges can’t be worked out in advance.
+        Facts are bullet lines (“- …”) and sources are links (“[Name](https://…)”), separated by “ · ”.</p>
+      <div class="grid2" style="align-items:end">
+        <label class="row small"><input type="checkbox" name="us_prepay[on]" value="1" <?= !empty($cu['us_prepay']['on']) ? 'checked' : '' ?>> United States: prepay the duty on <?= h($SM['standard']['label']) ?> parcels and add it to the order</label>
+        <div class="grid2" style="gap:10px">
+          <div class="fld"><label class="f">Up to goods of (USD)</label><input type="number" name="us_prepay[limit_usd]" min="0" step="1" value="<?= h($cu['us_prepay']['limit_usd']) ?>"></div>
+          <div class="fld"><label class="f">Clearance fee added (USD)</label><input type="number" name="us_prepay[fee_usd]" min="0" step="0.01" value="<?= h($cu['us_prepay']['fee_usd']) ?>"></div>
+        </div>
+      </div>
+      <?php $i = 0; foreach($rules_ as $cc=>$r): $r += ['tax'=>'', 'tax_rate'=>'', 'duty'=>'', 'duty_ship'=>false, 'tax_ship'=>false, 'uplift'=>'', 'flat'=>'', 'flat_limit'=>'', 'flat_label'=>'',
+        'below_usd'=>'', 'below_note'=>'', 'estimate'=>true, 'note'=>'', 'pref'=>'', 'days'=>[], 'checked'=>'', 'facts'=>'', 'sources'=>'']; $n_ = "rules[$i]"; ?>
+      <details class="cxrule"<?= $cc === '' ? '' : '' ?>>
+        <summary><b><?= $cc === '' ? '+ Add a country' : h(($STORE['countries'][$cc] ?? $cc).' ('.$cc.')') ?></b>
+          <?php if($cc !== ''): ?><span class="muted small"><?= h(customs_brief($r)) ?><?= $r['checked'] !== '' ? ' · checked '.h($r['checked']) : ' · not checked' ?></span><?php endif; ?></summary>
+        <div class="grid4">
+          <div class="fld"><label class="f">Country code</label><input type="text" name="<?= $n_ ?>[cc]" value="<?= h($cc) ?>" maxlength="2" placeholder="e.g. DE"></div>
+          <div class="fld"><label class="f">Tax name</label><input type="text" name="<?= $n_ ?>[tax]" value="<?= h($r['tax']) ?>" placeholder="Import VAT"></div>
+          <div class="fld"><label class="f">Tax %</label><input type="text" name="<?= $n_ ?>[tax_rate]" value="<?= h($r['tax_rate']) ?>" inputmode="decimal"></div>
+          <div class="fld"><label class="f">Duty %</label><input type="text" name="<?= $n_ ?>[duty]" value="<?= h($r['duty']) ?>" inputmode="decimal"></div>
+          <div class="fld"><label class="f">Tax uplift %</label><input type="text" name="<?= $n_ ?>[uplift]" value="<?= h($r['uplift']) ?>" inputmode="decimal"></div>
+          <div class="fld"><label class="f">Nothing due below (USD goods)</label><input type="text" name="<?= $n_ ?>[below_usd]" value="<?= h($r['below_usd']) ?>" inputmode="decimal"></div>
+          <div class="fld"><label class="f">Flat rate %</label><input type="text" name="<?= $n_ ?>[flat]" value="<?= h($r['flat']) ?>" inputmode="decimal"></div>
+          <div class="fld"><label class="f">Flat rate up to (USD)</label><input type="text" name="<?= $n_ ?>[flat_limit]" value="<?= h($r['flat_limit']) ?>" inputmode="decimal"></div>
+          <div class="fld"><label class="f">Standard delivery time</label><input type="text" name="<?= $n_ ?>[days_standard]" value="<?= h($r['days']['standard'] ?? '') ?>" placeholder="<?= h($SM['standard']['days']) ?>"></div>
+          <div class="fld"><label class="f">Express delivery time</label><input type="text" name="<?= $n_ ?>[days_express]" value="<?= h($r['days']['express'] ?? '') ?>" placeholder="<?= h($SM['express']['days']) ?>"></div>
+          <div class="fld"><label class="f">Rates checked on</label><input type="text" name="<?= $n_ ?>[checked]" value="<?= h($r['checked']) ?>" placeholder="2026-11-13"></div>
+          <div class="fld"><label class="f">Flat rate name</label><input type="text" name="<?= $n_ ?>[flat_label]" value="<?= h($r['flat_label']) ?>" placeholder="Duty and tax"></div>
+        </div>
+        <div class="row small" style="gap:18px;margin:2px 0 10px">
+          <label><input type="checkbox" name="<?= $n_ ?>[duty_ship]" value="1" <?= $r['duty_ship'] ? 'checked' : '' ?>> Duty on shipping too</label>
+          <label><input type="checkbox" name="<?= $n_ ?>[tax_ship]" value="1" <?= $r['tax_ship'] ? 'checked' : '' ?>> Tax on shipping too</label>
+          <label><input type="checkbox" name="<?= $n_ ?>[estimate]" value="1" <?= $r['estimate'] !== false ? 'checked' : '' ?>> Estimate at checkout</label>
+          <?php if($cc !== ''): ?><label><input type="checkbox" name="<?= $n_ ?>[delete]" value="1"> Delete this country</label><?php endif; ?>
+        </div>
+        <div class="grid2">
+          <div class="fld"><label class="f">Note shown with the estimate</label><textarea name="<?= $n_ ?>[note]" rows="2"><?= h($r['note']) ?></textarea></div>
+          <div class="fld"><label class="f">Note when nothing is due</label><textarea name="<?= $n_ ?>[below_note]" rows="2"><?= h($r['below_note']) ?></textarea></div>
+          <div class="fld"><label class="f">Preference (lower duty for Japanese goods)</label><textarea name="<?= $n_ ?>[pref]" rows="2"><?= h($r['pref']) ?></textarea></div>
+          <div class="fld"><label class="f">Sources</label><textarea name="<?= $n_ ?>[sources]" rows="2"><?= h($r['sources']) ?></textarea></div>
+        </div>
+        <div class="fld"><label class="f">Facts for the country page</label><textarea name="<?= $n_ ?>[facts]" rows="5"><?= h($r['facts']) ?></textarea></div>
+      </details>
+      <?php $i++; endforeach; ?>
+    </div>
+    <input type="hidden" name="complete" value="1">
+    <button class="btn" type="submit">Save import duty &amp; VAT</button>
   </form>
 
 <?php elseif($v === 'payments'): ?>
@@ -1352,6 +1454,22 @@ dl.kv dt{color:var(--muted)} dl.kv dd{margin:0;word-break:break-word}
         <div class="fld"><label class="f" for="order_email">Send new orders to</label><input type="email" id="order_email" name="order_email" value="<?= h($S['order_email']) ?>"></div>
         <div class="fld"><label class="f" for="phone">Phone (optional)</label><input type="text" id="phone" name="phone" value="<?= h($S['phone']) ?>"></div>
       </div>
+      <h3 style="font-size:15px;margin:20px 0 4px">Company details and Legal notice (<span lang="ja">特定商取引法に基づく表記</span>)</h3>
+      <p class="hint">Shown on the <a href="index.php?p=legal" target="_blank" rel="noopener">Legal notice</a> in English and <a href="index.php?p=legal_ja" target="_blank" rel="noopener">Japanese</a>, in the footer and in the company details at the end of the policy pages. Change the date when you change the notice.</p>
+      <div class="grid3">
+        <div class="fld"><label class="f" for="legal_name_ja">Company name in Japanese</label><input type="text" id="legal_name_ja" name="legal_name_ja" lang="ja" value="<?= h($S['legal_name_ja'] ?? '') ?>"></div>
+        <div class="fld"><label class="f" for="corp_number">Corporate number (<span lang="ja">法人番号</span>)</label><input type="text" id="corp_number" name="corp_number" inputmode="numeric" value="<?= h($S['corp_number'] ?? '') ?>"><div class="hint">13 digits. Links to the National Tax Agency register.</div></div>
+        <div class="fld"><label class="f" for="legal_updated">Legal notice last updated</label><input type="date" id="legal_updated" name="legal_updated" value="<?= h($S['legal_updated'] ?? '') ?>"></div>
+      </div>
+      <div class="grid2">
+        <div class="fld"><label class="f" for="owner">Person responsible for sales</label><input type="text" id="owner" name="owner" value="<?= h($S['owner'] ?? '') ?>"></div>
+        <div class="fld"><label class="f" for="owner_ja">Their name in Japanese</label><input type="text" id="owner_ja" name="owner_ja" lang="ja" value="<?= h($S['owner_ja'] ?? '') ?>"></div>
+      </div>
+      <div class="grid2">
+        <div class="fld"><label class="f" for="address_ja">Business address in Japanese</label><input type="text" id="address_ja" name="address_ja" lang="ja" value="<?= h($S['address_ja'] ?? '') ?>"></div>
+        <div class="fld"><label class="f" for="ship_from">Tokyo office (ships orders)</label><input type="text" id="ship_from" name="ship_from" value="<?= h($S['ship_from'] ?? '') ?>"><div class="hint">Leave empty to leave it out.</div></div>
+      </div>
+      <div class="fld"><label class="f" for="ship_from_ja">Tokyo office in Japanese</label><input type="text" id="ship_from_ja" name="ship_from_ja" lang="ja" value="<?= h($S['ship_from_ja'] ?? '') ?>"></div>
       <div class="fld"><label class="f" for="domain">Website address</label><input type="url" id="domain" name="domain" value="<?= h($S['domain']) ?>"><div class="hint">Used for Google and link previews, e.g. https://pokekura.com</div></div>
       <div class="fld"><label class="f" for="moved_to">This site has moved to (only for an old domain)</label><input type="url" id="moved_to" name="moved_to" value="<?= h($S['moved_to'] ?? '') ?>" placeholder="leave empty">
         <div class="hint">Fill this in <b>only</b> on an old domain you’re retiring: every shop page then redirects permanently (301) to the same page on the new address, which moves your Google rankings across. The admin keeps working. Leave it empty on your main site.</div></div>

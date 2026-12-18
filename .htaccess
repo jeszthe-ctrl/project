@@ -18,4 +18,9 @@
   ExpiresByType image/webp "access plus 30 days"
   ExpiresByType image/svg+xml "access plus 7 days"
   ExpiresByType application/javascript "access plus 30 days"
+  ExpiresByType text/css "access plus 30 days"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+<IfModule mod_mime.c>
+  AddType font/woff2 .woff2
 </IfModule>
