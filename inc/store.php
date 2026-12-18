@@ -83,7 +83,7 @@ function store_load(){
       if(!$s){ http_response_code(503); header('Retry-After: 300'); exit('The shop is being updated. Please try again in a few minutes.'); }
       if(is_file($file)) @rename($file, data_dir().'/store-unreadable-'.date('Ymd-His').'.php');
       data_write('store', $s);
-    } else { $s = $d; data_write('store', $s); starter_photos(); }   // first run: seed from defaults
+    } else { $s = $d; data_write('store', $s); }   // first run: seed from defaults
   }
   $version = (int)($s['settings']['content_version'] ?? 1);
   $s += $d;                                       // sections added by later versions
@@ -95,8 +95,9 @@ function store_load(){
 /* Content that a newer version of the shop adds or improves, applied once to shops installed
    earlier. It only adds what's missing, and only replaces text and prices the owner hasn't edited: each
    replaced item is checked against the exact default it shipped with. Orders, reviews, payment methods,
-   photos, stock status, visibility and anything else set in admin are never changed. */
-const CONTENT_VERSION = 23;
+   photos, stock status, visibility and anything else set in admin are never changed (version 24 takes off
+   two rendered pictures that earlier versions put among the product photos themselves). */
+const CONTENT_VERSION = 24;
 function content_upgrade($s, $d, $version){
   $new = array_column($d['guides'], null, 'slug');
   /* replace a guide with today's default, but only if it still matches the default it shipped with */
@@ -408,6 +409,26 @@ function content_upgrade($s, $d, $version){
     foreach(['settings', 'pages', 'guides', 'faqs'] as $k)
       if(isset($s[$k]) && is_array($s[$k])) array_walk_recursive($s[$k], function(&$v) use($cut){ if(is_string($v)) $v = strtr($v, $cut); });
   }
+  if($version < 24){   /* December 2026: no rendered pictures. Earlier installs copied two rendered images of the 30th Celebration
+       Elite Trainer Box into its product photos; take them off, with their small copies, but only while they are
+       still exactly those files (a photo the owner uploaded in their place is kept) */
+    $renders = ['fd217562424425fbfcfceea2bf6a4b1e', '79bfa822d4b638c7baabdcff455d4e65', '212bccf7752fe4de22f5b953603c527b'];
+    /* the rendered pictures themselves, which an update leaves behind on the server */
+    foreach(['elite-trainer-box', 'elite-trainer-box-contents', 'booster-pack'] as $n){
+      $f = FK_ROOT."/assets/site/pokemon-30th-celebration-{$n}.webp";
+      if(is_file($f) && in_array(md5_file($f), $renders, true)) @unlink($f);
+    }
+    foreach(['', '-2'] as $suffix){
+      $f = FK_ROOT."/assets/products/30th-celebration-elite-trainer-box{$suffix}.webp";
+      if(!is_file($f) || !in_array(md5_file($f), $renders, true)) continue;
+      $tag = substr(md5(filesize($f).'-'.filemtime($f)), 0, 8);
+      foreach(glob(FK_ROOT."/assets/products/thumbs/30th-celebration-elite-trainer-box{$suffix}-*-{$tag}.webp") ?: [] as $t) @unlink($t);
+      @unlink($f);
+    }
+    /* and the small copies the home page made of the rendered pictures it used to show */
+    foreach(['booster-pack', 'elite-trainer-box', 'elite-trainer-box-contents'] as $n)
+      foreach(glob(FK_ROOT."/assets/products/thumbs/pokemon-30th-celebration-{$n}-600-*.webp") ?: [] as $t) @unlink($t);
+  }
   $s['settings']['content_version'] = CONTENT_VERSION;
   return $s;
 }
@@ -439,17 +460,6 @@ function brand_svg($name, $class, $uid=''){
   $svg = preg_replace('#<title>.*?</title>#s', '', $svg);
   if($uid !== '') $svg = str_replace(['id="mbg"', 'url(#mbg)'], ['id="'.$uid.'"', 'url(#'.$uid.')'], $svg);
   return str_replace(['<svg xmlns="http://www.w3.org/2000/svg" ', "\n"], ['<svg class="'.$class.'" aria-hidden="true" focusable="false" ', ''], $svg);
-}
-
-/* photos a fresh install starts with (the site photos of products the shop sells); replace them in the admin */
-const STARTER_PHOTOS = ['30th-celebration-elite-trainer-box' => ['assets/site/pokemon-30th-celebration-elite-trainer-box.webp',
-                                                                 'assets/site/pokemon-30th-celebration-elite-trainer-box-contents.webp']];
-function starter_photos(){
-  foreach(STARTER_PHOTOS as $id=>$files){
-    if(photos($id)) continue;
-    foreach(array_values($files) as $k=>$src)
-      if(is_file(FK_ROOT.'/'.$src)) @copy(FK_ROOT.'/'.$src, FK_ROOT."/assets/products/{$id}".photo_slots()[$k].'.'.pathinfo($src, PATHINFO_EXTENSION));
-  }
 }
 
 function photos($id){

@@ -254,8 +254,7 @@ function cart_weight(){ $kg=0; foreach(cart_lines() as $l) $kg += (float)($l['p'
    Clean addresses (Admin → Settings; needs .htaccess support, i.e. Apache or LiteSpeed):
      /shop  /booster-boxes  /products/{id}  /sets  /sets/{set or series}  /cards/{collection}  /guides/{guide}  /cart …
    Otherwise index.php?p=…  Links are written relative to <base href>, so the shop also works in a subfolder. */
-/* site photos (assets/site): the home page image until you upload your own in Settings, and the link-preview image */
-const SITE_HERO  = 'assets/site/pokemon-30th-celebration-elite-trainer-box.webp';
+/* the link-preview image (assets/site), until you upload your own in Settings */
 const SITE_SHARE = 'assets/site/share-pokekura.jpg';   /* 1200 x 630 */
 $BASE = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/index.php')), '/').'/';
 const PAGE_PATHS = ['cart'=>'cart', 'checkout'=>'checkout', 'received'=>'order-received', 'how'=>'how-it-works',
@@ -271,6 +270,15 @@ function brand_mark(){
   global $CONFIG;
   if(preg_match('/(.)$/u', trim((string)($CONFIG['kanji'] ?? '')), $m)) return $m[1];
   return strtoupper(substr((string)$CONFIG['brand'], 0, 1));
+}
+
+/* seigaiha (青海波, "waves of the blue sea"): the pattern on the card backs drawn on the home page, as a CSS url().
+   Each circle is filled with the card colour, so every row of waves covers the bottom of the row above */
+function wave_tile($fill, $stroke='#fff', $alpha=.22){
+  $w = '<circle r="19.5" fill="'.$fill.'"/><circle r="15"/><circle r="10.5"/><circle r="6"/>';
+  $svg = '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="20"><g fill="none" stroke="'.$stroke.'" stroke-opacity="'.$alpha.'" stroke-width="1.3">';
+  foreach([[0, 0], [40, 0], [20, 10], [0, 20], [40, 20], [20, 30]] as [$x, $y]) $svg .= '<g transform="translate('.$x.' '.$y.')">'.$w.'</g>';
+  return 'url("data:image/svg+xml,'.rawurlencode($svg.'</g></svg>').'")';
 }
 
 function cat_slug($key){ global $CATEGORIES; return ($CATEGORIES[$key]['slug'] ?? '') ?: slugify($CATEGORIES[$key]['label'] ?? $key); }
@@ -1263,7 +1271,7 @@ $in_stock = array_values(array_filter($PRODUCTS, fn($p)=>!in_array($p['status'],
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <?php if($page === 'home'): foreach(['google_verify'=>'google-site-verification', 'bing_verify'=>'msvalidate.01'] as $k=>$nm) if(($CONFIG[$k] ?? '') !== ''): ?><meta name="<?= $nm ?>" content="<?= h($CONFIG[$k]) ?>">
 <?php endif; endif; ?>
 
@@ -1338,7 +1346,8 @@ if(count($crumbs) > 1){
 </script>
 
 <style>
-/* White theme: white first, blue for actions, black for emphasis. System fonts only: nothing to download before first paint. */
+/* White theme: white first, blue for actions, black for emphasis. One self-hosted typeface, Plus Jakarta Sans (assets/fonts),
+   with the system font showing until it arrives; Japanese text uses the reader's own Japanese font. */
 :root{
   color-scheme:light;
   --bg:#FFFFFF; --paper:#F8FAFC; --card:#FFFFFF; --card2:#F3F5F8; --tint:#EFF4FF; --tint2:#DBE5FE;
@@ -1346,8 +1355,8 @@ if(count($crumbs) > 1){
   --indigo:#1D4ED8; --indigo2:#1E40AF; --yellow:#0B0F19; --amber:#1D4ED8; --red:#B42318; --green:#067647;
   --teal:#086E6D; --violet:#6A4DE0; --btc:#E8870F; --btc-text:#A0530A;
   --brand:var(--indigo); --link:var(--indigo); --seal:var(--green); --gold:var(--amber);
-  --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue','Hiragino Kaku Gothic ProN','Noto Sans JP',Arial,sans-serif;
-  --jp:'Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic','Noto Sans JP',system-ui,sans-serif;
+  --sans:"Plus Jakarta Sans",system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue','Hiragino Kaku Gothic ProN','Noto Sans JP',Arial,sans-serif;
+  --jp:"Zen Kaku Gothic New","Plus Jakarta Sans",'Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic','Noto Sans JP',system-ui,sans-serif;
   --r:12px;
   --lift:0 1px 2px rgba(30,39,64,.03),0 12px 30px -18px rgba(30,39,64,.16);
 }
@@ -1492,24 +1501,35 @@ h1{font-size:clamp(32px,4.4vw,52px);margin-bottom:18px}
 .stats>div:first-child{border-left:0}
 .stats strong{display:block;font-size:21px;font-weight:750;color:var(--ink);letter-spacing:-.02em;margin-bottom:3px;white-space:nowrap}
 @media(max-width:640px){.stats,.stats.n3{grid-template-columns:1fr 1fr}.stats>div:nth-child(odd){border-left:0}.stats>div:nth-child(n+3){border-top:1px solid var(--line)}.stats>div{padding:12px 14px}.stats strong{font-size:19px}}
-.heroart{position:relative;border-radius:24px;aspect-ratio:4/3;background:#fff;border:1px solid var(--line);
-  box-shadow:0 30px 60px -40px rgba(11,15,25,.35)}
-.heroart img,.heroart .ph{width:100%;height:100%;object-fit:cover;border-radius:23px}
-.heroart.light img{object-fit:contain;padding:22px;background:#fff}
-.heroimg{display:block;width:100%;height:100%}
 
 /* featured release */
 .feature{position:relative;overflow:hidden;border-block:1px solid var(--line);background:var(--paper)}
-.fgrid{display:grid;grid-template-columns:230px 1fr 400px;gap:40px;align-items:center}
+.fgrid{display:grid;grid-template-columns:230px 1fr 360px;gap:40px;align-items:center}
 @media(max-width:1060px){.fgrid{grid-template-columns:200px 1fr}.fbox{grid-column:1 / -1}}
-@media(max-width:640px){.fgrid{grid-template-columns:1fr;gap:24px}.fpack{max-width:200px;margin:0 auto}}
-.fpack{display:block;border-radius:14px;overflow:hidden;transform:rotate(-4deg);box-shadow:0 28px 50px -24px rgba(120,80,0,.5),0 0 0 1px rgba(12,22,51,.06);transition:transform .2s}
-.fpack:hover{transform:rotate(-2deg) translateY(-4px)}
+@media(max-width:640px){.fgrid{grid-template-columns:1fr;gap:24px}.f30{max-width:190px;margin:0 auto}}
+/* a drawn "30" card: yellow, with a fine frame and seigaiha waves at the foot */
+.f30{display:block;aspect-ratio:63/88;border-radius:16px;padding:6px;background:#fff;text-decoration:none;color:#0B0F19;transform:rotate(-4deg);
+  box-shadow:0 2px 4px rgba(11,15,25,.08),0 28px 50px -24px rgba(120,80,0,.5);transition:transform .3s var(--ease)}
+.f30:hover{transform:rotate(-2deg) translateY(-4px)}
+.f30:focus-visible{outline:3px solid var(--indigo);outline-offset:4px}
+.f30-in{position:relative;height:100%;border-radius:11px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  background:<?= wave_tile('#F2B600', '#0B0F19', .16) ?> center bottom / 30px 15px repeat-x,linear-gradient(168deg,#FFE066 0%,#FFCC00 48%,#F2B600 100%)}
+.f30-in::before{content:"";position:absolute;inset:10px;border:1.5px solid rgba(11,15,25,.75);border-radius:7px}
+.f30-k{position:relative;font-size:11px;font-weight:800;letter-spacing:.24em;margin-right:-.24em;text-transform:uppercase}
+.f30-in b{position:relative;font-size:96px;font-weight:800;line-height:.9;letter-spacing:-.06em;margin:10px 0 2px}
+.f30-in sup{font-size:.3em;letter-spacing:0;vertical-align:top;position:relative;top:.35em;margin-left:.06em}
+.f30-w{position:relative;font-size:21px;font-weight:800;letter-spacing:-.02em}
+.f30-r{position:relative;margin-top:16px;font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:99px;background:#0B0F19;color:#FFCC00}
+@media(max-width:640px){.f30-in b{font-size:84px}}
 .kicker{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--ink);padding:5px 12px;border-radius:999px;margin-bottom:14px}
 .ftext h2{font-size:clamp(28px,3.6vw,44px);margin-bottom:14px}
 .ftext p{color:var(--ink2);font-size:16.5px;max-width:52ch}
-.fbox{margin:0;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--lift)}
-.fbox figcaption{background:var(--paper);color:var(--ink2);font-size:13px;padding:10px 14px;border-top:1px solid var(--hair)}
+.fbox{background:#fff;border-radius:18px;border:1px solid var(--line);box-shadow:var(--lift);padding:24px 24px 20px}
+.fbox h3{font-size:17px;margin:0 0 14px}
+.fbox ul{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
+.fbox li{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:12px;font-size:14.5px;color:var(--ink2);line-height:1.35}
+.fbox li b{display:grid;place-items:center;height:40px;border-radius:11px;background:var(--tint);color:var(--indigo);font-size:16px;font-weight:800}
+.fbox a{font-size:14px;font-weight:700;color:var(--link)}
 
 /* placeholder art (until photos are uploaded) */
 .ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;text-align:center;padding:14px;
@@ -2014,7 +2034,6 @@ select.pick{height:44px;border-radius:10px;font-weight:600}
   .hero .lede{font-size:15px;margin-bottom:18px}
   .eyebrow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-bottom:16px}.eyebrow::-webkit-scrollbar{display:none}.eyebrow span{flex:none}
   .hero-cta{margin-bottom:20px;flex-wrap:nowrap}.hero-cta .btn{flex:1 1 auto;white-space:nowrap;padding:10px 14px;font-size:14px}
-  .heroart{max-width:340px;margin:0 auto;aspect-ratio:4/3}
 }
 
 /* reassurance bar */
@@ -2224,9 +2243,21 @@ html[data-view=list] .pgrid .card .buyrow .btn{min-width:84px}
 <?= @file_get_contents(FK_ROOT.'/assets/vendor/lenis.css') ?>
 
 /* ================= 2026-12 redesign: header, menu panel, depth ================= */
-@font-face{font-family:"Outfit";src:url("assets/fonts/outfit-latin.woff2") format("woff2");font-weight:500 800;font-style:normal;font-display:swap}
+/* fonts (assets/fonts, SIL Open Font License): Plus Jakarta Sans for all text, in two files the browser picks by character.
+   The two Japanese faces hold only the brand words (ポケ蔵, 本物, 日本, 株式会社一歩…), so they weigh 1–3 KB each;
+   any other Japanese character falls through to the reader's own Japanese font */
+@font-face{font-family:"Plus Jakarta Sans";src:url("assets/fonts/plus-jakarta-sans-latin.woff2") format("woff2");font-weight:400 800;font-style:normal;font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Plus Jakarta Sans";src:url("assets/fonts/plus-jakarta-sans-latin-ext.woff2") format("woff2");font-weight:400 800;font-style:normal;font-display:swap;
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Zen Kaku Gothic New";src:url("assets/fonts/zen-kaku-gothic-new-700-brand.woff2") format("woff2");font-weight:400 700;font-display:swap;
+  unicode-range:U+30DD,U+30B1,U+30FB,U+4E00,U+4F1A,U+5378,U+5F0F,U+65E5,U+672C,U+682A,U+6B69,U+7269,U+793E,U+8535}
+@font-face{font-family:"Zen Kaku Gothic New";src:url("assets/fonts/zen-kaku-gothic-new-900-brand.woff2") format("woff2");font-weight:800 900;font-display:swap;
+  unicode-range:U+30DD,U+30B1,U+30FB,U+4E00,U+4F1A,U+5378,U+5F0F,U+65E5,U+672C,U+682A,U+6B69,U+7269,U+793E,U+8535}
+@font-face{font-family:"Dela Gothic One";src:url("assets/fonts/dela-gothic-one-brand.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+672C,U+7269,U+8535}
 :root{
-  --display:"Outfit",var(--sans);
+  --display:var(--sans);
+  --kanji:"Dela Gothic One","Zen Kaku Gothic New",var(--jp);
   --d1:0 1px 2px rgba(11,15,25,.05),0 2px 6px -2px rgba(11,15,25,.06);
   --d2:0 1px 2px rgba(11,15,25,.05),0 10px 24px -12px rgba(11,15,25,.18),0 24px 48px -32px rgba(29,78,216,.25);
   --d3:0 2px 4px rgba(11,15,25,.06),0 22px 44px -18px rgba(11,15,25,.28),0 48px 80px -48px rgba(29,78,216,.45);
@@ -2304,14 +2335,46 @@ details[open]>summary.dr-top{border-bottom-color:transparent}
   -webkit-mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.55) 45%,transparent 92%);mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.55) 45%,transparent 92%)}
 .hgrid{gap:64px}
 .hero h1{font-size:clamp(32px,4.1vw,54px);line-height:1.06}
-.stage{position:relative;padding:48px 44px 56px 40px}
+.stage{position:relative;padding:22px 30px 34px 14px}
 .st-in{position:relative;transform-style:preserve-3d;perspective:1400px}
-.st-rest{position:relative;transform-style:preserve-3d;transform:rotateY(-11deg) rotateX(5deg)}
-.st-card{position:relative;transform:translateZ(0);box-shadow:var(--d3);border-color:#fff}
-.st-plate{position:absolute;border-radius:28px;pointer-events:none}
-.st-plate.p1{inset:-44px -40px 56px 70px;background:radial-gradient(90% 80% at 100% 0%,#8FAEFF 0%,rgba(143,174,255,0) 60%),linear-gradient(140deg,#2F5BEA 0%,#1D4ED8 45%,#1E3A8A 100%);transform:translateZ(-110px) rotate(3deg)}
-.st-plate.p2{inset:64px 80px -40px -38px;background:#0B0F19;transform:translateZ(-55px) rotate(-4deg);
-  background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.16) 1.2px,transparent 0);background-size:16px 16px}
+.st-rest{position:relative;transform-style:preserve-3d;transform:rotateY(-12deg) rotateX(6deg)}
+/* three cards at the 63:88 trading-card ratio. Sizes inside them follow the deck's width (cqw), so the
+   whole stack scales as one picture from phone to desktop */
+.deck{position:relative;container-type:inline-size;aspect-ratio:1/.8;transform-style:preserve-3d}
+.deck::before{content:"";position:absolute;left:6%;right:2%;bottom:-3%;height:18%;border-radius:50%;transform:translateZ(-140px);
+  background:radial-gradient(closest-side,rgba(29,52,140,.26),rgba(29,52,140,0))}
+.dk{position:absolute;width:41%;aspect-ratio:63/88;border-radius:2.6cqw;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 1px 2px rgba(11,15,25,.14),0 18px 36px -14px rgba(11,15,25,.4),0 44px 64px -44px rgba(29,78,216,.55);transition:translate .5s var(--ease)}
+.dk::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(70% 55% at var(--gx,22%) var(--gy,8%),rgba(255,255,255,.3),rgba(255,255,255,0) 70%)}
+.dk-frame{position:absolute;inset:3.2cqw 2.6cqw;border:.32cqw solid rgba(255,255,255,.55);border-radius:1.3cqw;pointer-events:none}
+.dk-back{left:0;top:19%;transform:rotate(-12deg) translateZ(-70px);border:1.1cqw solid #fff;align-items:center;justify-content:center;gap:3cqw;
+  background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,0) 42%,rgba(0,0,0,.22)),<?= wave_tile('#1E46C8') ?> center / 7.4cqw 3.7cqw,#1E46C8}
+.dk-back .dk-frame{inset:1.8cqw}
+.dk-mark{position:relative;width:15cqw;aspect-ratio:1;border-radius:3.6cqw;background:#fff;display:grid;place-items:center;
+  box-shadow:0 0 0 1cqw rgba(255,255,255,.22),0 1.4cqw 3cqw rgba(8,16,60,.45)}
+.dk-mark svg{width:84%;height:84%}
+.dk-mark>span{font-family:var(--jp);font-weight:900;font-size:8cqw;color:#1E46C8;line-height:1}
+.dk-word{position:relative;font-size:2cqw;font-weight:800;letter-spacing:.32em;color:#fff;margin-right:-.32em}
+.dk-gen{left:28.5%;top:1%;transform:rotate(-2.5deg) translateZ(-18px);align-items:center;padding:4.6cqw 4.4cqw 4cqw;color:#0B0F19;
+  background:linear-gradient(168deg,#FFE066 0%,#FFCC00 42%,#F2B600 100%)}
+.dk-gen .dk-frame{border-color:rgba(11,15,25,.78)}
+.dk-gen em{font-style:normal;font-size:1.9cqw;font-weight:800;letter-spacing:.3em;margin-right:-.3em;text-transform:uppercase}
+.dk-gen b{font-family:var(--kanji);font-weight:400;writing-mode:vertical-rl;font-size:12.6cqw;line-height:1.02;margin:auto;letter-spacing:.02em}
+.dk-gen small{align-self:flex-start;font-size:2.05cqw;font-weight:750;line-height:1.3}
+.dk-price{left:58%;top:16%;transform:rotate(7deg) translateZ(60px);background:#fff;color:var(--ink);text-decoration:none;padding:3.6cqw 3.3cqw 3.3cqw;gap:1.9cqw;
+  border:1px solid rgba(11,15,25,.08)}
+.dk-price:hover{translate:0 -1.4cqw}
+.dk-price:focus-visible{outline:3px solid var(--indigo);outline-offset:4px}
+.dkp-k{font-size:max(10px,1.9cqw);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--indigo)}
+.dkp-n{font-size:max(11px,2.55cqw);font-weight:750;line-height:1.25;letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dkp-rows{display:flex;flex-direction:column;gap:1.25cqw;margin-top:.4cqw}
+.dkp-r{display:grid;grid-template-columns:5.4cqw 1fr auto;align-items:center;gap:1.4cqw;font-size:max(10px,2.15cqw);line-height:1.2}
+.dkp-r>span{font-weight:700;color:var(--muted)}
+.dkp-r i{display:block;height:1.35cqw;width:var(--w);border-radius:99px;background:linear-gradient(90deg,#1D4ED8,#5B82FF)}
+.dkp-r:last-child i{background:linear-gradient(90deg,#0B0F19,#3A4250)}
+.dkp-r b{font-weight:750}
+.dkp-save{margin-top:auto;align-self:flex-start;font-size:max(10px,2cqw);font-weight:800;padding:.9cqw 1.8cqw;border-radius:99px;background:#FFCC00;color:#0B0F19}
 .st-chip{position:absolute;display:flex;align-items:center;gap:11px;padding:9px 16px 9px 9px;border-radius:16px;background:rgba(255,255,255,.94);
   border:1px solid rgba(255,255,255,.9);box-shadow:var(--d2);font-size:12.5px;line-height:1.25;color:var(--muted);white-space:nowrap;
   backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -2319,20 +2382,20 @@ details[open]>summary.dr-top{border-bottom-color:transparent}
 .st-chip i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--indigo);color:#fff;font-style:normal;
   box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
 .st-chip i svg{width:18px;height:18px}
-.st-chip i.kj{font-family:var(--jp);font-size:12px;font-weight:700;background:var(--ink);letter-spacing:.02em}
-.st-chip.c1{left:-8px;bottom:16%;transform:translateZ(80px)}
-.st-chip.c2{right:-6px;top:6%;transform:translateZ(120px)}
-.st-chip.c3{right:12%;bottom:-6px;transform:translateZ(60px)}
-@media(max-width:960px){.stage{max-width:460px;margin:0 auto;width:100%}}
+.st-chip.c1{left:2%;bottom:3%;transform:translateZ(50px)}
+.st-chip.c2{right:3%;top:2%;transform:translateZ(70px)}
+@media(max-width:960px){.stage{max-width:520px;margin:0 auto;width:100%}}
 @media(max-width:640px){
   .hero{padding:26px 0 34px}
-  .stage{max-width:330px;padding:26px 30px 34px 24px}
+  .stage{max-width:420px;padding:14px 16px 28px 8px}
   .st-rest{transform:rotateY(-8deg) rotateX(4deg)}
-  .st-plate{border-radius:22px}.st-plate.p1{inset:-22px -20px 30px 36px}.st-plate.p2{inset:34px 44px -22px -20px}
+  .dk{width:43%}.dk-back{left:-1%}.dk-gen{left:26%}.dk-gen b{font-size:11.5cqw}.dk-price{left:56.5%;padding:3.4cqw 3cqw 3cqw;gap:1.6cqw}
+  .dkp-n{-webkit-line-clamp:2}.dkp-r{grid-template-columns:auto 1fr auto}.dkp-r:nth-child(n+5){display:none}
   .st-chip{padding:6px 11px 6px 6px;gap:8px;font-size:11px;border-radius:12px}.st-chip b{font-size:12.5px}
   .st-chip i{width:28px;height:28px;border-radius:8px}.st-chip i svg{width:15px;height:15px}
-  .st-chip.c1{left:-4px}.st-chip.c2{right:-2px}.st-chip.c3{display:none}
+  .st-chip.c1{left:0;bottom:-1%}.st-chip.c2{right:0;top:-3%}
 }
+@media(prefers-reduced-motion:reduce){.dk{transition:none}}
 
 /* ---------- home: shop by brand, a bento of 3D tiles ---------- */
 .brands{padding-top:68px}
@@ -2364,18 +2427,20 @@ details[open]>summary.dr-top{border-bottom-color:transparent}
   background:#fff;color:var(--ink);box-shadow:var(--d1);transition:transform .35s var(--ease)}
 .bt-go svg{width:20px;height:20px}
 .bt:hover .bt-go{transform:translateX(3px)}
-/* the art: two plates, the back one turned, the front one on top */
+/* the art: two drawn cards, a seigaiha card back turned behind, the brand's mark in front */
 .bt-art{position:absolute;z-index:1;top:-14%;right:-6%;width:50%;aspect-ratio:1/1;pointer-events:none}
-.pl{position:absolute;width:64%;aspect-ratio:1/1;border-radius:18px;background:#fff;display:grid;place-items:center;overflow:hidden;
+.pl{position:absolute;width:50%;aspect-ratio:63/88;border-radius:12px;border:5px solid #fff;display:grid;place-items:center;overflow:hidden;
   box-shadow:0 2px 4px rgba(11,15,25,.08),0 18px 32px -16px rgba(11,15,25,.45);transition:transform .45s var(--ease)}
-.pl img{width:100%;height:100%;object-fit:contain;padding:9%}
 .pl.p1{right:30%;top:22%;transform:rotate(-11deg)}
-.pl.p0{right:6%;top:32%;transform:rotate(7deg)}
+.pl.p0{right:6%;top:32%;transform:rotate(7deg);background:linear-gradient(165deg,#FFFFFF 0%,#F2F5FB 100%);color:var(--c,#1D4ED8)}
+.pl.p0::before{content:"";position:absolute;inset:7px;border-radius:6px;border:1.5px solid currentColor;opacity:.35}
+.pl.p0 b{position:relative;font-size:22px;font-weight:800;letter-spacing:.02em}
+.pl.p0 b[lang]{font-family:var(--jp);font-weight:900;font-size:21px}
 .bt:hover .pl.p1{transform:rotate(-14deg) translate(-6px,-4px)}
 .bt:hover .pl.p0{transform:rotate(4deg) translate(4px,-6px)}
-.pl.blank{aspect-ratio:63/88;width:50%;border:5px solid #fff;background:linear-gradient(155deg,var(--c1,#3B63F0),var(--c2,#1E3A8A))}
-.pl.blank::before{content:"";position:absolute;inset:14%;border-radius:50%;border:2px solid rgba(255,255,255,.35)}
-.pl.blank b{position:relative;font-family:var(--display);font-size:22px;font-weight:800;color:rgba(255,255,255,.95);letter-spacing:.02em}
+@media(prefers-reduced-motion:reduce){.pl{transition:none}}
+<?php foreach(['en'=>['#1E46C8', '#1D4ED8'], 'jp'=>['#C8102E', '#C8102E'], 'op'=>['#E0560B', '#C2410C'], 'pc'=>['#3B5BDB', '#1D4ED8'], 'upc'=>['#5B3FD0', '#4C2FC2'], 'acc'=>['#334155', '#1E293B']] as $k_=>[$c_, $t_])
+  echo '.bt-'.$k_.' .pl.p1{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,0) 45%,rgba(0,0,0,.18)),'.wave_tile($c_).' center / 26px 13px,'.$c_.'}.bt-'.$k_.' .pl.p0{--c:'.$t_."}\n"; ?>
 /* large, wide and half tiles: copy on the left, art on the right */
 .bt.xl .bt-in{justify-content:flex-start;padding:30px}
 .bt.xl .bt-copy{max-width:58%}
@@ -2394,19 +2459,15 @@ details[open]>summary.dr-top{border-bottom-color:transparent}
 .bt-en .bt-links a,.bt-jp .bt-links a{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.3)}
 .bt-en .bt-links a:hover,.bt-jp .bt-links a:hover{background:#fff;color:var(--ink);border-color:#fff}
 .bt-en .bt-go,.bt-jp .bt-go{background:rgba(255,255,255,.14);color:#fff;box-shadow:none}
-.bt-en .pl.blank{--c1:#FFFFFF;--c2:#DCE6FF}.bt-en .pl.blank b{color:var(--indigo)}.bt-en .pl.blank::before{border-color:rgba(29,78,216,.25)}
-.bt-jp .pl.blank{--c1:#FFFFFF;--c2:#F1F3F5}.bt-jp .pl.blank b{color:#C8102E;font-family:var(--jp);font-size:20px}.bt-jp .pl.blank::before{border-color:rgba(200,16,46,.3)}
 .bt-op .bt-in{background:linear-gradient(160deg,#FFF4EA 0%,#FFFFFF 70%)}
 .bt-op .bt-n{background:#FFE4CC;color:#9A3412}
-.bt-op .pl.blank{--c1:#F97316;--c2:#9A3412}
 .bt-pc .bt-in{background:linear-gradient(160deg,#EAF0FF 0%,#FFFFFF 70%)}
-.bt-pc .pl.blank{--c1:#5B7CFA;--c2:#1D4ED8}
 .bt-upc .bt-in{background:linear-gradient(160deg,#F1EDFF 0%,#FFFFFF 70%)}
 .bt-upc .bt-n{background:#E6DFFF;color:#4C2FC2}
-.bt-upc .pl.blank{--c1:#8B6CF0;--c2:#4C2FC2}.bt-upc .pl.blank b{font-size:18px}
+.bt-upc .pl.p0 b{font-size:18px}
 .bt-acc .bt-in{background:linear-gradient(160deg,#F1F5F9 0%,#FFFFFF 70%)}
 .bt-acc .bt-n{background:#E2E8F0;color:#1E293B}
-.bt-acc .pl.blank{--c1:#334155;--c2:#0B0F19}.bt-acc .pl.blank b{font-size:30px;font-weight:600}
+.bt-acc .pl.p0 b{font-size:30px;font-weight:600}
 /* small tiles: art in the top corner, copy and arrow along the bottom */
 .bt:not(.xl,.wide,.half,.full) .bt-copy{padding-right:44px}
 .bt:not(.xl,.wide,.half,.full) .bt-go{top:auto;bottom:18px}
@@ -2432,7 +2493,7 @@ details[open]>summary.dr-top{border-bottom-color:transparent}
   .bt-n{min-height:22px;font-size:11px;padding:0 8px}
   .bt-go{width:34px;height:34px;top:12px;right:12px}.bt-go svg{width:16px;height:16px}
   .bt-art{width:58%;top:-10%}
-  .pl{border-radius:14px}.pl.blank{border-width:4px}.pl.blank b{font-size:17px}
+  .pl{border-radius:10px;border-width:4px}.pl.p0 b{font-size:17px}.pl.p0 b[lang]{font-size:16px}
   .bt.xl .bt-in{min-height:300px;padding:20px}
   .bt.xl .bt-copy{max-width:64%}
   .bt.xl h3{font-size:26px;margin-top:12px}
@@ -2698,31 +2759,47 @@ fieldset.cosec>legend+*{clear:both}
         <div><strong><?= (int)$CONFIG['hold_hours'] ?>h</strong>Dispatch after payment</div>
       </div>
     </div>
-    <?php /* the hero picture on a small 3D stack: two plates behind it, three labels floating in front.
-       On a mouse or trackpad the stack turns toward the pointer (assets/motion.js) */ ?>
+    <?php /* the hero: three trading cards drawn in CSS, no photos. A card back with the shop's mark, a 本物 ("genuine") card,
+       and in front the bulk prices of a product in stock, which links to it. On a mouse or trackpad the
+       stack turns toward the pointer (assets/motion.js) */
+    $lad_ = null;
+    foreach(new_first($in_stock) as $p_) if(empty($p_['pack']) && can_order($p_) && count(tiers($p_)) >= 3){ $lad_ = $p_; break; }
+    $lt_ = $lad_ ? array_slice(tiers($lad_), 0, 5) : [];
+    $lmax_ = $lt_ ? $lt_[0][1] : 0; $lmin_ = $lt_ ? end($lt_)[1] : 0; ?>
     <div class="stage" data-tilt="5">
       <div class="st-in" data-tilt-in><div class="st-rest">
-        <span class="st-plate p1" aria-hidden="true"></span>
-        <span class="st-plate p2" aria-hidden="true"></span>
-        <div class="heroart st-card<?= photos('hero') ? '' : ' light' ?>">
-          <?php $hp = photos('hero');
-          if($hp): ?><?= img_tag($hp[0], 'Sealed Japanese Pokémon booster boxes ready to ship from Japan', '(max-width:960px) 100vw, 600px', true) ?>
-          <?php elseif(is_file(FK_ROOT.'/'.SITE_HERO)): ?><a href="<?= h(url('product', ['id'=>'30th-celebration-elite-trainer-box'])) ?>" class="heroimg"><?= img_tag(SITE_HERO, 'Pokémon TCG 30th Celebration Elite Trainer Box', '(max-width:960px) 100vw, 600px', true) ?></a>
-          <?php else: ?><div class="ph"><span><?= h($CONFIG['kanji']) ?></span><span>Japanese Pokémon cards · shipped from Japan</span></div><?php endif; ?>
+        <div class="deck">
+          <span class="dk dk-back" aria-hidden="true"><span class="dk-frame"></span>
+            <span class="dk-mark"><?= brand_svg('logo-mark', 'dk-logo', 'lg-d') ?: '<span>'.h(brand_mark()).'</span>' ?></span>
+            <span class="dk-word"><?= h($CONFIG['brand']) ?></span></span>
+          <span class="dk dk-gen" aria-hidden="true"><span class="dk-frame"></span>
+            <em>Genuine</em><b lang="ja">本物</b><small>Factory sealed,<br>shipped from Japan</small></span>
+          <?php if($lad_): ?>
+          <a class="dk dk-price" href="<?= h(url('product', ['id'=>$lad_['id']])) ?>">
+            <span class="dkp-k">Bulk prices</span>
+            <span class="dkp-n"><?= h($lad_['name']) ?></span>
+            <span class="dkp-rows"><?php foreach($lt_ as [$q_, $pr_]): ?>
+              <span class="dkp-r"><span><?= (int)$q_ ?>+</span><i style="--w:<?= $lmax_ > $lmin_ ? round(38 + 62 * ($pr_ - $lmin_) / ($lmax_ - $lmin_)) : 100 ?>%"></i><b><?= money($pr_) ?></b></span><?php endforeach; ?>
+            </span>
+            <span class="dkp-save"><?= end($lt_)[2] >= 1 ? 'Save '.(int)end($lt_)[2].'% at '.(int)end($lt_)[0].'+' : 'Lower prices in bulk' ?></span>
+          </a>
+          <?php else: ?>
+          <a class="dk dk-price" href="<?= url('catalog') ?>">
+            <span class="dkp-k">Bulk prices</span>
+            <span class="dkp-n">On every product, applied automatically</span>
+            <span class="dkp-rows"><?php foreach(['4+'=>100, '6+'=>82, '10+'=>64, '24+'=>46] as $q_=>$w_): ?><span class="dkp-r"><span><?= $q_ ?></span><i style="--w:<?= $w_ ?>%"></i><b></b></span><?php endforeach; ?></span>
+            <span class="dkp-save">No account needed</span>
+          </a>
+          <?php endif; ?>
         </div>
         <span class="st-chip c1" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 18 10 12l3 3 7-8M15 7h5v5"/></svg></i><span><b><?= $max_off >= 5 ? 'Up to '.$max_off.'% off' : 'Bulk prices' ?></b> from 4+ units</span></span>
         <span class="st-chip c2" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg></i><span><b>Tracked</b> from Japan</span></span>
-        <span class="st-chip c3" aria-hidden="true"><i class="kj">本物</i><span><b>Factory sealed</b> never resealed</span></span>
       </div></div>
     </div>
   </div></section>
 
-  <?php /* shop by brand: a bento of 3D tiles, the two Pokémon ranges largest. Each tile shows photos of
-     its newest products when they have one, and plain card backs when not */
-  $pic_ = function($ps){ $out = [];
-    foreach(array_slice(new_first(array_values($ps)), 0, 60) as $p)
-      foreach(['webp', 'jpg', 'jpeg', 'png'] as $e) if(is_file(FK_ROOT."/assets/products/{$p['id']}.$e")){ $out[] = ["assets/products/{$p['id']}.$e", $p['name']]; if(count($out) === 2) return $out; break; }
-    return $out; };
+  <?php /* shop by brand: a bento of 3D tiles, the two Pokémon ranges largest. Each tile's art is two drawn cards
+     in the brand's colours, a seigaiha card back and a card with the brand's mark: no photos */
   $lang_ = fn($l)=>array_filter($PRODUCTS, fn($p)=>$p['cat'] !== 'onepiece' && $p['cat'] !== 'accessories' && product_lang($p) === $l);
   $bt_ = [];
   if($ps_ = $lang_('English')) $bt_[] = ['en', 'Pokémon English', url('catalog', ['lang'=>'english']), $ps_, 'Elite Trainer Boxes, booster boxes, bundles and Ultra-Premium Collections, in English.',
@@ -2746,7 +2823,7 @@ fieldset.cosec>legend+*{clear:both}
       <p>English and Japanese Pokémon, One Piece Card Game and the accessories to go with them.</p></div>
       <a href="<?= url('catalog') ?>">See everything →</a></div>
     <div class="bento">
-      <?php foreach($bt_ as $i_=>[$bk, $bl, $bu, $bps, $bd, $blinks, $bmark]): $bpics = $pic_($bps); ?>
+      <?php foreach($bt_ as $i_=>[$bk, $bl, $bu, $bps, $bd, $blinks, $bmark]): ?>
       <article class="bt bt-<?= $bk ?> <?= $size_($i_) ?>" data-tilt="<?= $i_ < 2 ? 4 : 6 ?>" data-rv>
         <div class="bt-in" data-tilt-in>
           <div class="bt-copy">
@@ -2756,9 +2833,8 @@ fieldset.cosec>legend+*{clear:both}
             <?php if($blinks): ?><ul class="bt-links"><?php foreach($blinks as [$tl, $tu]): ?><li><a href="<?= h($tu) ?>"><?= h($tl) ?></a></li><?php endforeach; ?></ul><?php endif; ?>
           </div>
           <div class="bt-art" aria-hidden="true">
-            <?php for($k_ = 1; $k_ >= 0; $k_--): $pp_ = $bpics[$k_] ?? null; ?>
-            <span class="pl p<?= $k_ ?><?= $pp_ ? '' : ' blank' ?>"><?php if($pp_): ?><?= img_tag($pp_[0], '', '(max-width:760px) 40vw, 260px') ?><?php else: ?><b><?= h($bmark) ?></b><?php endif; ?></span>
-            <?php endfor; ?>
+            <span class="pl p1"></span>
+            <span class="pl p0"><b<?= preg_match('/\p{Han}/u', $bmark) ? ' lang="ja"' : '' ?>><?= h($bmark) ?></b></span>
           </div>
           <span class="bt-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
         </div>
@@ -2791,10 +2867,12 @@ fieldset.cosec>legend+*{clear:both}
   </div></section>
   <?php endforeach; ?>
 
-  <?php $f30 = set_by_slug('30th-celebration'); $etb30 = product('30th-celebration-elite-trainer-box');
-  if($f30 && is_file(FK_ROOT.'/assets/site/pokemon-30th-celebration-booster-pack.webp')): ?>
+  <?php /* the 30th Celebration feature: a drawn "30" card and what's in the Elite Trainer Box, no photos */
+  $f30 = set_by_slug('30th-celebration'); $etb30 = product('30th-celebration-elite-trainer-box');
+  if($f30): ?>
   <section class="feature"><div class="wrap fgrid" data-rv>
-    <a class="fpack" href="<?= h(url('set', ['s'=>$f30['slug']])) ?>"><?= img_tag('assets/site/pokemon-30th-celebration-booster-pack.webp', 'Pokémon TCG 30th Celebration booster pack with Pikachu, Mew and Mewtwo', '(max-width:860px) 55vw, 260px') ?></a>
+    <a class="f30" href="<?= h(url('set', ['s'=>$f30['slug']])) ?>" aria-label="Shop the 30th Celebration set">
+      <span class="f30-in" aria-hidden="true"><span class="f30-k">Pokémon TCG</span><b>30<sup>th</sup></b><span class="f30-w">Celebration</span><span class="f30-r">Every pack holds a Pikachu</span></span></a>
     <div class="ftext">
       <span class="kicker">30th anniversary</span>
       <h2>Pokémon TCG: 30th Celebration</h2>
@@ -2804,10 +2882,18 @@ fieldset.cosec>legend+*{clear:both}
         <?php if($etb30): ?><a class="btn g" href="<?= h(url('product', ['id'=>$etb30['id']])) ?>">Elite Trainer Box</a><?php endif; ?>
       </div>
     </div>
-    <figure class="fbox">
-      <?= img_tag('assets/site/pokemon-30th-celebration-elite-trainer-box-contents.webp', 'What’s inside the Pokémon TCG 30th Celebration Elite Trainer Box', '(max-width:860px) 100vw, 420px') ?>
-      <figcaption>Inside the Elite Trainer Box: 9 booster packs, a full-art Nidorina promo, 65 sleeves, dice and more.</figcaption>
-    </figure>
+    <?php if($etb30): ?>
+    <div class="fbox">
+      <h3>Inside the Elite Trainer Box</h3>
+      <ul>
+        <li><b>9</b>30th Celebration booster packs</li>
+        <li><b>1</b>Full-art foil Nidorina promo card</li>
+        <li><b>65</b>Card sleeves, plus 16 foil Energy cards</li>
+        <li><b>7</b>Dice and a coin, with a player’s guide</li>
+      </ul>
+      <a href="<?= h(url('product', ['id'=>$etb30['id']])) ?>">See the Elite Trainer Box →</a>
+    </div>
+    <?php endif; ?>
   </div></section>
   <?php endif; ?>
 

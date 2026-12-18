@@ -523,7 +523,7 @@ if(is_admin() && $_SERVER['REQUEST_METHOD'] === 'POST'){
     go('payments');
   }
 
-  /* ----- settings, currencies, countries, hero photo ----- */
+  /* ----- settings, currencies, countries, link-preview image ----- */
   if($do === 'settings_save'){
     $s = &$STORE['settings'];
     foreach(['email','order_email'] as $k){
@@ -1510,9 +1510,9 @@ dl.kv dt{color:var(--muted)} dl.kv dd{margin:0;word-break:break-word}
       <div class="fld"><label class="f" for="hero_title">Headline</label><input type="text" id="hero_title" name="hero_title" value="<?= h($S['hero_title']) ?>"></div>
       <div class="fld"><label class="f" for="hero_lede">Intro paragraph</label><textarea id="hero_lede" name="hero_lede"><?= h($S['hero_lede']) ?></textarea></div>
       <div class="fld"><label class="f" for="footer_blurb">Footer text</label><textarea id="footer_blurb" name="footer_blurb"><?= h($S['footer_blurb']) ?></textarea></div>
-      <label class="f">Home page photo</label>
+      <label class="f">Link-preview image</label>
       <?php if($hero): ?><div class="photos"><figure><img src="<?= h($hero[0]) ?>?v=<?= @filemtime(FK_ROOT.'/'.$hero[0]) ?>" alt=""><label><input type="checkbox" name="hero_remove" value="1"> Remove</label></figure></div><?php endif; ?>
-      <input type="file" name="hero[]" accept="image/jpeg,image/png,image/webp"><div class="hint small muted">Landscape, about 1600×1200. Until you upload one, the home page shows the 30th Celebration Elite Trainer Box.</div>
+      <input type="file" name="hero[]" accept="image/jpeg,image/png,image/webp"><div class="hint small muted">The picture shown when someone shares a link to your shop in a message or on social media (product pages use the product’s photo). Landscape, 1200×630. Until you upload one, links show the standard POKEKURA image. The home page itself uses drawn graphics, not photos.</div>
     </div>
 
     <div class="card" id="email-settings"><h2>Email</h2>
