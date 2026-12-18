@@ -97,7 +97,7 @@ function store_load(){
    replaced item is checked against the exact default it shipped with. Orders, reviews, payment methods,
    photos, stock status, visibility and anything else set in admin are never changed (version 24 takes off
    two rendered pictures that earlier versions put among the product photos themselves). */
-const CONTENT_VERSION = 25;
+const CONTENT_VERSION = 26;
 function content_upgrade($s, $d, $version){
   $new = array_column($d['guides'], null, 'slug');
   /* replace a guide with today's default, but only if it still matches the default it shipped with */
@@ -437,6 +437,19 @@ function content_upgrade($s, $d, $version){
     foreach(require FK_ROOT.'/inc/catalog.php' as $p) if(($p['added'] ?? '') === '2026-12b' && !in_array($p['id'], $have, true)) $s['products'][] = $p;
     foreach($d['series'] ?? [] as $k=>$v) if(!isset($s['series'][$k])) $s['series'][$k] = $v;
     foreach($d['sets'] ?? [] as $name=>$v) if(!isset($s['sets'][$name])) $s['sets'][$name] = $v;
+  }
+  if($version < 26){   /* product photos: the shop ships a photo for most products in assets/starter-photos. Each one is
+       copied in as the product's first photo, once, and only for a product that has no photo yet, so photos the owner
+       uploaded are never touched. From then on they are ordinary photos: replace, remove or add more in Products. */
+    $t0 = microtime(true);
+    foreach($s['products'] ?? [] as $p){
+      $id = (string)($p['id'] ?? '');
+      $src = FK_ROOT."/assets/starter-photos/{$id}.webp";
+      if($id === '' || !is_file($src) || photos($id)) continue;
+      if(!is_dir(FK_ROOT.'/assets/products')) @mkdir(FK_ROOT.'/assets/products', 0755, true);
+      if(!@copy($src, FK_ROOT."/assets/products/{$id}.webp")) continue;
+      if(microtime(true) - $t0 < 5) thumb("assets/products/{$id}.webp");   /* small copies now while there's time; the rest on first view */
+    }
   }
   $s['settings']['content_version'] = CONTENT_VERSION;
   return $s;
