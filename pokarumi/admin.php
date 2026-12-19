@@ -1589,7 +1589,7 @@ dl.kv dt{color:var(--muted)} dl.kv dd{margin:0;word-break:break-word}
           <div class="fld"><label class="f" for="rp<?= $i ?>">Product <span class="muted small">(optional)</span></label><select id="rp<?= $i ?>" name="reviews[<?= $i ?>][product]"><option value="">The shop in general</option>
             <?php foreach($plist as $pp): ?><option value="<?= h($pp['id']) ?>" <?= $r['product']===$pp['id']?'selected':'' ?>><?= h($pp['name']) ?></option><?php endforeach; ?></select></div>
           <div class="fld"><label class="f" for="rd<?= $i ?>">Date received</label><input type="date" id="rd<?= $i ?>" name="reviews[<?= $i ?>][date]" value="<?= h($r['date']) ?>"></div>
-          <div class="fld"><label class="f" for="ro<?= $i ?>">Order reference <span class="muted small">(optional: shows “Verified order”)</span></label><input type="text" id="ro<?= $i ?>" name="reviews[<?= $i ?>][order]" value="<?= h($r['order']) ?>" placeholder="PK-26-XXXXX"></div>
+          <div class="fld"><label class="f" for="ro<?= $i ?>">Order reference <span class="muted small">(optional: shows “Verified order”)</span></label><input type="text" id="ro<?= $i ?>" name="reviews[<?= $i ?>][order]" value="<?= h($r['order']) ?>" placeholder="PR-26-XXXXX"></div>
         </div>
         <div class="row small"><label class="row"><input type="checkbox" name="reviews[<?= $i ?>][published]" value="1" <?= !empty($r['published'])?'checked':'' ?>> Show on the shop</label>
           <?php if(empty($r['new'])): ?><label class="row"><input type="checkbox" name="reviews[<?= $i ?>][delete]" value="1"> Delete this review</label><?php endif; ?></div>

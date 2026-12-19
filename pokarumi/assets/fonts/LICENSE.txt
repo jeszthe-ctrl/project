@@ -1,14 +1,16 @@
 All fonts in this folder are licensed under the SIL Open Font License 1.1 (https://openfontlicense.org).
 
-rubik-latin.woff2, rubik-latin-ext.woff2
-  Rubik, by Hubert and Fischer, Meir Sadan, Cyreal. https://fonts.google.com/specimen/Rubik
+shippori-mincho-600-latin.woff2, shippori-mincho-600-jp.woff2
+  Shippori Mincho SemiBold, by FONTDASU. https://fonts.google.com/specimen/Shippori+Mincho
+  Headlines and product names.
 
-nunito-sans-latin.woff2, nunito-sans-latin-ext.woff2
-  Nunito Sans, by Vernon Adams, Jacques Le Bailly, Manvel Shmavonyan, Alexei Vanyashin. https://fonts.google.com/specimen/Nunito+Sans
+zen-kaku-gothic-new-400-latin.woff2, -500-latin, -700-latin, zen-kaku-gothic-new-500-jp.woff2
+  Zen Kaku Gothic New, by Yoshimichi Ohira. https://fonts.google.com/specimen/Zen+Kaku+Gothic+New
+  Body text, buttons and menus.
 
-m-plus-rounded-1c-800-brand.woff2
-  M PLUS Rounded 1c ExtraBold, by Coji Morishita. https://fonts.google.com/specimen/M+PLUS+Rounded+1c
-  Subset to the brand words only: ポカルミ 本物 日本 株式会社 一歩 卸 ・
+ibm-plex-mono-400-latin.woff2, ibm-plex-mono-500-latin.woff2
+  IBM Plex Mono, by Mike Abbink and Bold Monday. https://fonts.google.com/specimen/IBM+Plex+Mono
+  Prices, quantities, set codes.
 
-To add a Japanese character, subset the font again (pyftsubset MPLUSRounded1c-ExtraBold.ttf --text="..." --flavor=woff2)
-and add the character to the unicode-range of its @font-face rule in index.php.
+The two -jp files hold only the Japanese characters the site uses, listed in the unicode-range of their
+@font-face rules in index.php. Other Japanese text shows in the reader's own Japanese font.

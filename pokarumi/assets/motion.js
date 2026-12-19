@@ -45,6 +45,8 @@
        and eases back when the pointer leaves. Its layers sit at different depths, so they move apart a little */
     if(c.fine) gsap.utils.toArray('[data-tilt]').forEach(function(el){
       var inner = el.querySelector('[data-tilt-in]') || el, max = +el.getAttribute('data-tilt') || 6, box = null;
+      /* cards carry their own perspective (data-persp); the hero gets it from its parent */
+      if(el.hasAttribute('data-persp')) gsap.set(inner, { transformPerspective: +el.getAttribute('data-persp') });
       var rx = gsap.quickTo(inner, 'rotationX', { duration: .7, ease: 'power3' }),
           ry = gsap.quickTo(inner, 'rotationY', { duration: .7, ease: 'power3' });
       var enter = function(){ box = el.getBoundingClientRect(); };

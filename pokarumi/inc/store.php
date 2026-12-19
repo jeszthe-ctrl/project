@@ -681,10 +681,10 @@ function site_secret(){
 function order_key($ref){ return substr(hash_hmac('sha256', 'order|'.$ref, site_secret()), 0, 24); }
 function order_key_ok($ref, $k){ return valid_ref($ref) && is_string($k) && hash_equals(order_key($ref), $k); }
 
-function valid_ref($ref){ return is_string($ref) && preg_match('/^[FP]K-\d{2}-[A-F0-9]{5}$/', $ref); }   /* PK-…; FK-… from before the rebrand */
+function valid_ref($ref){ return is_string($ref) && preg_match('/^[FP][KR]-\d{2}-[A-F0-9]{5}$/', $ref); }   /* PR-…; PK- and FK- from earlier versions */
 
 function new_order_ref(){
-  do { $ref = 'PK-'.date('y').'-'.strtoupper(substr(bin2hex(random_bytes(3)), 0, 5)); }
+  do { $ref = 'PR-'.date('y').'-'.strtoupper(substr(bin2hex(random_bytes(3)), 0, 5)); }
   while(is_file(data_file('orders/'.$ref)));
   return $ref;
 }
@@ -694,7 +694,7 @@ function order_load($ref){ return valid_ref($ref) ? data_read('orders/'.$ref) : 
 
 function orders_all(){
   $out = [];
-  foreach(array_merge(glob(data_dir().'/orders/PK-*.php') ?: [], glob(data_dir().'/orders/FK-*.php') ?: []) as $f){
+  foreach(array_merge(glob(data_dir().'/orders/PR-*.php') ?: [], glob(data_dir().'/orders/PK-*.php') ?: [], glob(data_dir().'/orders/FK-*.php') ?: []) as $f){
     $o = order_load(basename($f, '.php'));
     if($o) $out[] = $o;
   }

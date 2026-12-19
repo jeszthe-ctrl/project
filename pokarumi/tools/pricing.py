@@ -10,8 +10,8 @@
 # Base price  = products still in print: a share of their US retail price (RETAIL_SHARE: ETBs 70%, Pokémon
 #               Center ETBs 90%, UPCs 80%, everything else 75%); everything else: 10% under the market
 #               reference (UNDER). Whichever is lower wins.
-# Competitors = COMP holds the cheapest competitor offers found in November 2026 (wholesale shops such as
-#               Fudakura and Pokari Store, Tokyo exporters, big retailers, TCGplayer). Every price is then kept
+# Competitors = COMP holds the cheapest competitor offers found in November 2026 (wholesale shops,
+#               Tokyo exporters, big retailers, TCGplayer). Every price is then kept
 #               at least 2% under each of them at the same quantity (BEAT), so we stay the cheapest.
 # Bulk tiers  = 5% off at 4+, 8% at 6+, 12% at 10+, 15% at 24+ (TIER_STEPS; the owner's own tier quantities
 #               for products sold in multiples).

@@ -11,12 +11,12 @@ if(!defined('FK_ROOT')){ http_response_code(404); exit; }
 
 return [
   'settings' => [
-    'strip_text'    => 'Japanese booster boxes · English Elite Trainer Boxes · Bulk prices on every product',
-    'hero_title'    => 'Pokémon cards wholesale — English & Japanese, shipped worldwide from Japan.',
-    'hero_lede'     => 'Elite Trainer Boxes, Pokémon Center ETBs, booster boxes, Ultra-Premium Collections, Japanese booster boxes and One Piece Card Game for card shops, online stores and collectors. Bulk prices on every product: tap 4+, 6+ or 10+ and the lower price applies straight away. No account, no approval wait.',
-    'footer_blurb'  => 'Independent distributor and reseller of authentic Japanese Pokémon TCG products, shipping wholesale orders worldwide from Japan to card shops, online retailers, tournament organizers and distributors.',
-    'home_seo_title'=> 'Pokémon Cards Wholesale: ETBs, Booster Boxes & UPCs',
-    'home_seo_desc' => 'Wholesale Pokémon cards shipped worldwide from Japan: English ETBs, Pokémon Center ETBs, booster boxes, UPCs, Japanese boxes and One Piece. Bulk prices.',
+    'strip_text'    => 'Shipped tracked from Japan · Japanese and English sealed product · A full price ladder on every listing',
+    'hero_title'    => 'Sealed in Japan. Priced in the open.',
+    'hero_lede'     => 'Japanese and English Pokémon cards and the One Piece Card Game: booster boxes, Elite Trainer Boxes, Pokémon Center ETBs, collections, sealed cases and graded singles. For card shops, online retailers, tournament organizers and distributors. No application: every listing shows its minimum and its full price ladder.',
+    'footer_blurb'  => 'Independent distributor of Japanese and English trading card games, shipping sealed product and singles worldwide from Japan to card shops, online retailers, tournament organizers and distributors.',
+    'home_seo_title'=> 'Pokémon Card Wholesale from Japan: Sealed Boxes, ETBs & Cases',
+    'home_seo_desc' => 'Pokémon and One Piece cards wholesale from Japan: booster boxes, Elite Trainer Boxes, Pokémon Center ETBs, cases and singles, with open bulk prices and tracked shipping.',
     'home_intro'    => <<<'MD'
 ## Wholesale Pokémon cards, shipped worldwide from Japan
 

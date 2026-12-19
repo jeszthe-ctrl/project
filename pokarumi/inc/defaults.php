@@ -6,7 +6,7 @@ if(!defined('FK_ROOT')){ http_response_code(404); exit; }
 
 $d = [
   'settings' => [
-    'brand'         => 'POKARUMI',
+    'brand'         => 'Pokarumi',
     'kanji'         => 'ポカルミ',
     'tagline'       => 'Japanese Pokémon TCG wholesale, shipped worldwide from Japan',
     'legal_name'    => 'Ippo Co., Ltd. (株式会社一歩)',
@@ -27,12 +27,12 @@ $d = [
     'reply_hours'   => 12,
     'hold_hours'    => 48,
     'min_order_usd' => 100,
-    'strip_text'    => 'Bulk prices on every product · Shipped tracked from Japan',
+    'strip_text'    => 'Shipped tracked from Japan · Japanese and English sealed product · A full price ladder on every listing',
     'strip_link_text' => 'Aura Seeker preorders open →',
     'strip_link_url'  => 'index.php?p=product&id=aura-seeker-booster-box',
-    'hero_title'    => 'Wholesale Japanese Pokémon cards, shipped worldwide from Japan.',
-    'hero_lede'     => 'Japanese booster boxes, Elite Trainer Boxes, premium sets and singles by the case. Bulk prices are on every product, so you can order without waiting for a quote.',
-    'footer_blurb'  => 'Japanese Pokémon TCG in bulk for card shops, online stores and distributors, shipped tracked from Japan.',
+    'hero_title'    => 'Sealed in Japan. Priced in the open.',
+    'hero_lede'     => 'Japanese and English Pokémon cards and the One Piece Card Game: booster boxes, Elite Trainer Boxes, Pokémon Center ETBs, collections, sealed cases and graded singles. For card shops, online retailers, tournament organizers and distributors. No application: every listing shows its minimum and its full price ladder.',
+    'footer_blurb'  => 'Independent distributor of Japanese and English trading card games, shipping sealed product and singles worldwide from Japan to card shops, online retailers, tournament organizers and distributors.',
     'shipping_reviewed' => true,         /* the TCGplayer-based starting rates below are the shop's rates (Admin → Shipping) */
     'pretty_urls'   => false,            /* clean addresses like /products/151-booster-box: switched on by themselves when the host supports them */
     'pretty_auto'   => false,            /* set once that automatic switch has happened, so turning them off in the admin sticks */
