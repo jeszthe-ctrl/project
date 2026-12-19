@@ -280,6 +280,13 @@ const SITE_SHARE = 'assets/site/share-pokekura.jpg';   /* 1200 x 630 */
 const SITE_HERO  = 'assets/site/pokemon-30th-celebration-elite-trainer-box.webp';
 const SITE_PACK  = 'assets/site/pokemon-30th-celebration-booster-pack.webp';
 const SITE_ETB_IN = 'assets/site/pokemon-30th-celebration-elite-trainer-box-contents.webp';
+/* a picture for the home page: the file in assets/site when it was uploaded, otherwise the first of these products'
+   photos that exists, so the hero and the 30th Celebration feature never show empty when a file is missing */
+function site_pic($file, $ids=[]){
+  if(is_file(FK_ROOT.'/'.$file)) return $file;
+  foreach($ids as $id) if($ph = photos($id)) return $ph[0];
+  return '';
+}
 $BASE = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/index.php')), '/').'/';
 const PAGE_PATHS = ['cart'=>'cart', 'checkout'=>'checkout', 'received'=>'order-received', 'how'=>'how-it-works',
                     'shipping'=>'shipping', 'returns'=>'returns', 'payment'=>'payment-methods', 'faq'=>'faq', 'contact'=>'contact',
@@ -1555,6 +1562,8 @@ h1{font-size:clamp(32px,4.4vw,52px);margin-bottom:18px}
   transition:box-shadow .3s var(--ease),translate .3s var(--ease)}
 .f30:hover{box-shadow:var(--d2);translate:0 -3px}
 .f30 img{width:100%;height:100%;object-fit:cover}
+.f30.ph{display:grid;place-items:center;padding:28px;background:#fff}
+.f30.ph img{object-fit:contain}
 .f30-t{font-size:88px;font-weight:800;letter-spacing:-.06em;color:var(--indigo)}
 .f30-t sup{font-size:.3em;letter-spacing:0}
 @media(prefers-reduced-motion:reduce){.f30:hover{translate:none}}
@@ -1973,7 +1982,7 @@ footer .bl{font-size:14px;color:var(--muted);margin-top:14px;max-width:44ch}
 .srtoc a:hover{color:var(--indigo)}
 @media(max-width:960px){
   .srgrid{grid-template-columns:1fr;gap:10px}
-  .srtoc{position:static;border:none;padding:0}
+  .srtoc{position:static;border:none;padding:0;min-width:0}
   .srtoc ol{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:6px}
   .srtoc a{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;background:#fff}
 }
@@ -2056,7 +2065,7 @@ select.pick{height:44px;border-radius:10px;font-weight:600}
 .sechead p{font-size:14.5px;margin-top:6px}
 .sechead>a{font-size:13.5px;font-weight:650;padding:8px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);background:#fff}
 .sechead>a:hover{border-color:var(--ink);text-decoration:none}
-@media(max-width:640px){.sechead{gap:10px;margin-bottom:14px;flex-wrap:nowrap}.sechead>a{padding:6px 12px;font-size:12.5px;flex:none}
+@media(max-width:640px){.sechead{gap:10px;margin-bottom:14px;flex-wrap:nowrap}.sechead>a{padding:6px 12px;font-size:12.5px;flex:none;max-width:50%;white-space:normal;text-align:center;line-height:1.3}.sechead>div{min-width:0;flex:1 1 auto}
   .pg-home .sechead p{display:none}.sechead>span{display:none}}
 
 @media(max-width:1440px){.catbar a{padding:12px 9px;font-size:13.5px}}
@@ -2236,7 +2245,8 @@ html[data-view=list] .pgrid .card .buyrow .btn{min-width:84px}
 .mcard{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s,box-shadow .15s}
 .mcard:hover{border-color:color-mix(in srgb,var(--indigo) 40%,var(--line));box-shadow:var(--lift)}
 .mcard .art{aspect-ratio:1/1;position:relative;display:block;background:var(--paper);border-bottom:1px solid var(--hair);text-decoration:none}
-.mcard .art img{width:100%;height:100%;object-fit:contain;padding:10px;mix-blend-mode:multiply}
+.mcard .art{overflow:hidden}
+.mcard .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:10px;mix-blend-mode:multiply}
 .mcard .ph span:first-child{font-size:20px}.mcard .ph span+span{font-size:11.5px}
 .mcard .in{padding:11px 12px 4px;display:flex;flex-direction:column;gap:5px;flex:1}
 .mcard .meta{font-size:11.5px;color:var(--muted)}
@@ -2414,10 +2424,11 @@ details[open]>summary.dr-top{border-bottom-color:transparent}
 
 /* ---------- home: shop by brand, a bento of tiles with product photos ---------- */
 .brands{padding-top:68px}
-.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(216px,auto);gap:16px;grid-auto-flow:dense}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:minmax(216px,auto);gap:16px;grid-auto-flow:dense}
 .bt{position:relative;min-width:0}
-.bt.xl{grid-column:span 2;grid-row:span 2}
-.bt.wide,.bt.half{grid-column:span 2}
+.bt.xl{grid-column:span 6;grid-row:span 2}
+.bt.wide,.bt.half{grid-column:span 6}
+.bt.third{grid-column:span 4}
 .bt.full{grid-column:1 / -1}
 .bt-in{position:relative;height:100%;display:flex;flex-direction:column;gap:18px;padding:22px;border-radius:22px;overflow:hidden;
   background:#fff;border:1px solid var(--line);box-shadow:var(--d1);color:var(--ink);
@@ -2481,8 +2492,12 @@ details[open]>summary.dr-top{border-bottom-color:transparent}
   .bt.xl{grid-row:auto;grid-column:1 / -1}
   .bt.xl .bt-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
   .bt.xl .bt-ph{margin-top:0}
-  .bt.half{grid-column:span 1}
-  .bt.half.lone{grid-column:1 / -1}
+  .bt.wide,.bt.full{grid-column:1 / -1}
+  .bt.half,.bt.third{grid-column:span 1}
+  .bt.half.lone,.bt.third.lone{grid-column:1 / -1}
+  .bt.third.lone .bt-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);align-items:center}
+  .bt.third.lone .bt-copy{padding-right:0}
+  .bt.third.lone .bt-go{display:none}
   .bt.half:not(.lone) .bt-in{display:flex;flex-direction:column-reverse;justify-content:flex-end}
 }
 @media(max-width:560px){
@@ -2495,11 +2510,12 @@ details[open]>summary.dr-top{border-bottom-color:transparent}
   .bt-n{min-height:22px;font-size:11px;padding:0 8px}
   .bt-go{width:34px;height:34px;top:12px;right:12px}.bt-go svg{width:16px;height:16px}
   .bt-copy{padding-right:40px}
-  .bt-ph{gap:8px;grid-auto-columns:calc((100% - 16px) / 3)}.bt-ph span{border-radius:10px;padding:5px}
-  .bt.xl .bt-in,.bt.wide .bt-in,.bt.full .bt-in,.bt.half.lone .bt-in{display:flex;flex-direction:column;padding:16px}
+  .bt-ph{gap:8px;grid-auto-columns:minmax(0,88px)}.bt-ph span{border-radius:10px;padding:5px}
+  .bt.xl .bt-in,.bt.wide .bt-in,.bt.full .bt-in,.bt.half.lone .bt-in,.bt.third.lone .bt-in{display:flex;flex-direction:column;align-items:stretch;padding:16px}
   .bt.xl h3{font-size:24px;margin-top:10px}
-  .bt.xl p,.bt.wide p,.bt.full p,.bt.half.lone p{display:block;font-size:13.5px}
-  .bt.wide .bt-copy,.bt.full .bt-copy,.bt.half.lone .bt-copy{padding-right:0}
+  .bt.xl p,.bt.wide p,.bt.full p,.bt.half.lone p,.bt.third.lone p{display:block;font-size:13.5px}
+  .bt.wide .bt-copy,.bt.full .bt-copy,.bt.half.lone .bt-copy,.bt.third.lone .bt-copy{padding-right:0}
+  .st-pack{left:7%}
   .bt-links{gap:6px;margin-top:12px}.bt-links a{min-height:38px;padding:0 12px;font-size:12.5px}
 }
 
@@ -2759,12 +2775,15 @@ fieldset.cosec>legend+*{clear:both}
     $h30_ = set_by_slug('30th-celebration'); $hetb_ = product('30th-celebration-elite-trainer-box');
     $hetb_ok_ = $hetb_ && can_order($hetb_);
     $hlt_ = $hetb_ok_ ? array_slice(tiers($hetb_), 0, 4) : [];
-    if(is_file(FK_ROOT.'/'.SITE_HERO)): ?>
+    $hero_ = site_pic(SITE_HERO, ['30th-celebration-elite-trainer-box', 'pokemon-30th-celebration-pokemon-center-elite-trainer-box']);
+    $pack_ = site_pic(SITE_PACK, ['pokemon-30th-celebration-english-booster-pack']);
+    if($hero_ === '') foreach(new_first($in_stock) as $p_) if($ph_ = photos($p_['id'])){ $hero_ = $ph_[0]; break; }
+    if($hero_ !== ''): ?>
     <div class="stage" data-tilt="7">
       <div class="st-rest"><div class="st-in" data-tilt-in>
         <span class="st-floor" aria-hidden="true"></span>
-        <a class="st-etb" href="<?= h($hetb_ ? url('product', ['id'=>$hetb_['id']]) : url('catalog')) ?>"><?= img_tag(SITE_HERO, 'Pokémon TCG 30th Celebration Elite Trainer Box', '(max-width:960px) 70vw, 460px', true) ?></a>
-        <?php if(is_file(FK_ROOT.'/'.SITE_PACK)): ?><a class="st-pack" href="<?= h($h30_ ? url('set', ['s'=>$h30_['slug']]) : url('catalog')) ?>"><?= img_tag(SITE_PACK, 'Pokémon TCG 30th Celebration booster pack with Pikachu, Mew and Mewtwo', '(max-width:960px) 30vw, 190px') ?></a><?php endif; ?>
+        <a class="st-etb" href="<?= h($hetb_ ? url('product', ['id'=>$hetb_['id']]) : url('catalog')) ?>"><?= img_tag($hero_, 'Pokémon TCG 30th Celebration Elite Trainer Box', '(max-width:960px) 70vw, 460px', true) ?></a>
+        <?php if($pack_ !== ''): ?><a class="st-pack" href="<?= h($h30_ ? url('set', ['s'=>$h30_['slug']]) : url('catalog')) ?>"><?= img_tag($pack_, 'Pokémon TCG 30th Celebration booster pack with Pikachu, Mew and Mewtwo', '(max-width:960px) 30vw, 190px') ?></a><?php endif; ?>
         <?php if($hlt_): ?>
         <a class="st-price" href="<?= h(url('product', ['id'=>$hetb_['id']])) ?>">
           <span class="sp-k">30th Celebration ETB</span>
@@ -2794,7 +2813,7 @@ fieldset.cosec>legend+*{clear:both}
   /* where each tile sits on a four-column grid: one large beside two wide, then a row for the rest.
      On tablets the grid has two columns, and an odd tile out on the last row takes the full width */
   $nb_ = count($bt_); $rest_ = max(0, $nb_ - 3);
-  $sizes_ = $nb_ <= 2 ? array_fill(0, $nb_, 'xl') : array_merge(['xl', 'wide', 'wide'], [[], ['full'], ['half', 'half'], ['', '', 'half']][$rest_] ?? []);
+  $sizes_ = $nb_ <= 2 ? array_fill(0, $nb_, 'xl') : array_merge(['xl', 'wide', 'wide'], [[], ['full'], ['half', 'half'], ['third', 'third', 'third']][$rest_] ?? []);
   if($rest_ % 2 === 1 && $rest_ > 1) $sizes_[$nb_ - 1] .= ' lone';
   $size_ = fn($i)=>$sizes_[$i] ?? '';
   if($bt_): ?>
@@ -2838,8 +2857,8 @@ fieldset.cosec>legend+*{clear:both}
       isset($CATEGORIES['onepiece']) ? $orderable(array_filter($PRODUCTS, fn($p)=>$p['cat'] === 'onepiece')) : [], 'All One Piece', isset($CATEGORIES['onepiece']) ? url('catalog', ['cat'=>'onepiece']) : ''],
   ];
   foreach($rails as $ri_=>$rail_): [$rt, $rs, $rp, $rl, $ru] = $rail_; $rn_ = $rail_[5] ?? count($rp); if(count($rp) < 3) continue;
-    /* products with a photo first, in the same order otherwise */
-    $rp = array_merge(array_filter($rp, fn($p)=>photos($p['id'])), array_filter($rp, fn($p)=>!photos($p['id']))); ?>
+    /* products with a photo first, one per set before any set repeats, then those without a photo */
+    $rp = array_merge(photo_picks($rp, count($rp)), array_values(array_filter($rp, fn($p)=>!photos($p['id'])))); ?>
   <section class="hsec<?= $ri_ % 2 ? '' : ' alt' ?>"><div class="wrap">
     <div class="sechead" data-rv><div><h2><?= h($rt) ?></h2><p><?= h($rs) ?></p></div>
       <?php if($ru !== ''): ?><a href="<?= h($ru) ?>"><?= h($rl) ?> (<?= (int)$rn_ ?>) →</a><?php endif; ?></div>
@@ -2851,7 +2870,7 @@ fieldset.cosec>legend+*{clear:both}
   $f30 = set_by_slug('30th-celebration'); $etb30 = product('30th-celebration-elite-trainer-box');
   if($f30): ?>
   <section class="feature"><div class="wrap fgrid" data-rv>
-    <a class="f30" href="<?= h($etb30 ? url('product', ['id'=>$etb30['id']]) : url('set', ['s'=>$f30['slug']])) ?>"><?= is_file(FK_ROOT.'/'.SITE_ETB_IN) ? img_tag(SITE_ETB_IN, 'What’s inside the Pokémon TCG 30th Celebration Elite Trainer Box', '(max-width:640px) 90vw, 340px') : '<span class="f30-t">30<sup>th</sup></span>' ?></a>
+    <a class="f30<?= is_file(FK_ROOT.'/'.SITE_ETB_IN) ? '' : ' ph' ?>" href="<?= h($etb30 ? url('product', ['id'=>$etb30['id']]) : url('set', ['s'=>$f30['slug']])) ?>"><?php $fin_ = site_pic(SITE_ETB_IN, ['30th-celebration-elite-trainer-box', 'pokemon-30th-celebration-booster-bundle']); ?><?= $fin_ !== '' ? img_tag($fin_, $fin_ === SITE_ETB_IN ? 'What’s inside the Pokémon TCG 30th Celebration Elite Trainer Box' : 'Pokémon TCG 30th Celebration Elite Trainer Box', '(max-width:960px) 90vw, 620px') : '<span class="f30-t">30<sup>th</sup></span>' ?></a>
     <div class="ftext">
       <span class="kicker">30th anniversary</span>
       <h2>Pokémon TCG: 30th Celebration</h2>
