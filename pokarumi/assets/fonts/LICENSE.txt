@@ -1,0 +1,14 @@
+All fonts in this folder are licensed under the SIL Open Font License 1.1 (https://openfontlicense.org).
+
+rubik-latin.woff2, rubik-latin-ext.woff2
+  Rubik, by Hubert and Fischer, Meir Sadan, Cyreal. https://fonts.google.com/specimen/Rubik
+
+nunito-sans-latin.woff2, nunito-sans-latin-ext.woff2
+  Nunito Sans, by Vernon Adams, Jacques Le Bailly, Manvel Shmavonyan, Alexei Vanyashin. https://fonts.google.com/specimen/Nunito+Sans
+
+m-plus-rounded-1c-800-brand.woff2
+  M PLUS Rounded 1c ExtraBold, by Coji Morishita. https://fonts.google.com/specimen/M+PLUS+Rounded+1c
+  Subset to the brand words only: ポカルミ 本物 日本 株式会社 一歩 卸 ・
+
+To add a Japanese character, subset the font again (pyftsubset MPLUSRounded1c-ExtraBold.ttf --text="..." --flavor=woff2)
+and add the character to the unicode-range of its @font-face rule in index.php.
