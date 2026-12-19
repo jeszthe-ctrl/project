@@ -2422,101 +2422,40 @@ details[open]>summary.dr-top{border-bottom-color:transparent}
 }
 @media(prefers-reduced-motion:reduce){.st-pack{animation:none}.st-etb,.st-price{transition:none}.st-etb:hover,.st-price:hover{translate:none}}
 
-/* ---------- home: shop by brand, a bento of tiles with product photos ---------- */
+/* ---------- home: shop by brand, six equal cards ---------- */
 .brands{padding-top:68px}
-.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:minmax(216px,auto);gap:16px;grid-auto-flow:dense}
-.bt{position:relative;min-width:0}
-.bt.xl{grid-column:span 6;grid-row:span 2}
-.bt.wide,.bt.half{grid-column:span 6}
-.bt.third{grid-column:span 4}
-.bt.full{grid-column:1 / -1}
-.bt-in{position:relative;height:100%;display:flex;flex-direction:column;gap:18px;padding:22px;border-radius:22px;overflow:hidden;
-  background:#fff;border:1px solid var(--line);box-shadow:var(--d1);color:var(--ink);
-  transition:box-shadow .3s var(--ease),translate .3s var(--ease),border-color .3s}
-.bt:hover .bt-in{box-shadow:var(--d2);translate:0 -3px}
-.bt-copy{position:relative;z-index:2;max-width:100%;padding-right:50px}
-.bt-n{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:750;letter-spacing:.01em;background:var(--tint);color:var(--indigo)}
-.bt h3{font-family:var(--display);font-size:20px;font-weight:750;letter-spacing:-.02em;margin:10px 0 6px;color:inherit}
-.bt h3 a{color:inherit;text-decoration:none}
-.bt h3 a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:22px}
-.bt h3 a:focus-visible{outline:none}
-.bt h3 a:focus-visible::after{outline:3px solid var(--indigo);outline-offset:3px}
-.bt p{font-size:14px;line-height:1.5;color:var(--ink2);max-width:44ch}
-.bt-links{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:2}
-.bt-links a{display:inline-flex;align-items:center;min-height:40px;padding:0 15px;border-radius:999px;font-size:13.5px;font-weight:650;text-decoration:none;
-  background:#fff;color:var(--ink);border:1px solid var(--line);transition:background .2s,border-color .2s,color .2s}
-.bt-links a:hover{border-color:var(--ink)}
-.bt-go{position:absolute;top:18px;right:18px;z-index:2;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
-  background:#fff;color:var(--ink);box-shadow:var(--d1);transition:transform .3s var(--ease)}
-.bt-go svg{width:20px;height:20px}
-.bt:hover .bt-go{transform:translateX(3px)}
-/* the photos: white squares, side by side */
-.bt-ph{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;margin-top:auto}
-.bt-ph span{display:grid;place-items:center;aspect-ratio:1;border-radius:14px;background:#fff;padding:8px;box-shadow:0 1px 2px rgba(11,15,25,.08)}
-.bt-ph img{width:100%;height:100%;object-fit:contain}
-.bt.xl .bt-in{padding:30px}
-.bt.xl h3{font-size:clamp(26px,2.5vw,34px);margin-top:16px}
-.bt.xl p{font-size:15.5px}
-.bt.xl .bt-ph{gap:14px}
-.bt.xl .bt-ph span{border-radius:16px;padding:12px}
-/* wide, half and full tiles: copy on the left, photos on the right */
-.bt.wide .bt-in,.bt.half .bt-in,.bt.full .bt-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);align-items:center;gap:20px}
-.bt.wide .bt-ph,.bt.half .bt-ph,.bt.full .bt-ph{margin-top:0}
-.bt.wide .bt-go,.bt.half .bt-go,.bt.full .bt-go{top:auto;bottom:auto;top:18px}
-.bt.wide .bt-copy,.bt.half .bt-copy,.bt.full .bt-copy{padding-right:0}
-.bt.wide .bt-in>.bt-go,.bt.half .bt-in>.bt-go,.bt.full .bt-in>.bt-go{display:none}
-/* small tiles: photos on top, copy below */
-.bt:not(.xl,.wide,.half,.full) .bt-in{flex-direction:column-reverse;justify-content:flex-end}
-.bt:not(.xl,.wide,.half,.full) .bt-ph{margin-top:0}
-.bt:not(.xl,.wide,.half,.full) .bt-go{top:auto;bottom:18px}
-/* colours: the two Pokémon ranges in brand blue and ink, the rest on light tints */
-.bt-en .bt-in{background:linear-gradient(150deg,#1D4ED8 0%,#1E3A8A 100%);border-color:transparent;color:#fff}
-.bt-jp .bt-in{background:linear-gradient(150deg,#1F2937 0%,#0B0F19 100%);border-color:transparent;color:#fff}
-.bt-en p,.bt-jp p{color:rgba(255,255,255,.85)}
-.bt-en .bt-n,.bt-jp .bt-n{background:rgba(255,255,255,.14);color:#fff}
-.bt-jp .bt-n{background:#C8102E}
-.bt-en .bt-links a,.bt-jp .bt-links a{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.3)}
-.bt-en .bt-links a:hover,.bt-jp .bt-links a:hover{background:#fff;color:var(--ink);border-color:#fff}
-.bt-en .bt-go,.bt-jp .bt-go{background:rgba(255,255,255,.14);color:#fff;box-shadow:none}
-.bt-en .bt-ph span,.bt-jp .bt-ph span{box-shadow:none}
-.bt-op .bt-in{background:linear-gradient(160deg,#FFF4EA 0%,#FFFFFF 70%)}
-.bt-op .bt-n{background:#FFE4CC;color:#9A3412}
-.bt-pc .bt-in{background:linear-gradient(160deg,#EAF0FF 0%,#FFFFFF 70%)}
-.bt-upc .bt-in{background:linear-gradient(160deg,#F1EDFF 0%,#FFFFFF 70%)}
-.bt-upc .bt-n{background:#E6DFFF;color:#4C2FC2}
-.bt-acc .bt-in{background:linear-gradient(160deg,#F1F5F9 0%,#FFFFFF 70%)}
-.bt-acc .bt-n{background:#E2E8F0;color:#1E293B}
-.bt-op .bt-ph span,.bt-pc .bt-ph span,.bt-upc .bt-ph span,.bt-acc .bt-ph span{border:1px solid var(--line);box-shadow:none}
+.bgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.bcard{position:relative;display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;
+  transition:border-color .25s,box-shadow .3s var(--ease),translate .3s var(--ease)}
+.bcard:hover{border-color:#CBD2DC;box-shadow:var(--d2);translate:0 -3px}
+.bc-ph{position:relative;aspect-ratio:4/3;background:#F3F4F6;overflow:hidden}
+.bc-ph img{position:absolute;inset:0;box-sizing:border-box;width:100%;height:100%;padding:28px;object-fit:contain;mix-blend-mode:multiply;transition:transform .5s var(--ease)}
+.bcard:hover .bc-ph img{transform:scale(1.04)}
+.bc-body{display:flex;flex-direction:column;flex:1;padding:20px 22px 22px}
+.bcard h3{font-family:var(--display);font-size:19px;font-weight:750;letter-spacing:-.02em;margin:0;color:var(--ink)}
+.bcard h3 a{color:inherit;text-decoration:none}
+.bcard h3 a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:20px}
+.bcard h3 a:focus-visible{outline:none}
+.bcard h3 a:focus-visible::after{outline:3px solid var(--indigo);outline-offset:3px}
+.bcard p{margin:6px 0 18px;font-size:14.5px;line-height:1.5;color:var(--ink2)}
+.bc-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--hair);font-size:13.5px;color:var(--muted);font-weight:600}
+.bc-go{display:inline-flex;align-items:center;gap:6px;color:var(--indigo);font-weight:700}
+.bc-go svg{width:16px;height:16px;transition:transform .3s var(--ease)}
+.bcard:hover .bc-go svg{transform:translateX(3px)}
 @media(max-width:1023px){
-  .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(200px,auto);gap:12px}
-  .bt.xl{grid-row:auto;grid-column:1 / -1}
-  .bt.xl .bt-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
-  .bt.xl .bt-ph{margin-top:0}
-  .bt.wide,.bt.full{grid-column:1 / -1}
-  .bt.half,.bt.third{grid-column:span 1}
-  .bt.half.lone,.bt.third.lone{grid-column:1 / -1}
-  .bt.third.lone .bt-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);align-items:center}
-  .bt.third.lone .bt-copy{padding-right:0}
-  .bt.third.lone .bt-go{display:none}
-  .bt.half:not(.lone) .bt-in{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+  .bgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 }
 @media(max-width:560px){
   .brands{padding-top:40px}
-  .bento{grid-auto-rows:auto;gap:10px}
-  .bt-in{padding:16px;border-radius:18px;gap:14px}
-  .bt h3{font-size:17px;margin:8px 0 0}
-  .bt h3 a::after{border-radius:18px}
-  .bt p{display:none}
-  .bt-n{min-height:22px;font-size:11px;padding:0 8px}
-  .bt-go{width:34px;height:34px;top:12px;right:12px}.bt-go svg{width:16px;height:16px}
-  .bt-copy{padding-right:40px}
-  .bt-ph{gap:8px;grid-auto-columns:minmax(0,88px)}.bt-ph span{border-radius:10px;padding:5px}
-  .bt.xl .bt-in,.bt.wide .bt-in,.bt.full .bt-in,.bt.half.lone .bt-in,.bt.third.lone .bt-in{display:flex;flex-direction:column;align-items:stretch;padding:16px}
-  .bt.xl h3{font-size:24px;margin-top:10px}
-  .bt.xl p,.bt.wide p,.bt.full p,.bt.half.lone p,.bt.third.lone p{display:block;font-size:13.5px}
-  .bt.wide .bt-copy,.bt.full .bt-copy,.bt.half.lone .bt-copy,.bt.third.lone .bt-copy{padding-right:0}
+  .bgrid{grid-template-columns:1fr;gap:10px}
+  .bcard{flex-direction:row;align-items:stretch;min-height:116px;border-radius:16px}
+  .bcard h3 a::after{border-radius:16px}
+  .bc-ph{flex:none;width:104px;aspect-ratio:auto}.bc-ph img{padding:10px}
+  .bc-body{padding:12px 16px;min-width:0;justify-content:center}
+  .bcard h3{font-size:16px}
+  .bcard p{font-size:13px;margin:2px 0 0}
+  .bc-foot{border-top:0;padding-top:0;margin-top:6px;font-size:12.5px}
   .st-pack{left:7%}
-  .bt-links{gap:6px;margin-top:12px}.bt-links a{min-height:38px;padding:0 12px;font-size:12.5px}
 }
 
 /* ---------- home: depth on the rest of the page ---------- */
@@ -2529,7 +2468,7 @@ details[open]>summary.dr-top{border-bottom-color:transparent}
 .spec span:first-child small{display:block;font-size:12px;font-weight:500;color:var(--muted);opacity:.9}
 .spec a{color:var(--link);text-decoration:none}.spec a:hover{text-decoration:underline}
 .hcontent .spec{box-shadow:var(--d2)}
-@media (prefers-reduced-motion:reduce){.bt:hover .bt-in,.mcard:hover,.why .whygrid>div:hover{translate:none}.bt:hover .bt-go{transform:none}}
+@media (prefers-reduced-motion:reduce){.bcard:hover,.mcard:hover,.why .whygrid>div:hover{translate:none}.bcard:hover .bc-ph img,.bcard:hover .bc-go svg{transform:none}}
 
 /* ---------- checkout: three short steps, the summary beside them (above them, folded, on phones) ---------- */
 .co{padding:26px 0 64px}
@@ -2797,47 +2736,38 @@ fieldset.cosec>legend+*{clear:both}
     <?php endif; ?>
   </div></section>
 
-  <?php /* shop by brand: a bento of tiles, the two Pokémon ranges largest. Each tile shows photos of
-     its newest products that have one */
+  <?php /* shop by brand: six equal cards, all in the same white style, so no range is favoured.
+     Each card shows one photo of its newest product, never the same product twice */
   $lang_ = fn($l)=>array_filter($PRODUCTS, fn($p)=>$p['cat'] !== 'onepiece' && $p['cat'] !== 'accessories' && product_lang($p) === $l);
   $bt_ = [];
-  if($ps_ = $lang_('English')) $bt_[] = ['en', 'Pokémon English', url('catalog', ['lang'=>'english']), $ps_, 'Elite Trainer Boxes, booster boxes, bundles and Ultra-Premium Collections, in English.',
-    nav_links([nav_cat('etb', 'Elite Trainer Boxes'), nav_coll('english-pokemon-booster-boxes', 'Booster boxes'), nav_coll('pokemon-booster-bundles', 'Bundles'), nav_coll('pokemon-ultra-premium-collections', 'UPCs')]), 'EN'];
-  if($ps_ = $lang_('Japanese')) $bt_[] = ['jp', 'Pokémon Japanese', url('catalog', ['lang'=>'japanese']), $ps_, 'Sealed Japanese booster boxes and single cards, shipped straight from Japan.',
-    nav_links([nav_coll('japanese-pokemon-booster-boxes', 'Booster boxes'), nav_cat('singles', 'Single cards'), nav_series('mega', 'Mega Evolution sets')]), '日本'];
-  if(isset($CATEGORIES['onepiece']) && ($ps_ = array_filter($PRODUCTS, fn($p)=>$p['cat'] === 'onepiece'))) $bt_[] = ['op', 'One Piece Card Game', url('catalog', ['cat'=>'onepiece']), $ps_, 'English booster boxes from OP-01, extra boosters and starter decks.',
-    nav_links([nav_coll('one-piece-booster-boxes', 'Booster boxes'), nav_coll('one-piece-starter-decks', 'Starter decks')]), 'OP'];
-  if(($c_ = collection_by_slug('pokemon-center-elite-trainer-boxes')) && ($ps_ = collection_products($c_))) $bt_[] = ['pc', 'Pokémon Center ETBs', url('collection', ['c'=>'pokemon-center-elite-trainer-boxes']), $ps_, 'The Pokémon Center exclusive ETB for every recent set.', [], 'PC'];
-  if(($c_ = collection_by_slug('pokemon-ultra-premium-collections')) && ($ps_ = collection_products($c_))) $bt_[] = ['upc', 'Ultra-Premium Collections', url('collection', ['c'=>'pokemon-ultra-premium-collections']), $ps_, 'The top tier of Pokémon sealed product.', [], 'UPC'];
-  if(isset($CATEGORIES['accessories']) && ($ps_ = array_filter($PRODUCTS, fn($p)=>$p['cat'] === 'accessories'))) $bt_[] = ['acc', 'Accessories', url('catalog', ['cat'=>'accessories']), $ps_, 'Sleeves, binders, deck boxes and playmats.', [], '+'];
-  /* where each tile sits on a four-column grid: one large beside two wide, then a row for the rest.
-     On tablets the grid has two columns, and an odd tile out on the last row takes the full width */
-  $nb_ = count($bt_); $rest_ = max(0, $nb_ - 3);
-  $sizes_ = $nb_ <= 2 ? array_fill(0, $nb_, 'xl') : array_merge(['xl', 'wide', 'wide'], [[], ['full'], ['half', 'half'], ['third', 'third', 'third']][$rest_] ?? []);
-  if($rest_ % 2 === 1 && $rest_ > 1) $sizes_[$nb_ - 1] .= ' lone';
-  $size_ = fn($i)=>$sizes_[$i] ?? '';
+  if($ps_ = $lang_('English')) $bt_[] = ['Pokémon English', url('catalog', ['lang'=>'english']), $ps_, 'ETBs, booster boxes, bundles and UPCs.'];
+  if($ps_ = $lang_('Japanese')) $bt_[] = ['Pokémon Japanese', url('catalog', ['lang'=>'japanese']), $ps_, 'Booster boxes and single cards from Japan.'];
+  if(isset($CATEGORIES['onepiece']) && ($ps_ = array_filter($PRODUCTS, fn($p)=>$p['cat'] === 'onepiece'))) $bt_[] = ['One Piece Card Game', url('catalog', ['cat'=>'onepiece']), $ps_, 'Booster boxes, extra boosters and starter decks.'];
+  if(($c_ = collection_by_slug('pokemon-center-elite-trainer-boxes')) && ($ps_ = collection_products($c_))) $bt_[] = ['Pokémon Center ETBs', url('collection', ['c'=>'pokemon-center-elite-trainer-boxes']), $ps_, 'The exclusive ETB for every recent set.'];
+  if(($c_ = collection_by_slug('pokemon-ultra-premium-collections')) && ($ps_ = collection_products($c_))) $bt_[] = ['Ultra-Premium Collections', url('collection', ['c'=>'pokemon-ultra-premium-collections']), $ps_, 'The top tier of Pokémon sealed product.'];
+  if(isset($CATEGORIES['accessories']) && ($ps_ = array_filter($PRODUCTS, fn($p)=>$p['cat'] === 'accessories'))) $bt_[] = ['Accessories', url('catalog', ['cat'=>'accessories']), $ps_, 'Sleeves, binders, deck boxes and playmats.'];
+  $used_ = [];
+  foreach($bt_ as &$b_){
+    $b_[4] = '';
+    foreach(photo_picks($b_[2], 12) as $p_) if(!isset($used_[$p_['id']])){ $used_[$p_['id']] = 1; $b_[4] = photos($p_['id'])[0]; break; }
+  } unset($b_);
   if($bt_): ?>
   <section class="hsec brands"><div class="wrap">
     <div class="sechead" data-rv><div><h2>Shop by brand</h2>
       <p>English and Japanese Pokémon, One Piece Card Game and the accessories to go with them.</p></div>
       <a href="<?= url('catalog') ?>">See everything →</a></div>
-    <div class="bento">
-      <?php foreach($bt_ as $i_=>[$bk, $bl, $bu, $bps, $bd, $blinks, $bmark]): ?>
-      <?php $bph_ = array_map(fn($p)=>photos($p['id'])[0], photo_picks($bps, str_contains($size_($i_), 'xl') ? 3 : 2)); ?>
-      <article class="bt bt-<?= $bk ?> <?= $size_($i_) ?>" data-rv>
-        <div class="bt-in">
-          <div class="bt-copy">
-            <span class="bt-n"><?= count($bps) ?> products</span>
-            <h3><a href="<?= h($bu) ?>"><?= h($bl) ?></a></h3>
-            <p><?= h($bd) ?></p>
-            <?php if($blinks): ?><ul class="bt-links"><?php foreach($blinks as [$tl, $tu]): ?><li><a href="<?= h($tu) ?>"><?= h($tl) ?></a></li><?php endforeach; ?></ul><?php endif; ?>
-          </div>
-          <?php if($bph_): ?><div class="bt-ph" aria-hidden="true"><?php foreach($bph_ as $r_): ?><span><?= img_tag($r_, '', '160px') ?></span><?php endforeach; ?></div><?php endif; ?>
-          <span class="bt-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+    <ul class="bgrid">
+      <?php foreach($bt_ as [$bl, $bu, $bps, $bd, $bph]): ?>
+      <li class="bcard" data-rv>
+        <div class="bc-ph" aria-hidden="true"><?= $bph ? img_tag($bph, '', '(max-width:560px) 104px, (max-width:1023px) 46vw, 380px') : '' ?></div>
+        <div class="bc-body">
+          <h3><a href="<?= h($bu) ?>"><?= h($bl) ?></a></h3>
+          <p><?= h($bd) ?></p>
+          <div class="bc-foot"><span><?= count($bps) ?> products</span><span class="bc-go" aria-hidden="true">Shop <svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div>
         </div>
-      </article>
+      </li>
       <?php endforeach; ?>
-    </div>
+    </ul>
   </div></section>
   <?php endif; ?>
 
