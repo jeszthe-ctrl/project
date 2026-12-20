@@ -89,17 +89,17 @@ function customs_estimate($store, $cc, $goods, $ship, $method='standard'){
 /* one plain sentence about import charges in a country, for its page, its questions and the checkout */
 function customs_summary($store, $cc, $country){
   $r = customs_rule($store, $cc);
-  if(!$r) return 'Import duty, taxes and clearance fees are set by '.$country.' and are paid by the buyer, usually to the carrier on delivery.';
-  if(isset($r['estimate']) && !$r['estimate']) return 'Import charges in '.$country.' depend on how you import, so they aren’t estimated at checkout. They are the buyer’s, and not in our prices.';
-  if(!empty($r['flat'])) return 'Courier parcels to '.$country.' up to US$'.number_format((float)($r['flat_limit'] ?? 0)).' usually clear at a flat '.pct($r['flat']).' for duty and tax, paid by the buyer.';
+  if(!$r) return $country.' sets its own import duty, taxes and clearance fees; the buyer pays them, normally to the carrier at delivery.';
+  if(isset($r['estimate']) && !$r['estimate']) return 'What you pay at import in '.$country.' depends on how you import, so checkout doesn’t estimate it. These charges fall to the buyer and aren’t part of our prices.';
+  if(!empty($r['flat'])) return 'Courier parcels to '.$country.' worth up to US$'.number_format((float)($r['flat_limit'] ?? 0)).' normally clear at a flat '.pct($r['flat']).' covering duty and tax, which the buyer pays.';
   $bits = [];
   if((float)($r['tax_rate'] ?? 0) > 0) $bits[] = ($r['tax'] ?: 'Import tax').' of '.pct($r['tax_rate']);
   if((float)($r['duty'] ?? 0) > 0) $bits[] = 'duty of '.pct($r['duty']);
-  if(!$bits) return $country.' charges no import duty or tax on trading cards.';
-  $s = ucfirst(implode(' and ', $bits)).' '.(count($bits) > 1 ? 'are' : 'is').' charged at import in '.$country;
+  if(!$bits) return 'Trading cards enter '.$country.' free of import duty and tax.';
+  $s = (preg_match('/^(United |Netherlands|Czech Republic|Philippines|Bahamas|Maldives)/', $country) ? 'The ' : '').$country.' charges '.preg_replace('/^Import\b/', 'import', implode(' and ', $bits)).' on imports';
   $pp = customs_cfg($store)['us_prepay'];
-  if($cc === 'US' && !empty($pp['on'])) return $s.'. By '.ship_methods($store)['standard']['label'].', on parcels with goods up to US$'.number_format((float)$pp['limit_usd']).', we prepay it and add it to your order; otherwise the carrier collects it on delivery.';
-  return $s.', paid by the buyer when the parcel arrives. It isn’t in our prices, and checkout shows an estimate.';
+  if($cc === 'US' && !empty($pp['on'])) return $s.'. For '.ship_methods($store)['standard']['label'].' parcels with goods up to US$'.number_format((float)$pp['limit_usd']).', we pay it in advance and add it to your order; in every other case the carrier collects it at delivery.';
+  return $s.', paid by the buyer when the parcel arrives. Our prices leave import charges out, and checkout gives you an estimate.';
 }
 
 /* a few words on a country's import charges, for cards and tables: "Import VAT 19% + duty 2.7%" */

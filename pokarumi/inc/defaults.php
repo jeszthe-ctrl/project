@@ -8,7 +8,7 @@ $d = [
   'settings' => [
     'brand'         => 'Pokarumi',
     'kanji'         => 'ポカルミ',
-    'tagline'       => 'Japanese Pokémon TCG wholesale, shipped worldwide from Japan',
+    'tagline'       => 'Sealed Pokémon & One Piece cards, wholesale from Japan',
     'legal_name'    => 'Ippo Co., Ltd. (株式会社一歩)',
     'address'       => '4-7-1 Hakusancho, Tajimi-shi, Gifu 507-0038, Japan',
     /* the company behind the shop, for the Legal notice (特定商取引法に基づく表記), the footer and the company details on policy pages */
@@ -27,12 +27,12 @@ $d = [
     'reply_hours'   => 12,
     'hold_hours'    => 48,
     'min_order_usd' => 100,
-    'strip_text'    => 'Shipped tracked from Japan · Japanese and English sealed product · A full price ladder on every listing',
+    'strip_text'    => 'Tracked from Japan · Sealed Japanese & English product · Bulk prices shown on every item',
     'strip_link_text' => 'Aura Seeker preorders open →',
     'strip_link_url'  => 'index.php?p=product&id=aura-seeker-booster-box',
     'hero_title'    => 'Sealed in Japan. Priced in the open.',
-    'hero_lede'     => 'Japanese and English Pokémon cards and the One Piece Card Game: booster boxes, Elite Trainer Boxes, Pokémon Center ETBs, collections, sealed cases and graded singles. For card shops, online retailers, tournament organizers and distributors. No application: every listing shows its minimum and its full price ladder.',
-    'footer_blurb'  => 'Independent distributor of Japanese and English trading card games, shipping sealed product and singles worldwide from Japan to card shops, online retailers, tournament organizers and distributors.',
+    'hero_lede'     => 'Sealed Pokémon cards in Japanese and English, plus the One Piece Card Game: booster boxes, Elite Trainer Boxes, Pokémon Center ETBs, collections, sealed cases and graded singles. Built for card shops, online stores, event organizers and distributors. Nothing to apply for: each listing shows its minimum and every bulk price.',
+    'footer_blurb'  => 'An independent Japanese distributor of Pokémon and One Piece trading cards, sending sealed product and singles from Japan to card shops, online stores, event organizers and distributors in every country.',
     'shipping_reviewed' => true,         /* the TCGplayer-based starting rates below are the shop's rates (Admin → Shipping) */
     'pretty_urls'   => false,            /* clean addresses like /products/151-booster-box: switched on by themselves when the host supports them */
     'pretty_auto'   => false,            /* set once that automatic switch has happened, so turning them off in the admin sticks */
@@ -70,578 +70,577 @@ $d = [
      'name'=>'Storm Emeralda Elite Trainer Box', 'set'=>'Storm Emeralda', 'cat'=>'etb', 'cond'=>'Sealed',
      'moq'=>6, 'step'=>6, 'status'=>'in', 'release'=>'', 'weight'=>0.9, 'hidden'=>false,
      'ladder'=>[[6,38.00],[18,36.09],[36,34.89]],
-     'desc'=>'A factory-sealed Storm Emeralda Elite Trainer Box from the Pokémon TCG Mega Evolution series, in English.
+     'desc'=>'Storm Emeralda Elite Trainer Box, English, from the Pokémon TCG\'s Mega Evolution era, in its factory seal.
 
-Inside are booster packs plus card sleeves, dice, damage counters, energy cards and the set promo, packed in a storage box — everything needed to open and play Storm Emeralda. A steady seller next to [Storm Emeralda booster boxes](product:storm-emeralda-m6-booster-box).
+In the storage box: booster packs, the set promo, card sleeves, dice, damage counters and Energy cards, so a buyer can open Storm Emeralda and play it the same evening. Shops usually stock it beside [Storm Emeralda booster boxes](product:storm-emeralda-m6-booster-box).
 
-- Sealed Storm Emeralda Elite Trainer Box
-- Booster packs, sleeves, dice, damage counters, energy cards and promo
-- Sold in sixes, with lower prices from 18 and 36'],
+- Storm Emeralda Elite Trainer Box, factory sealed
+- Packs, promo, sleeves, dice, damage counters and Energy
+- Order in sixes; cheaper from 18 and again from 36'],
     ['id'=>'30th-celebration-m6a-booster-box', 'sku'=>'PK-BB-M6A-01',
      'name'=>'30th Celebration (M6A) Booster Box', 'set'=>'30th Celebration', 'cat'=>'boxes', 'cond'=>'Sealed',
      'moq'=>6, 'step'=>6, 'status'=>'in', 'release'=>'', 'weight'=>0.4, 'hidden'=>false,
      'ladder'=>[[6,161.99],[12,153.49],[24,148.99]],
-     'desc'=>'A factory-sealed Japanese booster box from 30th Celebration (M6A), the set marking Pokémon\'s 30th anniversary.
+     'desc'=>'Japanese 30th Celebration (M6A) booster box, the anniversary set for thirty years of Pokémon, in its factory seal.
 
-30th Celebration brings back classic Pokémon illustrations alongside new cards and has a high pull rate, which makes anniversary boxes a favourite with collectors and box openers alike. Open them for the pulls, or keep boxes sealed as an anniversary collectible.
+The set mixes new cards with classic Pokémon artwork brought back for the anniversary, and its pull rate runs high. Collectors and openers both want it: crack a box for the hits, or put one away sealed as a piece of Pokémon history.
 
-- Sealed Japanese booster box — 30th Celebration (M6A)
-- Reprinted classic illustrations and a high pull rate
-- Lower prices from 12 and 24 boxes
-- More from the anniversary range: [30th Celebration Elite Trainer Box](product:30th-celebration-elite-trainer-box) and [special boxes](set:30th-celebration)'],
+- Japanese 30th Celebration booster box (M6A), factory sealed
+- Classic illustrations reprinted, with a high pull rate
+- Cheaper from 12 boxes and again from 24
+- Also in the anniversary range: the [30th Celebration Elite Trainer Box](product:30th-celebration-elite-trainer-box) and the [special boxes](set:30th-celebration)'],
     ['id'=>'mega-rayquaza-ex-mur', 'sku'=>'PK-SGL-MRAY-MUR',
      'name'=>'Mega Rayquaza ex — Master Ultra Rare (Japanese)', 'set'=>'Storm Emeralda', 'cat'=>'singles', 'cond'=>'Near Mint',
      'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.05, 'hidden'=>false,
      'ladder'=>[[1,1207.30],[3,1146.49],[6,1110.49]],
-     'desc'=>'The Japanese Mega Rayquaza ex Master Ultra Rare from Storm Emeralda — the top-rarity chase card of the set.
+     'desc'=>'Mega Rayquaza ex Master Ultra Rare, Japanese, from Storm Emeralda: the highest rarity in the set.
 
-Rayquaza has been one of the Pokémon TCG\'s most collected legends since its first cards, and its Master Ultra Rare sits at the very top of Storm Emeralda\'s rarity chart. Every copy is Near Mint, sleeved and toploaded on dispatch, with any condition notes on your invoice.
+Rayquaza has drawn collectors since its very first cards, and this Master Ultra Rare tops Storm Emeralda\'s rarity ladder. We send every copy Near Mint in a sleeve and toploader, and note any condition details on the invoice.
 
-- Japanese — Storm Emeralda (M6)
-- Rarity: Master Ultra Rare
-- Near Mint, sleeved and toploaded
-- Lower prices from 3 and 6 copies'],
+- Japanese print, Storm Emeralda (M6)
+- Master Ultra Rare
+- Near Mint; ships in a sleeve and toploader
+- Cheaper from 3 copies and again from 6'],
     ['id'=>'mega-gengar-ex-sir', 'sku'=>'PK-SGL-MGEN-SIR',
      'name'=>'Mega Gengar ex — Special Illustration Rare', 'set'=>'Mega Dream ex', 'cat'=>'singles', 'cond'=>'Near Mint',
      'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.05, 'hidden'=>false,
      'ladder'=>[[1,1033.50],[3,981.49],[6,950.49]],
-     'desc'=>'The Japanese Mega Gengar ex Special Illustration Rare from Mega Dream ex.
+     'desc'=>'Mega Gengar ex Special Illustration Rare, Japanese, from Mega Dream ex.
 
-Gengar has one of the most loyal followings in the hobby, and this Special Illustration Rare is one of the standout Gengar Pokémon cards of the Mega Evolution series. Near Mint, sleeved and toploaded on dispatch.
+Few Pokémon have a fan base as loyal as Gengar\'s, and this full-art Special Illustration Rare is one of the best Gengar cards of the Mega Evolution era. Ships Near Mint in a sleeve and toploader.
 
-- Japanese — Mega Dream ex (M2A)
-- Special Illustration Rare (full art)
-- Lower prices from 3 and 6 copies
-- See all [Gengar Pokémon cards](cards:gengar-pokemon-cards)'],
+- Japanese print, Mega Dream ex (M2A)
+- Special Illustration Rare, full art
+- Cheaper from 3 copies and again from 6
+- Browse more [Gengar Pokémon cards](cards:gengar-pokemon-cards)'],
     ['id'=>'30th-celebration-elite-trainer-box', 'sku'=>'PK-ETB-30C-01',
      'name'=>'30th Celebration Elite Trainer Box', 'set'=>'30th Celebration', 'cat'=>'etb', 'cond'=>'Sealed',
      'moq'=>4, 'step'=>4, 'status'=>'in', 'release'=>'', 'weight'=>0.9, 'hidden'=>false,
      'ladder'=>[[4,34.29],[24,32.49]],
-     'desc'=>'The Pokémon TCG: 30th Celebration Elite Trainer Box — nine booster packs of the 30th-anniversary expansion plus everything needed to play them.
+     'desc'=>'Pokémon TCG: 30th Celebration Elite Trainer Box: nine packs of the 30th-anniversary expansion and the complete kit to play them.
 
-30th Celebration marks thirty years of Pokémon: Mewtwo ex and Mew ex lead the set, joined by Umbreon ex, Salamence ex and Greninja ex, and every booster pack contains a Pikachu — with 30 different Pikachu rare cards to collect. Buying in volume? See the [sealed 10-box case](product:30th-celebration-elite-trainer-box-case-10-ct).
+Thirty years of Pokémon, in one set. Mewtwo ex and Mew ex lead, with Umbreon ex, Salamence ex and Greninja ex close behind, and every pack carries a Pikachu: there are 30 different Pikachu rares to find. Buying by volume? The [sealed 10-box case](product:30th-celebration-elite-trainer-box-case-10-ct) is cheaper per box.
 
-- 9 Pokémon TCG: 30th Celebration booster packs
-- 1 full-art foil promo card featuring Nidorina
-- 16 foil Basic Energy cards and 65 card sleeves
-- A player\'s guide to the 30th Celebration expansion
-- 6 damage-counter dice, 1 competition-legal coin-flip die and 1 plastic coin
-- A collector\'s box with 6 dividers, plus a code card for Pokémon TCG Live
-- Sold in fours, with the lowest price from 24'],
+- 9 booster packs of Pokémon TCG: 30th Celebration
+- Full-art foil Nidorina promo
+- 65 sleeves and 16 foil Basic Energy cards
+- Player\'s guide to the expansion
+- 6 damage-counter dice, a competition-legal coin-flip die and a plastic coin
+- Storage box with 6 dividers and a Pokémon TCG Live code card
+- Order in fours; best price from 24'],
     ['id'=>'storm-emeralda-m6-booster-box', 'sku'=>'PK-BB-M6-01',
      'name'=>'Storm Emeralda (M6) Booster Box', 'set'=>'Storm Emeralda', 'cat'=>'boxes', 'cond'=>'Sealed',
      'moq'=>6, 'step'=>6, 'status'=>'in', 'release'=>'', 'weight'=>0.4, 'hidden'=>false,
      'ladder'=>[[6,65.59],[24,62.29]],
-     'desc'=>'A factory-sealed Japanese booster box of Storm Emeralda (M6), the Mega Evolution set headlined by Mega Rayquaza ex.
+     'desc'=>'Japanese Storm Emeralda (M6) booster box, factory sealed: the Mega Evolution set fronted by Mega Rayquaza ex.
 
-Storm Emeralda\'s chase cards include the [Mega Rayquaza ex Master Ultra Rare](product:mega-rayquaza-ex-mur) and [Special Illustration Rare](product:mega-rayquaza-ex-sar-245-191-near-mint), which keeps sealed boxes in demand with collectors and box breakers. Order in multiples of six, or take a [sealed 12-box case](product:storm-emeralda-booster-box-case-12-ct) for the lowest price per box.
+The [Mega Rayquaza ex Master Ultra Rare](product:mega-rayquaza-ex-mur) and its [Special Illustration Rare](product:mega-rayquaza-ex-sar-245-191-near-mint) are the cards everyone opens Storm Emeralda for, so sealed boxes stay in demand with collectors and breakers. Buy in sixes, or take a [sealed 12-box case](product:storm-emeralda-booster-box-case-12-ct) for the lowest price per box.
 
-- Sealed Japanese Mega Evolution-series booster box (M6)
-- Chase cards: Mega Rayquaza ex Master Ultra Rare and Special Illustration Rare
-- Best price per box from 24 boxes'],
+- Japanese Mega Evolution booster box (M6), factory sealed
+- Hits to chase: Mega Rayquaza ex Master Ultra Rare and Special Illustration Rare
+- Lowest price per box from 24'],
     ['id'=>'abyss-eye-elite-trainer-box', 'sku'=>'PK-ETB-AE-01',
      'name'=>'Abyss Eye Elite Trainer Box', 'set'=>'Abyss Eye', 'cat'=>'etb', 'cond'=>'Sealed',
      'moq'=>6, 'step'=>6, 'status'=>'in', 'release'=>'', 'weight'=>0.9, 'hidden'=>false,
      'ladder'=>[[6,35.50],[18,33.69],[36,32.59]],
-     'desc'=>'A factory-sealed Abyss Eye Elite Trainer Box from the Pokémon TCG Mega Evolution series, in English.
+     'desc'=>'Abyss Eye Elite Trainer Box, English, from the Pokémon TCG\'s Mega Evolution era, in its factory seal.
 
-Booster packs with sleeves, dice, damage counters and the promo card in a storage box — the easy way to open Abyss Eye alongside [booster boxes](product:abyss-eye-m5-booster-box).
+Packs, a promo card, sleeves, dice and damage counters in a storage box: the friendly way into Abyss Eye, and a natural partner to [booster boxes](product:abyss-eye-m5-booster-box) on the shelf.
 
-- Sealed Abyss Eye Elite Trainer Box
-- Sold in sixes, with lower prices from 18 and 36'],
+- Abyss Eye Elite Trainer Box, factory sealed
+- Order in sixes; cheaper from 18 and again from 36'],
     ['id'=>'30th-celebration-greninja-ex-box', 'sku'=>'PK-PRM-GRE-01',
      'name'=>'30th Celebration Greninja ex Box', 'set'=>'30th Celebration', 'cat'=>'premium', 'cond'=>'Sealed',
      'moq'=>6, 'step'=>6, 'status'=>'in', 'release'=>'', 'weight'=>0.6, 'hidden'=>false,
      'ladder'=>[[6,19.40],[18,18.39],[36,17.79]],
-     'desc'=>'A 30th Celebration collection box built around a Greninja ex promo card, with booster packs inside.
+     'desc'=>'30th Celebration collection box with a Greninja ex promo card and booster packs.
 
-Collection boxes like this sell well as single units and gifts, and case pricing from 18 and 36 boxes leaves room for margin. It pairs naturally with the [Sylveon ex Box](product:30th-celebration-sylveon-ex-box).
+Boxes like this sell one at a time and as gifts, and the case prices at 18 and 36 leave a healthy margin. Stock it next to the [Sylveon ex Box](product:30th-celebration-sylveon-ex-box).
 
-- Greninja ex promo card plus booster packs
-- Part of the [30th Celebration](set:30th-celebration) range
-- Sold in sixes, with lower prices from 18 and 36'],
+- Greninja ex promo and booster packs
+- From the [30th Celebration](set:30th-celebration) range
+- Order in sixes; cheaper from 18 and again from 36'],
     ['id'=>'heat-wave-arena-sv9a-booster-box', 'sku'=>'PK-BB-SV9A-01',
      'name'=>'Heat Wave Arena (SV9a) Booster Box', 'set'=>'Heat Wave Arena', 'cat'=>'boxes', 'cond'=>'Sealed',
      'moq'=>6, 'step'=>6, 'status'=>'in', 'release'=>'', 'weight'=>0.4, 'hidden'=>false,
      'ladder'=>[[6,67.49],[18,64.09],[36,62.09]],
-     'desc'=>'A factory-sealed Japanese Heat Wave Arena (SV9a) booster box from the Scarlet & Violet series.
+     'desc'=>'Japanese Heat Wave Arena (SV9a) booster box from the Scarlet & Violet era, factory sealed.
 
-Heat Wave Arena is a dependable reorder line for card shops running drafts and league nights, and a steady opener for collectors of Scarlet & Violet-era Japanese product.
+Shops that run drafts and league nights reorder Heat Wave Arena again and again, and collectors of Japanese Scarlet & Violet product keep opening it.
 
-- Sealed Japanese booster box — Heat Wave Arena (SV9a)
-- Part of the [Scarlet & Violet series](set:scarlet-violet)
-- Lower prices from 18 and 36 boxes'],
+- Japanese Heat Wave Arena booster box (SV9a), factory sealed
+- One of the [Scarlet & Violet sets](set:scarlet-violet)
+- Cheaper from 18 boxes and again from 36'],
     ['id'=>'glory-of-team-rocket-sv10-booster-box', 'sku'=>'PK-BB-SV10-01',
      'name'=>'Glory of Team Rocket (SV10) Booster Box', 'set'=>'Glory of Team Rocket', 'cat'=>'boxes', 'cond'=>'Sealed',
      'moq'=>6, 'step'=>6, 'status'=>'in', 'release'=>'', 'weight'=>0.4, 'hidden'=>false,
      'ladder'=>[[6,134.99],[18,127.99],[36,123.99]],
-     'desc'=>'A factory-sealed Japanese Glory of Team Rocket (SV10) booster box — Team Rocket\'s Pokémon return to the TCG.
+     'desc'=>'Team Rocket\'s Pokémon return in Glory of Team Rocket (SV10). This is the Japanese booster box, factory sealed and shipped from Japan.
 
-Glory of Team Rocket is one of the most in-demand Japanese Scarlet & Violet sets, built around the Pokémon of Team Rocket. Allocation sells quickly.
+It\'s one of the most requested Japanese sets of the Scarlet & Violet era, and our allocation of it tends to sell out fast.
 
-- Sealed Japanese booster box — Glory of Team Rocket (SV10)
-- Part of the [Scarlet & Violet series](set:scarlet-violet)
-- Lower prices from 18 and 36 boxes'],
+- Japanese SV10 booster box, factory sealed
+- From our [Scarlet & Violet](set:scarlet-violet) range
+- Cheaper from 18 boxes, and again from 36'],
     ['id'=>'mega-start-deck-100-battle-collection', 'sku'=>'PK-PRM-MSD100-01',
      'name'=>'MEGA Start Deck 100 Battle Collection', 'set'=>'', 'cat'=>'premium', 'cond'=>'Sealed',
      'moq'=>12, 'step'=>12, 'status'=>'in', 'release'=>'', 'weight'=>1.2, 'hidden'=>false,
      'ladder'=>[[12,35.40],[72,33.59]],
-     'desc'=>'The MEGA Start Deck 100 Battle Collection: ready-to-play Pokémon TCG decks for new players.
+     'desc'=>'MEGA Start Deck 100 Battle Collection: Pokémon TCG decks for new players, ready to play out of the box.
 
-Start decks are the easiest way to learn how to play the Pokémon card game — open the box and play, with no deck-building needed. For card shops they\'re a low-cost entry product for league nights and new-player events.
+No deck building, no rules homework: open a start deck and play. That makes it the easiest way to learn the Pokémon card game, and for shops a cheap entry product for league nights and beginner events.
 
-- Ready-to-play decks from the Mega Evolution era
-- Sold by the case of 12, with the lowest price from 72'],
+- Ready-to-play Mega Evolution-era decks
+- Sold in cases of 12; best price from 72'],
     ['id'=>'starter-set-ex-zorua-and-zoroark-ex', 'sku'=>'PK-PRM-SSZOR-01',
      'name'=>'Starter Set ex — Zorua & Zoroark ex', 'set'=>'', 'cat'=>'premium', 'cond'=>'Sealed',
      'moq'=>12, 'step'=>12, 'status'=>'in', 'release'=>'', 'weight'=>0.35, 'hidden'=>false,
      'ladder'=>[[12,35.40],[72,33.59]],
-     'desc'=>'Starter Set ex with a ready-to-play Zorua and Zoroark ex deck.
+     'desc'=>'Starter Set ex: a Zorua and Zoroark ex deck, ready to play.
 
-A complete deck built around Zoroark ex, ready to play straight from the box — a good first deck for new players and an easy add-on next to booster boxes.
+A full deck around Zoroark ex that plays straight from the box. It makes a good first deck for a new player, and an easy add-on sale next to booster boxes.
 
-- Ready-to-play Zorua & Zoroark ex deck
-- Sold by the case of 12, with the lowest price from 72'],
+- Zorua & Zoroark ex deck, ready to play
+- Sold in cases of 12; best price from 72'],
     ['id'=>'premium-trainer-box-mega', 'sku'=>'PK-PRM-PTBM-01',
      'name'=>'Premium Trainer Box MEGA', 'set'=>'', 'cat'=>'premium', 'cond'=>'Sealed',
      'moq'=>4, 'step'=>4, 'status'=>'in', 'release'=>'', 'weight'=>0.9, 'hidden'=>false,
      'ladder'=>[[4,87.20],[24,82.79]],
-     'desc'=>'Premium Trainer Box MEGA — a premium trainer box from the Pokémon TCG Mega Evolution era.
+     'desc'=>'Premium Trainer Box MEGA, from the Mega Evolution era of the Pokémon TCG.
 
-Premium trainer boxes combine booster packs with play accessories for players building their first Mega Evolution decks, and make a strong gift.
+It pairs booster packs with play accessories for players putting together their first Mega Evolution deck, and it makes a generous gift.
 
-- Mega Evolution-era premium trainer box
-- Sold in fours, with the lowest per-unit price from 24'],
+- Premium trainer box, Mega Evolution era
+- Order in fours; best price per unit from 24'],
     ['id'=>'151-booster-box', 'sku'=>'PK-BB-SV2A-01',
      'name'=>'151 Booster Box', 'set'=>'151', 'cat'=>'boxes', 'cond'=>'Sealed',
      'moq'=>6, 'step'=>6, 'status'=>'in', 'release'=>'', 'weight'=>0.4, 'hidden'=>false,
      'ladder'=>[[6,251.99],[36,238.99]],
-     'desc'=>'A factory-sealed Japanese 151 (SV2a) booster box — 20 packs of 7 cards from the set that revisits the original 151 Pokémon.
+     'desc'=>'Japanese 151 (SV2a) booster box, factory sealed: 20 packs of 7 cards from the set that returns to the first 151 Pokémon.
 
-151 Pokémon cards are some of the most collected of the Scarlet & Violet era: the original Pokémon from Bulbasaur to Mew, in modern artwork with full art rares. The [Charizard ex Special Illustration Rare](product:151-charizard-ex-special-illustration-rare) is the chase card. 151 was later released in English as Scarlet & Violet—151, but the Japanese version came first and many collectors prefer it.
+From Bulbasaur to Mew, 151 redraws the original Pokémon in modern art with full-art rares, and it\'s among the most collected sets of Scarlet & Violet. The card to pull is the [Charizard ex Special Illustration Rare](product:151-charizard-ex-special-illustration-rare). An English version followed as Scarlet & Violet—151, but Japan\'s came out first and many collectors still prefer it.
 
-- Sealed Japanese 151 booster box (SV2a): 20 packs of 7 cards
-- Chase card: Charizard ex Special Illustration Rare
-- Sold in sixes, with the lowest price from 36 boxes
-- New to Japanese boxes? Read [what\'s different about Japanese Pokémon cards](guide:japanese-pokemon-cards)'],
+- Japanese 151 booster box (SV2a), factory sealed: 20 packs of 7 cards
+- Hit to chase: Charizard ex Special Illustration Rare
+- Order in sixes; best price from 36 boxes
+- First Japanese box? Here\'s [how Japanese Pokémon cards differ](guide:japanese-pokemon-cards)'],
     ['id'=>'151-charizard-ex-special-illustration-rare', 'sku'=>'PK-SGL-CHAR-151',
      'name'=>'151 Charizard ex — Special Illustration Rare', 'set'=>'151', 'cat'=>'singles', 'cond'=>'Near Mint',
      'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.05, 'hidden'=>false,
      'ladder'=>[[1,328.80],[6,311.99]],
-     'desc'=>'The Japanese Charizard ex Special Illustration Rare from 151 (SV2a).
+     'desc'=>'Charizard ex Special Illustration Rare, Japanese, from 151 (SV2a).
 
-Charizard is one of the most collected Pokémon in the TCG, and its 151 Special Illustration Rare is one of the defining Charizard Pokémon cards of the Scarlet & Violet era. Near Mint, sleeved and toploaded on dispatch.
+Charizard ranks among the most collected Pokémon in the card game, and its 151 Special Illustration Rare is one of the defining Charizard cards of Scarlet & Violet. Ships Near Mint in a sleeve and toploader.
 
-- Japanese — 151 (SV2a)
-- Special Illustration Rare (full art)
-- Lower price from 6 copies
-- More [Charizard Pokémon cards](cards:charizard-pokemon-cards)'],
+- Japanese print, 151 (SV2a)
+- Special Illustration Rare, full art
+- Cheaper from 6 copies
+- Browse more [Charizard Pokémon cards](cards:charizard-pokemon-cards)'],
     ['id'=>'storm-emeralda-booster-box-case-12-ct', 'sku'=>'PK-BB-M6-C12',
      'name'=>'Storm Emeralda Booster Box Case (12-ct)', 'set'=>'Storm Emeralda', 'cat'=>'boxes', 'cond'=>'Sealed',
      'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>5.6, 'hidden'=>false,
      'pack'=>[12,'booster box'], 'ladder'=>[[1,762.49],[2,724.99],[4,716.99],[6,693.99]],
-     'desc'=>'A factory-sealed case of 12 Japanese Storm Emeralda (M6) booster boxes, priced per case.
+     'desc'=>'Twelve Japanese Storm Emeralda (M6) booster boxes in one sealed case, sold and priced by the case.
 
-For shops and box breakers stocking Storm Emeralda in volume, a sealed case is the simplest buy: twelve booster boxes in one sealed case at a lower price per box than buying boxes individually, falling further from six cases.
+Shops and breakers buying Storm Emeralda in quantity save on every box compared with single-box prices, and save again from six cases. The draw is the [Mega Rayquaza ex Master Ultra Rare](product:mega-rayquaza-ex-mur).
 
-- 12 sealed Japanese Storm Emeralda (M6) booster boxes per case
-- Lower price per box than single boxes, with a further break from 6 cases
-- Chase card: [Mega Rayquaza ex Master Ultra Rare](product:mega-rayquaza-ex-mur)'],
+- 12 Japanese Storm Emeralda booster boxes per case
+- Cheaper per box than buying singly; a further step down from 6 cases
+- Top card: Mega Rayquaza ex Master Ultra Rare'],
     ['id'=>'aura-seeker-booster-box', 'sku'=>'PK-BB-MLZ-01',
      'name'=>'Aura Seeker (Hadou Seeker) Booster Box', 'set'=>'Aura Seeker (Hadou Seeker)', 'cat'=>'boxes', 'cond'=>'Sealed',
      'moq'=>6, 'step'=>6, 'status'=>'preorder', 'release'=>'November 2026', 'weight'=>0.4, 'hidden'=>false,
      'ladder'=>[[6,62.99],[18,59.79],[36,57.89]],
-     'desc'=>'Preorder the Japanese Aura Seeker (Hadou Seeker) booster box, an upcoming Mega Evolution-series set.
+     'desc'=>'Preorder for the Japanese Aura Seeker (Hadou Seeker) booster box, a coming Mega Evolution set.
 
-A preorder reserves your allocation ahead of release at the quantity-break prices shown. You are invoiced when stock is allocated, not when you order, and boxes ship from Japan once released and paid.
+Preordering holds your allocation before release at the bulk prices listed. We invoice when the stock is allocated to you, not when you order, and boxes leave Japan once released and paid for.
 
-- Sealed Japanese booster box — preorder
-- Nothing to pay today: invoiced at allocation
-- Sold in sixes, with the lowest price from 36 boxes'],
+- Japanese booster box, factory sealed, on preorder
+- Pay nothing today: invoiced at allocation
+- Order in sixes; best price from 36 boxes'],
     ['id'=>'starter-set-ex-eevee-ex', 'sku'=>'PK-PRM-SSEEV-01',
      'name'=>'Starter Set ex — Eevee ex', 'set'=>'', 'cat'=>'premium', 'cond'=>'Sealed',
      'moq'=>10, 'step'=>10, 'status'=>'in', 'release'=>'', 'weight'=>0.35, 'hidden'=>false,
      'ladder'=>[[10,59.00],[60,55.99]],
-     'desc'=>'Starter Set ex with a ready-to-play Eevee ex deck.
+     'desc'=>'Starter Set ex: an Eevee ex deck, ready to play.
 
-A complete deck built around Eevee ex, ready to play straight from the box — an easy first purchase for new players and a popular gift.
+A full deck around Eevee ex that plays straight from the box: an easy first buy for a new player, and a gift that goes down well.
 
-- Ready-to-play Eevee ex deck
-- Sold by the case of 10, with the lowest price from 60'],
+- Eevee ex deck, ready to play
+- Sold in cases of 10; best price from 60'],
     ['id'=>'pokemon-tcg-card-storage-box-booster-box-display', 'sku'=>'PK-ACC-STOR-01',
      'name'=>'Pokémon TCG Card Storage Box — Booster Box Display', 'set'=>'', 'cat'=>'accessories', 'cond'=>'Sealed',
      'moq'=>6, 'step'=>6, 'status'=>'in', 'release'=>'', 'weight'=>0.25, 'hidden'=>false,
      'ladder'=>[[6,7.90],[36,7.49]],
-     'desc'=>'A Pokémon TCG card storage box styled like a booster box display.
+     'desc'=>'Pokémon TCG card storage box, styled after a booster box display.
 
-It keeps sleeved or loose cards upright and flat on a shelf or counter, and doubles as a display piece. Pokémon cards are 63 × 88 mm — see our [Pokémon card size guide](guide:pokemon-card-size).
+Cards stand upright and flat inside, sleeved or loose, and the box looks good enough to leave on the counter. Pokémon cards measure 63 × 88 mm: our [Pokémon card size guide](guide:pokemon-card-size) has the details.
 
-- Card storage box in booster box display style
-- Sold in sixes, with the lowest price from 36'],
+- Card storage box styled as a booster display
+- Order in sixes; best price from 36'],
     ['id'=>'pokemon-tcg-9-pocket-binder-mega-evolution-series', 'sku'=>'PK-ACC-BIND-ME',
      'name'=>'Pokémon TCG 9-Pocket Binder — Mega Evolution Series', 'set'=>'', 'cat'=>'accessories', 'cond'=>'Sealed',
      'moq'=>6, 'step'=>6, 'status'=>'in', 'release'=>'', 'weight'=>0.45, 'hidden'=>false,
      'ladder'=>[[6,27.90],[36,26.49]],
-     'desc'=>'A 9-pocket Pokémon card binder with Mega Evolution series artwork.
+     'desc'=>'Pokémon card binder with 9-pocket pages and Mega Evolution artwork.
 
-Each page holds nine standard-size Pokémon cards, so a binder is the simplest way to organise a growing collection and show off full art pulls. Single-sleeved cards fit comfortably — see our [card size guide](guide:pokemon-card-size) for sleeve sizes.
+Nine standard Pokémon cards per page, so a growing collection stays in order and full-art pulls get shown off properly. Cards in a single sleeve fit with room to spare; the [card size guide](guide:pokemon-card-size) lists sleeve sizes.
 
-- 9-pocket Pokémon card binder
-- Mega Evolution series artwork
-- Sold in sixes, with the lowest price from 36'],
+- 9-pocket card binder
+- Mega Evolution artwork
+- Order in sixes; best price from 36'],
     ['id'=>'celebi-and-furret-deck-sleeves', 'sku'=>'PK-ACC-SLV-CELF',
      'name'=>'Celebi & Furret Deck Sleeves', 'set'=>'', 'cat'=>'accessories', 'cond'=>'Sealed',
      'moq'=>24, 'step'=>24, 'status'=>'in', 'release'=>'', 'weight'=>0.06, 'hidden'=>false,
      'ladder'=>[[24,11.50],[144,10.89]],
-     'desc'=>'Deck sleeves with Celebi and Furret artwork, sized for standard Pokémon cards.
+     'desc'=>'Celebi and Furret deck sleeves, sized for standard Pokémon cards.
 
-Sleeves protect cards in play and in storage, and character designs like these are popular add-ons at the counter.
+Sleeves keep cards safe at the table and in the binder, and character designs like these are easy add-on sales at the till.
 
-- Fits standard 63 × 88 mm Pokémon cards
-- Sold in 24s, with the lowest price from 144'],
+- Sized for standard 63 × 88 mm cards
+- Order in 24s; best price from 144'],
     ['id'=>'pikachu-ditto-ver-deck-sleeves', 'sku'=>'PK-ACC-SLV-PIKD',
      'name'=>'Pikachu (Ditto Ver.) Deck Sleeves', 'set'=>'', 'cat'=>'accessories', 'cond'=>'Sealed',
      'moq'=>24, 'step'=>24, 'status'=>'in', 'release'=>'', 'weight'=>0.06, 'hidden'=>false,
      'ladder'=>[[24,11.50],[144,10.89]],
-     'desc'=>'Deck sleeves with Pikachu in its Ditto version artwork, sized for standard Pokémon cards.
+     'desc'=>'Pikachu deck sleeves in its Ditto-version artwork, sized for standard Pokémon cards.
 
-Sleeves protect cards in play and in storage, and character designs like these are popular add-ons at the counter.
+Sleeves keep cards safe at the table and in the binder, and character designs like these are easy add-on sales at the till.
 
-- Fits standard 63 × 88 mm Pokémon cards
-- Sold in 24s, with the lowest price from 144'],
+- Sized for standard 63 × 88 mm cards
+- Order in 24s; best price from 144'],
     ['id'=>'storm-emeralda-mega-rayquaza-deck-sleeves', 'sku'=>'PK-ACC-SLV-MRAY',
      'name'=>'Storm Emeralda Mega Rayquaza Deck Sleeves', 'set'=>'Storm Emeralda', 'cat'=>'accessories', 'cond'=>'Sealed',
      'moq'=>24, 'step'=>24, 'status'=>'in', 'release'=>'', 'weight'=>0.06, 'hidden'=>false,
      'ladder'=>[[24,11.50],[144,10.89]],
-     'desc'=>'Deck sleeves with Mega Rayquaza artwork from the Storm Emeralda release, sized for standard Pokémon cards.
+     'desc'=>'Mega Rayquaza deck sleeves from the Storm Emeralda release, sized for standard Pokémon cards.
 
-Sleeves protect cards in play and in storage, and character designs like these are popular add-ons at the counter. They\'re the natural add-on to [Storm Emeralda booster boxes](product:storm-emeralda-m6-booster-box).
+Sleeves keep cards safe at the table and in the binder, and character designs like these are easy add-on sales at the till. They go naturally with [Storm Emeralda booster boxes](product:storm-emeralda-m6-booster-box).
 
-- Fits standard 63 × 88 mm Pokémon cards
-- Sold in 24s, with the lowest price from 144'],
+- Sized for standard 63 × 88 mm cards
+- Order in 24s; best price from 144'],
     ['id'=>'ultra-pro-pikachu-alcove-tower-deck-box', 'sku'=>'PK-ACC-UP-ALCT',
      'name'=>'Ultra PRO Pikachu Alcove Tower Deck Box', 'set'=>'', 'cat'=>'accessories', 'cond'=>'Sealed',
      'moq'=>12, 'step'=>12, 'status'=>'in', 'release'=>'', 'weight'=>0.2, 'hidden'=>false,
      'ladder'=>[[12,18.50],[72,17.49]],
-     'desc'=>'An Ultra PRO Alcove Tower deck box with Pikachu artwork.
+     'desc'=>'Ultra PRO Alcove Tower deck box with Pikachu artwork.
 
-A sturdy deck box to carry a sleeved Pokémon deck to league nights and tournaments, with Pikachu artwork that sells itself.
+A tough box for carrying a sleeved deck to league nights and tournaments, and the Pikachu art does the selling.
 
 - Ultra PRO Alcove Tower deck box
-- Pikachu artwork
-- Sold in 12s, with the lowest price from 72'],
+- Pikachu design
+- Order in 12s; best price from 72'],
     ['id'=>'ultra-pro-pikachu-deck-protector-sleeves-65-ct', 'sku'=>'PK-ACC-UP-SLV65',
      'name'=>'Ultra PRO Pikachu Deck Protector Sleeves (65 ct)', 'set'=>'', 'cat'=>'accessories', 'cond'=>'Sealed',
      'moq'=>24, 'step'=>24, 'status'=>'in', 'release'=>'', 'weight'=>0.06, 'hidden'=>false,
      'ladder'=>[[24,9.10],[144,8.59]],
-     'desc'=>'Ultra PRO Deck Protector sleeves with Pikachu artwork — 65 standard-size Pokémon card sleeves per pack.
+     'desc'=>'A pack of 65 Ultra PRO Deck Protector sleeves printed with Pikachu, sized for standard Pokémon cards.
 
-Standard-size sleeves fit Pokémon cards for play and storage. See our [Pokémon card size guide](guide:pokemon-card-size) for which sleeves go with which cards.
+They suit a 60-card deck with spares, and protect cards in a binder or box just as well. Not sure which sleeve fits which card? The [Pokémon card size guide](guide:pokemon-card-size) explains it.
 
-- 65 sleeves per pack
-- Fits standard 63 × 88 mm Pokémon cards
-- Sold in 24s, with the lowest price from 144'],
+- 65 Pikachu sleeves per pack
+- Standard size, for 63 × 88 mm cards
+- Order in 24s; lowest price at 144'],
     ['id'=>'pokemon-playmat-assorted-designs', 'sku'=>'PK-ACC-MAT-AST',
      'name'=>'Pokémon Playmat — Assorted Designs', 'set'=>'', 'cat'=>'accessories', 'cond'=>'Sealed',
      'moq'=>10, 'step'=>5, 'status'=>'in', 'release'=>'', 'weight'=>0.45, 'hidden'=>false,
      'ladder'=>[[10,22.00],[50,20.89]],
-     'desc'=>'Pokémon playmats in assorted designs.
+     'desc'=>'Pokémon playmats, mixed designs.
 
-A playmat protects cards during play and marks out the play area — a popular add-on for players and a steady seller for shops. The mix of designs varies by shipment.
+A playmat keeps cards clean during a game and marks out the play area. Players pick them up as add-ons and shops sell them steadily. Designs vary from shipment to shipment.
 
-- Assorted Pokémon designs
-- Minimum 10, then in fives, with the lowest price from 50'],
+- Mixed Pokémon designs
+- Minimum 10, then in fives; best price from 50'],
     ['id'=>'pokemon-deck-box-assorted', 'sku'=>'PK-ACC-DBX-AST',
      'name'=>'Pokémon Deck Box — Assorted', 'set'=>'', 'cat'=>'accessories', 'cond'=>'Sealed',
      'moq'=>20, 'step'=>10, 'status'=>'in', 'release'=>'', 'weight'=>0.1, 'hidden'=>false,
      'ladder'=>[[20,9.40],[100,8.89]],
-     'desc'=>'Pokémon deck boxes in assorted designs.
+     'desc'=>'Pokémon deck boxes, mixed designs.
 
-Deck boxes keep a sleeved deck safe in a bag or pocket, and sell steadily alongside sleeves and playmats. The mix of designs varies by shipment.
+A deck box protects a sleeved deck in a bag or pocket, and it sells steadily next to sleeves and playmats. Designs vary from shipment to shipment.
 
-- Assorted Pokémon designs
-- Minimum 20, then in tens, with the lowest price from 100'],
+- Mixed Pokémon designs
+- Minimum 20, then in tens; best price from 100'],
     ['id'=>'pokemon-card-sleeves-64-ct-assorted-designs', 'sku'=>'PK-ACC-SLV64-AST',
      'name'=>'Pokémon Card Sleeves (64 ct) — Assorted Designs', 'set'=>'', 'cat'=>'accessories', 'cond'=>'Sealed',
      'moq'=>20, 'step'=>10, 'status'=>'in', 'release'=>'', 'weight'=>0.06, 'hidden'=>false,
      'ladder'=>[[20,6.20],[100,5.79]],
-     'desc'=>'Pokémon card sleeves in assorted designs, 64 per pack.
+     'desc'=>'Packs of 64 Pokémon card sleeves, with the designs mixed across each order.
 
-Sized for standard 63 × 88 mm Pokémon cards (Japanese and English cards are the same size), these sleeves keep cards in Near Mint condition in play and in storage. The mix of designs varies by shipment.
+Japanese and English Pokémon cards are the same 63 × 88 mm size, so one sleeve fits both and keeps them Near Mint in play or in storage. The mix of designs depends on the shipment.
 
 - 64 sleeves per pack
-- Fits Japanese and English Pokémon cards
-- Minimum 20, then in tens, with the lowest price from 100'],
+- For Japanese and English Pokémon cards alike
+- Minimum 20, then in tens; lowest price at 100'],
     ['id'=>'mega-rayquaza-ex-sar-245-191-near-mint', 'sku'=>'PK-SGL-MRAY-SAR245',
      'name'=>'Mega Rayquaza ex SAR #245/191 — Near Mint', 'set'=>'Storm Emeralda', 'cat'=>'singles', 'cond'=>'Near Mint',
      'moq'=>3, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.05, 'hidden'=>false,
      'ladder'=>[[3,102.00],[25,96.89]],
-     'desc'=>'The Japanese Mega Rayquaza ex Special Illustration Rare, card 245/191 from Storm Emeralda, in Near Mint condition.
+     'desc'=>'Card 245/191 from Japanese Storm Emeralda: Mega Rayquaza ex as a full-art Special Illustration Rare, in Near Mint condition.
 
-A full art Special Illustration Rare of the set\'s headline Pokémon, and a more affordable way into Mega Rayquaza than the [Master Ultra Rare](product:mega-rayquaza-ex-mur).
+If the [Master Ultra Rare](product:mega-rayquaza-ex-mur) is out of budget, this is the other way to own the set\'s centrepiece Pokémon in full art, at a fraction of the price.
 
-- Japanese — Storm Emeralda (M6), card 245/191
-- Special Illustration Rare (full art)
-- Near Mint, sleeved and toploaded
-- Minimum 3 copies, with the lowest price from 25'],
+- Set: Storm Emeralda (M6), Japanese
+- Number 245/191, Special Illustration Rare
+- Condition: Near Mint; packed in a sleeve and toploader
+- Sold from 3 copies; lowest price at 25'],
     ['id'=>'pikachu-ex-sar-240-191-psa-10-gem-mint', 'sku'=>'PK-SGL-PIKA-PSA10',
      'name'=>'Pikachu ex SAR #240/191 — PSA 10 Gem Mint', 'set'=>'', 'cat'=>'singles', 'cond'=>'Graded',
      'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.15, 'hidden'=>false,
      'ladder'=>[[1,495.00],[3,469.99]],
-     'desc'=>'Pikachu ex Special Illustration Rare #240/191, graded PSA 10 Gem Mint.
+     'desc'=>'Pikachu ex, Special Illustration Rare #240/191, in a PSA 10 Gem Mint slab.
 
-PSA 10 is the top grade: a virtually perfect card, authenticated and sealed in PSA\'s tamper-evident slab. Pikachu cards sell to every kind of collector, and top-grade copies are the ones they keep.
+A 10 is the top of PSA\'s scale: the card has been inspected, judged virtually flawless and sealed in a tamper-evident holder. Pikachu appeals to every kind of buyer, and at this grade it\'s a card people keep rather than trade.
 
-- Pikachu ex Special Illustration Rare #240/191
-- Graded PSA 10 Gem Mint
-- Ships in its original PSA slab
-- More [PSA graded Pokémon cards](cards:psa-graded-pokemon-cards)'],
+- Card: Pikachu ex SIR #240/191
+- Grade: PSA 10 Gem Mint
+- Sent in its original PSA slab
+- See the rest of our [PSA graded Pokémon cards](cards:psa-graded-pokemon-cards)'],
     ['id'=>'mega-floette-ex-japanese', 'sku'=>'PK-SGL-MFLO',
      'name'=>'Mega Floette ex (Japanese)', 'set'=>'Ninja Spinner', 'cat'=>'singles', 'cond'=>'Near Mint',
      'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.05, 'hidden'=>false,
      'ladder'=>[[1,56.40],[6,53.49]],
-     'desc'=>'The Japanese Mega Floette ex from Ninja Spinner (M4), in Near Mint condition.
+     'desc'=>'Mega Floette ex, Japanese, from Ninja Spinner (M4), Near Mint.
 
-Mega Floette ex is one of the new Mega Pokémon ex introduced in Ninja Spinner. Sleeved and toploaded on dispatch.
+One of the new Mega Pokémon ex that debuted in Ninja Spinner. Ships in a sleeve and toploader.
 
-- Japanese — [Ninja Spinner](set:ninja-spinner) (M4)
-- Near Mint, sleeved and toploaded
-- Lower price from 6 copies'],
+- Japanese print, from [Ninja Spinner](set:ninja-spinner) (M4)
+- Near Mint; ships in a sleeve and toploader
+- Cheaper from 6 copies'],
     ['id'=>'mega-excadrill-ex-japanese', 'sku'=>'PK-SGL-MEXC',
      'name'=>'Mega Excadrill ex (Japanese)', 'set'=>'Abyss Eye', 'cat'=>'singles', 'cond'=>'Near Mint',
      'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.05, 'hidden'=>false,
      'ladder'=>[[1,65.80],[6,62.49]],
-     'desc'=>'The Japanese Mega Excadrill ex from Abyss Eye (M5), in Near Mint condition.
+     'desc'=>'Mega Excadrill ex, Japanese, from Abyss Eye (M5), Near Mint.
 
-Mega Excadrill ex is one of the Mega Pokémon ex introduced in Abyss Eye. Sleeved and toploaded on dispatch.
+One of the Mega Pokémon ex that debuted in Abyss Eye. Ships in a sleeve and toploader.
 
-- Japanese — [Abyss Eye](set:abyss-eye) (M5)
-- Near Mint, sleeved and toploaded
-- Lower price from 6 copies'],
+- Japanese print, from [Abyss Eye](set:abyss-eye) (M5)
+- Near Mint; ships in a sleeve and toploader
+- Cheaper from 6 copies'],
     ['id'=>'mega-greninja-ex-japanese', 'sku'=>'PK-SGL-MGRE',
      'name'=>'Mega Greninja ex (Japanese)', 'set'=>'Ninja Spinner', 'cat'=>'singles', 'cond'=>'Near Mint',
      'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.05, 'hidden'=>false,
      'ladder'=>[[1,84.60],[6,80.29]],
-     'desc'=>'The Japanese Mega Greninja ex from Ninja Spinner (M4), in Near Mint condition.
+     'desc'=>'Mega Greninja ex, Japanese, from Ninja Spinner (M4), Near Mint.
 
-Greninja is a long-time fan favourite, and Mega Greninja ex is one of the headline Pokémon of Ninja Spinner. Sleeved and toploaded on dispatch.
+Greninja has been a fan favourite for years, and Mega Greninja ex is one of the stars of Ninja Spinner. Ships in a sleeve and toploader.
 
-- Japanese — [Ninja Spinner](set:ninja-spinner) (M4)
-- Near Mint, sleeved and toploaded
-- Lower price from 6 copies'],
+- Japanese print, from [Ninja Spinner](set:ninja-spinner) (M4)
+- Near Mint; ships in a sleeve and toploader
+- Cheaper from 6 copies'],
     ['id'=>'mega-darkrai-ex-japanese', 'sku'=>'PK-SGL-MDRK',
      'name'=>'Mega Darkrai ex (Japanese)', 'set'=>'Abyss Eye', 'cat'=>'singles', 'cond'=>'Near Mint',
      'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.05, 'hidden'=>false,
      'ladder'=>[[1,182.30],[6,172.99]],
-     'desc'=>'The Japanese Mega Darkrai ex from Abyss Eye (M5), in Near Mint condition.
+     'desc'=>'Mega Darkrai ex, Japanese, from Abyss Eye (M5), Near Mint.
 
-Darkrai is a fan-favourite Mythical Pokémon, and Mega Darkrai ex is one of the headline cards of Abyss Eye. Sleeved and toploaded on dispatch.
+Darkrai is a much-loved Mythical Pokémon, and Mega Darkrai ex is one of the lead cards of Abyss Eye. Ships in a sleeve and toploader.
 
-- Japanese — [Abyss Eye](set:abyss-eye) (M5)
-- Near Mint, sleeved and toploaded
-- Lower price from 6 copies'],
+- Japanese print, from [Abyss Eye](set:abyss-eye) (M5)
+- Near Mint; ships in a sleeve and toploader
+- Cheaper from 6 copies'],
     ['id'=>'pikachu-ex-special-illustration-rare-277-217', 'sku'=>'PK-SGL-PIKA-SAR277',
      'name'=>'Pikachu ex — Special Illustration Rare #277/217', 'set'=>'', 'cat'=>'singles', 'cond'=>'Near Mint',
      'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.05, 'hidden'=>false,
      'ladder'=>[[1,362.70],[6,344.49]],
-     'desc'=>'Pikachu ex Special Illustration Rare, card 277/217, in Near Mint condition.
+     'desc'=>'Number 277/217: Pikachu ex as a Special Illustration Rare, in Near Mint condition.
 
-A full art Special Illustration Rare of Pokémon\'s mascot — a centrepiece Pikachu Pokémon card for any collection. Sleeved and toploaded on dispatch.
+The full-art treatment of Pokémon\'s own mascot, and a card that can anchor a binder page or a display case on its own. We pack it in a sleeve and toploader before it leaves.
 
-- Card 277/217
-- Special Illustration Rare (full art)
-- Near Mint
-- More [Pikachu Pokémon cards](cards:pikachu-pokemon-cards)'],
+- Pikachu ex, card 277/217
+- Special Illustration Rare with full-art design
+- Condition: Near Mint
+- More of the mascot: [Pikachu Pokémon cards](cards:pikachu-pokemon-cards)'],
     ['id'=>'mega-charizard-y-ex-hyper-rare', 'sku'=>'PK-SGL-MCHY-HR',
      'name'=>'Mega Charizard Y ex — Hyper Rare', 'set'=>'', 'cat'=>'singles', 'cond'=>'Near Mint',
      'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.05, 'hidden'=>false,
      'ladder'=>[[1,410.60],[6,389.99]],
-     'desc'=>'Mega Charizard Y ex Hyper Rare — a gold Charizard Pokémon card from the Mega Evolution series.
+     'desc'=>'Mega Charizard Y ex Hyper Rare: a gold Charizard card from the Mega Evolution era.
 
-Hyper Rares are the textured gold cards at the top of a set, and Charizard\'s are always among the most wanted. Near Mint, sleeved and toploaded on dispatch.
+Hyper Rares are the textured gold cards that sit above everything else in a set, and a Charizard one is always near the top of want lists. Ships Near Mint in a sleeve and toploader.
 
-- Hyper Rare (gold, textured)
+- Hyper Rare, textured gold
 - Near Mint
-- Lower price from 6 copies
-- What makes [gold Pokémon cards](guide:pokemon-card-rarities) rare'],
+- Cheaper from 6 copies
+- Why [gold Pokémon cards](guide:pokemon-card-rarities) are so scarce'],
     ['id'=>'30th-celebration-premium-deck-set-espeon-and-umbreon', 'sku'=>'PK-PRM-30C-ESUM',
      'name'=>'30th Celebration Premium Deck Set — Espeon & Umbreon', 'set'=>'30th Celebration', 'cat'=>'premium', 'cond'=>'Sealed',
      'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>1.2, 'hidden'=>false,
      'ladder'=>[[1,432.80],[6,410.99]],
-     'desc'=>'The 30th Celebration Premium Deck Set featuring Espeon and Umbreon — a collector-focused anniversary piece.
+     'desc'=>'30th Celebration Premium Deck Set with Espeon and Umbreon: an anniversary piece made for collectors.
 
-Espeon and Umbreon are two of the most loved Eevee evolutions, and this premium set puts them at the centre of Pokémon\'s 30th-anniversary celebrations. Sold individually, with a lower price from six sets.
+Espeon and Umbreon are two of the best-loved Eevee evolutions, and this premium set makes them the centrepiece of Pokémon\'s 30th anniversary. Buy one at a time, or six or more for a lower price.
 
 - 30th Celebration Premium Deck Set: Espeon & Umbreon
 - Anniversary collectible
-- Sold individually, with a lower price from 6'],
+- Sold singly; cheaper from 6'],
     ['id'=>'30th-celebration-sylveon-ex-box', 'sku'=>'PK-PRM-SYL-01',
      'name'=>'30th Celebration Sylveon ex Box', 'set'=>'30th Celebration', 'cat'=>'premium', 'cond'=>'Sealed',
      'moq'=>6, 'step'=>6, 'status'=>'in', 'release'=>'', 'weight'=>0.6, 'hidden'=>false,
      'ladder'=>[[6,19.40],[36,18.39]],
-     'desc'=>'A 30th Celebration collection box built around Sylveon ex, with booster packs inside.
+     'desc'=>'Sylveon ex leads this 30th Celebration collection box, which pairs a promo with sealed booster packs.
 
-The companion to the [Greninja ex Box](product:30th-celebration-greninja-ex-box): an easy gift, a strong single-unit seller for shops, and a lower price from 36 boxes.
+Stock it with its partner, the [Greninja ex Box](product:30th-celebration-greninja-ex-box): both sell easily one at a time and make ready-made gifts, and the price per box falls once you reach 36.
 
-- Sylveon ex collection box with booster packs
-- Part of the [30th Celebration](set:30th-celebration) range
-- Sold in sixes, with the lowest price from 36'],
+- Sylveon ex box: promo plus booster packs
+- Part of the [30th Celebration](set:30th-celebration) anniversary range
+- Order in sixes; lowest price at 36'],
     ['id'=>'30th-celebration-tech-sticker-collection', 'sku'=>'PK-PRM-30C-STK',
      'name'=>'30th Celebration Tech Sticker Collection', 'set'=>'30th Celebration', 'cat'=>'premium', 'cond'=>'Sealed',
      'moq'=>12, 'step'=>12, 'status'=>'in', 'release'=>'', 'weight'=>0.25, 'hidden'=>false,
      'ladder'=>[[12,13.20],[72,12.49]],
-     'desc'=>'The 30th Celebration Tech Sticker Collection — an affordable anniversary add-on.
+     'desc'=>'Anniversary stickers for the price of a pack or two: the 30th Celebration Tech Sticker Collection.
 
-A low-price item that sells well at the counter and in online baskets next to 30th Celebration boxes.
+It\'s the item buyers add at the last moment, at the counter or in an online basket, beside the bigger 30th Celebration boxes.
 
-- 30th Celebration sticker collection
-- Sold in 12s, with the lowest price from 72'],
+- Sticker collection from the 30th Celebration range
+- Order in 12s; lowest price at 72'],
     ['id'=>'pitch-black-elite-trainer-box', 'sku'=>'PK-ETB-PB-01',
      'name'=>'Pitch Black Elite Trainer Box', 'set'=>'Pitch Black', 'cat'=>'etb', 'cond'=>'Sealed',
      'moq'=>4, 'step'=>4, 'status'=>'in', 'release'=>'', 'weight'=>0.9, 'hidden'=>false,
      'ladder'=>[[4,30.89],[24,29.29]],
-     'desc'=>'A factory-sealed Pokémon TCG Mega Evolution Pitch Black Elite Trainer Box.
+     'desc'=>'Pitch Black Elite Trainer Box from the Mega Evolution era of the Pokémon TCG, in its factory seal.
 
-Pitch Black is part of the Pokémon Trading Card Game\'s Mega Evolution series. An Elite Trainer Box is the complete way to start a new set: booster packs plus card sleeves, dice, damage counters and a storage box. Related Japanese product is in our [Abyss Eye](set:abyss-eye) range.
+Pitch Black belongs to the Mega Evolution series of the Pokémon Trading Card Game. Starting a set with an Elite Trainer Box gets you packs plus sleeves, dice, damage counters and a storage box in one go. For the Japanese side, see our [Abyss Eye](set:abyss-eye) range.
 
-- Sealed Mega Evolution Pitch Black Elite Trainer Box
-- Booster packs, sleeves, dice, damage counters and storage box
-- Sold in fours, with the lowest price from 24'],
+- Pitch Black Elite Trainer Box, Mega Evolution era, factory sealed
+- Packs, sleeves, dice, damage counters and a storage box
+- Order in fours; best price from 24'],
     ['id'=>'chaos-rising-elite-trainer-box', 'sku'=>'PK-ETB-CR-01',
      'name'=>'Chaos Rising Elite Trainer Box', 'set'=>'Chaos Rising', 'cat'=>'etb', 'cond'=>'Sealed',
      'moq'=>4, 'step'=>4, 'status'=>'in', 'release'=>'', 'weight'=>0.9, 'hidden'=>false,
      'ladder'=>[[4,30.89],[24,29.29]],
-     'desc'=>'A factory-sealed Pokémon TCG Mega Evolution Chaos Rising Elite Trainer Box.
+     'desc'=>'Chaos Rising Elite Trainer Box from the Mega Evolution era of the Pokémon TCG, in its factory seal.
 
-Chaos Rising is part of the Pokémon Trading Card Game\'s Mega Evolution series. An Elite Trainer Box is the complete way to start a new set: booster packs plus card sleeves, dice, damage counters and a storage box. Related Japanese product is in our [Ninja Spinner](set:ninja-spinner) range.
+Chaos Rising belongs to the Mega Evolution series of the Pokémon Trading Card Game. Starting a set with an Elite Trainer Box gets you packs plus sleeves, dice, damage counters and a storage box in one go. For the Japanese side, see our [Ninja Spinner](set:ninja-spinner) range.
 
-- Sealed Mega Evolution Chaos Rising Elite Trainer Box
-- Booster packs, sleeves, dice, damage counters and storage box
-- Sold in fours, with the lowest price from 24'],
+- Chaos Rising Elite Trainer Box, Mega Evolution era, factory sealed
+- Packs, sleeves, dice, damage counters and a storage box
+- Order in fours; best price from 24'],
     ['id'=>'perfect-order-elite-trainer-box', 'sku'=>'PK-ETB-PO-01',
      'name'=>'Perfect Order Elite Trainer Box', 'set'=>'Perfect Order', 'cat'=>'etb', 'cond'=>'Sealed',
      'moq'=>4, 'step'=>4, 'status'=>'in', 'release'=>'', 'weight'=>0.9, 'hidden'=>false,
      'ladder'=>[[4,30.89],[24,29.29]],
-     'desc'=>'A factory-sealed Pokémon TCG Mega Evolution Perfect Order Elite Trainer Box.
+     'desc'=>'Perfect Order Elite Trainer Box from the Mega Evolution era of the Pokémon TCG, in its factory seal.
 
-Perfect Order is part of the Pokémon Trading Card Game\'s Mega Evolution series. An Elite Trainer Box is the complete way to start a new set: booster packs plus card sleeves, dice, damage counters and a storage box. Related Japanese product is in our [Nihil Zero](set:nihil-zero) range.
+Perfect Order belongs to the Mega Evolution series of the Pokémon Trading Card Game. Starting a set with an Elite Trainer Box gets you packs plus sleeves, dice, damage counters and a storage box in one go. For the Japanese side, see our [Nihil Zero](set:nihil-zero) range.
 
-- Sealed Mega Evolution Perfect Order Elite Trainer Box
-- Booster packs, sleeves, dice, damage counters and storage box
-- Sold in fours, with the lowest price from 24'],
+- Perfect Order Elite Trainer Box, Mega Evolution era, factory sealed
+- Packs, sleeves, dice, damage counters and a storage box
+- Order in fours; best price from 24'],
     ['id'=>'mega-evolution-ascended-heroes-elite-trainer-box', 'sku'=>'PK-ETB-AH-01',
      'name'=>'Mega Evolution: Ascended Heroes Elite Trainer Box', 'set'=>'Ascended Heroes', 'cat'=>'etb', 'cond'=>'Sealed',
      'moq'=>4, 'step'=>4, 'status'=>'in', 'release'=>'', 'weight'=>0.9, 'hidden'=>false,
      'ladder'=>[[4,30.89],[24,29.29]],
-     'desc'=>'A factory-sealed Pokémon TCG Mega Evolution Ascended Heroes Elite Trainer Box.
+     'desc'=>'Ascended Heroes Elite Trainer Box from the Mega Evolution era of the Pokémon TCG, in its factory seal.
 
-Ascended Heroes is part of the Pokémon Trading Card Game\'s Mega Evolution series. An Elite Trainer Box is the complete way to start a new set: booster packs plus card sleeves, dice, damage counters and a storage box. Related Japanese product is in our [Mega Dream ex](set:mega-dream-ex) range.
+Ascended Heroes belongs to the Mega Evolution series of the Pokémon Trading Card Game. Starting a set with an Elite Trainer Box gets you packs plus sleeves, dice, damage counters and a storage box in one go. For the Japanese side, see our [Mega Dream ex](set:mega-dream-ex) range.
 
-- Sealed Mega Evolution Ascended Heroes Elite Trainer Box
-- Booster packs, sleeves, dice, damage counters and storage box
-- Sold in fours, with the lowest price from 24'],
+- Ascended Heroes Elite Trainer Box, Mega Evolution era, factory sealed
+- Packs, sleeves, dice, damage counters and a storage box
+- Order in fours; best price from 24'],
     ['id'=>'30th-celebration-elite-trainer-box-case-10-ct', 'sku'=>'PK-ETB-30C-C10',
      'name'=>'30th Celebration Elite Trainer Box Case (10-ct)', 'set'=>'30th Celebration', 'cat'=>'etb', 'cond'=>'Sealed',
      'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>10, 'hidden'=>false,
      'pack'=>[10,'Elite Trainer Box'], 'ladder'=>[[1,331.99],[2,322.49],[4,312.49],[6,302.49]],
-     'desc'=>'A sealed case of 10 Pokémon TCG: 30th Celebration Elite Trainer Boxes, priced per case.
+     'desc'=>'Ten 30th Celebration Elite Trainer Boxes, still in the distributor\'s sealed case: the format most shops stock the anniversary ETB in.
 
-The most economical way to stock anniversary ETBs: ten boxes in one sealed case, at a lower price per box than buying ten loose. Each Elite Trainer Box holds 9 booster packs, a full-art Nidorina promo, 65 sleeves, dice and a player\'s guide.
+Buying the case brings each box below the price of ten singles, with further steps down at 2, 4 and 6 cases. Every ETB inside is the standard English box: 9 packs of the 30th-anniversary expansion, a full-art Nidorina promo and the player kit.
 
-- 10 sealed 30th Celebration Elite Trainer Boxes per case
-- Each box: 9 booster packs, Nidorina promo, 16 foil Energy, 65 sleeves, dice, coin and collector\'s box
-- Lower price per box than ten loose boxes, and lower again from 2, 4 and 6 cases
-- Also sold [in fours](product:30th-celebration-elite-trainer-box)'],
+- Case quantity: 10 Elite Trainer Boxes, English
+- In each box: 9 packs, Nidorina promo, 16 foil Energy, 65 sleeves, dice, coin and storage box
+- Price per case falls again at 2, 4 and 6 cases
+- Want fewer? Single boxes sell [in fours](product:30th-celebration-elite-trainer-box)'],
     ['id'=>'mega-dream-ex-m2a-booster-box', 'sku'=>'PK-BB-M2A-01',
      'name'=>'Mega Dream ex (M2A) Booster Box', 'set'=>'Mega Dream ex', 'cat'=>'boxes', 'cond'=>'Sealed',
      'moq'=>6, 'step'=>6, 'status'=>'in', 'release'=>'', 'weight'=>0.4, 'hidden'=>false,
      'ladder'=>[[6,98.99],[24,93.99]],
-     'desc'=>'A factory-sealed Japanese Mega Dream ex (M2A) booster box — the special set of the Mega Evolution series.
+     'desc'=>'Mega Dream ex (M2A) is the special set of the Mega Evolution era, and home of the [Mega Gengar ex Special Illustration Rare](product:mega-gengar-ex-sir). This is the Japanese booster box, sealed at the factory.
 
-Mega Dream ex is home to the [Mega Gengar ex Special Illustration Rare](product:mega-gengar-ex-sir), one of the standout cards of the Mega Evolution era, which makes these boxes a favourite with collectors chasing it.
+Gengar collectors drive demand for this box, so it rarely sits on a shelf for long.
 
-- Sealed Japanese Mega Dream ex booster box (M2A)
-- Chase card: Mega Gengar ex Special Illustration Rare
-- Best price per box from 24 boxes
-- See all [Gengar Pokémon cards](cards:gengar-pokemon-cards)'],
+- Japanese edition, factory seal intact
+- The card to find: Mega Gengar ex Special Illustration Rare
+- Lowest price per box at 24
+- Every [Gengar Pokémon card](cards:gengar-pokemon-cards) we carry'],
     ['id'=>'inferno-x-booster-box', 'sku'=>'PK-BB-INFX-01',
      'name'=>'Inferno X Booster Box', 'set'=>'Inferno X', 'cat'=>'boxes', 'cond'=>'Sealed',
      'moq'=>6, 'step'=>6, 'status'=>'in', 'release'=>'', 'weight'=>0.4, 'hidden'=>false,
      'ladder'=>[[6,80.99],[36,76.89]],
-     'desc'=>'A factory-sealed Japanese Inferno X (M2) booster box, the second main set of the Mega Evolution series.
+     'desc'=>'Japanese Inferno X (M2) booster box, factory sealed: the second main set of Mega Evolution.
 
-Inferno X continues the Mega Evolution era with new Mega Pokémon ex and full art rares. Sealed boxes suit players building decks, collectors chasing the set\'s rare cards, and shops restocking current Japanese product.
+Inferno X carries the Mega Evolution era forward with fresh Mega Pokémon ex and full-art rares. Players building decks, collectors hunting the rares and shops restocking current Japanese product all buy it sealed.
 
-- Sealed Japanese booster box — Inferno X (M2)
-- Part of the [Mega Evolution series](set:mega-evolution)
-- Sold in sixes, with the best price from 36 boxes'],
+- Japanese Inferno X booster box (M2), factory sealed
+- One of the [Mega Evolution sets](set:mega-evolution)
+- Order in sixes; best price from 36 boxes'],
     ['id'=>'mega-symphonia-booster-box', 'sku'=>'PK-BB-M1S-01',
      'name'=>'Mega Symphonia Booster Box', 'set'=>'Mega Symphonia', 'cat'=>'boxes', 'cond'=>'Sealed',
      'moq'=>6, 'step'=>6, 'status'=>'in', 'release'=>'', 'weight'=>0.4, 'hidden'=>false,
      'ladder'=>[[6,45.29],[36,42.99]],
-     'desc'=>'A factory-sealed Japanese Mega Symphonia (M1S) booster box — one of the twin sets that launched the Mega Evolution series in 2025.
+     'desc'=>'Japanese Mega Symphonia (M1S) booster box, factory sealed: one half of the twin launch of Mega Evolution in 2025.
 
-Mega Symphonia and its partner set [Mega Brave](product:mega-brave-booster-box) brought Mega Evolution back to the Pokémon TCG, and many collectors buy the two together to complete the launch of the era.
+Together with [Mega Brave](product:mega-brave-booster-box), Mega Symphonia returned Mega Evolution to the Pokémon TCG, and plenty of collectors buy the pair to own the whole launch.
 
-- Sealed Japanese booster box — Mega Symphonia (M1S)
-- Twin set of Mega Brave (M1L)
-- Sold in sixes, with the best price from 36 boxes'],
+- Japanese Mega Symphonia booster box (M1S), factory sealed
+- Twin of Mega Brave (M1L)
+- Order in sixes; best price from 36 boxes'],
     ['id'=>'mega-brave-booster-box', 'sku'=>'PK-BB-M1L-01',
      'name'=>'Mega Brave Booster Box', 'set'=>'Mega Brave', 'cat'=>'boxes', 'cond'=>'Sealed',
      'moq'=>6, 'step'=>6, 'status'=>'in', 'release'=>'', 'weight'=>0.4, 'hidden'=>false,
      'ladder'=>[[6,49.39],[36,46.89]],
-     'desc'=>'A factory-sealed Japanese Mega Brave (M1L) booster box — one of the twin sets that launched the Mega Evolution series in 2025.
+     'desc'=>'Japanese Mega Brave (M1L) booster box, factory sealed: one half of the twin launch of Mega Evolution in 2025.
 
-Mega Brave and its partner set [Mega Symphonia](product:mega-symphonia-booster-box) brought Mega Evolution back to the Pokémon TCG, and many collectors buy the two together to complete the launch of the era.
+Together with [Mega Symphonia](product:mega-symphonia-booster-box), Mega Brave returned Mega Evolution to the Pokémon TCG, and plenty of collectors buy the pair to own the whole launch.
 
-- Sealed Japanese booster box — Mega Brave (M1L)
-- Twin set of Mega Symphonia (M1S)
-- Sold in sixes, with the best price from 36 boxes'],
+- Japanese Mega Brave booster box (M1L), factory sealed
+- Twin of Mega Symphonia (M1S)
+- Order in sixes; best price from 36 boxes'],
     ['id'=>'abyss-eye-m5-booster-box', 'sku'=>'PK-BB-M5-01',
      'name'=>'Abyss Eye (M5) Booster Box', 'set'=>'Abyss Eye', 'cat'=>'boxes', 'cond'=>'Sealed',
      'moq'=>6, 'step'=>6, 'status'=>'in', 'release'=>'', 'weight'=>0.4, 'hidden'=>false,
      'ladder'=>[[6,46.79],[24,44.39]],
-     'desc'=>'A factory-sealed Japanese Abyss Eye (M5) booster box from the Mega Evolution series.
+     'desc'=>'Abyss Eye (M5) is the Japanese Mega Evolution set where [Mega Darkrai ex](product:mega-darkrai-ex-japanese) and [Mega Excadrill ex](product:mega-excadrill-ex-japanese) made their debut. This is the full booster box, factory sealed, shipped from Japan.
 
-Abyss Eye features [Mega Darkrai ex](product:mega-darkrai-ex-japanese) and [Mega Excadrill ex](product:mega-excadrill-ex-japanese) among its Mega Pokémon ex. Open boxes to chase them, or pick up the singles directly.
+Breakers open it for those two Mega Pokémon ex; players who only want the cards can buy the singles outright. Shops tend to stock it beside the [Abyss Eye Elite Trainer Box](product:abyss-eye-elite-trainer-box).
 
-- Sealed Japanese booster box — Abyss Eye (M5)
-- Features Mega Darkrai ex and Mega Excadrill ex
-- Best price per box from 24 boxes
-- Matching [Abyss Eye Elite Trainer Box](product:abyss-eye-elite-trainer-box)'],
+- Japanese edition, factory seal intact
+- Headline Pokémon: Mega Darkrai ex, Mega Excadrill ex
+- Lowest price per box at 24'],
     ['id'=>'ninja-spinner-m4-booster-box', 'sku'=>'PK-BB-M4-01',
      'name'=>'Ninja Spinner (M4) Booster Box', 'set'=>'Ninja Spinner', 'cat'=>'boxes', 'cond'=>'Sealed',
      'moq'=>6, 'step'=>6, 'status'=>'low', 'release'=>'', 'weight'=>0.4, 'hidden'=>false,
      'ladder'=>[[6,53.99],[24,51.29]],
-     'desc'=>'A factory-sealed Japanese Ninja Spinner (M4) booster box — limited stock remaining.
+     'desc'=>'Japanese Ninja Spinner (M4) booster box, factory sealed. Only a little stock left.
 
-Ninja Spinner brings [Mega Greninja ex](product:mega-greninja-ex-japanese) and [Mega Floette ex](product:mega-floette-ex-japanese) to the Mega Evolution series. Greninja is a long-time fan favourite, and remaining sealed boxes are limited.
+Ninja Spinner adds [Mega Greninja ex](product:mega-greninja-ex-japanese) and [Mega Floette ex](product:mega-floette-ex-japanese) to Mega Evolution. Greninja fans have been loyal for years, and sealed boxes are running short.
 
-- Sealed Japanese booster box — Ninja Spinner (M4)
-- Features Mega Greninja ex and Mega Floette ex
-- Best price per box from 24 boxes'],
+- Japanese Ninja Spinner booster box (M4), factory sealed
+- With Mega Greninja ex and Mega Floette ex
+- Lowest price per box from 24'],
     ['id'=>'nihil-zero-booster-box', 'sku'=>'PK-BB-NZ-01',
      'name'=>'Nihil Zero Booster Box', 'set'=>'Nihil Zero', 'cat'=>'boxes', 'cond'=>'Sealed',
      'moq'=>6, 'step'=>6, 'status'=>'in', 'release'=>'', 'weight'=>0.4, 'hidden'=>false,
      'ladder'=>[[6,49.49],[36,46.99]],
-     'desc'=>'A factory-sealed Japanese Nihil Zero (M3) booster box from the Mega Evolution series.
+     'desc'=>'Japanese Nihil Zero (M3) booster box from the Mega Evolution era, factory sealed.
 
-Nihil Zero is an affordable way into the Mega Evolution era, and its flat price ladder makes it an easy add-on to a larger order.
+A budget-friendly route into Mega Evolution, and with one flat price at every quantity it slots easily into a bigger order.
 
-- Sealed Japanese booster box — Nihil Zero (M3)
-- Part of the [Mega Evolution series](set:mega-evolution)
-- Sold in sixes'],
+- Japanese Nihil Zero booster box (M3), factory sealed
+- One of the [Mega Evolution sets](set:mega-evolution)
+- Order in sixes'],
     ['id'=>'terastal-festival-booster-box', 'sku'=>'PK-BB-SV8A-01',
      'name'=>'Terastal Festival Booster Box', 'set'=>'Terastal Festival ex', 'cat'=>'boxes', 'cond'=>'Sealed',
      'moq'=>6, 'step'=>6, 'status'=>'in', 'release'=>'', 'weight'=>0.4, 'hidden'=>false,
      'ladder'=>[[6,85.10],[36,80.79]],
-     'desc'=>'A factory-sealed Japanese Terastal Festival ex (SV8a) booster box — the Eevee-evolutions special set of the Scarlet & Violet era.
+     'desc'=>'Terastal Festival ex (SV8a) is the Japanese Scarlet & Violet special set devoted to Eevee and all of its evolutions. Booster box, factory sealed, shipped from Japan.
 
-Terastal Festival ex is built around Terastal Pokémon and all of the Eevee evolutions, and was released in English as Prismatic Evolutions. Japanese boxes hold 10 packs of 10 cards, and the set\'s Special Art Rares — Umbreon ex above all — are some of the most sought-after cards of recent years.
+In English the set became Prismatic Evolutions. The Japanese box is compact, 10 packs of 10 cards, and its Special Art Rares are some of the most wanted cards of recent years, with Umbreon ex the one everyone hopes to pull.
 
-- Sealed Japanese booster box — Terastal Festival ex (SV8a): 10 packs of 10 cards
-- Released in English as Prismatic Evolutions
-- Sold in sixes, with the lowest price from 36 boxes'],
+- Japanese SV8a booster box: 10 packs × 10 cards, factory sealed
+- Same set as English Prismatic Evolutions
+- Order in sixes; lowest price at 36 boxes'],
   ],
 
   /* countries: '*' = everywhere, or a list of country codes */

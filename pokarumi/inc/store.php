@@ -97,7 +97,7 @@ function store_load(){
    replaced item is checked against the exact default it shipped with. Orders, reviews, payment methods,
    photos, stock status, visibility and anything else set in admin are never changed (version 24 takes off
    two rendered pictures that earlier versions put among the product photos themselves). */
-const CONTENT_VERSION = 26;
+const CONTENT_VERSION = 27;
 function content_upgrade($s, $d, $version){
   $new = array_column($d['guides'], null, 'slug');
   /* replace a guide with today's default, but only if it still matches the default it shipped with */
@@ -445,6 +445,37 @@ function content_upgrade($s, $d, $version){
       if(!is_dir(FK_ROOT.'/assets/products')) @mkdir(FK_ROOT.'/assets/products', 0755, true);
       if(!@copy($src, FK_ROOT."/assets/products/{$id}.webp")) continue;
       if(microtime(true) - $t0 < 5) thumb("assets/products/{$id}.webp");   /* small copies now while there's time; the rest on first view */
+    }
+  }
+  if($version < 27){   /* new wording throughout: products, categories, collections, series, sets, pages, guides, FAQs, the
+       home page and shipping text and each country's customs notes. A text is replaced only while it is still exactly
+       the wording the shop shipped with (inc/copy-v26.php holds its md5), so anything the owner edited stays as it is */
+    $old = @include FK_ROOT.'/inc/copy-v26.php';
+    if(is_array($old)){
+      $same = function($v, $h){ return is_string($v) && md5($v) === $h; };
+      foreach($old['settings'] ?? [] as $k=>$h)
+        if(isset($d['settings'][$k]) && $same($s['settings'][$k] ?? null, $h)) $s['settings'][$k] = $d['settings'][$k];
+      foreach(['categories', 'series', 'sets'] as $sec)
+        foreach($old[$sec] ?? [] as $key=>$f)
+          foreach($f as $k=>$h)
+            if(isset($d[$sec][$key][$k], $s[$sec][$key]) && is_array($s[$sec][$key]) && $same($s[$sec][$key][$k] ?? null, $h)) $s[$sec][$key][$k] = $d[$sec][$key][$k];
+      foreach(['collections'=>'slug', 'guides'=>'slug', 'pages'=>'slug', 'products'=>'id'] as $sec=>$by){
+        $new = [];
+        foreach($d[$sec] ?? [] as $x) if(isset($x[$by])) $new[(string)$x[$by]] = $x;
+        foreach($s[$sec] ?? [] as $i=>$x){
+          $f = $old[$sec][(string)($x[$by] ?? '')] ?? null;
+          if(!$f) continue;
+          foreach($f as $k=>$h)
+            if(isset($new[(string)$x[$by]][$k]) && $same($x[$k] ?? '', $h)) $s[$sec][$i][$k] = $new[(string)$x[$by]][$k];
+        }
+      }
+      foreach($s['faqs'] ?? [] as $i=>$f){
+        $j = is_array($f) && count($f) === 2 ? ($old['faqs'][md5($f[0]."\n".$f[1])] ?? null) : null;
+        if($j !== null && isset($d['faqs'][$j])) $s['faqs'][$i] = $d['faqs'][$j];
+      }
+      foreach($old['customs'] ?? [] as $cc=>$f)
+        foreach($f as $k=>$h)
+          if(isset($d['customs']['rules'][$cc][$k], $s['customs']['rules'][$cc]) && $same($s['customs']['rules'][$cc][$k] ?? '', $h)) $s['customs']['rules'][$cc][$k] = $d['customs']['rules'][$cc][$k];
     }
   }
   $s['settings']['content_version'] = CONTENT_VERSION;
