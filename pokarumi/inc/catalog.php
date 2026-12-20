@@ -1,8 +1,9 @@
 <?php
 /* The product range added in November 2026: English Pokémon TCG sealed product (30th Celebration, Mega Evolution,
    Scarlet & Violet, Sword & Shield), Japanese booster boxes and English One Piece Card Game. New shops get these
-   with the starting data; shops installed earlier get any that are missing, once (content updates 10, 21 and 25; the last adds
-   Japanese One Piece, Japanese ex★ and new English releases).
+   with the starting data; shops installed earlier get any that are missing, once (content updates 10, 21, 25 and 28; 25 adds
+   Japanese One Piece, Japanese ex★ and new English releases; 28 adds Japanese One Piece OP-13 to OP-17 and EB-03, mini tins,
+   decks and the 2025 Pokémon Center boxes).
    Prices come from tools/pricing.py: in-print products at 70-90% of US retail, the rest 10% under market, and 2% under the cheapest competitor found.
    USD; check them in Admin → Products. */
 if(!defined('FK_ROOT')){ http_response_code(404); exit; }
@@ -2697,5 +2698,170 @@ Open, shuffle, play: Battle Start Decks are the gentlest start in Japanese Poké
 
 Preorder: releases May 21, 2027. It leaves Japan as soon as the stock reaches us, and we invoice once your allocation is confirmed rather than on the day you order.
 
-Stocking a shop or planning a break? The price per unit steps down at every tier listed here, and the cart applies it for you. Tracked shipping from Japan to any country.', 'seo_title'=>'Japanese ex★ Battle Start Deck Lucario – Pokémon TCG Preorder', 'seo_desc'=>'Preorder for May 21, 2027: Japanese ex★ Battle Start Deck, Lucario: a 60-card Pokémon TCG deck around… $12.59 each, less from 10+. Tracked from Japan.', 'added'=>'2026-12b']
+Stocking a shop or planning a break? The price per unit steps down at every tier listed here, and the cart applies it for you. Tracked shipping from Japan to any country.', 'seo_title'=>'Japanese ex★ Battle Start Deck Lucario – Pokémon TCG Preorder', 'seo_desc'=>'Preorder for May 21, 2027: Japanese ex★ Battle Start Deck, Lucario: a 60-card Pokémon TCG deck around… $12.59 each, less from 10+. Tracked from Japan.', 'added'=>'2026-12b'],
+  ['id'=>'one-piece-op-13-carrying-on-his-will-booster-box-japanese', 'sku'=>'PK-OPB-022', 'name'=>'One Piece OP-13 — Carrying On His Will Booster Box (Japanese)', 'set'=>'', 'cat'=>'onepiece', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.7, 'hidden'=>false, 'ladder'=>[[1, 153.49], [4, 145.79], [6, 141.19], [10, 135.09], [24, 130.49]], 'desc'=>'Japanese One Piece Card Game OP-13 Carrying On His Will (受け継がれる意志) booster box: 24 sealed packs of 6 cards, sent from Japan.
+
+OP-13 is the game\'s third-anniversary set, built on the anniversary\'s flame theme, and it is the only set with red Super Parallel cards. Bandai released it in Japan on August 23, 2025, at ¥220 a pack. The Japanese edition comes out months before the English one and opens with its own pull rates; we list the English OP-13 separately.
+
+Boxes are bought from Japanese distribution and shipped to you in the factory film.
+
+- 24 packs of OP-13, 6 cards each
+- Japanese text
+- Factory-sealed box
+
+Stocking a shop or planning a break? The price per unit steps down at every tier listed here, and the cart applies it for you. Tracked shipping from Japan to any country.', 'seo_title'=>'Japanese One Piece OP-13 Carrying On His Will Booster Box', 'seo_desc'=>'Japanese One Piece Card Game OP-13 Carrying On His Will (受け継がれる意志) booster box: 24 sealed packs of 6 cards… $153.49 each, less from 4+. Tracked from Japan.', 'added'=>'2026-12c'],
+  ['id'=>'one-piece-op-14-the-azure-seas-seven-booster-box-japanese', 'sku'=>'PK-OPB-023', 'name'=>'One Piece OP-14 — The Azure Sea\'s Seven Booster Box (Japanese)', 'set'=>'', 'cat'=>'onepiece', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.7, 'hidden'=>false, 'ladder'=>[[1, 95.59], [4, 90.79], [6, 87.89], [10, 84.09], [24, 81.29]], 'desc'=>'Japanese One Piece Card Game OP-14 The Azure Sea\'s Seven (蒼海の七傑) booster box: 24 sealed packs of 6 cards, sent from Japan.
+
+OP-14 brings new Leaders, Mihawk the world\'s strongest swordsman among them, and a new black Baroque Works build. Bandai released it in Japan on November 22, 2025, at ¥220 a pack. The Japanese edition comes out months before the English one and opens with its own pull rates; we list the English OP-14 separately.
+
+Boxes are bought from Japanese distribution and shipped to you in the factory film.
+
+- 24 packs of OP-14, 6 cards each
+- Japanese text
+- Factory-sealed box
+
+Stocking a shop or planning a break? The price per unit steps down at every tier listed here, and the cart applies it for you. Tracked shipping from Japan to any country.', 'seo_title'=>'Japanese One Piece OP-14 The Azure Sea\'s Seven Booster Box', 'seo_desc'=>'Japanese One Piece Card Game OP-14 The Azure Sea\'s Seven (蒼海の七傑) booster box: 24 sealed packs of 6 cards, sent… $95.59 each, less from 4+. Tracked from Japan.', 'added'=>'2026-12c'],
+  ['id'=>'one-piece-op-15-adventure-on-kamis-island-booster-box-japanese', 'sku'=>'PK-OPB-024', 'name'=>'One Piece OP-15 — Adventure on Kami\'s Island Booster Box (Japanese)', 'set'=>'', 'cat'=>'onepiece', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.7, 'hidden'=>false, 'ladder'=>[[1, 95.59], [4, 90.79], [6, 87.89], [10, 84.09], [24, 81.29]], 'desc'=>'Japanese One Piece Card Game OP-15 Adventure on Kami\'s Island (神の島の冒険) booster box: 24 sealed packs of 6 cards, sent from Japan.
+
+OP-15 takes its theme from the Skypiea arc, the Straw Hats\' adventure on the island in the sky. Bandai released it in Japan on February 28, 2026, at ¥220 a pack. The Japanese edition comes out months before the English one and opens with its own pull rates; we list the English OP-15 separately.
+
+Boxes are bought from Japanese distribution and shipped to you in the factory film.
+
+- 24 packs of OP-15, 6 cards each
+- Japanese text
+- Factory-sealed box
+
+Stocking a shop or planning a break? The price per unit steps down at every tier listed here, and the cart applies it for you. Tracked shipping from Japan to any country.', 'seo_title'=>'Japanese One Piece OP-15 Adventure on Kami\'s Island Booster Box', 'seo_desc'=>'Japanese One Piece Card Game OP-15 Adventure on Kami\'s Island (神の島の冒険) booster box: 24 sealed packs of 6 cards… $95.59 each, less from 4+. Tracked from Japan.', 'added'=>'2026-12c'],
+  ['id'=>'one-piece-op-16-the-time-of-battle-booster-box-japanese', 'sku'=>'PK-OPB-025', 'name'=>'One Piece OP-16 — The Time of Battle Booster Box (Japanese)', 'set'=>'', 'cat'=>'onepiece', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.7, 'hidden'=>false, 'ladder'=>[[1, 95.59], [4, 90.79], [6, 87.89], [10, 84.09], [24, 81.29]], 'desc'=>'Japanese One Piece Card Game OP-16 The Time of Battle (決戦の刻) booster box: 24 sealed packs of 6 cards, sent from Japan.
+
+OP-16 is themed on the Summit War at Marineford, with many of the characters who fought in it. Bandai released it in Japan on May 30, 2026, at ¥220 a pack. The Japanese edition comes out months before the English one and opens with its own pull rates; we list the English OP-16 separately.
+
+Boxes are bought from Japanese distribution and shipped to you in the factory film.
+
+- 24 packs of OP-16, 6 cards each
+- Japanese text
+- Factory-sealed box
+
+Stocking a shop or planning a break? The price per unit steps down at every tier listed here, and the cart applies it for you. Tracked shipping from Japan to any country.', 'seo_title'=>'Japanese One Piece OP-16 The Time of Battle Booster Box', 'seo_desc'=>'Japanese One Piece Card Game OP-16 The Time of Battle (決戦の刻) booster box: 24 sealed packs of 6 cards, sent from… $95.59 each, less from 4+. Tracked from Japan.', 'added'=>'2026-12c'],
+  ['id'=>'one-piece-op-17-the-worlds-strongest-warriors-booster-box-japanese', 'sku'=>'PK-OPB-026', 'name'=>'One Piece OP-17 — The World\'s Strongest Warriors Booster Box (Japanese)', 'set'=>'', 'cat'=>'onepiece', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.7, 'hidden'=>false, 'ladder'=>[[1, 122.09], [4, 115.99], [6, 112.29], [10, 107.39], [24, 103.79]], 'desc'=>'Japanese One Piece Card Game OP-17 The World\'s Strongest Warriors (世界最強の戦士) booster box: 24 sealed packs of 6 cards, sent from Japan.
+
+OP-17 brings the Four Emperors together in one set. Bandai released it in Japan on August 22, 2026, at ¥240 a pack. The Japanese edition comes out months before the English one and opens with its own pull rates; we list the English OP-17 separately.
+
+Boxes are bought from Japanese distribution and shipped to you in the factory film.
+
+- 24 packs of OP-17, 6 cards each
+- Japanese text
+- Factory-sealed box
+
+Stocking a shop or planning a break? The price per unit steps down at every tier listed here, and the cart applies it for you. Tracked shipping from Japan to any country.', 'seo_title'=>'Japanese One Piece OP-17 The World\'s Strongest Warriors Booster Box', 'seo_desc'=>'Japanese One Piece Card Game OP-17 The World\'s Strongest Warriors (世界最強の戦士) booster box: 24 sealed packs of 6… $122.09 each, less from 4+. Tracked from Japan.', 'added'=>'2026-12c'],
+  ['id'=>'one-piece-eb-03-one-piece-heroines-edition-extra-booster-box-japanese', 'sku'=>'PK-OPX-012', 'name'=>'One Piece EB-03 — One Piece Heroines Edition Extra Booster Box (Japanese)', 'set'=>'', 'cat'=>'onepiece', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.6, 'hidden'=>false, 'ladder'=>[[1, 143.39], [4, 136.19], [6, 131.89], [10, 126.19], [24, 121.89]], 'desc'=>'Japanese One Piece Card Game EB-03 Heroines Edition extra booster box: 24 sealed packs of 6 cards, sent from Japan.
+
+Heroines Edition is the extra booster themed on the heroines of One Piece, Nefertari Vivi among them. Bandai released it in Japan on October 25, 2025, at ¥220 a pack, and its parallel arts are what most buyers open it for. The English EB-03 has its own listing.
+
+Bought inside Japan and shipped in the original factory film.
+
+- 24 packs of EB-03, 6 cards each
+- Japanese text
+- Factory-sealed box
+
+Stocking a shop or planning a break? The price per unit steps down at every tier listed here, and the cart applies it for you. Tracked shipping from Japan to any country.', 'seo_title'=>'Japanese One Piece EB-03 Heroines Edition Extra Booster Box', 'seo_desc'=>'Japanese One Piece Card Game EB-03 Heroines Edition extra booster box: 24 sealed packs of 6 cards, sent from… $143.39 each, less from 4+. Tracked from Japan.', 'added'=>'2026-12c'],
+  ['id'=>'pokemon-prismatic-evolutions-mini-tin-display-8-tins', 'sku'=>'PK-MTD-002', 'name'=>'Pokémon Prismatic Evolutions Mini Tin Display (8 Tins)', 'set'=>'Prismatic Evolutions', 'cat'=>'premium', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>1.1, 'hidden'=>false, 'ladder'=>[[1, 254.89], [2, 247.19], [4, 239.59], [6, 231.89]], 'desc'=>'A sealed display of eight Prismatic Evolutions mini tins, one for Eevee and each of its evolutions.
+
+Every tin holds two Prismatic Evolutions booster packs, an Eevee coin in one of eight colours and an art card; put all eight art cards side by side and they form one picture. The tins launched on February 7, 2025.
+
+A full display is the easy way to sell the whole run of eight designs, or to split them across a counter.
+
+- 8 mini tins, one of each design
+- 2 Prismatic Evolutions packs, a coin and an art card per tin
+- English, in the display\'s seal
+
+Stocking a shop or planning a break? The price per unit steps down at every tier listed here, and the cart applies it for you. Tracked shipping from Japan to any country.', 'seo_title'=>'Prismatic Evolutions Mini Tin Display, 8 Tins (English)', 'seo_desc'=>'A sealed display of eight Prismatic Evolutions mini tins, one for Eevee and each of its evolutions. $254.89 each, less from 2+. Tracked from Japan.', 'added'=>'2026-12c', 'pack'=>[8, 'mini tin']],
+  ['id'=>'pokemon-ascended-heroes-mini-tin', 'sku'=>'PK-MT-004', 'name'=>'Pokémon Mega Evolution—Ascended Heroes Mini Tin', 'set'=>'Ascended Heroes', 'cat'=>'premium', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.12, 'hidden'=>false, 'ladder'=>[[1, 31.89], [4, 30.29], [6, 29.29], [10, 28.09], [24, 27.09]], 'desc'=>'An Ascended Heroes mini tin with two booster packs and an art card. Designs vary.
+
+The Ascended Heroes mini tins came out on February 20, 2026, alongside the set\'s Elite Trainer Box. Each design\'s art joins up with the others into one larger picture, so collectors tend to buy them in runs.
+
+Ordered in quantity, you get a spread of designs as they come from the case.
+
+- 2 Ascended Heroes booster packs
+- Pokémon art card and extras
+- English, factory sealed; designs vary
+
+Stocking a shop or planning a break? The price per unit steps down at every tier listed here, and the cart applies it for you. Tracked shipping from Japan to any country.', 'seo_title'=>'Ascended Heroes Mini Tin – Pokémon Mega Evolution (English)', 'seo_desc'=>'An Ascended Heroes mini tin with two booster packs and an art card. Designs vary. $31.89 each, less from 4+. Tracked from Japan.', 'added'=>'2026-12c'],
+  ['id'=>'pokemon-2025-world-championships-deck', 'sku'=>'PK-DK-003', 'name'=>'Pokémon TCG 2025 World Championships Deck', 'set'=>'', 'cat'=>'premium', 'cond'=>'Sealed', 'lang'=>'English', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.3, 'hidden'=>false, 'ladder'=>[[1, 26.59], [4, 25.29], [6, 24.49], [10, 23.39], [24, 22.59]], 'desc'=>'A 2025 World Championships deck: a card-for-card copy of a list played at the 2025 Pokémon TCG Worlds.
+
+Each year four top lists from the World Championships are reprinted as ready-made decks, with gold-bordered cards and the player\'s signature on them. The 2025 decks reached shops on June 5, 2026; Riley McKay won the 2025 title with Gardevoir ex. The decks are not legal for tournament play.
+
+They sell to players who want to learn a winning list, and to collectors of the series.
+
+- One of the four 2025 decks; designs vary
+- Gold-bordered cards from a real Worlds list
+- English, factory sealed
+
+Stocking a shop or planning a break? The price per unit steps down at every tier listed here, and the cart applies it for you. Tracked shipping from Japan to any country.', 'seo_title'=>'Pokémon 2025 World Championships Deck (English)', 'seo_desc'=>'A 2025 World Championships deck: a card-for-card copy of a list played at the 2025 Pokémon TCG Worlds. $26.59 each, less from 4+. Tracked from Japan.', 'added'=>'2026-12c'],
+  ['id'=>'pokemon-japanese-special-deck-set-zacian-zamazenta-vs-eternatus', 'sku'=>'PK-JDS-002', 'name'=>'Pokémon Japanese Special Deck Set — Zacian & Zamazenta vs Eternatus', 'set'=>'', 'cat'=>'premium', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.9, 'hidden'=>false, 'ladder'=>[[1, 47.69], [4, 45.29], [6, 43.89], [10, 41.99], [24, 40.49]], 'desc'=>'Japanese Special Deck Set Zacian & Zamazenta vs Eternatus: two ready-to-play decks with shiny Zacian V and Zamazenta V.
+
+Released in Japan on November 5, 2021 at ¥5,500, the set pairs a Zacian V and Zamazenta V deck against an Eternatus VMAX deck, so two people can play straight from the box. Shiny Zacian V and Zamazenta V are guaranteed, and a playmat, deck cases and coins come with it.
+
+Long out of production, it is now bought mostly by Sword & Shield collectors.
+
+- Zacian V & Zamazenta V deck and Eternatus VMAX deck
+- Shiny Zacian V and Zamazenta V
+- Playmat, deck cases and coins; Japanese, sealed
+
+Stocking a shop or planning a break? The price per unit steps down at every tier listed here, and the cart applies it for you. Tracked shipping from Japan to any country.', 'seo_title'=>'Japanese Special Deck Set Zacian & Zamazenta vs Eternatus', 'seo_desc'=>'Japanese Special Deck Set Zacian & Zamazenta vs Eternatus: two ready-to-play decks with shiny Zacian V and… $47.69 each, less from 4+. Tracked from Japan.', 'added'=>'2026-12c'],
+  ['id'=>'pokemon-japanese-starter-set-ex-sprigatito-meowscarada-ex', 'sku'=>'PK-PRM-SSSPR-01', 'name'=>'Pokémon Japanese MEGA Starter Set ex — Sprigatito & Meowscarada ex', 'set'=>'', 'cat'=>'premium', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.35, 'hidden'=>false, 'ladder'=>[[1, 21.29], [4, 20.19], [6, 19.59], [10, 18.69], [24, 18.09]], 'desc'=>'Japanese MEGA Starter Set ex Sprigatito & Meowscarada ex: a 60-card deck with a playmat and coin, ready to play.
+
+Out in Japan on July 31, 2026 at ¥1,800, it is one of the MEGA-era starter sets: a full 60-card deck around Meowscarada ex, with damage counters, a Pokémon coin and a playmat so a new player needs nothing else.
+
+A cheap first deck to put next to the booster boxes.
+
+- 60-card Sprigatito & Meowscarada ex deck
+- Playmat, coin and damage counters
+- Japanese, factory sealed
+
+Stocking a shop or planning a break? The price per unit steps down at every tier listed here, and the cart applies it for you. Tracked shipping from Japan to any country.', 'seo_title'=>'Japanese MEGA Starter Set ex Sprigatito & Meowscarada ex', 'seo_desc'=>'Japanese MEGA Starter Set ex Sprigatito & Meowscarada ex: a 60-card deck with a playmat and coin, ready to play. $21.29 each, less from 4+. Tracked from Japan.', 'added'=>'2026-12c'],
+  ['id'=>'pokemon-japanese-start-deck-generations-special-battle-set', 'sku'=>'PK-JST-007', 'name'=>'Pokémon Japanese Start Deck Generations Special Battle Set', 'set'=>'', 'cat'=>'premium', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>1.0, 'hidden'=>false, 'ladder'=>[[1, 106.19], [4, 100.89], [6, 97.69], [10, 93.39], [24, 90.29]], 'desc'=>'Japanese Start Deck Generations Special Battle Set: four 60-card decks, four foil promos and a playmat.
+
+Released in Japan on November 22, 2024 at ¥4,620, it brings together four of the Generations start decks: Pikachu ex & Snorlax ex, Lugia ex & Tyranitar ex, Zacian ex & Alcremie ex, and Koraidon ex & Paldean Clodsire ex. Four foil promo cards, two coins, a playmat, damage counters and a card box complete it.
+
+Everything two to four players need, in one sealed box.
+
+- 4 Generations start decks, 60 cards each
+- 4 foil promo cards, 2 coins, playmat and card box
+- Japanese, factory sealed
+
+Stocking a shop or planning a break? The price per unit steps down at every tier listed here, and the cart applies it for you. Tracked shipping from Japan to any country.', 'seo_title'=>'Japanese Start Deck Generations Special Battle Set', 'seo_desc'=>'Japanese Start Deck Generations Special Battle Set: four 60-card decks, four foil promos and a playmat. $106.19 each, less from 4+. Tracked from Japan.', 'added'=>'2026-12c'],
+  ['id'=>'pokemon-center-fukuoka-special-box-2025', 'sku'=>'PK-PC-008', 'name'=>'Pokémon Center Fukuoka Special Box (2025, Japanese)', 'set'=>'', 'cat'=>'premium', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.3, 'hidden'=>false, 'ladder'=>[[1, 67.49], [4, 64.09], [6, 62.09], [10, 59.39], [24, 57.39]], 'desc'=>'Pokémon Center Fukuoka Special Box: the 2025 store box with a Fukuoka\'s Pikachu promo card, sleeves and a deck case.
+
+Pokémon Center Fukuoka (フクオカ) reopened in 2025, and this box marked it: sold by lottery from June 2025 at ¥2,090, with a further run in March 2026. Its promo, Fukuoka\'s Pikachu, is drawn at a Fukuoka food festival. The box also holds 64 sleeves, a deck case and a card box.
+
+Regional Pikachu promos are sold only through Pokémon Center Japan, which is why collectors abroad ask for them.
+
+- Promo card: Fukuoka\'s Pikachu
+- 64 sleeves, deck case and card box
+- Japanese, sealed
+
+Stocking a shop or planning a break? The price per unit steps down at every tier listed here, and the cart applies it for you. Tracked shipping from Japan to any country.', 'seo_title'=>'Pokémon Center Fukuoka Special Box 2025 – Pikachu Promo', 'seo_desc'=>'Pokémon Center Fukuoka Special Box: the 2025 store box with a Fukuoka\'s Pikachu promo card, sleeves and a deck… $67.49 each, less from 4+. Tracked from Japan.', 'added'=>'2026-12c'],
+  ['id'=>'pokemon-center-tohoku-special-box-2025', 'sku'=>'PK-PC-009', 'name'=>'Pokémon Center Tohoku Special Box (2025, Japanese)', 'set'=>'', 'cat'=>'premium', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.3, 'hidden'=>false, 'ladder'=>[[1, 67.49], [4, 64.09], [6, 62.09], [10, 59.39], [24, 57.39]], 'desc'=>'Pokémon Center Tohoku Special Box: the 2025 store box with a Tohoku\'s Pikachu promo card, sleeves and a deck case.
+
+Pokémon Center Tohoku (トウホク) reopened in 2025, and this box marked it: sold by lottery from June 2025 at ¥2,090, with a further run in March 2026. Its promo, Tohoku\'s Pikachu (260/SV-P), wears costumes from the Tohoku summer festivals. The box also holds 64 sleeves, a deck case and a card box.
+
+Regional Pikachu promos are sold only through Pokémon Center Japan, which is why collectors abroad ask for them.
+
+- Promo card: Tohoku\'s Pikachu
+- 64 sleeves, deck case and card box
+- Japanese, sealed
+
+Stocking a shop or planning a break? The price per unit steps down at every tier listed here, and the cart applies it for you. Tracked shipping from Japan to any country.', 'seo_title'=>'Pokémon Center Tohoku Special Box 2025 – Pikachu Promo', 'seo_desc'=>'Pokémon Center Tohoku Special Box: the 2025 store box with a Tohoku\'s Pikachu promo card, sleeves and a deck case. $67.49 each, less from 4+. Tracked from Japan.', 'added'=>'2026-12c'],
+  ['id'=>'pokemon-center-hiroshima-special-box-2025', 'sku'=>'PK-PC-010', 'name'=>'Pokémon Center Hiroshima Special Box (2025, Japanese)', 'set'=>'', 'cat'=>'premium', 'cond'=>'Sealed', 'lang'=>'Japanese', 'moq'=>1, 'step'=>1, 'status'=>'in', 'release'=>'', 'weight'=>0.3, 'hidden'=>false, 'ladder'=>[[1, 94.49], [4, 89.79], [6, 86.89], [10, 83.19], [24, 80.29]], 'desc'=>'Pokémon Center Hiroshima Special Box: the 2025 store box with a Hiroshima\'s Pikachu promo card, sleeves and a deck case.
+
+Pokémon Center Hiroshima (ヒロシマ) reopened in 2025, and this box marked it: sold by lottery from June 2025 at ¥2,090, with a further run in March 2026. Its promo is Hiroshima\'s Pikachu (261/SV-P), and the box art shows okonomiyaki and momiji manju. The box also holds 64 sleeves, a deck case and a card box.
+
+Regional Pikachu promos are sold only through Pokémon Center Japan, which is why collectors abroad ask for them.
+
+- Promo card: Hiroshima\'s Pikachu
+- 64 sleeves, deck case and card box
+- Japanese, sealed
+
+Stocking a shop or planning a break? The price per unit steps down at every tier listed here, and the cart applies it for you. Tracked shipping from Japan to any country.', 'seo_title'=>'Pokémon Center Hiroshima Special Box 2025 – Pikachu Promo', 'seo_desc'=>'Pokémon Center Hiroshima Special Box: the 2025 store box with a Hiroshima\'s Pikachu promo card, sleeves and a… $94.49 each, less from 4+. Tracked from Japan.', 'added'=>'2026-12c']
 ];

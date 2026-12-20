@@ -97,7 +97,7 @@ function store_load(){
    replaced item is checked against the exact default it shipped with. Orders, reviews, payment methods,
    photos, stock status, visibility and anything else set in admin are never changed (version 24 takes off
    two rendered pictures that earlier versions put among the product photos themselves). */
-const CONTENT_VERSION = 27;
+const CONTENT_VERSION = 28;
 function content_upgrade($s, $d, $version){
   $new = array_column($d['guides'], null, 'slug');
   /* replace a guide with today's default, but only if it still matches the default it shipped with */
@@ -477,6 +477,13 @@ function content_upgrade($s, $d, $version){
         foreach($f as $k=>$h)
           if(isset($d['customs']['rules'][$cc][$k], $s['customs']['rules'][$cc]) && $same($s['customs']['rules'][$cc][$k] ?? '', $h)) $s['customs']['rules'][$cc][$k] = $d['customs']['rules'][$cc][$k];
     }
+  }
+  if($version < 28){   /* December 2026: 15 more sealed products (Japanese One Piece OP-13 to OP-17 and EB-03, Prismatic Evolutions
+                          and Ascended Heroes mini tins, the 2025 World Championships Deck, Japanese special and starter
+                          decks, and the 2025 Pokémon Center Fukuoka, Tohoku and Hiroshima boxes). Added once, so a product
+                          the owner deletes stays deleted */
+    $have = array_column($s['products'] ?? [], 'id');
+    foreach(require FK_ROOT.'/inc/catalog.php' as $p) if(($p['added'] ?? '') === '2026-12c' && !in_array($p['id'], $have, true)) $s['products'][] = $p;
   }
   $s['settings']['content_version'] = CONTENT_VERSION;
   return $s;
