@@ -484,6 +484,15 @@ function content_upgrade($s, $d, $version){
                           the owner deletes stays deleted */
     $have = array_column($s['products'] ?? [], 'id');
     foreach(require FK_ROOT.'/inc/catalog.php' as $p) if(($p['added'] ?? '') === '2026-12c' && !in_array($p['id'], $have, true)) $s['products'][] = $p;
+    $t0 = microtime(true);   /* their starter photos, the same way as content update 26: only where the product has no photo yet */
+    foreach($s['products'] as $p){
+      $id = (string)($p['id'] ?? '');
+      if(($p['added'] ?? '') !== '2026-12c' || $id === '' || photos($id)) continue;
+      $src = FK_ROOT."/assets/starter-photos/{$id}.webp";
+      if(!is_file($src)) continue;
+      if(!is_dir(FK_ROOT.'/assets/products')) @mkdir(FK_ROOT.'/assets/products', 0755, true);
+      if(@copy($src, FK_ROOT."/assets/products/{$id}.webp") && microtime(true) - $t0 < 5) thumb("assets/products/{$id}.webp");
+    }
   }
   $s['settings']['content_version'] = CONTENT_VERSION;
   return $s;
