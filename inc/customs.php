@@ -68,7 +68,6 @@ function customs_estimate($store, $cc, $goods, $ship, $method='standard'){
     }
     if(!$out['lines']){ $out['none'] = true; if($out['note'] === '') $out['note'] = 'No import duty or tax on trading cards.'; }
   }
-  if(trim((string)($r['pref'] ?? '')) !== '' && $out['lines']) $out['note'] = trim($out['note'].' '.trim($r['pref']));
   /* US: Standard (Japan Post EMS) parcels up to the limit have their duty prepaid by us and added to the order */
   $pp = customs_cfg($store)['us_prepay'];
   if($cc === 'US' && !empty($pp['on']) && $method === 'standard' && $goods <= (float)$pp['limit_usd'] && $out['lines']){
@@ -83,6 +82,21 @@ function customs_estimate($store, $cc, $goods, $ship, $method='standard'){
   }
   $out['collect_usd'] = round(array_sum(array_column($out['lines'], 1)), 2);
   $out['prepaid_usd'] = round(array_sum(array_column($out['prepaid'], 1)), 2);
+  return $out;
+}
+
+/* legal ways to pay less at import in a country, as [title, text] pairs: the lower duty a trade agreement with
+   Japan gives goods made in Japan, and the import VAT or GST a registered business can reclaim. Shown at checkout,
+   on the country's page and on Shipping & customs */
+function customs_tips($r){
+  $out = [];
+  if(!$r) return $out;
+  $pref = trim((string)($r['pref'] ?? ''));
+  if($pref !== '' && (float)($r['duty'] ?? 0) > 0)
+    $out[] = ['Made in Japan, lower duty.', rtrim($pref, '.').'. Your carrier or customs broker makes the claim when the parcel clears, and it needs proof that the goods were made in Japan: ask us before dispatch and we add an origin statement to the invoice for the items that qualify.'];
+  $tax = trim(preg_replace('/^Import\s+/i', '', (string)($r['tax'] ?? '')));
+  if((float)($r['tax_rate'] ?? 0) > 0 && preg_match('/\b(VAT|GST|HST)\b/i', $tax))
+    $out[] = ['Registered for '.$tax.'?', 'A business can usually reclaim the import '.$tax.' on its '.$tax.' return, as for any business purchase, so it isn’t a final cost. Keep the import document from the carrier or customs as proof.'];
   return $out;
 }
 

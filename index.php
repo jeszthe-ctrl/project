@@ -2506,6 +2506,12 @@ fieldset.cosec>legend+*{clear:both}
 .drows>div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line)}
 .drows>div:last-child{border-bottom:0}
 .drows .dt{font-weight:750;color:var(--ink)}
+.duty .dtips{margin-top:8px;border-top:1px solid var(--line)}
+.duty .dtips summary{cursor:pointer;padding:12px 0;font-weight:650;color:var(--link)}
+.duty .dtips summary:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:4px}
+.duty .dtips ul{margin:0 0 4px;padding-left:18px}
+.duty .dtips li{margin:0 0 8px;line-height:1.55}
+.duty .dtips b{color:var(--ink)}
 .payhow{font-size:13.5px;line-height:1.55}
 #placeBtn{margin-top:16px;min-height:54px;font-size:16.5px;border-radius:14px}
 .guar{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:12px 14px;border-radius:12px;background:#ECFDF3;color:#05603A;font-size:13.5px;line-height:1.5}
@@ -3312,7 +3318,7 @@ fieldset.cosec>legend+*{clear:both}
             $cm = $CURRENCIES[cur_code()]; $kg = cart_weight(); $ship_by = []; $duty_by = []; $days_by = [];
             foreach($COUNTRIES as $code=>$nm) foreach(SHIP_METHODS as $mk) $ship_by[$code][$mk] = shipping_usd($STORE, $code, $kg, $mk, cart_total());
             foreach(customs_countries($STORE, $COUNTRIES) as $code=>$nm){
-              $d_ = ['u'=>url('customs', ['c'=>customs_slug($nm)]), 's'=>customs_summary($STORE, $code, $nm), 'm'=>[]];
+              $d_ = ['u'=>url('customs', ['c'=>customs_slug($nm)]), 's'=>customs_summary($STORE, $code, $nm), 't'=>customs_tips(customs_rule($STORE, $code)), 'm'=>[]];
               foreach(SHIP_METHODS as $mk){
                 $e_ = customs_estimate($STORE, $code, cart_total(), $ship_by[$code][$mk], $mk);
                 $d_['m'][$mk] = ['k'=>$e_['known'], 'n'=>$e_['none'], 'l'=>$e_['lines'], 'p'=>$e_['prepaid'], 'c'=>$e_['collect_usd'], 'pp'=>$e_['prepaid_usd'], 'note'=>$e_['note']];
@@ -3580,8 +3586,12 @@ fieldset.cosec>legend+*{clear:both}
         <?php if($cr): ?>
           <p><?= h(customs_summary($STORE, $ccode, $cname)) ?></p>
           <?php if(trim($cr['facts'] ?? '') !== ''): ?><?= rich($cr['facts']) ?><?php endif; ?>
-          <?php if(trim($cr['pref'] ?? '') !== '' && trim($cr['facts'] ?? '') === ''): ?><p><?= h(trim($cr['pref'])) ?></p><?php endif; ?>
+          <?php if(trim($cr['pref'] ?? '') !== '' && trim($cr['facts'] ?? '') === '' && (float)($cr['duty'] ?? 0) <= 0): ?><p><?= h(trim($cr['pref'])) ?></p><?php endif; ?>
           <?php if(trim($cr['note'] ?? '') !== ''): ?><p><?= h(trim($cr['note'])) ?></p><?php endif; ?>
+          <?php if($tips_ = customs_tips($cr)): ?>
+          <h3 id="pay-less">Paying less on import</h3>
+          <ul><?php foreach($tips_ as [$t_, $x_]): ?><li><b><?= h($t_) ?></b> <?= h($x_) ?></li><?php endforeach; ?></ul>
+          <?php endif; ?>
           <p class="small cxsrc"><?= ($cr['checked'] ?? '') !== '' ? 'Rates checked '.h(date('j F Y', strtotime($cr['checked']))).'.' : 'Standard rates for '.h($cname).'; check with its customs before a large import.' ?>
             Rules and rates change: the customs authority of <?= h($cname) ?> has the final word.<?php if(trim($cr['sources'] ?? '') !== ''): ?> Sources: <?= rich_inline($cr['sources']) ?><?php endif; ?></p>
         <?php else: ?>
@@ -4139,7 +4149,9 @@ function updateTotals(country){
   else if(e.n || !e.l.length) h += '<p class="ok">Nothing to pay at the border for this order.</p>' + (e.note && !/^No import duty or tax/.test(e.note) ? '<p>' + esc(e.note) + '</p>' : '');
   else h += '<div class="drows">' + e.l.map(l => '<div><span>' + esc(l[0]) + '</span><span>' + fmt(l[1]) + '</span></div>').join('')
         + '<div class="dt"><span>Estimated on delivery</span><span>' + fmt(e.c) + '</span></div></div>'
-        + '<p>Paid to the carrier or customs when the parcel arrives, not to us.' + (e.note ? ' ' + esc(e.note) : '') + '</p>';
+        + '<p>Paid to the carrier or customs when the parcel arrives, not to us.' + (e.note ? ' ' + esc(e.note) : '') + '</p>'
+        + (d.t && d.t.length ? '<details class="dtips"' + (box && box.querySelector('details.dtips[open]') ? ' open' : '') + '><summary>Ways to pay less on import</summary><ul>'
+          + d.t.map(t => '<li><b>' + esc(t[0]) + '</b> ' + esc(t[1]) + '</li>').join('') + '</ul></details>' : '');
   if(box) box.innerHTML = h;
   /* the summary: prepaid duty is part of the total, the rest is shown under it as an estimate */
   const pp = rates !== undefined && e && e.k ? e.pp : 0;
@@ -4500,6 +4512,12 @@ function customs_grid(){
   <p>Import duty, VAT and clearance fees are set by the country you ship to. They are paid by you, usually to the carrier when the parcel arrives, and they are not in our prices.
     Checkout estimates them for your exact order before you pay<?= !empty($cfg['us_prepay']['on']) ? ', and for the United States by '.h($SM['standard']['label']).' we prepay the duty and add it to your order' : '' ?>.
     Pick your country for delivery times, shipping prices, a worked example and the rules behind the estimate.</p>
+  <h3 id="pay-less">Two legal ways to pay less</h3>
+  <ul>
+    <li><b>Made in Japan, lower duty.</b> The EU, the UK and other countries with a trade agreement with Japan charge 0% or reduced duty on goods made in Japan. Your carrier or customs broker claims it when the parcel clears, and the claim needs proof of Japanese origin: ask us before dispatch and we add an origin statement to the invoice for the items that qualify.</li>
+    <li><b>Registered for VAT or GST?</b> A business can usually reclaim the import VAT or GST on its tax return, as for any business purchase, so it isn’t a final cost. Keep the import document from the carrier or customs as proof.</li>
+  </ul>
+  <p class="small">We declare every parcel honestly, with its true contents and value, so these are the ways to lower the charges.</p>
   <div class="cxlist">
     <?php foreach($cc as $code=>$nm): $r = customs_rule($STORE, $code); ?>
       <a href="<?= h(url('customs', ['c'=>customs_slug($nm)])) ?>"><b><?= h($nm) ?></b><span><?= h(customs_brief($r)) ?></span><small><?= h(ship_days($STORE, $code, 'standard')) ?></small></a>
