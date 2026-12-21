@@ -37,7 +37,12 @@ if(($moved = rtrim(trim((string)($CONFIG['moved_to'] ?? '')), '/')) !== '' && pr
 }
 
 /* ---------------- HELPERS ---------------- */
-function product($id){ global $PRODUCTS; foreach($PRODUCTS as $p){ if($p['id']===$id) return $p; } return null; }
+/* a product by its web address (an index, built once: the shop holds thousands of products) */
+function product($id){
+  global $PRODUCTS; static $at = null;
+  if($at === null){ $at = []; foreach($PRODUCTS as $i=>$p) $at[$p['id']] = $i; }
+  return isset($at[$id]) ? $PRODUCTS[$at[$id]] : null;
+}
 
 function unit_price($p, $qty){
   $price = $p['ladder'][0][1];
@@ -112,8 +117,8 @@ function ptype($p){
   $id = (string)($p['id'] ?? '');
   if(isset($memo[$id])) return $memo[$id];
   $n = (string)($p['name'] ?? ''); $c = (string)($p['cat'] ?? '');
-  if($c === 'singles') $t = ($p['cond'] ?? '') === 'Graded' ? 'graded' : 'singles';
-  elseif($c === 'accessories') $t = 'accessories';
+  if($c === 'singles' || !empty($p['card'])) $t = ($p['cond'] ?? '') === 'Graded' ? 'graded' : 'singles';
+  elseif($c === 'accessories' || preg_match('/Deck Box|Card Sleeves|Playmat|Portfolio|Binder|Dice & Coin/i', $n)) $t = 'accessories';
   elseif(preg_match('/\bcase\b|display\s*—\s*\d+\s*tins/i', $n)) $t = 'cases';
   elseif(stripos($n, 'Pokémon Center Elite Trainer') !== false) $t = 'pc-etb';
   elseif(preg_match('/Elite Trainer|\bETB\b/i', $n)) $t = 'etb';
@@ -141,6 +146,12 @@ function ptype_counts($ps=null){
   foreach($ps ?? $PRODUCTS as $p) $n[ptype($p)]++;
   return $n;
 }
+require FK_ROOT.'/inc/card-text.php';   /* descriptions and SEO text for single and graded cards */
+/* the page numbers a pager shows: the first, the last, and two either side of the current one */
+function page_window($now, $last){
+  $w = array_unique(array_filter([1, $now - 2, $now - 1, $now, $now + 1, $now + 2, $last], fn($n)=>$n >= 1 && $n <= $last));
+  sort($w); return $w;
+}
 /* does a product pass the shop's filters? $F holds them (cat, lang, type, series, set, cond, avail, min, max, q, rate);
    $skip leaves one group out, so each filter group can count what choosing one of its options would show */
 function shop_match($p, $F, $skip=''){
@@ -158,6 +169,7 @@ function shop_match($p, $F, $skip=''){
   }
   if($skip !== 'series' && $F['series'] !== '' && pseries($p) !== $F['series']) return false;
   if($skip !== 'set' && $F['set'] !== '' && $p['set'] !== $F['set']) return false;
+  if($skip !== 'rarity' && ($F['rarity'] ?? '') !== '' && card_rarity($p) !== $F['rarity']) return false;
   if($F['cond'] !== '' && ($p['cond'] ?? 'Sealed') !== $F['cond']) return false;
   if($skip !== 'avail'){
     if($F['avail'] === 'preorder' && $p['status'] !== 'preorder') return false;
@@ -169,7 +181,8 @@ function shop_match($p, $F, $skip=''){
     if($F['max'] !== null && $price > $F['max']) return false;
   }
   if($F['q'] !== ''){
-    $hay = strtolower($p['name'].' '.$p['set'].' '.$p['sku'].' '.($CATEGORIES[$p['cat']]['label'] ?? '').' '.PTYPES[ptype($p)][0].' '.($p['cond'] ?? ''));
+    $hay = strtolower($p['name'].' '.$p['set'].' '.$p['sku'].' '.($CATEGORIES[$p['cat']]['label'] ?? '').' '.PTYPES[ptype($p)][0].' '.($p['cond'] ?? '')
+      .(empty($p['card']) ? '' : ' '.implode(' ', array_filter([$p['card']['rarity'] ?? '', RARITY_CODES[$p['card']['rarity'] ?? ''] ?? '', $p['card']['finish'] ?? '', $p['card']['etype'] ?? '', $p['card']['ctype'] ?? '', $p['card']['sub'] ?? '']))));
     foreach(preg_split('/\s+/', strtolower($F['q'])) as $w) if($w !== '' && strpos($hay, $w) === false) return false;
   }
   return true;
@@ -235,10 +248,15 @@ function nav_cat($k, $label, $extra=[]){ global $CATEGORIES; return isset($CATEG
 function nav_series($k, $label){ global $SERIES; return isset($SERIES[$k]) && series_sets($k) ? [$label, url('series', ['s'=>$SERIES[$k]['slug']])] : null; }
 function nav_set($slug, $label){ return set_by_slug($slug) ? [$label, url('set', ['s'=>$slug])] : null; }
 function nav_type($t, $label=null, $extra=[]){
-  global $PRODUCTS;
-  $F = ['cat'=>$extra['cat'] ?? '', 'lang'=>$extra['lang'] ?? '', 'type'=>$t, 'series'=>'', 'set'=>'', 'cond'=>'', 'avail'=>'', 'min'=>null, 'max'=>null, 'q'=>'', 'rate'=>1];
-  foreach($PRODUCTS as $p) if(shop_match($p, $F)) return [$label ?? PTYPES[$t][0], url('catalog', $extra + ['type'=>$t])];
-  return null;
+  global $PRODUCTS; static $types = [];
+  /* the product types on sale for each game and language, found in one pass over the products */
+  $k = ($extra['cat'] ?? '').'|'.($extra['lang'] ?? '');
+  if(!isset($types[$k])){
+    $F = ['cat'=>$extra['cat'] ?? '', 'lang'=>$extra['lang'] ?? '', 'type'=>'', 'series'=>'', 'set'=>'', 'cond'=>'', 'avail'=>'', 'min'=>null, 'max'=>null, 'q'=>'', 'rate'=>1];
+    $types[$k] = [];
+    foreach($PRODUCTS as $p) if(shop_match($p, $F)) $types[$k][ptype($p)] = true;
+  }
+  return isset($types[$k][$t]) ? [$label ?? PTYPES[$t][0], url('catalog', $extra + ['type'=>$t])] : null;
 }
 function main_menu(){
   global $page, $cat, $f_lang, $f_avail, $f_type, $info, $CATEGORIES;
@@ -248,7 +266,8 @@ function main_menu(){
   $m[] = ['Pokémon English', url('catalog', ['lang'=>'english']), $on_cat && $cat !== 'onepiece' && $f_lang === 'english', [
     ['Products', nav_links([nav_type('booster-boxes', null, ['lang'=>'english']), nav_type('etb', null, ['lang'=>'english']), nav_type('pc-etb', null, ['lang'=>'english']),
       nav_type('bundles', null, ['lang'=>'english']), nav_type('upc', null, ['lang'=>'english']), nav_type('collections', null, ['lang'=>'english']),
-      nav_type('tins', null, ['lang'=>'english']), nav_type('build-battle', null, ['lang'=>'english']), nav_type('packs', null, ['lang'=>'english'])])],
+      nav_type('tins', null, ['lang'=>'english']), nav_type('build-battle', null, ['lang'=>'english']), nav_type('packs', null, ['lang'=>'english']),
+      nav_type('singles', null, ['lang'=>'english']), nav_type('graded', null, ['lang'=>'english'])])],
     ['Series', nav_links([nav_series('mega-en', 'Mega Evolution'), nav_series('sv-en', 'Scarlet & Violet'), nav_series('swsh-en', 'Sword & Shield'), ['All Pokémon sets', url('sets')]])],
     ['Popular sets', nav_links([nav_set('30th-celebration', '30th Celebration'), nav_set('delta-reign', 'Delta Reign'), nav_set('phantasmal-flames', 'Phantasmal Flames'),
       nav_set('prismatic-evolutions', 'Prismatic Evolutions'), nav_set('scarlet-violet-151', '151'), nav_set('destined-rivals', 'Destined Rivals')])]]];
@@ -260,7 +279,7 @@ function main_menu(){
       nav_set('151', '151 (SV2a)'), nav_set('storm-emeralda', 'Storm Emeralda'), nav_set('mega-dream-ex', 'Mega Dream ex')])]]];
   if(isset($CATEGORIES['onepiece'])) $m[] = ['One Piece', url('catalog', ['cat'=>'onepiece']), $on_cat && $cat === 'onepiece', [
     ['Products', nav_links([nav_type('booster-boxes', null, ['cat'=>'onepiece']), nav_type('decks', 'Starter decks', ['cat'=>'onepiece']), nav_type('collections', 'Collections & sets', ['cat'=>'onepiece']),
-      nav_type('packs', 'Packs', ['cat'=>'onepiece']), nav_cat('onepiece', 'Preorders', ['avail'=>'preorder']), nav_cat('onepiece', 'All One Piece')])],
+      nav_type('packs', 'Packs', ['cat'=>'onepiece']), nav_type('singles', 'Single cards', ['cat'=>'onepiece']), nav_type('graded', 'Graded cards', ['cat'=>'onepiece']), nav_type('accessories', 'Accessories', ['cat'=>'onepiece']), nav_cat('onepiece', 'Preorders', ['avail'=>'preorder']), nav_cat('onepiece', 'All One Piece')])],
     ['By language', nav_links([['One Piece English', url('catalog', ['cat'=>'onepiece', 'lang'=>'english'])], ['One Piece Japanese', url('catalog', ['cat'=>'onepiece', 'lang'=>'japanese'])]])],
     ['Learn', nav_links([guide_by_slug('one-piece-card-game-booster-box-guide') ? ['One Piece booster box guide', url('guide', ['g'=>'one-piece-card-game-booster-box-guide'])] : null])]]];
   $m[] = ['Product types', url('catalog'), $on_cat && ($f_type !== '' || $cat === 'accessories'), [
@@ -300,13 +319,13 @@ function quick_picks($ctx, $n_pre){
     foreach(array_keys(PTYPES) as $t) $add(nav_type($t, null, ['lang'=>$ctx]));
   } elseif($ctx === 'onepiece'){
     $add(['All One Piece', url('catalog', ['cat'=>'onepiece'])], !$filtered && $f_type === '' && $f_lang === '');
-    foreach(['booster-boxes', 'decks', 'collections', 'packs'] as $t) $add(nav_type($t, null, ['cat'=>'onepiece']));
+    foreach(['booster-boxes', 'decks', 'collections', 'packs', 'singles', 'graded', 'accessories'] as $t) $add(nav_type($t, null, ['cat'=>'onepiece']));
     $add(nav_cat('onepiece', 'Preorders', ['avail'=>'preorder']), $f_avail === 'preorder');
   } else {
     $add(['All products', url('catalog')], $page === 'catalog' && !$cat && $f_lang === '' && !$filtered && $f_type === '');
     $add(['Pokémon English', url('catalog', ['lang'=>'english'])]); $add(['Pokémon Japanese', url('catalog', ['lang'=>'japanese'])]);
     $add(nav_cat('onepiece', 'One Piece'));
-    foreach(['booster-boxes', 'etb', 'pc-etb', 'bundles', 'upc', 'tins', 'singles', 'accessories'] as $t) $add(nav_type($t));
+    foreach(['booster-boxes', 'etb', 'pc-etb', 'bundles', 'upc', 'tins', 'singles', 'graded', 'accessories'] as $t) $add(nav_type($t));
     if($n_pre) $add(['Preorders', url('catalog', ['avail'=>'preorder'])], $f_avail === 'preorder');
   }
   return $q;
@@ -460,7 +479,8 @@ function route_from_path(){
 /* ---------------- sets, series, collections, guides ---------------- */
 /* every set that has products in the shop, in admin order, with its page settings */
 function sets_all(){
-  global $PRODUCTS, $STORE;
+  global $PRODUCTS, $STORE; static $memo = null;
+  if($memo !== null) return $memo;
   $names = [];
   foreach($PRODUCTS as $p){ if($p['set'] !== '') $names[$p['set']] = true; }
   /* (string): PHP turns a set called "151" into the number 151 when it is an array key */
@@ -472,7 +492,7 @@ function sets_all(){
     $out[$name]['name'] = $name;
     if($out[$name]['slug'] === '') $out[$name]['slug'] = slugify($name);
   }
-  return $out;
+  return $memo = $out;
 }
 /* what's in a set: its products' language (Japanese, English or "English & Japanese"), its game, and the
    product types, for headings and the automatic intro of sets added without one */
@@ -502,20 +522,46 @@ function set_by_slug($slug){ foreach(sets_all() as $s){ if($s['slug'] === $slug)
 function set_of($name){ $all = sets_all(); return $all[$name] ?? null; }
 function series_by_slug($slug){ global $SERIES; foreach($SERIES as $k=>$s){ if(($s['slug'] ?? '') === $slug) return $s + ['key'=>$k]; } return null; }
 function series_sets($key){ return array_filter(sets_all(), fn($s)=>$s['series'] === $key); }
-function set_products($name){ global $PRODUCTS; return array_values(array_filter($PRODUCTS, fn($p)=>$p['set'] === $name)); }
+function set_products($name){
+  global $PRODUCTS; static $by = null;
+  if($by === null){ $by = []; foreach($PRODUCTS as $p) if($p['set'] !== '') $by[(string)$p['set']][] = $p; }
+  return $by[(string)$name] ?? [];
+}
+/* a set's single cards in card-number order */
+function cards_by_number($ps){
+  usort($ps, fn($a, $b)=>strnatcasecmp($a['card']['no'] ?? '', $b['card']['no'] ?? '') ?: strcmp($a['name'], $b['name']));
+  return $ps;
+}
+/* a product grid, 48 to a page, with a pager that keeps the page's own address ($frag: where the links land) */
+function grid_paged($list, $route, $args, $frag=''){
+  global $pg_num;
+  $per = 48; $pages = (int)ceil(count($list) / $per); $now = min(max(1, $pg_num), max(1, $pages)); ?>
+  <div class="grid pgrid"><?php foreach(array_slice(array_values($list), ($now - 1) * $per, $per) as $p) include_card($p); ?></div>
+  <?php if($pages > 1): $link = fn($n)=>url($route, $args + ($n > 1 ? ['page'=>$n] : [])).$frag; ?>
+  <nav class="pager" aria-label="Pages">
+    <?php if($now > 1): ?><a rel="prev" href="<?= h($link($now - 1)) ?>">← Previous</a><?php endif; ?>
+    <?php $prev = 0; foreach(page_window($now, $pages) as $i): if($i - $prev > 1): ?><span class="gap" aria-hidden="true">…</span><?php endif; $prev = $i; ?><a href="<?= h($link($i)) ?>"<?= $i === $now ? ' aria-current="page"' : '' ?>><?= $i ?></a><?php endforeach; ?>
+    <?php if($now < $pages): ?><a rel="next" href="<?= h($link($now + 1)) ?>">Next →</a><?php endif; ?>
+  </nav>
+  <?php endif;
+}
 
 function collection_by_slug($slug){ global $COLLECTIONS; foreach($COLLECTIONS as $c){ if(($c['slug'] ?? '') === $slug) return $c; } return null; }
 function collection_products($c){
-  global $PRODUCTS;
+  global $PRODUCTS; static $memo = [], $low = null;
+  $key = md5(json_encode([$c['match'] ?? '', $c['ids'] ?? [], $c['cond'] ?? '']));
+  if(isset($memo[$key])) return $memo[$key];
+  if($low === null) $low = array_map(fn($p)=>strtolower($p['name']), $PRODUCTS);   /* lower-case names, once per page */
   $terms = array_filter(array_map('trim', explode(',', strtolower($c['match'] ?? ''))));
-  $ids = $c['ids'] ?? []; $cond = $c['cond'] ?? '';
-  return array_values(array_filter($PRODUCTS, function($p) use($terms, $ids, $cond){
-    if(in_array($p['id'], $ids, true)) return true;
-    if($cond !== '' && ($p['cond'] ?? 'Sealed') !== $cond) return false;
-    if(!$terms) return $cond !== '';
-    foreach($terms as $t){ if(strpos(strtolower($p['name']), $t) !== false) return true; }
-    return false;
-  }));
+  $ids = array_flip($c['ids'] ?? []); $cond = $c['cond'] ?? '';
+  $out = [];
+  foreach($PRODUCTS as $i=>$p){
+    if(isset($ids[$p['id']])){ $out[] = $p; continue; }
+    if($cond !== '' && ($p['cond'] ?? 'Sealed') !== $cond) continue;
+    if(!$terms){ if($cond !== '') $out[] = $p; continue; }
+    foreach($terms as $t){ if(strpos($low[$i], $t) !== false){ $out[] = $p; break; } }
+  }
+  return $memo[$key] = $out;
 }
 function info_page($slug){ global $INFO_PAGES; foreach($INFO_PAGES as $pg){ if(($pg['slug'] ?? '') === $slug) return $pg; } return null; }
 function guide_by_slug($slug){ global $GUIDES; foreach($GUIDES as $g){ if(($g['slug'] ?? '') === $slug) return $g; } return null; }
@@ -1112,7 +1158,7 @@ $cat   = $gs('cat');
 if(!isset($CATEGORIES[$cat])) $cat = '';
 $q     = $gs('q');
 /* catalogue filters (prices in the shopper's currency) */
-$f_set = $gs('set'); $f_cond = $gs('cond'); $f_avail = $gs('avail'); $f_sort = $gs('sort');
+$f_set = $gs('set'); $f_cond = $gs('cond'); $f_avail = $gs('avail'); $f_sort = $gs('sort'); $f_rarity = $gs('rarity');
 $pg_num = max(1, (int)$gs('page'));   /* catalogue page number (48 products a page) */
 /* the English and Japanese Pokémon landing pages: a language, not a filter, so they stay indexable */
 $f_lang = in_array($gs('lang'), ['english', 'japanese'], true) ? $gs('lang') : '';
@@ -1132,10 +1178,10 @@ $f_max = is_numeric($gs('max')) ? (float)$gs('max') : null;
 $f_type = isset(PTYPES[$gs('type')]) ? $gs('type') : '';
 $f_series = isset($SERIES[$gs('series')]) ? $gs('series') : '';
 if($f_type !== '' && in_array($cat, ['boxes', 'etb', 'premium', 'singles'], true)) $cat = '';   /* those categories are types themselves */
-$filtered = $f_set !== '' || $f_cond !== '' || $f_avail !== '' || $f_sort !== '' || $f_min !== null || $f_max !== null || $q !== '' || $f_series !== '';
+$filtered = $f_set !== '' || $f_rarity !== '' || $f_cond !== '' || $f_avail !== '' || $f_sort !== '' || $f_min !== null || $f_max !== null || $q !== '' || $f_series !== '';
 
 $prod = $set = $series = $coll = $guide = $info = $ccode = null;
-if($page === 'product')    $prod   = product($gs('id'));
+if($page === 'product')    $prod   = ($prod = product($gs('id'))) ? card_fill($prod) : null;
 if($page === 'set')        $set    = set_by_slug($gs('s'));
 if($page === 'series')     $series = series_by_slug($gs('s'));
 if($page === 'collection') $coll   = collection_by_slug($gs('c'));
@@ -1190,10 +1236,13 @@ if($page === 'sitemap'){
   foreach(['english', 'japanese'] as $lg) $urls[] = [abs_url('catalog', ['lang'=>$lg]), []];
   /* product-type pages: each type, and each type by language and for One Piece where it holds a few products */
   $tF_ = ['cat'=>'', 'lang'=>'', 'type'=>'', 'series'=>'', 'set'=>'', 'cond'=>'', 'avail'=>'', 'min'=>null, 'max'=>null, 'q'=>'', 'rate'=>1];
+  $views_ = [[], ['lang'=>'english'], ['lang'=>'japanese'], ['cat'=>'onepiece']];
+  $tn_ = [];   /* products of each type in each view, counted in one pass */
+  foreach($PRODUCTS as $p){ $t_ = ptype($p); foreach($views_ as $i_=>$x_) if(shop_match($p, ['type'=>$t_] + $x_ + $tF_)) $tn_[$t_][$i_] = ($tn_[$t_][$i_] ?? 0) + 1; }
   foreach(array_keys(PTYPES) as $t_){
-    foreach([[], ['lang'=>'english'], ['lang'=>'japanese'], ['cat'=>'onepiece']] as $i_=>$x_){
-      $n_ = count(array_filter($PRODUCTS, fn($p)=>shop_match($p, ['type'=>$t_] + $x_ + $tF_)));
-      if($n_ >= ($i_ ? 3 : 1) && ($i_ === 0 || $n_ < count(array_filter($PRODUCTS, fn($p)=>ptype($p) === $t_)))) $urls[] = [abs_url('catalog', $x_ + ['type'=>$t_]), []];
+    foreach($views_ as $i_=>$x_){
+      $n_ = $tn_[$t_][$i_] ?? 0;
+      if($n_ >= ($i_ ? 3 : 1) && ($i_ === 0 || $n_ < ($tn_[$t_][0] ?? 0))) $urls[] = [abs_url('catalog', $x_ + ['type'=>$t_]), []];
     }
   }
   foreach($PRODUCTS as $p) $urls[] = [abs_url('product', ['id'=>$p['id']]), array_map($abs_img, photos($p['id']))];
@@ -1374,6 +1423,7 @@ switch($page){
                   'contact'=>'Write to {brand} about a wholesale order, case prices, delivery from Japan or an order you have placed. Answer within '.(int)$CONFIG['reply_hours'].' hours.'][$page] ?? '';
 }
 if($page_desc === '') $page_desc = 'Japanese Pokémon cards at wholesale prices, sent from Japan to any country: sealed booster boxes, Elite Trainer Boxes, premium sets, singles and accessories.';
+if($pg_num > 1 && in_array($page, ['set', 'collection'], true)) $page_title .= ' — Page '.$pg_num;
 /* admin-written titles can use {brand} and the other placeholders, like the page text */
 $page_title = fill($page_title); $page_desc = fill($page_desc); $h1 = fill($h1);
 $page_desc = meta_desc($page_desc);
@@ -1388,8 +1438,9 @@ if(mb_strlen($doc_title) > 65){
 foreach($crumbs as $ci=>$cr) $crumbs[$ci][0] = fill($cr[0]);
 
 /* one canonical URL per page, without filters, currency or search */
-$canon_args = ['product'=>['id'=>$prod['id'] ?? ''], 'set'=>['s'=>$set['slug'] ?? ''], 'series'=>['s'=>$series['slug'] ?? ''],
-               'collection'=>['c'=>$coll['slug'] ?? ''], 'guide'=>['g'=>$guide['slug'] ?? ''], 'page'=>['pg'=>$info['slug'] ?? ''],
+$pg_arg = $pg_num > 1 ? ['page'=>$pg_num] : [];
+$canon_args = ['product'=>['id'=>$prod['id'] ?? ''], 'set'=>['s'=>$set['slug'] ?? ''] + $pg_arg, 'series'=>['s'=>$series['slug'] ?? ''],
+               'collection'=>['c'=>$coll['slug'] ?? ''] + $pg_arg, 'guide'=>['g'=>$guide['slug'] ?? ''], 'page'=>['pg'=>$info['slug'] ?? ''],
                'customs'=>['c'=>$ccode ? customs_slug($COUNTRIES[$ccode]) : ''],
                'catalog'=>($cat ? ['cat'=>$cat] : []) + ($f_lang !== '' ? ['lang'=>$f_lang] : []) + ($f_type !== '' ? ['type'=>$f_type] : []) + ($pg_num > 1 ? ['page'=>$pg_num] : [])];
 $canonical = in_array($page, ['notfound','pay'], true) ? '' : abs_url($page, $canon_args[$page] ?? []);
@@ -1781,6 +1832,8 @@ h1{font-size:clamp(32px,4.4vw,52px);margin-bottom:18px}
 .pager a{min-width:40px;text-align:center;padding:8px 12px;border:1px solid var(--line);border-radius:4px;text-decoration:none;font-size:14px;font-weight:600;color:var(--ink2);background:var(--card)}
 .pager a:hover{border-color:var(--indigo);color:var(--indigo)}
 .pager a[aria-current]{background:var(--indigo);border-color:var(--indigo);color:var(--on)}
+.morecards{margin:18px 0 0}
+.pager .gap{align-self:center;padding:0 2px;color:var(--muted)}
 .quick{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 14px;padding-bottom:2px}
 .quick::-webkit-scrollbar{display:none}
 .quick a{flex:none;padding:9px 15px;border-radius:2px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-size:14px;font-weight:600;color:var(--ink2);white-space:nowrap}
@@ -2890,6 +2943,8 @@ select.pick{background-color:var(--bg);border-color:var(--line);border-radius:2p
 .quick a[aria-current],.viewsw button[aria-pressed=true]{background:var(--kin-soft);border-color:var(--kin);color:var(--kin)}
 .viewsw button{background:transparent}
 .pager a[aria-current]{color:var(--on)}
+.chips a:not(.all){color:var(--kin);border:1px solid rgba(212,179,111,.55);background:var(--kin-soft)}
+.chips a:not(.all):hover{border-color:var(--kin);color:var(--ink)}
 .tiers b{color:var(--ink)}.tiers i{color:var(--green)}
 .tiers button:hover{background:var(--tint);border-color:var(--shu);color:var(--ink)}
 
@@ -3139,8 +3194,9 @@ footer .brand .kj{color:var(--kin)}
   $tc_ = ptype_counts(); $tused_ = $used_ ?? [];
   $types_ = [];
   $tsets_ = [];   /* a different set on each card where there is one */
+  $by_t_ = []; foreach($PRODUCTS as $p) $by_t_[ptype($p)][] = $p;
   foreach(PTYPES as $t_=>[$tl_]) if($tc_[$t_] && !in_array($t_, ['graded', 'cases'], true)){   /* graded cards and cases: in the filters and the menu */
-    $ph_ = ''; $picks_ = photo_picks(array_filter($PRODUCTS, fn($p)=>ptype($p) === $t_), 40);
+    $ph_ = ''; $picks_ = photo_picks($by_t_[$t_] ?? [], 40);
     foreach([true, false] as $fresh_){
       foreach($picks_ as $p_) if(!isset($tused_[$p_['id']]) && (!$fresh_ || $p_['set'] === '' || !isset($tsets_[$p_['set']]))){
         $tused_[$p_['id']] = 1; $tsets_[$p_['set']] = 1; $ph_ = photos($p_['id'])[0]; break 2;
@@ -3302,8 +3358,10 @@ footer .brand .kj{color:var(--kin)}
 
 <?php elseif($page==='catalog'):
   $rate = $CURRENCIES[cur_code()]['rate'];
-  $F = ['cat'=>$cat, 'lang'=>$f_lang, 'type'=>$f_type, 'series'=>$f_series, 'set'=>$f_set, 'cond'=>$f_cond, 'avail'=>$f_avail, 'min'=>$f_min, 'max'=>$f_max, 'q'=>$q, 'rate'=>$rate];
-  $list = array_filter($PRODUCTS, fn($p)=>shop_match($p, $F));
+  $F = ['cat'=>$cat, 'lang'=>$f_lang, 'type'=>$f_type, 'series'=>$f_series, 'set'=>$f_set, 'rarity'=>$f_rarity, 'cond'=>$f_cond, 'avail'=>$f_avail, 'min'=>$f_min, 'max'=>$f_max, 'q'=>$q, 'rate'=>$rate];
+  /* each filter group counts over the products that pass every other group: worked out once per group */
+  $pass = function($skip) use($F){ static $memo = []; global $PRODUCTS; return $memo[$skip] ??= array_filter($PRODUCTS, fn($p)=>shop_match($p, $F, $skip)); };
+  $list = $pass('');
   if($f_sort === 'price-asc' || $f_sort === 'price-desc'){
     usort($list, fn($a, $b)=>unit_price($a, $a['moq']) <=> unit_price($b, $b['moq']));
     if($f_sort === 'price-desc') $list = array_reverse($list);
@@ -3312,10 +3370,10 @@ footer .brand .kj{color:var(--kin)}
   $n_pre = count(array_filter($PRODUCTS, fn($p)=>$p['status']==='preorder'));
   /* every filter is a link (or, for set and price, a small form) that keeps the others: the counts beside each
      option are what choosing it would show */
-  $cur = ['cat'=>$cat, 'lang'=>$f_lang, 'type'=>$f_type, 'series'=>$f_series, 'set'=>$f_set, 'cond'=>$f_cond, 'avail'=>$f_avail, 'sort'=>$f_sort,
+  $cur = ['cat'=>$cat, 'lang'=>$f_lang, 'type'=>$f_type, 'series'=>$f_series, 'set'=>$f_set, 'rarity'=>$f_rarity, 'cond'=>$f_cond, 'avail'=>$f_avail, 'sort'=>$f_sort,
           'min'=>$f_min === null ? '' : (string)$f_min, 'max'=>$f_max === null ? '' : (string)$f_max, 'q'=>$q];
   $furl = fn($ch)=>url('catalog', array_filter(array_merge($cur, $ch), fn($v)=>$v !== null && $v !== ''));
-  $cnt = function($skip, $test) use($F){ global $PRODUCTS; $n = 0; foreach($PRODUCTS as $p) if(shop_match($p, $F, $skip) && $test($p)) $n++; return $n; };
+  $cnt = function($skip, $test) use($pass){ $n = 0; foreach($pass($skip) as $p) if($test($p)) $n++; return $n; };
   $game_cat = $cat === 'onepiece' ? 'onepiece' : null;   /* the categories that are a game rather than a type */
   $games = [
     ['All products', ['cat'=>$game_cat ? null : $cat, 'lang'=>null], fn($p)=>true, $cat !== 'onepiece' && $f_lang === '', 0],
@@ -3328,8 +3386,11 @@ footer .brand .kj{color:var(--kin)}
   $type_on = $f_type !== '' ? $f_type : ($cat === 'accessories' ? 'accessories' : '');
   $type_keep = $game_cat;   /* choosing a type keeps One Piece, and drops a type-like category */
   $series_n = []; foreach($SERIES as $k=>$sr) if(series_sets($k)) $series_n[$k] = $cnt('series', fn($p)=>pseries($p) === $k);
-  $sets_n = []; foreach($PRODUCTS as $p) if($p['set'] !== '' && shop_match($p, $F, 'set')) $sets_n[$p['set']] = ($sets_n[$p['set']] ?? 0) + 1;
+  $sets_n = []; foreach($pass('set') as $p) if($p['set'] !== '') $sets_n[$p['set']] = ($sets_n[$p['set']] ?? 0) + 1;
   ksort($sets_n, SORT_NATURAL | SORT_FLAG_CASE);
+  /* rarities, rarest first, once the list holds single cards */
+  $rar_n = []; foreach($pass('rarity') as $p) if(($r_ = card_rarity($p)) !== '') $rar_n[$r_] = ($rar_n[$r_] ?? 0) + 1;
+  $rar_order = array_flip(array_keys(RARITY_NOTES)); uksort($rar_n, fn($a, $b)=>($rar_order[$b] ?? -1) <=> ($rar_order[$a] ?? -1) ?: strcmp($a, $b));
   /* the filters that are on, each with a link that takes it off */
   $chips = [];
   if($f_lang !== '' || $cat === 'onepiece') foreach($games as $g) if($g[3] && $g[0] !== 'All products') $chips[] = [$g[4] ? 'One Piece '.$g[0] : $g[0], $furl(['cat'=>$game_cat ? null : $cat, 'lang'=>null])];
@@ -3337,6 +3398,7 @@ footer .brand .kj{color:var(--kin)}
   elseif($cinfo && $cat !== 'onepiece') $chips[] = [$cinfo['label'], $furl(['cat'=>null])];
   if($f_series !== '') $chips[] = [$SERIES[$f_series]['name'], $furl(['series'=>null])];
   if($f_set !== '') $chips[] = [$f_set, $furl(['set'=>null])];
+  if($f_rarity !== '') $chips[] = [$f_rarity, $furl(['rarity'=>null])];
   if($f_cond !== '') $chips[] = [$f_cond, $furl(['cond'=>null])];
   if($f_avail !== '') $chips[] = [$f_avail === 'preorder' ? 'Preorders' : 'In stock', $furl(['avail'=>null])];
   if($f_min !== null || $f_max !== null) $chips[] = ['Price '.($f_min !== null ? rtrim(rtrim(number_format($f_min, 2, '.', ''), '0'), '.') : '0').'–'.($f_max !== null ? rtrim(rtrim(number_format($f_max, 2, '.', ''), '0'), '.') : '∞').' '.cur_code(), $furl(['min'=>null, 'max'=>null])];
@@ -3373,6 +3435,13 @@ footer .brand .kj{color:var(--kin)}
               <?php foreach($sets_n as $sk=>$sn): ?><option value="<?= h($sk) ?>"<?= $f_set === (string)$sk ? ' selected' : '' ?>><?= h($sk) ?> (<?= (int)$sn ?>)</option><?php endforeach; ?>
             </select><noscript><button class="btn g" type="submit">Show</button></noscript>
           </form></div><?php endif; ?>
+        <?php if(count($rar_n) > 1 || $f_rarity !== ''): ?><div class="fgroup"><h2><label for="frar">Rarity</label></h2>
+          <form method="get" action="<?= empty($CONFIG['pretty_urls']) ? 'index.php' : 'shop' ?>" onsubmit="fsub(this); return false">
+            <?php if(empty($CONFIG['pretty_urls'])): ?><input type="hidden" name="p" value="catalog"><?php endif; ?><?php $hidden(['rarity']); ?>
+            <select id="frar" name="rarity" onchange="fsub(this.form)"><option value="">All rarities (<?= number_format(array_sum($rar_n)) ?>)</option>
+              <?php foreach($rar_n as $rk=>$rn): ?><option value="<?= h($rk) ?>"<?= $f_rarity === (string)$rk ? ' selected' : '' ?>><?= h($rk) ?><?= isset(RARITY_CODES[$rk]) ? ' ('.h(RARITY_CODES[$rk]).')' : '' ?> (<?= number_format($rn) ?>)</option><?php endforeach; ?>
+            </select><noscript><button class="btn g" type="submit">Show</button></noscript>
+          </form></div><?php endif; ?>
         <div class="fgroup"><h2>Availability</h2><ul>
           <?php $fopt('In stock and preorder', $furl(['avail'=>null]), $cnt('avail', fn($p)=>true), $f_avail === ''); ?>
           <?php $fopt('In stock', $furl(['avail'=>'in']), $cnt('avail', fn($p)=>!in_array($p['status'], ['preorder', 'soldout'], true)), $f_avail === 'in'); ?>
@@ -3387,12 +3456,12 @@ footer .brand .kj{color:var(--kin)}
             <button class="btn g" type="submit">Go</button>
           </form></div>
         <?php if($chips): ?><a class="fclear" href="<?= url('catalog') ?>">Clear all filters</a><?php endif; ?>
-        <div class="fdone"><button type="button" class="btn wide" data-facets-close>Show <?= count($list) ?> product<?= count($list) === 1 ? '' : 's' ?></button></div>
+        <div class="fdone"><button type="button" class="btn wide" data-facets-close>Show <?= number_format(count($list)) ?> product<?= count($list) === 1 ? '' : 's' ?></button></div>
       </aside>
       <div class="results">
         <div class="rbar">
           <button type="button" class="btn g fopen" data-facets-open aria-controls="facets" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16M7 12h10M10 18h4"/></svg>Filters<?= $chips ? ' ('.count($chips).')' : '' ?></button>
-          <span class="rcount"><b><?= count($list) ?></b> product<?= count($list) === 1 ? '' : 's' ?></span>
+          <span class="rcount"><b><?= number_format(count($list)) ?></b> product<?= count($list) === 1 ? '' : 's' ?></span>
           <form class="rsort" method="get" action="<?= empty($CONFIG['pretty_urls']) ? 'index.php' : 'shop' ?>" onsubmit="fsub(this); return false">
             <?php if(empty($CONFIG['pretty_urls'])): ?><input type="hidden" name="p" value="catalog"><?php endif; ?><?php $hidden(['sort']); ?>
             <label for="rsort">Sort</label><select id="rsort" name="sort" onchange="fsub(this.form)">
@@ -3409,7 +3478,7 @@ footer .brand .kj{color:var(--kin)}
           <?php if($pages_n > 1): $pargs = array_filter($cur, fn($v)=>$v !== ''); ?>
             <nav class="pager" aria-label="Pages">
               <?php if($pg_now > 1): ?><a rel="prev" href="<?= h(url('catalog', $pargs + ($pg_now > 2 ? ['page'=>$pg_now - 1] : []))) ?>">← Previous</a><?php endif; ?>
-              <?php for($i = 1; $i <= $pages_n; $i++): ?><a href="<?= h(url('catalog', $pargs + ($i > 1 ? ['page'=>$i] : []))) ?>"<?= $i === $pg_now ? ' aria-current="page"' : '' ?>><?= $i ?></a><?php endfor; ?>
+              <?php $prev_ = 0; foreach(page_window($pg_now, $pages_n) as $i): if($i - $prev_ > 1): ?><span class="gap" aria-hidden="true">…</span><?php endif; $prev_ = $i; ?><a href="<?= h(url('catalog', $pargs + ($i > 1 ? ['page'=>$i] : []))) ?>"<?= $i === $pg_now ? ' aria-current="page"' : '' ?>><?= $i ?></a><?php endforeach; ?>
               <?php if($pg_now < $pages_n): ?><a rel="next" href="<?= h(url('catalog', $pargs + ['page'=>$pg_now + 1])) ?>">Next →</a><?php endif; ?>
             </nav>
           <?php endif; ?>
@@ -3509,7 +3578,16 @@ footer .brand .kj{color:var(--kin)}
           <?php if($pset): ?><dt>Set</dt><dd><a href="<?= h(url('set', ['s'=>$pset['slug']])) ?>"><?= h($pset['name']) ?></a></dd><?php endif; ?>
           <?php if($pset && $pset['code'] !== ''): ?><dt>Set code</dt><dd><?= h($pset['code']) ?></dd><?php endif; ?>
           <?php if($sser): ?><dt>Series</dt><dd><a href="<?= h(url('series', ['s'=>$sser['slug']])) ?>"><?= h($sser['name']) ?></a></dd><?php endif; ?>
-          <dt>Product type</dt><dd><a href="<?= h(url('catalog', ['cat'=>$prod['cat']])) ?>"><?= h($CATEGORIES[$prod['cat']]['label']) ?></a></dd>
+          <?php if(!empty($prod['card'])): $cd_ = $prod['card']; ?>
+            <?php if(($cd_['no'] ?? '') !== ''): ?><dt>Card number</dt><dd><?= h($cd_['no']) ?></dd><?php endif; ?>
+            <?php if(($cd_['rarity'] ?? '') !== ''): ?><dt>Rarity</dt><dd><a href="<?= h(url('catalog', ['type'=>ptype($prod), 'rarity'=>$cd_['rarity']] + ($prod['cat'] === 'onepiece' ? ['cat'=>'onepiece'] : []))) ?>" rel="nofollow"><?= h($cd_['rarity']) ?></a><?= isset(RARITY_CODES[$cd_['rarity']]) ? ' ('.h(RARITY_CODES[$cd_['rarity']]).')' : '' ?></dd><?php endif; ?>
+            <?php if(($cd_['finish'] ?? '') !== ''): ?><dt>Version</dt><dd><?= h($cd_['finish']) ?></dd><?php endif; ?>
+            <?php if(($cd_['sub'] ?? '') !== ''): ?><dt>Subset</dt><dd><?= h($cd_['sub']) ?></dd><?php endif; ?>
+            <?php if(($cd_['etype'] ?? '') !== ''): ?><dt>Card type</dt><dd>Pokémon · <?= h($cd_['etype']) ?></dd><?php elseif(($cd_['ctype'] ?? '') !== ''): ?><dt>Card type</dt><dd><?= h(str_contains($cd_['ctype'], 'Energy') ? $cd_['ctype'] : 'Trainer · '.$cd_['ctype']) ?></dd><?php endif; ?>
+            <?php if(($cd_['grader'] ?? '') !== ''): ?><dt>Grade</dt><dd><?= h(trim($cd_['grader'].' '.($cd_['grade'] ?? ''))) ?></dd><?php endif; ?>
+            <?php if(($cd_['year'] ?? '') !== ''): ?><dt>Year</dt><dd><?= h($cd_['year']) ?></dd><?php endif; ?>
+          <?php endif; ?>
+          <dt>Product type</dt><dd><a href="<?= h(url('catalog', ['type'=>ptype($prod)] + ($prod['cat'] === 'onepiece' ? ['cat'=>'onepiece'] : []))) ?>"><?= h(PTYPES[ptype($prod)][0]) ?></a></dd>
           <dt>Language</dt><dd><?= h(product_lang($prod)) ?><?= $prod['cat'] === 'etb' ? ' <span style="font-weight:400;color:var(--muted)">(Elite Trainer Boxes are an English product)</span>' : '' ?></dd>
           <dt>Condition</dt><dd><?= h($prod['cond'] ?? 'Sealed') ?></dd>
           <dt>Availability</dt><dd><?= h($prod['status']==='preorder' ? 'Preorder · releases '.$prod['release'] : status_label(PRODUCT_STATUSES, $prod['status'])) ?></dd>
@@ -3544,6 +3622,18 @@ footer .brand .kj{color:var(--kin)}
   </div></section>
   <?php endif; ?>
   <?php $sibs = $pset ? array_values(array_filter(set_products($pset['name']), fn($x)=>$x['id'] !== $prod['id'])) : [];
+  /* from the same set: sealed product first; a card's neighbours by number, or a box's most sought-after cards */
+  $sib_sealed = array_values(array_filter($sibs, fn($x)=>empty($x['card'])));
+  $sib_cards = array_values(array_filter($sibs, fn($x)=>!empty($x['card'])));
+  if(!empty($prod['card'])){
+    $all_ = cards_by_number(array_merge($sib_cards, [$prod])); $at_ = array_search($prod['id'], array_column($all_, 'id'), true);
+    $near_ = array_values(array_filter(array_slice($all_, max(0, $at_ - 2), 5), fn($x)=>$x['id'] !== $prod['id']));
+    $sibs = array_merge(array_slice($sib_sealed, 0, 2), $near_);
+  } else {
+    usort($sib_cards, fn($a, $b)=>$b['ladder'][0][1] <=> $a['ladder'][0][1]);
+    $sibs = array_merge($sib_sealed, $sib_cards);
+  }
+  $sibs = array_slice($sibs, 0, 4);
   if($sibs): ?>
   <section><div class="wrap">
     <div class="sechead"><div><h2>More from <?= h($pset['name']) ?></h2></div>
@@ -3552,11 +3642,20 @@ footer .brand .kj{color:var(--kin)}
   </div></section>
   <?php endif; ?>
   <section<?= $sibs ? ' style="padding-top:0"' : '' ?>><div class="wrap">
-    <div class="sechead"><div><h2>More <?= h($CATEGORIES[$prod['cat']]['label']) ?></h2></div>
-      <a href="<?= url('catalog',['cat'=>$prod['cat']]) ?>">See all →</a></div>
+    <?php $pt_ = ptype($prod); $rar_ = card_rarity($prod);
+    $rel_args = ['type'=>$pt_] + ($prod['cat'] === 'onepiece' ? ['cat'=>'onepiece'] : []) + ($rar_ !== '' ? ['rarity'=>$rar_] : []); ?>
+    <div class="sechead"><div><h2>More <?= h($rar_ !== '' ? $rar_.' cards' : PTYPES[$pt_][0]) ?></h2></div>
+      <a href="<?= h(url('catalog', $rel_args)) ?>"<?= $rar_ !== '' ? ' rel="nofollow"' : '' ?>>See all →</a></div>
     <div class="grid">
-      <?php $rel = array_slice(array_values(array_filter($PRODUCTS, fn($x)=>$x['cat']===$prod['cat'] && $x['id']!==$prod['id'] && !in_array($x, $sibs, true))),0,4);
-      if(!$rel) $rel = array_slice(array_values(array_filter($PRODUCTS, fn($x)=>$x['id']!==$prod['id'])),0,4);
+      <?php /* the same kind of product (for a card, the same rarity), from other sets first; stops at four */
+      $skip_ = array_flip(array_column($sibs, 'id')); $skip_[$prod['id']] = true; $rel = []; $later_ = [];
+      foreach($PRODUCTS as $x){
+        if(isset($skip_[$x['id']]) || ptype($x) !== $pt_ || ($rar_ !== '' && card_rarity($x) !== $rar_) || ($x['cat'] === 'onepiece') !== ($prod['cat'] === 'onepiece')) continue;
+        if($x['set'] === $prod['set'] && $x['set'] !== ''){ if(count($later_) < 4) $later_[] = $x; continue; }
+        $rel[] = $x; if(count($rel) >= 4) break;
+      }
+      $rel = array_slice(array_merge($rel, $later_), 0, 4);
+      if(!$rel) $rel = array_slice(array_values(array_filter($PRODUCTS, fn($x)=>!isset($skip_[$x['id']]))), 0, 4);
       foreach($rel as $p) include_card($p); ?>
     </div>
   </div></section>
@@ -4332,12 +4431,14 @@ footer .brand .kj{color:var(--kin)}
 
 <?php elseif($page==='series'):
   $ss = series_sets($series['key']);
-  $sp = array_values(array_filter($PRODUCTS, fn($p)=>isset($ss[$p['set']]))); ?>
+  $sp = array_values(array_filter($PRODUCTS, fn($p)=>isset($ss[$p['set']])));
+  $s_cards = array_filter($sp, fn($p)=>!empty($p['card'])); $sp = array_values(array_filter($sp, fn($p)=>empty($p['card']))); ?>
   <section class="top"><div class="wrap">
-    <div class="sechead"><div><h1><?= h($h1) ?></h1></div><span class="count"><?= count($sp) ?> product<?= count($sp)===1?'':'s' ?></span></div>
+    <div class="sechead"><div><h1><?= h($h1) ?></h1></div><span class="count"><?= number_format(count($sp) + count($s_cards)) ?> product<?= count($sp) + count($s_cards) === 1 ? '' : 's' ?></span></div>
     <?php if(trim($series['intro'] ?? '') !== ''): ?><div class="prose lead"><?= rich($series['intro']) ?></div><?php endif; ?>
     <?php if($ss): ?><h2 class="sub2">Sets</h2><?php set_tiles($ss); endif; ?>
-    <?php if($sp): ?><h2 class="sub2">All <?= h($series['name']) ?> products</h2><?php view_switch(); ?><div class="grid pgrid"><?php foreach($sp as $p) include_card($p); ?></div><?php endif; ?>
+    <?php if($s_cards): ?><p class="morecards"><a class="btn g" href="<?= h(url('catalog', ['series'=>$series['key'], 'type'=>'singles'])) ?>">Browse <?= number_format(count($s_cards)) ?> <?= h($series['name']) ?> single cards →</a></p><?php endif; ?>
+    <?php if($sp): ?><h2 class="sub2"><?= $s_cards ? 'Sealed '.h($series['name']).' products' : 'All '.h($series['name']).' products' ?></h2><?php view_switch(); ?><div class="grid pgrid"><?php foreach($sp as $p) include_card($p); ?></div><?php endif; ?>
     <?php guide_links(PAGE_GUIDES['series'], 'Guides to '.$series['name'].' cards'); ?>
   </div></section>
 
@@ -4347,7 +4448,17 @@ footer .brand .kj{color:var(--kin)}
   <section class="top"><div class="wrap">
     <div class="sechead"><div><h1><?= h($h1) ?></h1></div><span class="count"><?= count($sp) ?> product<?= count($sp)===1?'':'s' ?></span></div>
     <?php if(trim($set['intro']) !== ''): ?><div class="prose lead"><?= rich($set['intro']) ?></div><?php endif; ?>
-    <?php view_switch(); ?><div class="grid pgrid"><?php foreach($sp as $p) include_card($p); ?></div>
+    <?php $st_cards = cards_by_number(array_filter($sp, fn($p)=>!empty($p['card']))); $st_sealed = array_values(array_filter($sp, fn($p)=>empty($p['card'])));
+    view_switch();
+    if($st_sealed && ($pg_num <= 1 || !$st_cards)): ?>
+      <?php if($st_cards): ?><h2 class="sub2">Sealed <?= h($set['name']) ?> products</h2><?php endif; ?>
+      <div class="grid pgrid"><?php foreach($st_sealed as $p) include_card($p); ?></div>
+    <?php endif;
+    if($st_cards): ?>
+      <div class="sechead sub2" id="cards"><h2 style="margin:0"><?= h($set['name']) ?> single cards</h2>
+        <a class="count" href="<?= h(url('catalog', ['set'=>$set['name'], 'type'=>'singles'])) ?>" rel="nofollow"><?= number_format(count($st_cards)) ?> cards · filter by rarity or price →</a></div>
+      <?php grid_paged($st_cards, 'set', ['s'=>$set['slug']], '#cards');
+    endif; ?>
     <?php if($others): ?><h2 class="sub2">More <?= h($SERIES[$set['series']]['name']) ?> sets</h2><?php set_tiles($others); endif; ?>
     <?php guide_links(PAGE_GUIDES['set:'.$set['slug']] ?? PAGE_GUIDES['set'], 'Guides to '.$set['name'].' and more'); ?>
   </div></section>
@@ -4357,7 +4468,7 @@ footer .brand .kj{color:var(--kin)}
   <section class="top"><div class="wrap">
     <div class="sechead"><div><h1><?= h($h1) ?></h1></div><span class="count"><?= count($cp) ?> product<?= count($cp)===1?'':'s' ?></span></div>
     <?php if(trim($coll['intro'] ?? '') !== ''): ?><div class="prose lead"><?= rich($coll['intro']) ?></div><?php endif; ?>
-    <?php if($cp): ?><?php view_switch(); ?><div class="grid pgrid"><?php foreach($cp as $p) include_card($p); ?></div>
+    <?php if($cp): ?><?php view_switch(); grid_paged($cp, 'collection', ['c'=>$coll['slug']]); ?>
     <?php else: ?><p class="empty">Nothing in stock here right now — see all <a href="<?= url('catalog', ['cat'=>'singles']) ?>">single cards</a>.</p><?php endif; ?>
     <?php guide_links(PAGE_GUIDES['coll:'.$coll['slug']] ?? PAGE_GUIDES['coll'], 'Helpful guides'); ?>
   </div></section>
@@ -4734,7 +4845,7 @@ function include_card($p){
     </a>
     <div class="in">
       <h3><a href="<?= url('product',['id'=>$p['id']]) ?>"><?= h($p['name']) ?></a></h3>
-      <div class="meta"><span class="lang"><?= h(product_lang($p)) ?></span> <?= h(implode(' · ', array_filter([$p['set'], ($p['cond'] ?? 'Sealed') !== 'Sealed' ? $p['cond'] : '', $p['status']==='preorder' ? $p['release'] : '']))) ?></div>
+      <div class="meta"><span class="lang"><?= h(product_lang($p)) ?></span> <?= h(implode(' · ', array_filter([$p['set'], $p['card']['rarity'] ?? '', ($p['cond'] ?? 'Sealed') !== 'Sealed' ? (($p['card']['grade'] ?? '') !== '' ? ($p['card']['grader'] ?? 'PSA').' '.$p['card']['grade'] : $p['cond']) : '', $p['status']==='preorder' ? $p['release'] : '']))) ?></div>
       <div class="px"><span class="u"><?= money($base) ?></span><span class="per">each<?= $p['moq'] > 1 ? ' at '.(int)$p['moq'] : '' ?></span><?php if($p['ladder'][0][1] > $base): ?><span class="w"><?= money($p['ladder'][0][1]) ?></span><?php endif; ?></div>
       <?php if(!empty($p['pack'][0])): ?><div class="drop">= <?= money($base / $p['pack'][0]) ?> per <?= h($p['pack'][1]) ?> (<?= (int)$p['pack'][0] ?> in the case)</div><?php endif; ?>
       <?php if(count($p['ladder']) > 1 && $best[1] < $base): ?><div class="drop">Drops to <b><?= money($best[1]) ?></b> each at <?= (int)max($best[0], $p['moq']) ?>+</div><?php endif; ?>

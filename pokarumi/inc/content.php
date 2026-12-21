@@ -496,7 +496,7 @@ We carry the booster boxes, [Elite Trainer Boxes](product:30th-celebration-elite
 
 Japanese 151 came out on 16 June 2023 with 210 cards: a 165-card main set of the original 151 Pokémon plus Trainers and Energy, then 45 secret rares, made up of 18 Art Rares (AR), 16 Super Rares (SR), 8 Special Art Rares (SAR) and 3 gold Ultra Rares (UR). Our [Pokémon card database](guide:pokemon-card-database) has more.
 
-We carry sealed 151 booster boxes and the 151 Charizard ex SAR. For other 151 cards, browse all our [Charizard Pokémon cards](cards:charizard-pokemon-cards).'],
+We carry sealed 151 booster boxes and packs, and the single cards of the set one by one, from the commons to the Charizard ex SAR, listed below in card-number order. Looking for more Charizard? See all our [Charizard Pokémon cards](cards:charizard-pokemon-cards).'],
     'Delta Reign' => ['slug'=>'delta-reign', 'series'=>'mega-en', 'code'=>'', 'intro'=>''],
     'Phantasmal Flames' => ['slug'=>'phantasmal-flames', 'series'=>'mega-en', 'code'=>'', 'intro'=>'Mega Charizard X ex leads Phantasmal Flames, an English expansion in the Mega Evolution series, and that alone makes it one of the series\' most wanted sets. Japan saw the cards first in [Inferno X](set:inferno-x). We carry Phantasmal Flames booster boxes, Elite Trainer Boxes and the Pokémon Center ETB.'],
     'Ascended Heroes' => ['slug'=>'ascended-heroes', 'series'=>'mega-en', 'code'=>'', 'intro'=>'Ascended Heroes is the Mega Evolution series\' English special set, matching Japan\'s [Mega Dream ex](set:mega-dream-ex). With no booster box for special sets, the Elite Trainer Box and Pokémon Center ETB are how it gets opened.'],

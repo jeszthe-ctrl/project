@@ -130,6 +130,8 @@ function photo_paths($id){
       if(is_file($f)){ $out[] = $f; break; }
     }
   }
+  /* the photo that came with the catalogue, shown until one is added here (see photos()) */
+  if(!$out && is_file($f = FK_ROOT."/assets/catalog-photos/{$id}.webp")) $out[] = $f;
   return $out;
 }
 
@@ -144,6 +146,7 @@ function photos_arrange($id, $files){
   foreach(array_slice($tmp, 0, count(photo_slots())) as $k=>$t){
     @rename($t, "$dir/{$id}".photo_slots()[$k].'.'.pathinfo($t, PATHINFO_EXTENSION));
   }
+  photos(null);   /* the shop's list of photo files is out of date now */
 }
 
 function image_ext($file){
@@ -263,7 +266,8 @@ if(is_admin() && $_SERVER['REQUEST_METHOD'] === 'POST'){
       photos_arrange($id, array_merge(array_values($keep), $new));
       foreach(photos($id) as $rel){ thumb($rel); thumb($rel, 160); }   /* make the small copies now, not on a shopper's first visit */
 
-      if($idx === null) $STORE['products'][] = $p; else $STORE['products'][$idx] = $p;
+      /* fields this form doesn't show (a card's number and rarity, the date it was added) are kept as they were */
+      if($idx === null) $STORE['products'][] = $p; else $STORE['products'][$idx] = $p + $STORE['products'][$idx];
       save($idx === null ? "Added “{$name}”." : "Saved “{$name}”.");
       go('product', ['id'=>$id]);
     }
@@ -286,7 +290,7 @@ if(is_admin() && $_SERVER['REQUEST_METHOD'] === 'POST'){
       [$STORE['products'][$idx], $STORE['products'][$to]] = [$STORE['products'][$to], $STORE['products'][$idx]];
       save('Order updated.');
     }
-    go('products');
+    go('products', array_filter(['q'=>in_str('q'), 'c'=>in_str('c'), 'pg'=>in_str('pg')]));
   }
 
   if($do === 'product_copy'){
@@ -992,12 +996,44 @@ dl.kv dt{color:var(--muted)} dl.kv dd{margin:0;word-break:break-word}
     <button class="btn d s" type="submit">Delete order</button> <span class="muted small">Only for test or spam orders.</span></form>
   <?php endif; ?>
 
-<?php elseif($v === 'products'): ?>
-  <div class="row" style="justify-content:space-between"><div><h1>Products</h1><p class="sub">The shop lists products in this order. Hidden products stay here but don’t appear in the shop.</p></div>
+<?php elseif($v === 'products'):
+  /* thousands of products: search, a category or type filter, and 100 to a page */
+  $aq = str($_GET['q'] ?? ''); $ac = str($_GET['c'] ?? '');
+  $kinds = ['sealed'=>'Sealed & accessories', 'cards'=>'Single cards', 'graded'=>'Graded cards', 'hidden'=>'Hidden', 'nophoto'=>'Without a photo'];
+  $rows = [];
+  $terms = preg_split('/\s+/', mb_strtolower($aq), -1, PREG_SPLIT_NO_EMPTY);
+  foreach($STORE['products'] as $i=>$p){
+    $card = !empty($p['card']);
+    if($ac !== ''){
+      if(isset($STORE['categories'][$ac]) && $p['cat'] !== $ac) continue;
+      if($ac === 'sealed' && $card) continue;
+      if($ac === 'cards' && (!$card || $p['cond'] === 'Graded')) continue;
+      if($ac === 'graded' && (!$card || $p['cond'] !== 'Graded')) continue;
+      if($ac === 'hidden' && empty($p['hidden'])) continue;
+      if($ac === 'nophoto' && photos($p['id'])) continue;
+    }
+    if($terms){
+      $hay = mb_strtolower($p['name'].' '.$p['sku'].' '.$p['id'].' '.$p['set'].' '.($p['card']['no'] ?? ''));
+      foreach($terms as $t) if(!str_contains($hay, $t)) continue 2;
+    }
+    $rows[$i] = $p;
+  }
+  $per = 100; $pages = max(1, (int)ceil(count($rows) / $per)); $apg = min($pages, max(1, (int)($_GET['pg'] ?? 1)));
+  $show = array_slice($rows, ($apg - 1) * $per, $per, true);
+  $keep = array_filter(['q'=>$aq, 'c'=>$ac]); ?>
+  <div class="row" style="justify-content:space-between"><div><h1>Products</h1><p class="sub"><?= number_format(count($STORE['products'])) ?> products. The shop lists them in this order. Hidden products stay here but don’t appear in the shop.</p></div>
     <a class="btn" href="<?= h(self_url('product')) ?>">+ Add a product</a></div>
+  <form method="get" class="row card" style="gap:10px;align-items:flex-end"><input type="hidden" name="v" value="products">
+    <label style="flex:1 1 260px">Search<input type="search" name="q" value="<?= h($aq) ?>" placeholder="Name, SKU, set or card number"></label>
+    <label style="flex:0 1 240px">Show<select name="c"><option value="">Everything</option>
+      <optgroup label="Category"><?php foreach($STORE['categories'] as $k=>$c): ?><option value="<?= h($k) ?>" <?= $ac === $k ? 'selected' : '' ?>><?= h($c['label']) ?></option><?php endforeach; ?></optgroup>
+      <optgroup label="Kind"><?php foreach($kinds as $k=>$l): ?><option value="<?= h($k) ?>" <?= $ac === $k ? 'selected' : '' ?>><?= h($l) ?></option><?php endforeach; ?></optgroup></select></label>
+    <button class="btn s" type="submit">Find</button>
+    <?php if($keep): ?><a class="btn g s" href="<?= h(self_url('products')) ?>">Clear</a><?php endif; ?>
+    <span class="muted small" style="margin-left:auto"><?= number_format(count($rows)) ?> found<?= $pages > 1 ? ' · page '.$apg.' of '.$pages : '' ?></span></form>
   <div class="card scroll"><table class="t">
     <thead><tr><th></th><th>Product</th><th>Category</th><th>Status</th><th class="r">Price at MOQ</th><th class="r">MOQ</th><th></th></tr></thead><tbody>
-    <?php foreach($STORE['products'] as $i=>$p): $ph = photos($p['id']);
+    <?php foreach($show as $i=>$p): $ph = photos($p['id']);
       $moq_price = $p['ladder'][0][1]; foreach($p['ladder'] as $t){ if($p['moq'] >= $t[0]) $moq_price = $t[1]; } ?>
       <tr>
         <td><?php if($ph): ?><img class="thumb" src="<?= h($ph[0]) ?>?v=<?= @filemtime(FK_ROOT.'/'.$ph[0]) ?>" alt=""><?php else: ?><div class="thumb"></div><?php endif; ?></td>
@@ -1010,6 +1046,7 @@ dl.kv dt{color:var(--muted)} dl.kv dd{margin:0;word-break:break-word}
         <td class="r" style="white-space:nowrap">
           <?php foreach(['up'=>'↑','down'=>'↓'] as $dir=>$arrow): ?>
             <form method="post" class="inline"><?= csrf_field() ?><input type="hidden" name="do" value="product_move"><input type="hidden" name="id" value="<?= h($p['id']) ?>"><input type="hidden" name="dir" value="<?= $dir ?>">
+              <?php foreach($keep + ($apg > 1 ? ['pg'=>$apg] : []) as $kk=>$kv): ?><input type="hidden" name="<?= h($kk) ?>" value="<?= h((string)$kv) ?>"><?php endforeach; ?>
               <button class="btn g s" type="submit" aria-label="Move <?= $dir ?>" <?= ($dir==='up' && $i===0) || ($dir==='down' && $i===count($STORE['products'])-1) ? 'disabled' : '' ?>><?= $arrow ?></button></form>
           <?php endforeach; ?>
           <a class="btn g s" href="<?= h(self_url('product', ['id'=>$p['id']])) ?>">Edit</a>
@@ -1017,8 +1054,13 @@ dl.kv dt{color:var(--muted)} dl.kv dd{margin:0;word-break:break-word}
       </tr>
     <?php endforeach; ?>
     </tbody></table>
-    <?php if(!$STORE['products']): ?><p class="muted">No products yet.</p><?php endif; ?>
+    <?php if(!$STORE['products']): ?><p class="muted">No products yet.</p><?php elseif(!$rows): ?><p class="muted">No products match. Try fewer words, or <a href="<?= h(self_url('products')) ?>">show everything</a>.</p><?php endif; ?>
   </div>
+  <?php if($pages > 1): ?><nav class="row" style="gap:6px;flex-wrap:wrap" aria-label="Product pages">
+    <?php $win = array_unique(array_filter([1, $apg-2, $apg-1, $apg, $apg+1, $apg+2, $pages], fn($n)=>$n >= 1 && $n <= $pages)); sort($win); $prev = 0;
+    foreach($win as $n): if($n - $prev > 1): ?><span class="muted">…</span><?php endif; $prev = $n; ?>
+      <a class="btn s <?= $n === $apg ? '' : 'g' ?>" href="<?= h(self_url('products', $keep + ['pg'=>$n])) ?>" <?= $n === $apg ? 'aria-current="page"' : '' ?>><?= $n ?></a>
+    <?php endforeach; ?></nav><?php endif; ?>
 
 <?php elseif($v === 'product'):
   $id = str($_GET['id'] ?? '');
@@ -1201,7 +1243,7 @@ dl.kv dt{color:var(--muted)} dl.kv dd{margin:0;word-break:break-word}
           <div class="hint">On its own (no words), lists every product in that condition.</div></div>
       </div>
       <div class="fld"><label class="f">Always include these products</label>
-        <select name="ids[]" multiple size="8"><?php foreach($STORE['products'] as $p): ?><option value="<?= h($p['id']) ?>" <?= in_array($p['id'], $c['ids'], true)?'selected':'' ?>><?= h($p['name']) ?></option><?php endforeach; ?></select>
+        <select name="ids[]" multiple size="8"><?php foreach($STORE['products'] as $p): if(!empty($p['card']) && !in_array($p['id'], $c['ids'], true)) continue; /* single cards join a collection by its words or set, not one by one */ ?><option value="<?= h($p['id']) ?>" <?= in_array($p['id'], $c['ids'], true)?'selected':'' ?>><?= h($p['name']) ?></option><?php endforeach; ?></select>
         <div class="hint">Hold Ctrl (Cmd on Mac) to pick several; on a phone, tap to tick.</div></div>
       <div class="fld"><label class="f">Intro text</label><textarea name="intro" rows="6"><?= h($c['intro']) ?></textarea><div class="hint"><?= h(FORMAT_HELP) ?></div></div>
       <?php seo_inputs('seo', $c); ?>

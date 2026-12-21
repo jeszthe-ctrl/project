@@ -7,6 +7,9 @@
                             shop's real index.php. Existing data (products, orders, the admin login) is
                             never overwritten, so the same file also updates a running shop.
    dist/pokarumi-upload.zip the same files as a zip, to upload and "Extract" in the host's File Manager.
+   dist/pokarumi-photos-N.zip the catalogue's single-card photos (assets/catalog-photos), several hundred MB in
+                            all, split into zips small enough for a host's upload limit. Extract each in the
+                            same place as the shop, before or after it: the shop shows them as soon as they arrive.
 
    The site travels inside index.php as plain base64 text with a SHA-256 fingerprint, so a copy that
    was damaged on the way (text-mode FTP, an editor, a cut-off upload) is detected before anything
@@ -18,13 +21,14 @@
 if(PHP_SAPI !== 'cli'){ http_response_code(404); exit; }
 
 $root = dirname(__DIR__);
-$list = [];
+$list = []; $photos = [];
 foreach(['index.php', 'admin.php', '.htaccess', 'robots.txt', 'favicon.ico', 'data/.htaccess', 'data/index.html', 'assets/products/.gitkeep'] as $f) $list[] = $f;
 foreach(['inc', 'assets'] as $dir){
   $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator("$root/$dir", FilesystemIterator::SKIP_DOTS));
   foreach($it as $file){
     $rel = substr($file->getPathname(), strlen($root) + 1);
     if(strpos($rel, 'assets/products/') === 0) continue;          // uploaded photos and thumbnails stay on the server
+    if(strpos($rel, 'assets/catalog-photos/') === 0){ $photos[] = $rel; continue; }   // in their own zips, below
     $list[] = $rel;
   }
 }
@@ -202,6 +206,20 @@ if(class_exists('ZipArchive')){
     $z->close();
     printf("dist/pokarumi-upload.zip: %d files, %.0f KB\n", count($files), filesize($zf) / 1024);
   }
+}
+/* the catalogue photos: about 150 MB to a zip (photos are already compressed, so the zips are stored, not squeezed) */
+foreach(glob("$root/dist/pokarumi-photos-*.zip") ?: [] as $old) @unlink($old);
+if(class_exists('ZipArchive') && $photos){
+  sort($photos); $n = 0; $z = null; $size = 0; $count = 0;
+  $done = function() use(&$z, &$zf, &$count){ if($z){ $z->close(); printf("%s: %d photos, %.0f MB\n", 'dist/'.basename($zf), $count, filesize($zf) / 1048576); } };
+  foreach($photos as $rel){
+    if(!$z || $size > 150 * 1048576){
+      $done(); $zf = "$root/dist/pokarumi-photos-".(++$n).".zip"; $z = new ZipArchive(); $z->open($zf, ZipArchive::CREATE); $size = 0; $count = 0;
+    }
+    $z->addFile("$root/$rel", $rel); $z->setCompressionName($rel, ZipArchive::CM_STORE);
+    $size += filesize("$root/$rel"); $count++;
+  }
+  $done();
 }
 copy("$root/tools/check.php", "$root/dist/pokarumi-check.php");   /* data check & restore page, uploaded only when needed */
 echo "dist/pokarumi-check.php\n";

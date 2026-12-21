@@ -58,7 +58,8 @@ function data_read($name){
 function data_write($name, $value){
   $file = data_file($name);
   if(!is_dir(dirname($file))) @mkdir(dirname($file), 0755, true);
-  $json = json_encode($value, JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE);
+  /* the store holds thousands of products, so it is written compact; orders and the rest stay readable */
+  $json = json_encode($value, ($name === 'store' ? 0 : JSON_PRETTY_PRINT)|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE);
   if($json === false) return false;
   $tmp = $file.'.'.bin2hex(random_bytes(4)).'.tmp';
   if(@file_put_contents($tmp, FK_GUARD.$json, LOCK_EX) === false) return false;
@@ -92,12 +93,13 @@ function store_load(){
   return $s;
 }
 
+
 /* Content that a newer version of the shop adds or improves, applied once to shops installed
    earlier. It only adds what's missing, and only replaces text and prices the owner hasn't edited: each
    replaced item is checked against the exact default it shipped with. Orders, reviews, payment methods,
    photos, stock status, visibility and anything else set in admin are never changed (version 24 takes off
    two rendered pictures that earlier versions put among the product photos themselves). */
-const CONTENT_VERSION = 28;
+const CONTENT_VERSION = 29;
 function content_upgrade($s, $d, $version){
   $new = array_column($d['guides'], null, 'slug');
   /* replace a guide with today's default, but only if it still matches the default it shipped with */
@@ -494,6 +496,20 @@ function content_upgrade($s, $d, $version){
       if(@copy($src, FK_ROOT."/assets/products/{$id}.webp") && microtime(true) - $t0 < 5) thumb("assets/products/{$id}.webp");
     }
   }
+  if($version < 29){   /* December 2026: the single-card range. About 9,500 single and PSA-graded Pokémon and One Piece cards,
+                          45 more sealed products (Japanese and English booster packs, Pokémon Center Japan boxes, accessories),
+                          and the sets those cards belong to. Added once: a product or set the owner deletes stays deleted */
+    $have = array_flip(array_column($s['products'] ?? [], 'id'));
+    foreach(require FK_ROOT.'/inc/cards.php' as $p) if(!isset($have[$p['id']])) $s['products'][] = $p;
+    $add = require FK_ROOT.'/inc/cards-sets.php';
+    foreach($add['series'] as $k=>$v) if(!isset($s['series'][$k])) $s['series'][$k] = $v;
+    foreach($add['sets'] as $k=>$v) if(!isset($s['sets'][$k])) $s['sets'][$k] = $v;
+    /* their photos: linked rather than copied where the host allows it, so thousands of card pictures don't take the
+       disk space twice. A linked photo is an ordinary photo all the same: replace or remove it in Products */
+    /* their photos are read straight from assets/catalog-photos (see photos()), so nothing is copied */
+    /* the 151 set page described only a box and one card; it now lists the whole set. Replaced only if unedited */
+    if(md5((string)($s['sets']['151']['intro'] ?? '')) === '39df16218432414346c94b4fd2fca714' && isset($d['sets']['151']['intro'])) $s['sets']['151']['intro'] = $d['sets']['151']['intro'];
+  }
   $s['settings']['content_version'] = CONTENT_VERSION;
   return $s;
 }
@@ -527,13 +543,27 @@ function brand_svg($name, $class, $uid=''){
   return str_replace(['<svg xmlns="http://www.w3.org/2000/svg" ', "\n"], ['<svg class="'.$class.'" aria-hidden="true" focusable="false" ', ''], $svg);
 }
 
+/* a product's photos, in slot order. The folder is listed once per request (a shop with thousands of products
+   would otherwise check four slots × four file types for every card shown); photos(null) forgets the list after
+   photos were added or removed. */
 function photos($id){
+  static $have = null, $cards = null;
+  if($id === null){ $have = $cards = null; return []; }
+  if($have === null){
+    $have = [];
+    foreach(@scandir(FK_ROOT.'/assets/products') ?: [] as $f) $have[$f] = true;
+  }
   $out = [];
   foreach(photo_slots() as $suffix){
     foreach(['jpg','jpeg','png','webp'] as $ext){
-      $rel = "assets/products/{$id}{$suffix}.{$ext}";
-      if(is_file(FK_ROOT.'/'.$rel)){ $out[] = $rel; break; }
+      if(isset($have["{$id}{$suffix}.{$ext}"])){ $out[] = "assets/products/{$id}{$suffix}.{$ext}"; break; }
     }
+  }
+  /* a product with no photo of its own shows the one that came with the shop's catalogue (assets/catalog-photos); a photo
+     added in Products takes its place */
+  if(!$out){
+    if($cards === null){ $cards = []; foreach(@scandir(FK_ROOT.'/assets/catalog-photos') ?: [] as $f) $cards[$f] = true; }
+    if(isset($cards["{$id}.webp"])) $out[] = "assets/catalog-photos/{$id}.webp";
   }
   return $out;
 }
@@ -573,6 +603,7 @@ function shrink_image($file, $max=1600){
 function thumb($rel, $w=600){
   $src = FK_ROOT.'/'.$rel;
   if(!function_exists('imagecreatetruecolor') || !is_file($src)) return $rel;
+  if(($sz = @getimagesize($src)) && $sz[0] <= $w && $sz[1] <= $w * 1.5) return $rel;   /* already small: no second copy */
   $tag = substr(md5(filesize($src).'-'.filemtime($src)), 0, 8);
   $t = 'assets/products/thumbs/'.pathinfo($rel, PATHINFO_FILENAME)."-$w-$tag.".pathinfo($rel, PATHINFO_EXTENSION);
   if(is_file(FK_ROOT.'/'.$t)) return $t;
