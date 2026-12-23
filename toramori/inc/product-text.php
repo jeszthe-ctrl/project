@@ -16,7 +16,7 @@ Elite Trainer Boxes sell all year, as gifts and to players who want the set and 
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Storm Emeralda Elite Trainer Box | Sealed ETB',
-    'seo_desc' => 'Storm Emeralda Elite Trainer Box, English: Elite Trainer Box, factory sealed. Cheaper at 18 and 36. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Storm Emeralda Elite Trainer Box, factory sealed with its packs, sleeves, dice and storage box. Genuine stock, shipped tracked from Japan.',
   ),
   '30th-celebration-m6a-booster-box' => 
   array (
@@ -31,7 +31,7 @@ A sealed booster box is the most economical way to open [30th Celebration](set:3
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => '30th Celebration (M6A) Booster Box (Japanese)',
-    'seo_desc' => '30th Celebration (M6A) Booster Box, Japanese: factory-sealed booster box. Cheaper at 12 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the 30th Celebration (M6A) Booster Box (Japanese edition), factory sealed. Bulk price from 12 units. Genuine stock, shipped tracked from Japan.',
   ),
   'mega-rayquaza-ex-mur' => 
   array (
@@ -46,7 +46,7 @@ Every single is checked by hand and sent Near Mint, sleeved and toploaded in a r
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Mega Rayquaza ex — Master Ultra Rare (Japanese)',
-    'seo_desc' => 'Mega Rayquaza ex — Master Ultra Rare (Japanese), Japanese: Near Mint single card. Cheaper at 3 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Mega Rayquaza ex — Master Ultra Rare (Japanese), Near Mint. Bulk price from 3 units. Genuine stock, shipped tracked from Japan.',
   ),
   'mega-gengar-ex-sir' => 
   array (
@@ -61,7 +61,7 @@ Every single is checked by hand and sent Near Mint, sleeved and toploaded in a r
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Mega Gengar ex — Special Illustration Rare (Japanese)',
-    'seo_desc' => 'Mega Gengar ex — Special Illustration Rare, Japanese: Near Mint single card. Cheaper at 3 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Mega Gengar ex — Special Illustration Rare (Japanese edition), Near Mint. Bulk price from 3 units. Genuine stock, shipped tracked from Japan.',
   ),
   '30th-celebration-elite-trainer-box' => 
   array (
@@ -80,7 +80,7 @@ Elite Trainer Boxes sell all year, as gifts and to players who want the set and 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => '30th Celebration Elite Trainer Box | Sealed ETB',
-    'seo_desc' => '30th Celebration Elite Trainer Box, English: Elite Trainer Box, factory sealed. Cheaper from 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the 30th Celebration Elite Trainer Box, factory sealed with its packs, sleeves, dice and storage box. Genuine stock, shipped tracked from Japan.',
   ),
   'storm-emeralda-m6-booster-box' => 
   array (
@@ -94,7 +94,7 @@ A sealed booster box is the most economical way to open [Storm Emeralda](set:sto
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Storm Emeralda (M6) Booster Box (Japanese) | Sealed Booster Box',
-    'seo_desc' => 'Storm Emeralda (M6) Booster Box, Japanese: factory-sealed booster box. Cheaper from 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Storm Emeralda (M6) Booster Box (Japanese edition), factory sealed. Bulk price from 24 units. Genuine stock, shipped tracked from Japan.',
   ),
   'abyss-eye-elite-trainer-box' => 
   array (
@@ -108,7 +108,7 @@ Elite Trainer Boxes sell all year, as gifts and to players who want the set and 
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Abyss Eye Elite Trainer Box | Sealed ETB',
-    'seo_desc' => 'Abyss Eye Elite Trainer Box, English: Elite Trainer Box, factory sealed. Cheaper at 18 and 36. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Abyss Eye Elite Trainer Box, factory sealed with its packs, sleeves, dice and storage box. Genuine stock, shipped tracked from Japan.',
   ),
   '30th-celebration-greninja-ex-box' => 
   array (
@@ -122,7 +122,7 @@ Part gift box, part promo card: collections like this sell one at a time and in 
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => '30th Celebration Greninja ex Box',
-    'seo_desc' => '30th Celebration Greninja ex Box: collection box with packs and a promo. Cheaper at 18 and 36. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the 30th Celebration Greninja ex Box, with booster packs and a promo card. Bulk price from 18 units. Genuine stock, shipped tracked from Japan.',
   ),
   'heat-wave-arena-sv9a-booster-box' => 
   array (
@@ -136,7 +136,7 @@ If you want the cards of [Heat Wave Arena](set:heat-wave-arena) in quantity, sta
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Heat Wave Arena (SV9a) Booster Box (Japanese)',
-    'seo_desc' => 'Heat Wave Arena (SV9a) Booster Box, Japanese: factory-sealed booster box. Cheaper at 18 and 36. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Heat Wave Arena (SV9a) Booster Box (Japanese edition), factory sealed. Bulk price from 18 units. Genuine stock, shipped tracked from Japan.',
   ),
   'glory-of-team-rocket-sv10-booster-box' => 
   array (
@@ -150,7 +150,7 @@ A sealed booster box is the most economical way to open [Glory of Team Rocket](s
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Glory of Team Rocket (SV10) Booster Box (Japanese)',
-    'seo_desc' => 'Glory of Team Rocket (SV10) Booster Box, Japanese: factory-sealed booster box. Cheaper at 18 and 36. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Glory of Team Rocket (SV10) Booster Box (Japanese edition), factory sealed. Bulk price from 18 units. Genuine stock, shipped tracked from Japan.',
   ),
   'mega-start-deck-100-battle-collection' => 
   array (
@@ -163,7 +163,7 @@ A deck that plays straight out of the box. Good for new players, for a second pl
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'MEGA Start Deck 100 Battle Collection',
-    'seo_desc' => 'MEGA Start Deck 100 Battle Collection: ready-to-play deck. Cheaper from 72. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the MEGA Start Deck 100 Battle Collection, ready to play out of the box. Bulk price from 72 units. Genuine stock, shipped tracked from Japan.',
   ),
   'starter-set-ex-zorua-and-zoroark-ex' => 
   array (
@@ -176,7 +176,7 @@ Collection boxes bring a featured promo together with booster packs and extras, 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Starter Set ex — Zorua & Zoroark ex',
-    'seo_desc' => 'Starter Set ex — Zorua & Zoroark ex: collection box with packs and a promo. Cheaper from 72. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Starter Set ex — Zorua & Zoroark ex, with booster packs and a promo card. Bulk price from 72 units. Genuine stock, shipped tracked from Japan.',
   ),
   'premium-trainer-box-mega' => 
   array (
@@ -189,7 +189,7 @@ Collection boxes bring a featured promo together with booster packs and extras, 
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Premium Trainer Box MEGA',
-    'seo_desc' => 'Premium Trainer Box MEGA: collection box with packs and a promo. Cheaper from 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Premium Trainer Box MEGA, with booster packs and a promo card. Bulk price from 24 units. Genuine stock, shipped tracked from Japan.',
   ),
   '151-booster-box' => 
   array (
@@ -204,7 +204,7 @@ If you want the cards of [151](set:151) in quantity, start with the box. Sealed 
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => '151 Booster Box (Japanese) | Sealed Booster Box',
-    'seo_desc' => '151 Booster Box, Japanese: factory-sealed booster box. Cheaper from 36. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the 151 Booster Box (Japanese edition), factory sealed. Bulk price from 36 units. Genuine stock, shipped tracked from Japan.',
   ),
   '151-charizard-ex-special-illustration-rare' => 
   array (
@@ -219,7 +219,7 @@ Every single is checked by hand and sent Near Mint, sleeved and toploaded in a r
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => '151 Charizard ex — Special Illustration Rare (Japanese)',
-    'seo_desc' => '151 Charizard ex — Special Illustration Rare, Japanese: Near Mint single card. Cheaper from 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy 151 Charizard ex — Special Illustration Rare (Japanese edition), Near Mint. Bulk price from 6 units. Genuine stock, shipped tracked from Japan.',
   ),
   'storm-emeralda-booster-box-case-12-ct' => 
   array (
@@ -233,7 +233,7 @@ Buying by the case means the lowest price per box and boxes untouched since the 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Storm Emeralda Booster Box Case (12-ct) (Japanese) | Factory Case',
-    'seo_desc' => 'Storm Emeralda Booster Box Case (12-ct), Japanese: factory-sealed case. Cheaper at 2, 4 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Storm Emeralda Booster Box Case (12-ct), a full factory-sealed case. Bulk price from 2 units. Genuine stock, shipped tracked from Japan.',
   ),
   'aura-seeker-booster-box' => 
   array (
@@ -247,7 +247,7 @@ A sealed booster box is the most economical way to open [Aura Seeker (Hadou Seek
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Aura Seeker (Hadou Seeker) Booster Box (Japanese)',
-    'seo_desc' => 'Aura Seeker (Hadou Seeker) Booster Box, Japanese: factory-sealed booster box. Cheaper at 18 and 36. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Aura Seeker (Hadou Seeker) Booster Box (Japanese edition), factory sealed. Bulk price from 18 units. Genuine stock, shipped tracked from Japan.',
   ),
   'starter-set-ex-eevee-ex' => 
   array (
@@ -260,7 +260,7 @@ Part gift box, part promo card: collections like this sell one at a time and in 
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Starter Set ex — Eevee ex',
-    'seo_desc' => 'Starter Set ex — Eevee ex: collection box with packs and a promo. Cheaper from 60. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Starter Set ex — Eevee ex, with booster packs and a promo card. Bulk price from 60 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-tcg-card-storage-box-booster-box-display' => 
   array (
@@ -273,7 +273,7 @@ Protect cards from the moment they leave the pack. Standard Pokémon and One Pie
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Card Storage Box — Booster Box Display',
-    'seo_desc' => 'Card Storage Box — Booster Box Display: card accessories. Cheaper from 36. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Card Storage Box — Booster Box Display to keep your cards mint. Bulk price from 36 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-tcg-9-pocket-binder-mega-evolution-series' => 
   array (
@@ -287,7 +287,7 @@ Good storage keeps cards in the condition they arrived in. Shops can order acces
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => '9-Pocket Binder — Mega Evolution Series',
-    'seo_desc' => '9-Pocket Binder — Mega Evolution Series: card accessories. Cheaper from 36. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy 9-Pocket Binder — Mega Evolution Series to keep your cards mint. Bulk price from 36 units. Genuine stock, shipped tracked from Japan.',
   ),
   'celebi-and-furret-deck-sleeves' => 
   array (
@@ -300,7 +300,7 @@ Good storage keeps cards in the condition they arrived in. Shops can order acces
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Celebi & Furret Deck Sleeves',
-    'seo_desc' => 'Celebi & Furret Deck Sleeves: card accessories. Cheaper from 144. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Celebi & Furret Deck Sleeves to keep your cards mint. Bulk price from 144 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pikachu-ditto-ver-deck-sleeves' => 
   array (
@@ -313,7 +313,7 @@ Good storage keeps cards in the condition they arrived in. Shops can order acces
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Pikachu (Ditto Ver.) Deck Sleeves',
-    'seo_desc' => 'Pikachu (Ditto Ver.) Deck Sleeves: card accessories. Cheaper from 144. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Pikachu (Ditto Ver.) Deck Sleeves to keep your cards mint. Bulk price from 144 units. Genuine stock, shipped tracked from Japan.',
   ),
   'storm-emeralda-mega-rayquaza-deck-sleeves' => 
   array (
@@ -326,7 +326,7 @@ Good storage keeps cards in the condition they arrived in. Shops can order acces
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Storm Emeralda Mega Rayquaza Deck Sleeves',
-    'seo_desc' => 'Storm Emeralda Mega Rayquaza Deck Sleeves: card accessories. Cheaper from 144. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Storm Emeralda Mega Rayquaza Deck Sleeves to keep your cards mint. Bulk price from 144 units. Genuine stock, shipped tracked from Japan.',
   ),
   'ultra-pro-pikachu-alcove-tower-deck-box' => 
   array (
@@ -340,7 +340,7 @@ Good storage keeps cards in the condition they arrived in. Shops can order acces
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Ultra PRO Pikachu Alcove Tower Deck Box',
-    'seo_desc' => 'Ultra PRO Pikachu Alcove Tower Deck Box: card accessories. Cheaper from 72. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Ultra PRO Pikachu Alcove Tower Deck Box to keep your cards mint. Bulk price from 72 units. Genuine stock, shipped tracked from Japan.',
   ),
   'ultra-pro-pikachu-deck-protector-sleeves-65-ct' => 
   array (
@@ -354,7 +354,7 @@ Protect cards from the moment they leave the pack. Standard Pokémon and One Pie
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Ultra PRO Pikachu Deck Protector Sleeves (65 ct)',
-    'seo_desc' => 'Ultra PRO Pikachu Deck Protector Sleeves (65 ct): card accessories. Cheaper from 144. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Ultra PRO Pikachu Deck Protector Sleeves (65 ct) to keep your cards mint. Bulk price from 144 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-playmat-assorted-designs' => 
   array (
@@ -367,7 +367,7 @@ Protect cards from the moment they leave the pack. Standard Pokémon and One Pie
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Playmat — Assorted Designs',
-    'seo_desc' => 'Playmat — Assorted Designs: card accessories. Cheaper from 50. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Playmat — Assorted Designs to keep your cards mint. Bulk price from 50 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-deck-box-assorted' => 
   array (
@@ -380,7 +380,7 @@ Protect cards from the moment they leave the pack. Standard Pokémon and One Pie
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Deck Box — Assorted',
-    'seo_desc' => 'Deck Box — Assorted: card accessories. Cheaper from 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Deck Box — Assorted to keep your cards mint. Bulk price from 100 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-card-sleeves-64-ct-assorted-designs' => 
   array (
@@ -394,7 +394,7 @@ Protect cards from the moment they leave the pack. Standard Pokémon and One Pie
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Card Sleeves (64 ct) — Assorted Designs',
-    'seo_desc' => 'Card Sleeves (64 ct) — Assorted Designs: card accessories. Cheaper from 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Card Sleeves (64 ct) — Assorted Designs to keep your cards mint. Bulk price from 100 units. Genuine stock, shipped tracked from Japan.',
   ),
   'mega-rayquaza-ex-sar-245-191-near-mint' => 
   array (
@@ -409,7 +409,7 @@ Every single is checked by hand and sent Near Mint, sleeved and toploaded in a r
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Mega Rayquaza ex SAR #245/191 — Near Mint (Japanese)',
-    'seo_desc' => 'Mega Rayquaza ex SAR #245/191 — Near Mint, Japanese: Near Mint single card. Cheaper from 25. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Mega Rayquaza ex SAR #245/191 — Near Mint (Japanese edition), Near Mint. Bulk price from 25 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pikachu-ex-sar-240-191-psa-10-gem-mint' => 
   array (
@@ -425,7 +425,7 @@ The slab ships exactly as the grading company sealed it, wrapped and boxed again
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Pikachu ex SAR #240/191 — PSA 10 Gem Mint',
-    'seo_desc' => 'Pikachu ex SAR #240/191 — PSA 10 Gem Mint: graded slab. Cheaper from 3. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Pikachu ex SAR #240/191 — PSA 10 Gem Mint in its graded slab. Bulk price from 3 units. Genuine stock, shipped tracked from Japan.',
   ),
   'mega-floette-ex-japanese' => 
   array (
@@ -439,7 +439,7 @@ Every single is checked by hand and sent Near Mint, sleeved and toploaded in a r
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Mega Floette ex (Japanese)',
-    'seo_desc' => 'Mega Floette ex (Japanese), Japanese: Near Mint single card. Cheaper from 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Mega Floette ex (Japanese), Near Mint. Bulk price from 6 units. Genuine stock, shipped tracked from Japan.',
   ),
   'mega-excadrill-ex-japanese' => 
   array (
@@ -453,7 +453,7 @@ Every single is checked by hand and sent Near Mint, sleeved and toploaded in a r
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Mega Excadrill ex (Japanese)',
-    'seo_desc' => 'Mega Excadrill ex (Japanese), Japanese: Near Mint single card. Cheaper from 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Mega Excadrill ex (Japanese), Near Mint. Bulk price from 6 units. Genuine stock, shipped tracked from Japan.',
   ),
   'mega-greninja-ex-japanese' => 
   array (
@@ -467,7 +467,7 @@ Every single is checked by hand and sent Near Mint, sleeved and toploaded in a r
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Mega Greninja ex (Japanese)',
-    'seo_desc' => 'Mega Greninja ex (Japanese), Japanese: Near Mint single card. Cheaper from 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Mega Greninja ex (Japanese), Near Mint. Bulk price from 6 units. Genuine stock, shipped tracked from Japan.',
   ),
   'mega-darkrai-ex-japanese' => 
   array (
@@ -481,7 +481,7 @@ Every single is checked by hand and sent Near Mint, sleeved and toploaded in a r
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Mega Darkrai ex (Japanese)',
-    'seo_desc' => 'Mega Darkrai ex (Japanese), Japanese: Near Mint single card. Cheaper from 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Mega Darkrai ex (Japanese), Near Mint. Bulk price from 6 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pikachu-ex-special-illustration-rare-277-217' => 
   array (
@@ -497,7 +497,7 @@ Every single is checked by hand and sent Near Mint, sleeved and toploaded in a r
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Pikachu ex — Special Illustration Rare #277/217',
-    'seo_desc' => 'Pikachu ex — Special Illustration Rare #277/217: Near Mint single card. Cheaper from 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Pikachu ex — Special Illustration Rare #277/217, Near Mint. Bulk price from 6 units. Genuine stock, shipped tracked from Japan.',
   ),
   'mega-charizard-y-ex-hyper-rare' => 
   array (
@@ -512,7 +512,7 @@ Every single is checked by hand and sent Near Mint, sleeved and toploaded in a r
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Mega Charizard Y ex — Hyper Rare',
-    'seo_desc' => 'Mega Charizard Y ex — Hyper Rare: Near Mint single card. Cheaper from 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Mega Charizard Y ex — Hyper Rare, Near Mint. Bulk price from 6 units. Genuine stock, shipped tracked from Japan.',
   ),
   '30th-celebration-premium-deck-set-espeon-and-umbreon' => 
   array (
@@ -526,7 +526,7 @@ A deck that plays straight out of the box. Good for new players, for a second pl
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => '30th Celebration Premium Deck Set — Espeon & Umbreon',
-    'seo_desc' => '30th Celebration Premium Deck Set — Espeon & Umbreon: ready-to-play deck. Cheaper from 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the 30th Celebration Premium Deck Set — Espeon & Umbreon, ready to play out of the box. Genuine stock, shipped tracked from Japan.',
   ),
   '30th-celebration-sylveon-ex-box' => 
   array (
@@ -540,7 +540,7 @@ Part gift box, part promo card: collections like this sell one at a time and in 
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => '30th Celebration Sylveon ex Box',
-    'seo_desc' => '30th Celebration Sylveon ex Box: collection box with packs and a promo. Cheaper from 36. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the 30th Celebration Sylveon ex Box, with booster packs and a promo card. Bulk price from 36 units. Genuine stock, shipped tracked from Japan.',
   ),
   '30th-celebration-tech-sticker-collection' => 
   array (
@@ -553,7 +553,7 @@ Collection boxes bring a featured promo together with booster packs and extras, 
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => '30th Celebration Tech Sticker Collection',
-    'seo_desc' => '30th Celebration Tech Sticker Collection: collection box with packs and a promo. Cheaper from 72. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the 30th Celebration Tech Sticker Collection, with booster packs and a promo card. Bulk price from 72 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pitch-black-elite-trainer-box' => 
   array (
@@ -568,7 +568,7 @@ Elite Trainer Boxes sell all year, as gifts and to players who want the set and 
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Pitch Black Elite Trainer Box | Sealed ETB',
-    'seo_desc' => 'Pitch Black Elite Trainer Box, English: Elite Trainer Box, factory sealed. Cheaper from 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Pitch Black Elite Trainer Box, factory sealed with its packs, sleeves, dice and storage box. Genuine stock, shipped tracked from Japan.',
   ),
   'chaos-rising-elite-trainer-box' => 
   array (
@@ -583,7 +583,7 @@ Elite Trainer Boxes sell all year, as gifts and to players who want the set and 
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Chaos Rising Elite Trainer Box | Sealed ETB',
-    'seo_desc' => 'Chaos Rising Elite Trainer Box, English: Elite Trainer Box, factory sealed. Cheaper from 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Chaos Rising Elite Trainer Box, factory sealed with its packs, sleeves, dice and storage box. Genuine stock, shipped tracked from Japan.',
   ),
   'perfect-order-elite-trainer-box' => 
   array (
@@ -598,7 +598,7 @@ Elite Trainer Boxes sell all year, as gifts and to players who want the set and 
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Perfect Order Elite Trainer Box | Sealed ETB',
-    'seo_desc' => 'Perfect Order Elite Trainer Box, English: Elite Trainer Box, factory sealed. Cheaper from 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Perfect Order Elite Trainer Box, factory sealed with its packs, sleeves, dice and storage box. Genuine stock, shipped tracked from Japan.',
   ),
   'mega-evolution-ascended-heroes-elite-trainer-box' => 
   array (
@@ -613,7 +613,7 @@ An Elite Trainer Box gives you a set’s packs plus everything you need to play 
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Mega Evolution: Ascended Heroes Elite Trainer Box | Sealed ETB',
-    'seo_desc' => 'Mega Evolution: Ascended Heroes Elite Trainer Box, English: Elite Trainer Box, factory sealed. Cheaper from 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Mega Evolution: Ascended Heroes Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   '30th-celebration-elite-trainer-box-case-10-ct' => 
   array (
@@ -628,7 +628,7 @@ A factory case is the cheapest way to buy in volume: every box inside stays seal
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => '30th Celebration Elite Trainer Box Case (10-ct) | Factory Case',
-    'seo_desc' => '30th Celebration Elite Trainer Box Case (10-ct): factory-sealed case. Cheaper at 2, 4 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the 30th Celebration Elite Trainer Box Case (10-ct), a full factory-sealed case. Bulk price from 2 units. Genuine stock, shipped tracked from Japan.',
   ),
   'mega-dream-ex-m2a-booster-box' => 
   array (
@@ -643,7 +643,7 @@ A sealed booster box is the most economical way to open [Mega Dream ex](set:mega
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Mega Dream ex (M2A) Booster Box (Japanese) | Sealed Booster Box',
-    'seo_desc' => 'Mega Dream ex (M2A) Booster Box, Japanese: factory-sealed booster box. Cheaper from 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Mega Dream ex (M2A) Booster Box (Japanese edition), factory sealed. Bulk price from 24 units. Genuine stock, shipped tracked from Japan.',
   ),
   'inferno-x-booster-box' => 
   array (
@@ -657,7 +657,7 @@ Box breakers, card shops and collectors all start here. One display of [Inferno 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Inferno X Booster Box (Japanese) | Sealed Booster Box',
-    'seo_desc' => 'Inferno X Booster Box, Japanese: factory-sealed booster box. Cheaper from 36. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Inferno X Booster Box (Japanese edition), factory sealed. Bulk price from 36 units. Genuine stock, shipped tracked from Japan.',
   ),
   'mega-symphonia-booster-box' => 
   array (
@@ -671,7 +671,7 @@ A sealed booster box is the most economical way to open [Mega Symphonia](set:meg
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Mega Symphonia Booster Box (Japanese) | Sealed Booster Box',
-    'seo_desc' => 'Mega Symphonia Booster Box, Japanese: factory-sealed booster box. Cheaper from 36. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Mega Symphonia Booster Box (Japanese edition), factory sealed. Bulk price from 36 units. Genuine stock, shipped tracked from Japan.',
   ),
   'mega-brave-booster-box' => 
   array (
@@ -685,7 +685,7 @@ If you want the cards of [Mega Brave](set:mega-brave) in quantity, start with th
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Mega Brave Booster Box (Japanese) | Sealed Booster Box',
-    'seo_desc' => 'Mega Brave Booster Box, Japanese: factory-sealed booster box. Cheaper from 36. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Mega Brave Booster Box (Japanese edition), factory sealed. Bulk price from 36 units. Genuine stock, shipped tracked from Japan.',
   ),
   'abyss-eye-m5-booster-box' => 
   array (
@@ -699,7 +699,7 @@ Box breakers, card shops and collectors all start here. One display of [Abyss Ey
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Abyss Eye (M5) Booster Box (Japanese) | Sealed Booster Box',
-    'seo_desc' => 'Abyss Eye (M5) Booster Box, Japanese: factory-sealed booster box. Cheaper from 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Abyss Eye (M5) Booster Box (Japanese edition), factory sealed. Bulk price from 24 units. Genuine stock, shipped tracked from Japan.',
   ),
   'ninja-spinner-m4-booster-box' => 
   array (
@@ -713,7 +713,7 @@ Box breakers, card shops and collectors all start here. One display of [Ninja Sp
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Ninja Spinner (M4) Booster Box (Japanese) | Sealed Booster Box',
-    'seo_desc' => 'Ninja Spinner (M4) Booster Box, Japanese: factory-sealed booster box. Cheaper from 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Ninja Spinner (M4) Booster Box (Japanese edition), factory sealed. Bulk price from 24 units. Genuine stock, shipped tracked from Japan.',
   ),
   'nihil-zero-booster-box' => 
   array (
@@ -727,7 +727,7 @@ Box breakers, card shops and collectors all start here. One display of [Nihil Ze
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Nihil Zero Booster Box (Japanese) | Sealed Booster Box',
-    'seo_desc' => 'Nihil Zero Booster Box, Japanese: factory-sealed booster box. Cheaper from 36. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Nihil Zero Booster Box (Japanese edition), factory sealed. Bulk price from 36 units. Genuine stock, shipped tracked from Japan.',
   ),
   'terastal-festival-booster-box' => 
   array (
@@ -741,7 +741,7 @@ If you want the cards of [Terastal Festival ex](set:terastal-festival-ex) in qua
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Terastal Festival Booster Box (Japanese) | Sealed Booster Box',
-    'seo_desc' => 'Terastal Festival Booster Box, Japanese: factory-sealed booster box. Cheaper from 36. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Terastal Festival Booster Box (Japanese edition), factory sealed. Bulk price from 36 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-30th-celebration-ultra-premium-collection-day' => 
   array (
@@ -756,7 +756,7 @@ Ultra-Premium Collections are the top of Pokémon sealed product: more packs, se
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => '30th Celebration Ultra-Premium Collection — Day | Sealed UPC',
-    'seo_desc' => '30th Celebration Ultra-Premium Collection — Day, English: Ultra-Premium Collection, sealed. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the 30th Celebration Ultra-Premium Collection — Day, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-30th-celebration-ultra-premium-collection-night' => 
   array (
@@ -771,7 +771,7 @@ Ultra-Premium Collections are the top of Pokémon sealed product: more packs, se
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => '30th Celebration Ultra-Premium Collection — Night | Sealed UPC',
-    'seo_desc' => '30th Celebration Ultra-Premium Collection — Night, English: Ultra-Premium Collection, sealed. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the 30th Celebration Ultra-Premium Collection — Night, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-30th-celebration-pokemon-center-elite-trainer-box' => 
   array (
@@ -788,7 +788,7 @@ Collectors look for the Pokémon Center ETB of every set: extra packs over the r
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => '30th Celebration Pokémon Center Elite Trainer Box',
-    'seo_desc' => '30th Celebration Pokémon Center Elite Trainer Box, English: Pokémon Center ETB with extra packs and a promo. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the 30th Celebration Pokémon Center Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-30th-celebration-ditto-premium-collection' => 
   array (
@@ -803,7 +803,7 @@ Collection boxes bring a featured promo together with booster packs and extras, 
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => '30th Celebration Ditto Premium Collection',
-    'seo_desc' => '30th Celebration Ditto Premium Collection, English: collection box with packs and a promo. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the 30th Celebration Ditto Premium Collection, with booster packs and a promo card. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-30th-celebration-mew-figure-collection' => 
   array (
@@ -818,7 +818,7 @@ Part gift box, part promo card: collections like this sell one at a time and in 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => '30th Celebration Mew Figure Collection',
-    'seo_desc' => '30th Celebration Mew Figure Collection, English: collection box with packs and a promo. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the 30th Celebration Mew Figure Collection, with booster packs and a promo card. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-30th-celebration-mewtwo-figure-collection' => 
   array (
@@ -833,7 +833,7 @@ Collection boxes bring a featured promo together with booster packs and extras, 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => '30th Celebration Mewtwo Figure Collection',
-    'seo_desc' => '30th Celebration Mewtwo Figure Collection, English: collection box with packs and a promo. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the 30th Celebration Mewtwo Figure Collection, with booster packs and a promo card. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-30th-celebration-booster-bundle' => 
   array (
@@ -847,7 +847,7 @@ Six packs, one set, no need for a full display: the booster bundle is how many b
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => '30th Celebration Booster Bundle | 6 Packs',
-    'seo_desc' => '30th Celebration Booster Bundle, English: 6 sealed booster packs. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the 30th Celebration Booster Bundle: 6 sealed booster packs in one bundle. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-30th-celebration-mini-tin-collection' => 
   array (
@@ -862,7 +862,7 @@ Tins pair booster packs with a promo or art card in a metal tin that stacks well
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => '30th Celebration Mini Tin Collection',
-    'seo_desc' => '30th Celebration Mini Tin Collection, English: packs and a promo in a tin. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the 30th Celebration Mini Tin Collection: booster packs and a promo card in a collector tin. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-30th-celebration-binder-collection' => 
   array (
@@ -877,7 +877,7 @@ Protect cards from the moment they leave the pack. Standard Pokémon and One Pie
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => '30th Celebration Binder Collection',
-    'seo_desc' => '30th Celebration Binder Collection, English: card accessories. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy 30th Celebration Binder Collection to keep your cards mint. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-30th-celebration-poster-collection' => 
   array (
@@ -892,7 +892,7 @@ Part gift box, part promo card: collections like this sell one at a time and in 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => '30th Celebration Poster Collection',
-    'seo_desc' => '30th Celebration Poster Collection, English: collection box with packs and a promo. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the 30th Celebration Poster Collection, with booster packs and a promo card. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-30th-celebration-eevee-2-pack-blister' => 
   array (
@@ -907,7 +907,7 @@ Single packs and blisters are the low-cost way to try [30th Celebration](set:30t
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => '30th Celebration Eevee 2-Pack Blister | Sealed Packs',
-    'seo_desc' => '30th Celebration Eevee 2-Pack Blister, English: sealed packs. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy 30th Celebration Eevee 2-Pack Blister, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-30th-celebration-knock-out-collection' => 
   array (
@@ -922,7 +922,7 @@ Collection boxes bring a featured promo together with booster packs and extras, 
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => '30th Celebration Knock Out Collection',
-    'seo_desc' => '30th Celebration Knock Out Collection, English: collection box with packs and a promo. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the 30th Celebration Knock Out Collection, with booster packs and a promo card. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-30th-celebration-espeon-ex-battle-deck' => 
   array (
@@ -937,7 +937,7 @@ A deck that plays straight out of the box. Good for new players, for a second pl
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => '30th Celebration Espeon ex Battle Deck',
-    'seo_desc' => '30th Celebration Espeon ex Battle Deck, English: ready-to-play deck. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the 30th Celebration Espeon ex Battle Deck, ready to play out of the box. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-30th-celebration-umbreon-ex-battle-deck' => 
   array (
@@ -952,7 +952,7 @@ Ready-built decks are the easiest way to learn the Pokémon TCG: open the box, s
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => '30th Celebration Umbreon ex Battle Deck',
-    'seo_desc' => '30th Celebration Umbreon ex Battle Deck, English: ready-to-play deck. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the 30th Celebration Umbreon ex Battle Deck, ready to play out of the box. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-30th-celebration-sylveon-ex-tin' => 
   array (
@@ -967,7 +967,7 @@ A tin is packs plus a keepsake: the promo or art card on show and a sturdy tin t
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => '30th Celebration Sylveon ex Tin',
-    'seo_desc' => '30th Celebration Sylveon ex Tin, English: packs and a promo in a tin. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the 30th Celebration Sylveon ex Tin: booster packs and a promo card in a collector tin. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-30th-celebration-greninja-ex-tin' => 
   array (
@@ -982,7 +982,7 @@ Tins pair booster packs with a promo or art card in a metal tin that stacks well
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => '30th Celebration Greninja ex Tin',
-    'seo_desc' => '30th Celebration Greninja ex Tin, English: packs and a promo in a tin. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the 30th Celebration Greninja ex Tin: booster packs and a promo card in a collector tin. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-30th-celebration-english-booster-pack' => 
   array (
@@ -996,7 +996,7 @@ For a quick open, a giveaway or a stream, packs do the job. The price per pack f
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => '30th Celebration English Booster Pack | Sealed Packs',
-    'seo_desc' => '30th Celebration English Booster Pack, English: sealed packs. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy 30th Celebration English Booster Pack, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'delta-reign-elite-trainer-box' => 
   array (
@@ -1013,7 +1013,7 @@ An Elite Trainer Box gives you a set’s packs plus everything you need to play 
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Delta Reign Elite Trainer Box | Sealed ETB',
-    'seo_desc' => 'Delta Reign Elite Trainer Box, English: Elite Trainer Box, factory sealed. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Delta Reign Elite Trainer Box, factory sealed with its packs, sleeves, dice and storage box. Genuine stock, shipped tracked from Japan.',
   ),
   'delta-reign-pokemon-center-elite-trainer-box' => 
   array (
@@ -1030,7 +1030,7 @@ Collectors look for the Pokémon Center ETB of every set: extra packs over the r
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Delta Reign Pokémon Center Elite Trainer Box',
-    'seo_desc' => 'Delta Reign Pokémon Center Elite Trainer Box, English: Pokémon Center ETB with extra packs and a promo. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Delta Reign Pokémon Center Elite Trainer Box, the Pokémon Center edition with extra packs and a promo card. Genuine stock, shipped tracked from Japan.',
   ),
   'delta-reign-booster-display-box' => 
   array (
@@ -1045,7 +1045,7 @@ Box breakers, card shops and collectors all start here. One display of [Delta Re
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Delta Reign Booster Display Box | Sealed Booster Box',
-    'seo_desc' => 'Delta Reign Booster Display Box, English: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Delta Reign Booster Display Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'delta-reign-booster-bundle' => 
   array (
@@ -1059,7 +1059,7 @@ A booster bundle is six sealed packs of [Delta Reign](set:delta-reign) in one sm
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Delta Reign Booster Bundle | 6 Packs',
-    'seo_desc' => 'Delta Reign Booster Bundle, English: 6 sealed booster packs. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Delta Reign Booster Bundle: 6 sealed booster packs in one bundle. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'delta-reign-build-and-battle-box' => 
   array (
@@ -1076,7 +1076,7 @@ Build & Battle Boxes are made for prerelease events: open the four packs, add yo
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Delta Reign Build & Battle Box',
-    'seo_desc' => 'Delta Reign Build & Battle Box, English: prerelease kit with 4 packs and a deck. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Delta Reign Build & Battle Box: a prerelease kit with packs and a ready-made deck. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'delta-reign-sleeved-booster-pack' => 
   array (
@@ -1090,7 +1090,7 @@ Single packs and blisters are the low-cost way to try [Delta Reign](set:delta-re
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Delta Reign Sleeved Booster Pack | Sealed Packs',
-    'seo_desc' => 'Delta Reign Sleeved Booster Pack, English: sealed packs. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Delta Reign Sleeved Booster Pack, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'delta-reign-3-pack-blister' => 
   array (
@@ -1106,7 +1106,7 @@ Single packs and blisters are the low-cost way to try [Delta Reign](set:delta-re
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Delta Reign 3-Pack Blister | Sealed Packs',
-    'seo_desc' => 'Delta Reign 3-Pack Blister, English: sealed packs. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Delta Reign 3-Pack Blister, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'delta-reign-checklane-blister' => 
   array (
@@ -1121,7 +1121,7 @@ Single packs and blisters are the low-cost way to try [Delta Reign](set:delta-re
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Delta Reign Checklane Blister | Sealed Packs',
-    'seo_desc' => 'Delta Reign Checklane Blister, English: sealed packs. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Delta Reign Checklane Blister, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'delta-reign-premium-checklane-blister-ampharos' => 
   array (
@@ -1137,7 +1137,7 @@ For a quick open, a giveaway or a stream, packs do the job. The price per pack f
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Delta Reign Premium Checklane Blister — Ampharos | Sealed Packs',
-    'seo_desc' => 'Delta Reign Premium Checklane Blister — Ampharos, English: sealed packs. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Delta Reign Premium Checklane Blister — Ampharos, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'delta-reign-premium-checklane-blister-delphox' => 
   array (
@@ -1153,7 +1153,7 @@ Single packs and blisters are the low-cost way to try [Delta Reign](set:delta-re
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Delta Reign Premium Checklane Blister — Delphox | Sealed Packs',
-    'seo_desc' => 'Delta Reign Premium Checklane Blister — Delphox, English: sealed packs. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Delta Reign Premium Checklane Blister — Delphox, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'delta-reign-premium-checklane-blister-keldeo' => 
   array (
@@ -1169,7 +1169,7 @@ For a quick open, a giveaway or a stream, packs do the job. The price per pack f
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Delta Reign Premium Checklane Blister — Keldeo | Sealed Packs',
-    'seo_desc' => 'Delta Reign Premium Checklane Blister — Keldeo, English: sealed packs. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Delta Reign Premium Checklane Blister — Keldeo, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'delta-reign-premium-checklane-blister-xerneas' => 
   array (
@@ -1185,7 +1185,7 @@ Single packs and blisters are the low-cost way to try [Delta Reign](set:delta-re
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Delta Reign Premium Checklane Blister — Xerneas | Sealed Packs',
-    'seo_desc' => 'Delta Reign Premium Checklane Blister — Xerneas, English: sealed packs. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Delta Reign Premium Checklane Blister — Xerneas, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'delta-reign-loose-booster-pack' => 
   array (
@@ -1199,7 +1199,7 @@ For a quick open, a giveaway or a stream, packs do the job. The price per pack f
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Delta Reign Loose Booster Pack | Sealed Packs',
-    'seo_desc' => 'Delta Reign Loose Booster Pack, English: sealed packs. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Delta Reign Loose Booster Pack, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'delta-reign-factory-sealed-booster-case' => 
   array (
@@ -1215,7 +1215,7 @@ A factory case is the cheapest way to buy in volume: every box inside stays seal
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Delta Reign Factory-Sealed Booster Case | Factory Case',
-    'seo_desc' => 'Delta Reign Factory-Sealed Booster Case, English: factory-sealed case. Cheaper at 2, 4 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Delta Reign Factory-Sealed Booster Case, a full factory-sealed case. Bulk price from 2 units. Genuine stock, shipped tracked from Japan.',
   ),
   'delta-reign-factory-sealed-etb-case' => 
   array (
@@ -1230,7 +1230,7 @@ A factory case is the cheapest way to buy in volume: every box inside stays seal
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Delta Reign Factory-Sealed ETB Case | Factory Case',
-    'seo_desc' => 'Delta Reign Factory-Sealed ETB Case, English: factory-sealed case. Cheaper at 2, 4 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Delta Reign Factory-Sealed ETB Case, a full factory-sealed case. Bulk price from 2 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pitch-black-pokemon-center-elite-trainer-box' => 
   array (
@@ -1247,7 +1247,7 @@ Collectors look for the Pokémon Center ETB of every set: extra packs over the r
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Pitch Black Pokémon Center Elite Trainer Box',
-    'seo_desc' => 'Pitch Black Pokémon Center Elite Trainer Box, English: Pokémon Center ETB with extra packs and a promo. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Pitch Black Pokémon Center Elite Trainer Box, the Pokémon Center edition with extra packs and a promo card. Genuine stock, shipped tracked from Japan.',
   ),
   'chaos-rising-pokemon-center-elite-trainer-box' => 
   array (
@@ -1264,7 +1264,7 @@ Collectors look for the Pokémon Center ETB of every set: extra packs over the r
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Chaos Rising Pokémon Center Elite Trainer Box',
-    'seo_desc' => 'Chaos Rising Pokémon Center Elite Trainer Box, English: Pokémon Center ETB with extra packs and a promo. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Chaos Rising Pokémon Center Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'perfect-order-pokemon-center-elite-trainer-box' => 
   array (
@@ -1281,7 +1281,7 @@ Collectors look for the Pokémon Center ETB of every set: extra packs over the r
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Perfect Order Pokémon Center Elite Trainer Box',
-    'seo_desc' => 'Perfect Order Pokémon Center Elite Trainer Box, English: Pokémon Center ETB with extra packs and a promo. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Perfect Order Pokémon Center Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'ascended-heroes-pokemon-center-elite-trainer-box' => 
   array (
@@ -1298,7 +1298,7 @@ The Pokémon Center edition is sold only through the official Pokémon Center. C
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Ascended Heroes Pokémon Center Elite Trainer Box',
-    'seo_desc' => 'Ascended Heroes Pokémon Center Elite Trainer Box, English: Pokémon Center ETB with extra packs and a promo. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Ascended Heroes Pokémon Center Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'pitch-black-booster-display-box' => 
   array (
@@ -1313,7 +1313,7 @@ Box breakers, card shops and collectors all start here. One display of [Pitch Bl
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Pitch Black Booster Display Box | Sealed Booster Box',
-    'seo_desc' => 'Pitch Black Booster Display Box, English: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Pitch Black Booster Display Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'chaos-rising-booster-display-box' => 
   array (
@@ -1328,7 +1328,7 @@ Box breakers, card shops and collectors all start here. One display of [Chaos Ri
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Chaos Rising Booster Display Box | Sealed Booster Box',
-    'seo_desc' => 'Chaos Rising Booster Display Box, English: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Chaos Rising Booster Display Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'perfect-order-booster-display-box' => 
   array (
@@ -1343,7 +1343,7 @@ If you want the cards of [Perfect Order](set:perfect-order) in quantity, start w
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Perfect Order Booster Display Box | Sealed Booster Box',
-    'seo_desc' => 'Perfect Order Booster Display Box, English: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Perfect Order Booster Display Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pitch-black-booster-bundle' => 
   array (
@@ -1357,7 +1357,7 @@ A booster bundle is six sealed packs of [Pitch Black](set:pitch-black) in one sm
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Pitch Black Booster Bundle | 6 Packs',
-    'seo_desc' => 'Pitch Black Booster Bundle, English: 6 sealed booster packs. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Pitch Black Booster Bundle: 6 sealed booster packs in one bundle. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'chaos-rising-booster-bundle' => 
   array (
@@ -1371,7 +1371,7 @@ Six packs, one set, no need for a full display: the booster bundle is how many b
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Chaos Rising Booster Bundle | 6 Packs',
-    'seo_desc' => 'Chaos Rising Booster Bundle, English: 6 sealed booster packs. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Chaos Rising Booster Bundle: 6 sealed booster packs in one bundle. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'perfect-order-booster-bundle' => 
   array (
@@ -1385,7 +1385,7 @@ Six packs, one set, no need for a full display: the booster bundle is how many b
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Perfect Order Booster Bundle | 6 Packs',
-    'seo_desc' => 'Perfect Order Booster Bundle, English: 6 sealed booster packs. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Perfect Order Booster Bundle: 6 sealed booster packs in one bundle. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pitch-black-build-and-battle-box' => 
   array (
@@ -1402,7 +1402,7 @@ The prerelease kit for [Pitch Black](set:pitch-black): four packs, a ready-made 
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Pitch Black Build & Battle Box',
-    'seo_desc' => 'Pitch Black Build & Battle Box, English: prerelease kit with 4 packs and a deck. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Pitch Black Build & Battle Box: a prerelease kit with packs and a ready-made deck. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'chaos-rising-build-and-battle-box' => 
   array (
@@ -1419,7 +1419,7 @@ The prerelease kit for [Chaos Rising](set:chaos-rising): four packs, a ready-mad
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Chaos Rising Build & Battle Box',
-    'seo_desc' => 'Chaos Rising Build & Battle Box, English: prerelease kit with 4 packs and a deck. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Chaos Rising Build & Battle Box: a prerelease kit with packs and a ready-made deck. Genuine stock, shipped tracked from Japan.',
   ),
   'perfect-order-build-and-battle-box' => 
   array (
@@ -1436,7 +1436,7 @@ Build & Battle Boxes are made for prerelease events: open the four packs, add yo
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Perfect Order Build & Battle Box',
-    'seo_desc' => 'Perfect Order Build & Battle Box, English: prerelease kit with 4 packs and a deck. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Perfect Order Build & Battle Box: a prerelease kit with packs and a ready-made deck. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-mega-forces-tin-mega-dragonite-ex' => 
   array (
@@ -1451,7 +1451,7 @@ A tin is packs plus a keepsake: the promo or art card on show and a sturdy tin t
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Mega Forces Tin — Mega Dragonite ex',
-    'seo_desc' => 'Mega Forces Tin — Mega Dragonite ex, English: packs and a promo in a tin. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Mega Forces Tin — Mega Dragonite ex: booster packs and a promo card in a collector tin. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-mega-forces-tin-mega-darkrai-ex' => 
   array (
@@ -1466,7 +1466,7 @@ Tins pair booster packs with a promo or art card in a metal tin that stacks well
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Mega Forces Tin — Mega Darkrai ex',
-    'seo_desc' => 'Mega Forces Tin — Mega Darkrai ex, English: packs and a promo in a tin. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Mega Forces Tin — Mega Darkrai ex: booster packs and a promo card in a collector tin. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-mega-forces-tin-mega-zeraora-ex' => 
   array (
@@ -1481,7 +1481,7 @@ A tin is packs plus a keepsake: the promo or art card on show and a sturdy tin t
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Mega Forces Tin — Mega Zeraora ex',
-    'seo_desc' => 'Mega Forces Tin — Mega Zeraora ex, English: packs and a promo in a tin. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Mega Forces Tin — Mega Zeraora ex: booster packs and a promo card in a collector tin. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-mega-greninja-ex-league-battle-deck' => 
   array (
@@ -1496,7 +1496,7 @@ A deck that plays straight out of the box. Good for new players, for a second pl
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Mega Greninja ex League Battle Deck',
-    'seo_desc' => 'Mega Greninja ex League Battle Deck, English: ready-to-play deck. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Mega Greninja ex League Battle Deck, ready to play out of the box. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-unova-heavy-hitters-premium-collection' => 
   array (
@@ -1511,7 +1511,7 @@ Collection boxes bring a featured promo together with booster packs and extras, 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Unova Heavy Hitters Premium Collection',
-    'seo_desc' => 'Unova Heavy Hitters Premium Collection, English: collection box with packs and a promo. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Unova Heavy Hitters Premium Collection, with booster packs and a promo card. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-mega-rayquaza-ex-premium-tournament-collection' => 
   array (
@@ -1526,7 +1526,7 @@ Part gift box, part promo card: collections like this sell one at a time and in 
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Mega Rayquaza ex Premium Tournament Collection',
-    'seo_desc' => 'Mega Rayquaza ex Premium Tournament Collection, English: collection box with packs and a promo. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Mega Rayquaza ex Premium Tournament Collection, with booster packs and a promo card. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-special-deck-set-mega-feraligatr-dragonite-and-gengar' => 
   array (
@@ -1540,7 +1540,7 @@ Ready-built decks are the easiest way to learn the Pokémon TCG: open the box, s
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Special Deck Set MEGA — Feraligatr, Dragonite & Gengar',
-    'seo_desc' => 'Japanese Special Deck Set MEGA — Feraligatr, Dragonite & Gengar, Japanese: ready-to-play deck. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Special Deck Set MEGA — Feraligatr, Dragonite & Gengar, ready to play out of the box. Genuine stock, shipped tracked from Japan.',
   ),
   'phantasmal-flames-elite-trainer-box' => 
   array (
@@ -1557,7 +1557,7 @@ Elite Trainer Boxes sell all year, as gifts and to players who want the set and 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Phantasmal Flames Elite Trainer Box | Sealed ETB',
-    'seo_desc' => 'Phantasmal Flames Elite Trainer Box, English: Elite Trainer Box, factory sealed. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Phantasmal Flames Elite Trainer Box, factory sealed with its packs, sleeves, dice and storage box. Genuine stock, shipped tracked from Japan.',
   ),
   'phantasmal-flames-pokemon-center-elite-trainer-box' => 
   array (
@@ -1574,7 +1574,7 @@ Collectors look for the Pokémon Center ETB of every set: extra packs over the r
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Phantasmal Flames Pokémon Center Elite Trainer Box',
-    'seo_desc' => 'Phantasmal Flames Pokémon Center Elite Trainer Box, English: Pokémon Center ETB with extra packs and a promo. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Phantasmal Flames Pokémon Center Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-mega-evolution-elite-trainer-box-mega-lucario' => 
   array (
@@ -1591,7 +1591,7 @@ An Elite Trainer Box gives you a set’s packs plus everything you need to play 
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Mega Evolution Elite Trainer Box — Mega Lucario | Sealed ETB',
-    'seo_desc' => 'Mega Evolution Elite Trainer Box — Mega Lucario, English: Elite Trainer Box, factory sealed. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Mega Evolution Elite Trainer Box — Mega Lucario, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-mega-evolution-elite-trainer-box-mega-gardevoir' => 
   array (
@@ -1608,7 +1608,7 @@ An Elite Trainer Box gives you a set’s packs plus everything you need to play 
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Mega Evolution Elite Trainer Box — Mega Gardevoir | Sealed ETB',
-    'seo_desc' => 'Mega Evolution Elite Trainer Box — Mega Gardevoir, English: Elite Trainer Box, factory sealed. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Mega Evolution Elite Trainer Box — Mega Gardevoir, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-mega-evolution-pokemon-center-elite-trainer-box-mega-lucario' => 
   array (
@@ -1625,7 +1625,7 @@ Collectors look for the Pokémon Center ETB of every set: extra packs over the r
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Mega Evolution Pokémon Center Elite Trainer Box — Mega Lucario',
-    'seo_desc' => 'Mega Evolution Pokémon Center Elite Trainer Box — Mega Lucario, English: Pokémon Center ETB with extra packs and a promo. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Mega Evolution Pokémon Center Elite Trainer Box — Mega Lucario, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-mega-evolution-pokemon-center-elite-trainer-box-mega-gardevoir' => 
   array (
@@ -1642,7 +1642,7 @@ The Pokémon Center edition is sold only through the official Pokémon Center. C
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Mega Evolution Pokémon Center Elite Trainer Box — Mega Gardevoir',
-    'seo_desc' => 'Mega Evolution Pokémon Center Elite Trainer Box — Mega Gardevoir, English: Pokémon Center ETB with extra packs and a promo. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Mega Evolution Pokémon Center Elite Trainer Box — Mega Gardevoir, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'black-bolt-elite-trainer-box' => 
   array (
@@ -1659,7 +1659,7 @@ An Elite Trainer Box gives you a set’s packs plus everything you need to play 
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Scarlet & Violet—Black Bolt Elite Trainer Box | Sealed ETB',
-    'seo_desc' => 'Scarlet & Violet—Black Bolt Elite Trainer Box, English: Elite Trainer Box, factory sealed. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—Black Bolt Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'black-bolt-pokemon-center-elite-trainer-box' => 
   array (
@@ -1676,7 +1676,7 @@ Collectors look for the Pokémon Center ETB of every set: extra packs over the r
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Scarlet & Violet—Black Bolt Pokémon Center Elite Trainer Box',
-    'seo_desc' => 'Scarlet & Violet—Black Bolt Pokémon Center Elite Trainer Box, English: Pokémon Center ETB with extra packs and a promo. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—Black Bolt Pokémon Center Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'white-flare-elite-trainer-box' => 
   array (
@@ -1693,7 +1693,7 @@ An Elite Trainer Box gives you a set’s packs plus everything you need to play 
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Scarlet & Violet—White Flare Elite Trainer Box | Sealed ETB',
-    'seo_desc' => 'Scarlet & Violet—White Flare Elite Trainer Box, English: Elite Trainer Box, factory sealed. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—White Flare Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'white-flare-pokemon-center-elite-trainer-box' => 
   array (
@@ -1710,7 +1710,7 @@ The Pokémon Center edition is sold only through the official Pokémon Center. C
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Scarlet & Violet—White Flare Pokémon Center Elite Trainer Box',
-    'seo_desc' => 'Scarlet & Violet—White Flare Pokémon Center Elite Trainer Box, English: Pokémon Center ETB with extra packs and a promo. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—White Flare Pokémon Center Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'destined-rivals-elite-trainer-box' => 
   array (
@@ -1727,7 +1727,7 @@ Elite Trainer Boxes sell all year, as gifts and to players who want the set and 
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Scarlet & Violet—Destined Rivals Elite Trainer Box | Sealed ETB',
-    'seo_desc' => 'Scarlet & Violet—Destined Rivals Elite Trainer Box, English: Elite Trainer Box, factory sealed. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—Destined Rivals Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'destined-rivals-pokemon-center-elite-trainer-box' => 
   array (
@@ -1744,7 +1744,7 @@ Collectors look for the Pokémon Center ETB of every set: extra packs over the r
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Scarlet & Violet—Destined Rivals Pokémon Center Elite Trainer Box',
-    'seo_desc' => 'Scarlet & Violet—Destined Rivals Pokémon Center Elite Trainer Box, English: Pokémon Center ETB with extra packs and a promo. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—Destined Rivals Pokémon Center Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'journey-together-elite-trainer-box' => 
   array (
@@ -1761,7 +1761,7 @@ Elite Trainer Boxes sell all year, as gifts and to players who want the set and 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Scarlet & Violet—Journey Together Elite Trainer Box | Sealed ETB',
-    'seo_desc' => 'Scarlet & Violet—Journey Together Elite Trainer Box, English: Elite Trainer Box, factory sealed. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—Journey Together Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'journey-together-pokemon-center-elite-trainer-box' => 
   array (
@@ -1778,7 +1778,7 @@ The Pokémon Center edition is sold only through the official Pokémon Center. C
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Scarlet & Violet—Journey Together Pokémon Center Elite Trainer…',
-    'seo_desc' => 'Scarlet & Violet—Journey Together Pokémon Center Elite Trainer Box, English: Pokémon Center ETB with extra packs and a promo. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—Journey Together Pokémon Center Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'prismatic-evolutions-elite-trainer-box' => 
   array (
@@ -1795,7 +1795,7 @@ An Elite Trainer Box gives you a set’s packs plus everything you need to play 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Scarlet & Violet—Prismatic Evolutions Elite Trainer Box',
-    'seo_desc' => 'Scarlet & Violet—Prismatic Evolutions Elite Trainer Box, English: Elite Trainer Box, factory sealed. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—Prismatic Evolutions Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'prismatic-evolutions-pokemon-center-elite-trainer-box' => 
   array (
@@ -1812,7 +1812,7 @@ Collectors look for the Pokémon Center ETB of every set: extra packs over the r
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Scarlet & Violet—Prismatic Evolutions Pokémon Center Elite Trai…',
-    'seo_desc' => 'Scarlet & Violet—Prismatic Evolutions Pokémon Center Elite Trainer Box, English: Pokémon Center ETB with extra packs and a promo. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—Prismatic Evolutions Pokémon Center Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'surging-sparks-elite-trainer-box' => 
   array (
@@ -1829,7 +1829,7 @@ Elite Trainer Boxes sell all year, as gifts and to players who want the set and 
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Scarlet & Violet—Surging Sparks Elite Trainer Box | Sealed ETB',
-    'seo_desc' => 'Scarlet & Violet—Surging Sparks Elite Trainer Box, English: Elite Trainer Box, factory sealed. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—Surging Sparks Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'surging-sparks-pokemon-center-elite-trainer-box' => 
   array (
@@ -1846,7 +1846,7 @@ Collectors look for the Pokémon Center ETB of every set: extra packs over the r
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Scarlet & Violet—Surging Sparks Pokémon Center Elite Trainer Box',
-    'seo_desc' => 'Scarlet & Violet—Surging Sparks Pokémon Center Elite Trainer Box, English: Pokémon Center ETB with extra packs and a promo. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—Surging Sparks Pokémon Center Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'stellar-crown-elite-trainer-box' => 
   array (
@@ -1863,7 +1863,7 @@ An Elite Trainer Box gives you a set’s packs plus everything you need to play 
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Scarlet & Violet—Stellar Crown Elite Trainer Box | Sealed ETB',
-    'seo_desc' => 'Scarlet & Violet—Stellar Crown Elite Trainer Box, English: Elite Trainer Box, factory sealed. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—Stellar Crown Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'stellar-crown-pokemon-center-elite-trainer-box' => 
   array (
@@ -1880,7 +1880,7 @@ Collectors look for the Pokémon Center ETB of every set: extra packs over the r
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Scarlet & Violet—Stellar Crown Pokémon Center Elite Trainer Box',
-    'seo_desc' => 'Scarlet & Violet—Stellar Crown Pokémon Center Elite Trainer Box, English: Pokémon Center ETB with extra packs and a promo. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—Stellar Crown Pokémon Center Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'shrouded-fable-elite-trainer-box' => 
   array (
@@ -1897,7 +1897,7 @@ Elite Trainer Boxes sell all year, as gifts and to players who want the set and 
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Scarlet & Violet—Shrouded Fable Elite Trainer Box | Sealed ETB',
-    'seo_desc' => 'Scarlet & Violet—Shrouded Fable Elite Trainer Box, English: Elite Trainer Box, factory sealed. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—Shrouded Fable Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'shrouded-fable-pokemon-center-elite-trainer-box' => 
   array (
@@ -1914,7 +1914,7 @@ The Pokémon Center edition is sold only through the official Pokémon Center. C
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Scarlet & Violet—Shrouded Fable Pokémon Center Elite Trainer Box',
-    'seo_desc' => 'Scarlet & Violet—Shrouded Fable Pokémon Center Elite Trainer Box, English: Pokémon Center ETB with extra packs and a promo. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—Shrouded Fable Pokémon Center Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'twilight-masquerade-elite-trainer-box' => 
   array (
@@ -1931,7 +1931,7 @@ An Elite Trainer Box gives you a set’s packs plus everything you need to play 
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Scarlet & Violet—Twilight Masquerade Elite Trainer Box',
-    'seo_desc' => 'Scarlet & Violet—Twilight Masquerade Elite Trainer Box, English: Elite Trainer Box, factory sealed. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—Twilight Masquerade Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'twilight-masquerade-pokemon-center-elite-trainer-box' => 
   array (
@@ -1948,7 +1948,7 @@ Collectors look for the Pokémon Center ETB of every set: extra packs over the r
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Scarlet & Violet—Twilight Masquerade Pokémon Center Elite Train…',
-    'seo_desc' => 'Scarlet & Violet—Twilight Masquerade Pokémon Center Elite Trainer Box, English: Pokémon Center ETB with extra packs and a promo. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—Twilight Masquerade Pokémon Center Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'temporal-forces-elite-trainer-box' => 
   array (
@@ -1965,7 +1965,7 @@ An Elite Trainer Box gives you a set’s packs plus everything you need to play 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Scarlet & Violet—Temporal Forces Elite Trainer Box | Sealed ETB',
-    'seo_desc' => 'Scarlet & Violet—Temporal Forces Elite Trainer Box, English: Elite Trainer Box, factory sealed. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—Temporal Forces Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'temporal-forces-pokemon-center-elite-trainer-box' => 
   array (
@@ -1982,7 +1982,7 @@ The Pokémon Center edition is sold only through the official Pokémon Center. C
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Scarlet & Violet—Temporal Forces Pokémon Center Elite Trainer Box',
-    'seo_desc' => 'Scarlet & Violet—Temporal Forces Pokémon Center Elite Trainer Box, English: Pokémon Center ETB with extra packs and a promo. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—Temporal Forces Pokémon Center Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'paldean-fates-elite-trainer-box' => 
   array (
@@ -1999,7 +1999,7 @@ Elite Trainer Boxes sell all year, as gifts and to players who want the set and 
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Scarlet & Violet—Paldean Fates Elite Trainer Box | Sealed ETB',
-    'seo_desc' => 'Scarlet & Violet—Paldean Fates Elite Trainer Box, English: Elite Trainer Box, factory sealed. Cheaper at 2, 4 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—Paldean Fates Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'paldean-fates-pokemon-center-elite-trainer-box' => 
   array (
@@ -2016,7 +2016,7 @@ The Pokémon Center edition is sold only through the official Pokémon Center. C
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Scarlet & Violet—Paldean Fates Pokémon Center Elite Trainer Box',
-    'seo_desc' => 'Scarlet & Violet—Paldean Fates Pokémon Center Elite Trainer Box, English: Pokémon Center ETB with extra packs and a promo. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—Paldean Fates Pokémon Center Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-scarlet-violet-151-elite-trainer-box' => 
   array (
@@ -2033,7 +2033,7 @@ Elite Trainer Boxes sell all year, as gifts and to players who want the set and 
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Scarlet & Violet—151 Elite Trainer Box | Sealed ETB',
-    'seo_desc' => 'Scarlet & Violet—151 Elite Trainer Box, English: Elite Trainer Box, factory sealed. Cheaper at 2, 4 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—151 Elite Trainer Box, factory sealed with its packs, sleeves, dice and storage box. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-scarlet-violet-151-pokemon-center-elite-trainer-box' => 
   array (
@@ -2050,7 +2050,7 @@ Collectors look for the Pokémon Center ETB of every set: extra packs over the r
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Scarlet & Violet—151 Pokémon Center Elite Trainer Box',
-    'seo_desc' => 'Scarlet & Violet—151 Pokémon Center Elite Trainer Box, English: Pokémon Center ETB with extra packs and a promo. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—151 Pokémon Center Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'obsidian-flames-elite-trainer-box' => 
   array (
@@ -2067,7 +2067,7 @@ An Elite Trainer Box gives you a set’s packs plus everything you need to play 
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Scarlet & Violet—Obsidian Flames Elite Trainer Box | Sealed ETB',
-    'seo_desc' => 'Scarlet & Violet—Obsidian Flames Elite Trainer Box, English: Elite Trainer Box, factory sealed. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—Obsidian Flames Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'obsidian-flames-pokemon-center-elite-trainer-box' => 
   array (
@@ -2084,7 +2084,7 @@ Collectors look for the Pokémon Center ETB of every set: extra packs over the r
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Scarlet & Violet—Obsidian Flames Pokémon Center Elite Trainer Box',
-    'seo_desc' => 'Scarlet & Violet—Obsidian Flames Pokémon Center Elite Trainer Box, English: Pokémon Center ETB with extra packs and a promo. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—Obsidian Flames Pokémon Center Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'paldea-evolved-elite-trainer-box' => 
   array (
@@ -2101,7 +2101,7 @@ An Elite Trainer Box gives you a set’s packs plus everything you need to play 
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Scarlet & Violet—Paldea Evolved Elite Trainer Box | Sealed ETB',
-    'seo_desc' => 'Scarlet & Violet—Paldea Evolved Elite Trainer Box, English: Elite Trainer Box, factory sealed. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—Paldea Evolved Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'paldea-evolved-pokemon-center-elite-trainer-box' => 
   array (
@@ -2118,7 +2118,7 @@ Collectors look for the Pokémon Center ETB of every set: extra packs over the r
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Scarlet & Violet—Paldea Evolved Pokémon Center Elite Trainer Box',
-    'seo_desc' => 'Scarlet & Violet—Paldea Evolved Pokémon Center Elite Trainer Box, English: Pokémon Center ETB with extra packs and a promo. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—Paldea Evolved Pokémon Center Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-scarlet-and-violet-base-set-elite-trainer-box-koraidon' => 
   array (
@@ -2135,7 +2135,7 @@ An Elite Trainer Box gives you a set’s packs plus everything you need to play 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Scarlet & Violet Base Set Elite Trainer Box — Koraidon',
-    'seo_desc' => 'Scarlet & Violet Base Set Elite Trainer Box — Koraidon, English: Elite Trainer Box, factory sealed. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet Base Set Elite Trainer Box — Koraidon, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-scarlet-and-violet-base-set-elite-trainer-box-miraidon' => 
   array (
@@ -2152,7 +2152,7 @@ Elite Trainer Boxes sell all year, as gifts and to players who want the set and 
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Scarlet & Violet Base Set Elite Trainer Box — Miraidon',
-    'seo_desc' => 'Scarlet & Violet Base Set Elite Trainer Box — Miraidon, English: Elite Trainer Box, factory sealed. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet Base Set Elite Trainer Box — Miraidon, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-crown-zenith-elite-trainer-box' => 
   array (
@@ -2169,7 +2169,7 @@ Elite Trainer Boxes sell all year, as gifts and to players who want the set and 
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Crown Zenith Elite Trainer Box | Sealed ETB',
-    'seo_desc' => 'Crown Zenith Elite Trainer Box, English: Elite Trainer Box, factory sealed. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Crown Zenith Elite Trainer Box, factory sealed with its packs, sleeves, dice and storage box. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-crown-zenith-pokemon-center-elite-trainer-box-plus' => 
   array (
@@ -2186,7 +2186,7 @@ Collectors look for the Pokémon Center ETB of every set: extra packs over the r
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Crown Zenith Pokémon Center Elite Trainer Box Plus',
-    'seo_desc' => 'Crown Zenith Pokémon Center Elite Trainer Box Plus, English: Pokémon Center ETB with extra packs and a promo. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Crown Zenith Pokémon Center Elite Trainer Box Plus, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-30th-celebration-upc-factory-sealed-case-configuration' => 
   array (
@@ -2202,7 +2202,7 @@ Buying by the case means the lowest price per box and boxes untouched since the 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => '30th Celebration Ultra-Premium Collection Case — 2 Day & 2 Night',
-    'seo_desc' => '30th Celebration Ultra-Premium Collection Case — 2 Day & 2 Night, English: factory-sealed case. Cheaper at 2, 4 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the 30th Celebration Ultra-Premium Collection Case — 2 Day & 2 Night, a full factory-sealed case. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-mega-charizard-x-ex-ultra-premium-collection' => 
   array (
@@ -2217,7 +2217,7 @@ A UPC is the box people buy to mark a set or an anniversary: packs, promos and p
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Mega Charizard X ex Ultra-Premium Collection | Sealed UPC',
-    'seo_desc' => 'Mega Charizard X ex Ultra-Premium Collection, English: Ultra-Premium Collection, sealed. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Mega Charizard X ex Ultra-Premium Collection, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-greninja-ex-ultra-premium-collection' => 
   array (
@@ -2232,7 +2232,7 @@ Ultra-Premium Collections are the top of Pokémon sealed product: more packs, se
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Greninja ex Ultra-Premium Collection | Sealed UPC',
-    'seo_desc' => 'Greninja ex Ultra-Premium Collection, English: Ultra-Premium Collection, sealed. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Greninja ex Ultra-Premium Collection, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-terapagos-ex-ultra-premium-collection' => 
   array (
@@ -2247,7 +2247,7 @@ A UPC is the box people buy to mark a set or an anniversary: packs, promos and p
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Terapagos ex Ultra-Premium Collection | Sealed UPC',
-    'seo_desc' => 'Terapagos ex Ultra-Premium Collection, English: Ultra-Premium Collection, sealed. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Terapagos ex Ultra-Premium Collection, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-scarlet-violet-151-ultra-premium-collection' => 
   array (
@@ -2262,7 +2262,7 @@ A UPC is the box people buy to mark a set or an anniversary: packs, promos and p
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Scarlet & Violet—151 Ultra-Premium Collection | Sealed UPC',
-    'seo_desc' => 'Scarlet & Violet—151 Ultra-Premium Collection, English: Ultra-Premium Collection, sealed. Cheaper at 2, 4 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—151 Ultra-Premium Collection, factory sealed. Bulk price from 2 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-sword-and-shield-charizard-ultra-premium-collection' => 
   array (
@@ -2277,7 +2277,7 @@ Ultra-Premium Collections are the top of Pokémon sealed product: more packs, se
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Sword & Shield Charizard Ultra-Premium Collection | Sealed UPC',
-    'seo_desc' => 'Sword & Shield Charizard Ultra-Premium Collection, English: Ultra-Premium Collection, sealed. Cheaper at 2, 4 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Sword & Shield Charizard Ultra-Premium Collection, factory sealed. Bulk price from 2 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-arceus-vstar-ultra-premium-collection' => 
   array (
@@ -2292,7 +2292,7 @@ A UPC is the box people buy to mark a set or an anniversary: packs, promos and p
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Arceus VSTAR Ultra-Premium Collection | Sealed UPC',
-    'seo_desc' => 'Arceus VSTAR Ultra-Premium Collection, English: Ultra-Premium Collection, sealed. Cheaper at 2, 4 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Arceus VSTAR Ultra-Premium Collection, factory sealed. Bulk price from 2 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-celebrations-ultra-premium-collection' => 
   array (
@@ -2307,7 +2307,7 @@ A UPC is the box people buy to mark a set or an anniversary: packs, promos and p
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Celebrations Ultra-Premium Collection | Sealed UPC',
-    'seo_desc' => 'Celebrations Ultra-Premium Collection, English: Ultra-Premium Collection, sealed. Cheaper at 2, 4 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Celebrations Ultra-Premium Collection, factory sealed. Bulk price from 2 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-prismatic-evolutions-super-premium-collection' => 
   array (
@@ -2322,7 +2322,7 @@ A UPC is the box people buy to mark a set or an anniversary: packs, promos and p
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Prismatic Evolutions Super-Premium Collection | Sealed UPC',
-    'seo_desc' => 'Prismatic Evolutions Super-Premium Collection, English: Ultra-Premium Collection, sealed. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Prismatic Evolutions Super-Premium Collection, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-crown-zenith-shiny-zacian-premium-figure-collection' => 
   array (
@@ -2337,7 +2337,7 @@ Part gift box, part promo card: collections like this sell one at a time and in 
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Crown Zenith Shiny Zacian Premium Figure Collection',
-    'seo_desc' => 'Crown Zenith Shiny Zacian Premium Figure Collection, English: collection box with packs and a promo. Cheaper at 2, 4 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Crown Zenith Shiny Zacian Premium Figure Collection, with booster packs and a promo card. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-crown-zenith-shiny-zamazenta-premium-figure-collection' => 
   array (
@@ -2352,7 +2352,7 @@ Part gift box, part promo card: collections like this sell one at a time and in 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Crown Zenith Shiny Zamazenta Premium Figure Collection',
-    'seo_desc' => 'Crown Zenith Shiny Zamazenta Premium Figure Collection, English: collection box with packs and a promo. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Crown Zenith Shiny Zamazenta Premium Figure Collection, with booster packs and a promo card. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-phantasmal-flames-booster-display-box' => 
   array (
@@ -2367,7 +2367,7 @@ Box breakers, card shops and collectors all start here. One display of [Phantasm
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Phantasmal Flames Booster Display Box | Sealed Booster Box',
-    'seo_desc' => 'Phantasmal Flames Booster Display Box, English: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Phantasmal Flames Booster Display Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-mega-evolution-booster-display-box' => 
   array (
@@ -2382,7 +2382,7 @@ If you want the cards of [Mega Evolution](set:mega-evolution-english-base-set) i
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Mega Evolution Booster Display Box | Sealed Booster Box',
-    'seo_desc' => 'Mega Evolution Booster Display Box, English: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Mega Evolution Booster Display Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-destined-rivals-booster-display-box' => 
   array (
@@ -2397,7 +2397,7 @@ If you want the cards of [Destined Rivals](set:destined-rivals) in quantity, sta
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Destined Rivals Booster Display Box | Sealed Booster Box',
-    'seo_desc' => 'Destined Rivals Booster Display Box, English: factory-sealed booster box. Cheaper at 2, 4 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Destined Rivals Booster Display Box, factory sealed. Bulk price from 2 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-journey-together-booster-display-box' => 
   array (
@@ -2412,7 +2412,7 @@ If you want the cards of [Journey Together](set:journey-together) in quantity, s
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Journey Together Booster Display Box | Sealed Booster Box',
-    'seo_desc' => 'Journey Together Booster Display Box, English: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Journey Together Booster Display Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-surging-sparks-booster-display-box' => 
   array (
@@ -2427,7 +2427,7 @@ Box breakers, card shops and collectors all start here. One display of [Surging 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Surging Sparks Booster Display Box | Sealed Booster Box',
-    'seo_desc' => 'Surging Sparks Booster Display Box, English: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Surging Sparks Booster Display Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-stellar-crown-booster-display-box' => 
   array (
@@ -2442,7 +2442,7 @@ A sealed booster box is the most economical way to open [Stellar Crown](set:stel
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Stellar Crown Booster Display Box | Sealed Booster Box',
-    'seo_desc' => 'Stellar Crown Booster Display Box, English: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Stellar Crown Booster Display Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-twilight-masquerade-booster-display-box' => 
   array (
@@ -2457,7 +2457,7 @@ If you want the cards of [Twilight Masquerade](set:twilight-masquerade) in quant
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Twilight Masquerade Booster Display Box | Sealed Booster Box',
-    'seo_desc' => 'Twilight Masquerade Booster Display Box, English: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Twilight Masquerade Booster Display Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-temporal-forces-booster-display-box' => 
   array (
@@ -2472,7 +2472,7 @@ If you want the cards of [Temporal Forces](set:temporal-forces) in quantity, sta
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Temporal Forces Booster Display Box | Sealed Booster Box',
-    'seo_desc' => 'Temporal Forces Booster Display Box, English: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Temporal Forces Booster Display Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-obsidian-flames-booster-display-box' => 
   array (
@@ -2487,7 +2487,7 @@ Box breakers, card shops and collectors all start here. One display of [Obsidian
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Obsidian Flames Booster Display Box | Sealed Booster Box',
-    'seo_desc' => 'Obsidian Flames Booster Display Box, English: factory-sealed booster box. Cheaper at 2, 4 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Obsidian Flames Booster Display Box, factory sealed. Bulk price from 2 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-paldea-evolved-booster-display-box' => 
   array (
@@ -2502,7 +2502,7 @@ A sealed booster box is the most economical way to open [Paldea Evolved](set:pal
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Paldea Evolved Booster Display Box | Sealed Booster Box',
-    'seo_desc' => 'Paldea Evolved Booster Display Box, English: factory-sealed booster box. Cheaper at 2, 4 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Paldea Evolved Booster Display Box, factory sealed. Bulk price from 2 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-black-bolt-booster-bundle' => 
   array (
@@ -2516,7 +2516,7 @@ A booster bundle is six sealed packs of [Black Bolt](set:black-bolt) in one smal
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Black Bolt Booster Bundle | 6 Packs',
-    'seo_desc' => 'Black Bolt Booster Bundle, English: 6 sealed booster packs. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Black Bolt Booster Bundle: 6 sealed booster packs in one bundle. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-white-flare-booster-bundle' => 
   array (
@@ -2530,7 +2530,7 @@ Six packs, one set, no need for a full display: the booster bundle is how many b
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'White Flare Booster Bundle | 6 Packs',
-    'seo_desc' => 'White Flare Booster Bundle, English: 6 sealed booster packs. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the White Flare Booster Bundle: 6 sealed booster packs in one bundle. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-prismatic-evolutions-booster-bundle' => 
   array (
@@ -2544,7 +2544,7 @@ A booster bundle is six sealed packs of [Prismatic Evolutions](set:prismatic-evo
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Prismatic Evolutions Booster Bundle | 6 Packs',
-    'seo_desc' => 'Prismatic Evolutions Booster Bundle, English: 6 sealed booster packs. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Prismatic Evolutions Booster Bundle: 6 sealed booster packs in one bundle. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-destined-rivals-booster-bundle' => 
   array (
@@ -2558,7 +2558,7 @@ A booster bundle is six sealed packs of [Destined Rivals](set:destined-rivals) i
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Destined Rivals Booster Bundle | 6 Packs',
-    'seo_desc' => 'Destined Rivals Booster Bundle, English: 6 sealed booster packs. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Destined Rivals Booster Bundle: 6 sealed booster packs in one bundle. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-scarlet-violet-151-booster-bundle' => 
   array (
@@ -2572,7 +2572,7 @@ A booster bundle is six sealed packs of [Scarlet & Violet—151](set:scarlet-vio
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Scarlet & Violet—151 Booster Bundle | 6 Packs',
-    'seo_desc' => 'Scarlet & Violet—151 Booster Bundle, English: 6 sealed booster packs. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—151 Booster Bundle: 6 sealed booster packs in one bundle. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-scarlet-violet-151-binder-collection' => 
   array (
@@ -2587,7 +2587,7 @@ Good storage keeps cards in the condition they arrived in. Shops can order acces
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Scarlet & Violet—151 Binder Collection',
-    'seo_desc' => 'Scarlet & Violet—151 Binder Collection, English: card accessories. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Scarlet & Violet—151 Binder Collection to keep your cards mint. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-scarlet-violet-151-poster-collection' => 
   array (
@@ -2602,7 +2602,7 @@ Collection boxes bring a featured promo together with booster packs and extras, 
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Scarlet & Violet—151 Poster Collection',
-    'seo_desc' => 'Scarlet & Violet—151 Poster Collection, English: collection box with packs and a promo. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—151 Poster Collection, with booster packs and a promo card. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-scarlet-violet-151-alakazam-ex-collection' => 
   array (
@@ -2617,7 +2617,7 @@ Part gift box, part promo card: collections like this sell one at a time and in 
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Scarlet & Violet—151 Alakazam ex Collection',
-    'seo_desc' => 'Scarlet & Violet—151 Alakazam ex Collection, English: collection box with packs and a promo. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—151 Alakazam ex Collection, with booster packs and a promo card. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-scarlet-violet-151-zapdos-ex-collection' => 
   array (
@@ -2632,7 +2632,7 @@ Collection boxes bring a featured promo together with booster packs and extras, 
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Scarlet & Violet—151 Zapdos ex Collection',
-    'seo_desc' => 'Scarlet & Violet—151 Zapdos ex Collection, English: collection box with packs and a promo. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—151 Zapdos ex Collection, with booster packs and a promo card. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-scarlet-violet-151-mini-tin-collection' => 
   array (
@@ -2647,7 +2647,7 @@ Tins pair booster packs with a promo or art card in a metal tin that stacks well
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Scarlet & Violet—151 Mini Tin Collection',
-    'seo_desc' => 'Scarlet & Violet—151 Mini Tin Collection, English: packs and a promo in a tin. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—151 Mini Tin Collection: booster packs and a promo card in a collector tin. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-black-bolt-sv11b-booster-box' => 
   array (
@@ -2662,7 +2662,7 @@ If you want the cards of [Black Bolt (Japanese)](set:black-bolt-sv11b) in quanti
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Japanese Black Bolt (SV11B) Booster Box | Sealed Booster Box',
-    'seo_desc' => 'Japanese Black Bolt (SV11B) Booster Box, Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Black Bolt (SV11B) Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-white-flare-sv11w-booster-box' => 
   array (
@@ -2677,7 +2677,7 @@ A sealed booster box is the most economical way to open [White Flare (Japanese)]
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese White Flare (SV11W) Booster Box | Sealed Booster Box',
-    'seo_desc' => 'Japanese White Flare (SV11W) Booster Box, Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese White Flare (SV11W) Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-battle-partners-sv9-booster-box' => 
   array (
@@ -2692,7 +2692,7 @@ A sealed booster box is the most economical way to open [Battle Partners](set:ba
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Battle Partners (SV9) Booster Box | Sealed Booster Box',
-    'seo_desc' => 'Japanese Battle Partners (SV9) Booster Box, Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Battle Partners (SV9) Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-super-electric-breaker-sv8-booster-box' => 
   array (
@@ -2707,7 +2707,7 @@ A sealed booster box is the most economical way to open [Super Electric Breaker]
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Super Electric Breaker (SV8) Booster Box',
-    'seo_desc' => 'Japanese Super Electric Breaker (SV8) Booster Box, Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Super Electric Breaker (SV8) Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-paradise-dragona-sv7a-booster-box' => 
   array (
@@ -2722,7 +2722,7 @@ Box breakers, card shops and collectors all start here. One display of [Paradise
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Paradise Dragona (SV7a) Booster Box | Sealed Booster Box',
-    'seo_desc' => 'Japanese Paradise Dragona (SV7a) Booster Box, Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Paradise Dragona (SV7a) Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-stellar-miracle-sv7-booster-box' => 
   array (
@@ -2737,7 +2737,7 @@ A sealed booster box is the most economical way to open [Stellar Miracle](set:st
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Stellar Miracle (SV7) Booster Box | Sealed Booster Box',
-    'seo_desc' => 'Japanese Stellar Miracle (SV7) Booster Box, Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Stellar Miracle (SV7) Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-night-wanderer-sv6a-booster-box' => 
   array (
@@ -2752,7 +2752,7 @@ Box breakers, card shops and collectors all start here. One display of [Night Wa
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Night Wanderer (SV6a) Booster Box | Sealed Booster Box',
-    'seo_desc' => 'Japanese Night Wanderer (SV6a) Booster Box, Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Night Wanderer (SV6a) Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-mask-of-change-sv6-booster-box' => 
   array (
@@ -2767,7 +2767,7 @@ If you want the cards of [Mask of Change](set:mask-of-change-sv6) in quantity, s
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Japanese Mask of Change (SV6) Booster Box | Sealed Booster Box',
-    'seo_desc' => 'Japanese Mask of Change (SV6) Booster Box, Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Mask of Change (SV6) Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-crimson-haze-sv5a-booster-box' => 
   array (
@@ -2782,7 +2782,7 @@ Box breakers, card shops and collectors all start here. One display of [Crimson 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Crimson Haze (SV5a) Booster Box | Sealed Booster Box',
-    'seo_desc' => 'Japanese Crimson Haze (SV5a) Booster Box, Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Crimson Haze (SV5a) Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-wild-force-sv5k-booster-box' => 
   array (
@@ -2797,7 +2797,7 @@ Box breakers, card shops and collectors all start here. One display of [Wild For
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Wild Force (SV5K) Booster Box | Sealed Booster Box',
-    'seo_desc' => 'Japanese Wild Force (SV5K) Booster Box, Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Wild Force (SV5K) Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-cyber-judge-sv5m-booster-box' => 
   array (
@@ -2812,7 +2812,7 @@ Box breakers, card shops and collectors all start here. One display of [Cyber Ju
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Cyber Judge (SV5M) Booster Box | Sealed Booster Box',
-    'seo_desc' => 'Japanese Cyber Judge (SV5M) Booster Box, Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Cyber Judge (SV5M) Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-shiny-treasure-ex-sv4a-booster-box' => 
   array (
@@ -2827,7 +2827,7 @@ If you want the cards of [Shiny Treasure ex](set:shiny-treasure-ex-sv4a) in quan
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Japanese Shiny Treasure ex (SV4a) Booster Box',
-    'seo_desc' => 'Japanese Shiny Treasure ex (SV4a) Booster Box, Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Shiny Treasure ex (SV4a) Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-ancient-roar-sv4k-booster-box' => 
   array (
@@ -2842,7 +2842,7 @@ If you want the cards of [Ancient Roar](set:ancient-roar-sv4k) in quantity, star
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Japanese Ancient Roar (SV4K) Booster Box | Sealed Booster Box',
-    'seo_desc' => 'Japanese Ancient Roar (SV4K) Booster Box, Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Ancient Roar (SV4K) Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-future-flash-sv4m-booster-box' => 
   array (
@@ -2857,7 +2857,7 @@ Box breakers, card shops and collectors all start here. One display of [Future F
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Future Flash (SV4M) Booster Box | Sealed Booster Box',
-    'seo_desc' => 'Japanese Future Flash (SV4M) Booster Box, Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Future Flash (SV4M) Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-raging-surf-sv3a-booster-box' => 
   array (
@@ -2872,7 +2872,7 @@ If you want the cards of [Raging Surf](set:raging-surf-sv3a) in quantity, start 
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Japanese Raging Surf (SV3a) Booster Box | Sealed Booster Box',
-    'seo_desc' => 'Japanese Raging Surf (SV3a) Booster Box, Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Raging Surf (SV3a) Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-ruler-of-the-black-flame-sv3-booster-box' => 
   array (
@@ -2887,7 +2887,7 @@ Box breakers, card shops and collectors all start here. One display of [Ruler of
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Ruler of the Black Flame (SV3) Booster Box',
-    'seo_desc' => 'Japanese Ruler of the Black Flame (SV3) Booster Box, Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Ruler of the Black Flame (SV3) Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-clay-burst-sv2d-booster-box' => 
   array (
@@ -2902,7 +2902,7 @@ Box breakers, card shops and collectors all start here. One display of [Clay Bur
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Clay Burst (SV2D) Booster Box | Sealed Booster Box',
-    'seo_desc' => 'Japanese Clay Burst (SV2D) Booster Box, Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Clay Burst (SV2D) Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-snow-hazard-sv2p-booster-box' => 
   array (
@@ -2917,7 +2917,7 @@ A sealed booster box is the most economical way to open [Snow Hazard](set:snow-h
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Snow Hazard (SV2P) Booster Box | Sealed Booster Box',
-    'seo_desc' => 'Japanese Snow Hazard (SV2P) Booster Box, Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Snow Hazard (SV2P) Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-triplet-beat-sv1a-booster-box' => 
   array (
@@ -2932,7 +2932,7 @@ Box breakers, card shops and collectors all start here. One display of [Triplet 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Triplet Beat (SV1a) Booster Box | Sealed Booster Box',
-    'seo_desc' => 'Japanese Triplet Beat (SV1a) Booster Box, Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Triplet Beat (SV1a) Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-violet-ex-sv1v-booster-box' => 
   array (
@@ -2947,7 +2947,7 @@ Box breakers, card shops and collectors all start here. One display of [Violet e
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Violet ex (SV1V) Booster Box | Sealed Booster Box',
-    'seo_desc' => 'Japanese Violet ex (SV1V) Booster Box, Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Violet ex (SV1V) Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-scarlet-ex-sv1s-booster-box' => 
   array (
@@ -2962,7 +2962,7 @@ Box breakers, card shops and collectors all start here. One display of [Scarlet 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Scarlet ex (SV1S) Booster Box | Sealed Booster Box',
-    'seo_desc' => 'Japanese Scarlet ex (SV1S) Booster Box, Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Scarlet ex (SV1S) Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-vstar-universe-s12a-booster-box' => 
   array (
@@ -2977,7 +2977,7 @@ A sealed booster box is the most economical way to open [VSTAR Universe](set:vst
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese VSTAR Universe (S12a) Booster Box | Sealed Booster Box',
-    'seo_desc' => 'Japanese VSTAR Universe (S12a) Booster Box, Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese VSTAR Universe (S12a) Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-lost-abyss-s11-booster-box' => 
   array (
@@ -2992,7 +2992,7 @@ If you want the cards of [Lost Abyss](set:lost-abyss-s11) in quantity, start wit
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Japanese Lost Abyss (S11) Booster Box | Sealed Booster Box',
-    'seo_desc' => 'Japanese Lost Abyss (S11) Booster Box, Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Lost Abyss (S11) Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-pokemon-go-s10b-booster-box' => 
   array (
@@ -3007,7 +3007,7 @@ If you want the cards of [Pokémon GO](set:pokemon-go-s10b) in quantity, start w
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Japanese Pokémon GO (S10b) Booster Box | Sealed Booster Box',
-    'seo_desc' => 'Japanese Pokémon GO (S10b) Booster Box, Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Pokémon GO (S10b) Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-eevee-heroes-s6a-booster-box' => 
   array (
@@ -3022,7 +3022,7 @@ If you want the cards of [Eevee Heroes](set:eevee-heroes-s6a) in quantity, start
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Japanese Eevee Heroes (S6a) Booster Box | Sealed Booster Box',
-    'seo_desc' => 'Japanese Eevee Heroes (S6a) Booster Box, Japanese: factory-sealed booster box. Cheaper at 2, 4 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Eevee Heroes (S6a) Booster Box, factory sealed. Bulk price from 2 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-peb-01-the-drawing-of-your-dreams-premium-extra-booster' => 
   array (
@@ -3036,7 +3036,7 @@ A sealed booster box is the most economical way to open this set: every pack com
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'One Piece PEB-01 — The Drawing of Your Dreams Premium Extra Boo…',
-    'seo_desc' => 'One Piece PEB-01 — The Drawing of Your Dreams Premium Extra Booster, English: factory-sealed booster box. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece PEB-01 — The Drawing of Your Dreams Premium Extra Booster, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-op-19-come-in-world-booster-box' => 
   array (
@@ -3050,7 +3050,7 @@ A sealed booster box is the most economical way to open this set: every pack com
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'One Piece OP-19 — Come In, World Booster Box | Sealed Booster Box',
-    'seo_desc' => 'One Piece OP-19 — Come In, World Booster Box, English: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece OP-19 — Come In, World Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-eb-06-east-blue-extra-booster-box' => 
   array (
@@ -3064,7 +3064,7 @@ Box breakers, card shops and collectors all start here. One display of this set 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'One Piece EB-06 — East Blue Extra Booster Box',
-    'seo_desc' => 'One Piece EB-06 — East Blue Extra Booster Box, English: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece EB-06 — East Blue Extra Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-op-18-the-dominance-of-god-booster-box' => 
   array (
@@ -3078,7 +3078,7 @@ If you want the cards of this set in quantity, start with the box. Sealed displa
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'One Piece OP-18 — The Dominance of God Booster Box',
-    'seo_desc' => 'One Piece OP-18 — The Dominance of God Booster Box, English: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece OP-18 — The Dominance of God Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-eb-05-one-piece-heroines-edition-vol-2-extra-booster-box' => 
   array (
@@ -3092,7 +3092,7 @@ Box breakers, card shops and collectors all start here. One display of this set 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'One Piece EB-05 — One Piece Heroines Edition Vol. 2 Extra Boost…',
-    'seo_desc' => 'One Piece EB-05 — One Piece Heroines Edition Vol. 2 Extra Booster Box, English: factory-sealed booster box. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece EB-05 — One Piece Heroines Edition Vol. 2 Extra Booster Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-op-17-the-worlds-strongest-warriors-booster-box' => 
   array (
@@ -3106,7 +3106,7 @@ If you want the cards of this set in quantity, start with the box. Sealed displa
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'One Piece OP-17 — The World\'s Strongest Warriors Booster Box',
-    'seo_desc' => 'One Piece OP-17 — The World\'s Strongest Warriors Booster Box, English: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece OP-17 — The World\'s Strongest Warriors Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-op-16-the-time-of-battle-booster-box' => 
   array (
@@ -3120,7 +3120,7 @@ A sealed booster box is the most economical way to open this set: every pack com
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'One Piece OP-16 — The Time of Battle Booster Box',
-    'seo_desc' => 'One Piece OP-16 — The Time of Battle Booster Box, English: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece OP-16 — The Time of Battle Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-op15-eb04-adventure-on-kamis-island-booster-box' => 
   array (
@@ -3134,7 +3134,7 @@ Box breakers, card shops and collectors all start here. One display of this set 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'One Piece OP15-EB04 — Adventure on Kami\'s Island Booster Box',
-    'seo_desc' => 'One Piece OP15-EB04 — Adventure on Kami\'s Island Booster Box, English: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece OP15-EB04 — Adventure on Kami\'s Island Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-op14-eb04-the-azure-seas-seven-booster-box' => 
   array (
@@ -3148,7 +3148,7 @@ If you want the cards of this set in quantity, start with the box. Sealed displa
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'One Piece OP14-EB04 — The Azure Sea\'s Seven Booster Box',
-    'seo_desc' => 'One Piece OP14-EB04 — The Azure Sea\'s Seven Booster Box, English: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece OP14-EB04 — The Azure Sea\'s Seven Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-op-13-carrying-on-his-will-booster-box' => 
   array (
@@ -3162,7 +3162,7 @@ A sealed booster box is the most economical way to open this set: every pack com
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'One Piece OP-13 — Carrying On His Will Booster Box',
-    'seo_desc' => 'One Piece OP-13 — Carrying On His Will Booster Box, English: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece OP-13 — Carrying On His Will Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-op-12-legacy-of-the-master-booster-box' => 
   array (
@@ -3176,7 +3176,7 @@ A sealed booster box is the most economical way to open this set: every pack com
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'One Piece OP-12 — Legacy of the Master Booster Box',
-    'seo_desc' => 'One Piece OP-12 — Legacy of the Master Booster Box, English: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece OP-12 — Legacy of the Master Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-op-11-a-fist-of-divine-speed-booster-box' => 
   array (
@@ -3190,7 +3190,7 @@ If you want the cards of this set in quantity, start with the box. Sealed displa
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'One Piece OP-11 — A Fist of Divine Speed Booster Box',
-    'seo_desc' => 'One Piece OP-11 — A Fist of Divine Speed Booster Box, English: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece OP-11 — A Fist of Divine Speed Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-op-10-royal-blood-booster-box' => 
   array (
@@ -3204,7 +3204,7 @@ If you want the cards of this set in quantity, start with the box. Sealed displa
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'One Piece OP-10 — Royal Blood Booster Box | Sealed Booster Box',
-    'seo_desc' => 'One Piece OP-10 — Royal Blood Booster Box, English: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece OP-10 — Royal Blood Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-op-09-emperors-in-the-new-world-booster-box' => 
   array (
@@ -3218,7 +3218,7 @@ Box breakers, card shops and collectors all start here. One display of this set 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'One Piece OP-09 — Emperors in the New World Booster Box',
-    'seo_desc' => 'One Piece OP-09 — Emperors in the New World Booster Box, English: factory-sealed booster box. Cheaper at 2, 4 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece OP-09 — Emperors in the New World Booster Box, factory sealed. Bulk price from 2 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-op-08-two-legends-booster-box' => 
   array (
@@ -3232,7 +3232,7 @@ Box breakers, card shops and collectors all start here. One display of this set 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'One Piece OP-08 — Two Legends Booster Box | Sealed Booster Box',
-    'seo_desc' => 'One Piece OP-08 — Two Legends Booster Box, English: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece OP-08 — Two Legends Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-op-07-500-years-in-the-future-booster-box' => 
   array (
@@ -3246,7 +3246,7 @@ If you want the cards of this set in quantity, start with the box. Sealed displa
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'One Piece OP-07 — 500 Years in the Future Booster Box',
-    'seo_desc' => 'One Piece OP-07 — 500 Years in the Future Booster Box, English: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece OP-07 — 500 Years in the Future Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-op-06-wings-of-the-captain-booster-box' => 
   array (
@@ -3260,7 +3260,7 @@ If you want the cards of this set in quantity, start with the box. Sealed displa
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'One Piece OP-06 — Wings of the Captain Booster Box',
-    'seo_desc' => 'One Piece OP-06 — Wings of the Captain Booster Box, English: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece OP-06 — Wings of the Captain Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-op-05-awakening-of-the-new-era-booster-box' => 
   array (
@@ -3274,7 +3274,7 @@ A sealed booster box is the most economical way to open this set: every pack com
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'One Piece OP-05 — Awakening of the New Era Booster Box',
-    'seo_desc' => 'One Piece OP-05 — Awakening of the New Era Booster Box, English: factory-sealed booster box. Cheaper at 2, 4 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece OP-05 — Awakening of the New Era Booster Box, factory sealed. Bulk price from 2 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-op-04-kingdoms-of-intrigue-booster-box' => 
   array (
@@ -3288,7 +3288,7 @@ A sealed booster box is the most economical way to open this set: every pack com
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'One Piece OP-04 — Kingdoms of Intrigue Booster Box',
-    'seo_desc' => 'One Piece OP-04 — Kingdoms of Intrigue Booster Box, English: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece OP-04 — Kingdoms of Intrigue Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-op-03-pillars-of-strength-booster-box' => 
   array (
@@ -3302,7 +3302,7 @@ If you want the cards of this set in quantity, start with the box. Sealed displa
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'One Piece OP-03 — Pillars of Strength Booster Box',
-    'seo_desc' => 'One Piece OP-03 — Pillars of Strength Booster Box, English: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece OP-03 — Pillars of Strength Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-op-02-paramount-war-booster-box' => 
   array (
@@ -3316,7 +3316,7 @@ If you want the cards of this set in quantity, start with the box. Sealed displa
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'One Piece OP-02 — Paramount War Booster Box | Sealed Booster Box',
-    'seo_desc' => 'One Piece OP-02 — Paramount War Booster Box, English: factory-sealed booster box. Cheaper at 2, 4 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece OP-02 — Paramount War Booster Box, factory sealed. Bulk price from 2 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-op-01-romance-dawn-booster-box' => 
   array (
@@ -3330,7 +3330,7 @@ A sealed booster box is the most economical way to open this set: every pack com
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'One Piece OP-01 — Romance Dawn Booster Box | Sealed Booster Box',
-    'seo_desc' => 'One Piece OP-01 — Romance Dawn Booster Box, English: factory-sealed booster box. Cheaper at 2, 4 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece OP-01 — Romance Dawn Booster Box, factory sealed. Bulk price from 2 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-eb-03-one-piece-heroines-edition-extra-booster-box' => 
   array (
@@ -3344,7 +3344,7 @@ A sealed booster box is the most economical way to open this set: every pack com
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'One Piece EB-03 — One Piece Heroines Edition Extra Booster Box',
-    'seo_desc' => 'One Piece EB-03 — One Piece Heroines Edition Extra Booster Box, English: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece EB-03 — One Piece Heroines Edition Extra Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-eb-02-anime-25th-collection-extra-booster-box' => 
   array (
@@ -3358,7 +3358,7 @@ If you want the cards of this set in quantity, start with the box. Sealed displa
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'One Piece EB-02 — Anime 25th Collection Extra Booster Box',
-    'seo_desc' => 'One Piece EB-02 — Anime 25th Collection Extra Booster Box, English: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece EB-02 — Anime 25th Collection Extra Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-eb-01-memorial-collection-extra-booster-box' => 
   array (
@@ -3372,7 +3372,7 @@ If you want the cards of this set in quantity, start with the box. Sealed displa
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'One Piece EB-01 — Memorial Collection Extra Booster Box',
-    'seo_desc' => 'One Piece EB-01 — Memorial Collection Extra Booster Box, English: factory-sealed booster box. Cheaper at 2, 4 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece EB-01 — Memorial Collection Extra Booster Box, factory sealed. Bulk price from 2 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-prb-02-the-best-vol-2-premium-booster-box' => 
   array (
@@ -3386,7 +3386,7 @@ If you want the cards of this set in quantity, start with the box. Sealed displa
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'One Piece PRB-02 — The Best Vol. 2 Premium Booster Box',
-    'seo_desc' => 'One Piece PRB-02 — The Best Vol. 2 Premium Booster Box, English: factory-sealed booster box. Cheaper at 2, 4 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece PRB-02 — The Best Vol. 2 Premium Booster Box, factory sealed. Bulk price from 2 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-prb-01-the-best-premium-booster-box' => 
   array (
@@ -3400,7 +3400,7 @@ If you want the cards of this set in quantity, start with the box. Sealed displa
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'One Piece PRB-01 — The Best Premium Booster Box',
-    'seo_desc' => 'One Piece PRB-01 — The Best Premium Booster Box, English: factory-sealed booster box. Cheaper at 2, 4 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece PRB-01 — The Best Premium Booster Box, factory sealed. Bulk price from 2 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-st-38-baroque-works-starter-deck' => 
   array (
@@ -3415,7 +3415,7 @@ A deck that plays straight out of the box. Good for new players, for a second pl
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'One Piece ST-38 — Baroque Works Starter Deck',
-    'seo_desc' => 'One Piece ST-38 — Baroque Works Starter Deck, English: ready-to-play deck. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece ST-38 — Baroque Works Starter Deck, ready to play out of the box. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-st-37-the-desert-princess-and-the-pirates-starter-deck' => 
   array (
@@ -3430,7 +3430,7 @@ A deck that plays straight out of the box. Good for new players, for a second pl
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'One Piece ST-37 — The Desert Princess and the Pirates Starter D…',
-    'seo_desc' => 'One Piece ST-37 — The Desert Princess and the Pirates Starter Deck, English: ready-to-play deck. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece ST-37 — The Desert Princess and the Pirates Starter Deck, ready to play out of the box. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-st-36-yellow-eustass-captain-kid-starter-deck' => 
   array (
@@ -3445,7 +3445,7 @@ A deck that plays straight out of the box. Good for new players, for a second pl
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'One Piece ST-36 — Yellow Eustass Captain Kid Starter Deck',
-    'seo_desc' => 'One Piece ST-36 — Yellow Eustass Captain Kid Starter Deck, English: ready-to-play deck. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece ST-36 — Yellow Eustass Captain Kid Starter Deck, ready to play out of the box. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-st-35-red-black-sabo-starter-deck' => 
   array (
@@ -3460,7 +3460,7 @@ Ready-built decks are the easiest way to learn the One Piece Card Game: open the
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'One Piece ST-35 — Red/Black Sabo Starter Deck',
-    'seo_desc' => 'One Piece ST-35 — Red/Black Sabo Starter Deck, English: ready-to-play deck. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece ST-35 — Red/Black Sabo Starter Deck, ready to play out of the box. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-st-34-purple-charlotte-katakuri-starter-deck' => 
   array (
@@ -3475,7 +3475,7 @@ A deck that plays straight out of the box. Good for new players, for a second pl
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'One Piece ST-34 — Purple Charlotte Katakuri Starter Deck',
-    'seo_desc' => 'One Piece ST-34 — Purple Charlotte Katakuri Starter Deck, English: ready-to-play deck. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece ST-34 — Purple Charlotte Katakuri Starter Deck, ready to play out of the box. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-st-33-blue-kuzan-starter-deck' => 
   array (
@@ -3490,7 +3490,7 @@ Ready-built decks are the easiest way to learn the One Piece Card Game: open the
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'One Piece ST-33 — Blue Kuzan Starter Deck',
-    'seo_desc' => 'One Piece ST-33 — Blue Kuzan Starter Deck, English: ready-to-play deck. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece ST-33 — Blue Kuzan Starter Deck, ready to play out of the box. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-st-32-green-roronoa-zoro-starter-deck' => 
   array (
@@ -3505,7 +3505,7 @@ Ready-built decks are the easiest way to learn the One Piece Card Game: open the
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'One Piece ST-32 — Green Roronoa Zoro Starter Deck',
-    'seo_desc' => 'One Piece ST-32 — Green Roronoa Zoro Starter Deck, English: ready-to-play deck. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece ST-32 — Green Roronoa Zoro Starter Deck, ready to play out of the box. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'flowing-fists-elite-trainer-box' => 
   array (
@@ -3522,7 +3522,7 @@ An Elite Trainer Box gives you a set’s packs plus everything you need to play 
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Flowing Fists Elite Trainer Box | Sealed ETB',
-    'seo_desc' => 'Flowing Fists Elite Trainer Box, English: Elite Trainer Box, factory sealed. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Flowing Fists Elite Trainer Box, factory sealed with its packs, sleeves, dice and storage box. Genuine stock, shipped tracked from Japan.',
   ),
   'flowing-fists-pokemon-center-elite-trainer-box' => 
   array (
@@ -3539,7 +3539,7 @@ The Pokémon Center edition is sold only through the official Pokémon Center. C
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Flowing Fists Pokémon Center Elite Trainer Box',
-    'seo_desc' => 'Flowing Fists Pokémon Center Elite Trainer Box, English: Pokémon Center ETB with extra packs and a promo. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Flowing Fists Pokémon Center Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'flowing-fists-booster-display-box' => 
   array (
@@ -3554,7 +3554,7 @@ Box breakers, card shops and collectors all start here. One display of [Flowing 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Flowing Fists Booster Display Box | Sealed Booster Box',
-    'seo_desc' => 'Flowing Fists Booster Display Box, English: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Flowing Fists Booster Display Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'flowing-fists-booster-bundle' => 
   array (
@@ -3568,7 +3568,7 @@ Six packs, one set, no need for a full display: the booster bundle is how many b
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Flowing Fists Booster Bundle | 6 Packs',
-    'seo_desc' => 'Flowing Fists Booster Bundle, English: 6 sealed booster packs. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Flowing Fists Booster Bundle: 6 sealed booster packs in one bundle. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'flowing-fists-build-and-battle-box' => 
   array (
@@ -3585,7 +3585,7 @@ The prerelease kit for [Flowing Fists](set:flowing-fists): four packs, a ready-m
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Flowing Fists Build & Battle Box',
-    'seo_desc' => 'Flowing Fists Build & Battle Box, English: prerelease kit with 4 packs and a deck. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Flowing Fists Build & Battle Box: a prerelease kit with packs and a ready-made deck. Genuine stock, shipped tracked from Japan.',
   ),
   'flowing-fists-factory-sealed-booster-case' => 
   array (
@@ -3601,7 +3601,7 @@ Buying by the case means the lowest price per box and boxes untouched since the 
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Flowing Fists Factory-Sealed Booster Case | Factory Case',
-    'seo_desc' => 'Flowing Fists Factory-Sealed Booster Case, English: factory-sealed case. Cheaper at 2, 4 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Flowing Fists Factory-Sealed Booster Case, a full factory-sealed case. Bulk price from 2 units. Genuine stock, shipped tracked from Japan.',
   ),
   'flowing-fists-factory-sealed-etb-case' => 
   array (
@@ -3616,7 +3616,7 @@ Buying by the case means the lowest price per box and boxes untouched since the 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Flowing Fists Factory-Sealed ETB Case | Factory Case',
-    'seo_desc' => 'Flowing Fists Factory-Sealed ETB Case, English: factory-sealed case. Cheaper at 2, 4 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Flowing Fists Factory-Sealed ETB Case, a full factory-sealed case. Bulk price from 2 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-day-2027-collection' => 
   array (
@@ -3631,7 +3631,7 @@ Part gift box, part promo card: collections like this sell one at a time and in 
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Day 2027 Collection',
-    'seo_desc' => 'Day 2027 Collection, English: collection box with packs and a promo. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Day 2027 Collection, with booster packs and a promo card. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-mega-evolution-booster-bundle' => 
   array (
@@ -3645,7 +3645,7 @@ Six packs, one set, no need for a full display: the booster bundle is how many b
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Mega Evolution Booster Bundle | 6 Packs',
-    'seo_desc' => 'Mega Evolution Booster Bundle, English: 6 sealed booster packs. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Mega Evolution Booster Bundle: 6 sealed booster packs in one bundle. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'phantasmal-flames-booster-bundle' => 
   array (
@@ -3659,7 +3659,7 @@ Six packs, one set, no need for a full display: the booster bundle is how many b
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Phantasmal Flames Booster Bundle | 6 Packs',
-    'seo_desc' => 'Phantasmal Flames Booster Bundle, English: 6 sealed booster packs. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Phantasmal Flames Booster Bundle: 6 sealed booster packs in one bundle. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'ascended-heroes-booster-bundle' => 
   array (
@@ -3673,7 +3673,7 @@ A booster bundle is six sealed packs of [Ascended Heroes](set:ascended-heroes) i
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Ascended Heroes Booster Bundle | 6 Packs',
-    'seo_desc' => 'Ascended Heroes Booster Bundle, English: 6 sealed booster packs. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Ascended Heroes Booster Bundle: 6 sealed booster packs in one bundle. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'paradox-rift-elite-trainer-box-roaring-moon' => 
   array (
@@ -3690,7 +3690,7 @@ Elite Trainer Boxes sell all year, as gifts and to players who want the set and 
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Scarlet & Violet—Paradox Rift Elite Trainer Box — Roaring Moon',
-    'seo_desc' => 'Scarlet & Violet—Paradox Rift Elite Trainer Box — Roaring Moon, English: Elite Trainer Box, factory sealed. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—Paradox Rift Elite Trainer Box — Roaring Moon, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'paradox-rift-elite-trainer-box-iron-valiant' => 
   array (
@@ -3707,7 +3707,7 @@ Elite Trainer Boxes sell all year, as gifts and to players who want the set and 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Scarlet & Violet—Paradox Rift Elite Trainer Box — Iron Valiant',
-    'seo_desc' => 'Scarlet & Violet—Paradox Rift Elite Trainer Box — Iron Valiant, English: Elite Trainer Box, factory sealed. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—Paradox Rift Elite Trainer Box — Iron Valiant, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'paradox-rift-pokemon-center-elite-trainer-box' => 
   array (
@@ -3724,7 +3724,7 @@ The Pokémon Center edition is sold only through the official Pokémon Center. C
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Scarlet & Violet—Paradox Rift Pokémon Center Elite Trainer Box',
-    'seo_desc' => 'Scarlet & Violet—Paradox Rift Pokémon Center Elite Trainer Box, English: Pokémon Center ETB with extra packs and a promo. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Scarlet & Violet—Paradox Rift Pokémon Center Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-paradox-rift-booster-display-box' => 
   array (
@@ -3739,7 +3739,7 @@ A sealed booster box is the most economical way to open [Paradox Rift](set:parad
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Paradox Rift Booster Display Box | Sealed Booster Box',
-    'seo_desc' => 'Paradox Rift Booster Display Box, English: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Paradox Rift Booster Display Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-sword-and-shield-evolving-skies-elite-trainer-box' => 
   array (
@@ -3756,7 +3756,7 @@ An Elite Trainer Box gives you a set’s packs plus everything you need to play 
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Sword & Shield—Evolving Skies Elite Trainer Box | Sealed ETB',
-    'seo_desc' => 'Sword & Shield—Evolving Skies Elite Trainer Box, English: Elite Trainer Box, factory sealed. Cheaper at 2, 4 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Sword & Shield—Evolving Skies Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-sword-and-shield-lost-origin-elite-trainer-box' => 
   array (
@@ -3773,7 +3773,7 @@ Elite Trainer Boxes sell all year, as gifts and to players who want the set and 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Sword & Shield—Lost Origin Elite Trainer Box | Sealed ETB',
-    'seo_desc' => 'Sword & Shield—Lost Origin Elite Trainer Box, English: Elite Trainer Box, factory sealed. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Sword & Shield—Lost Origin Elite Trainer Box, factory sealed with its packs, sleeves, dice and storage box. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-sword-and-shield-brilliant-stars-elite-trainer-box' => 
   array (
@@ -3790,7 +3790,7 @@ Elite Trainer Boxes sell all year, as gifts and to players who want the set and 
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Sword & Shield—Brilliant Stars Elite Trainer Box | Sealed ETB',
-    'seo_desc' => 'Sword & Shield—Brilliant Stars Elite Trainer Box, English: Elite Trainer Box, factory sealed. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Sword & Shield—Brilliant Stars Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-sword-and-shield-silver-tempest-elite-trainer-box' => 
   array (
@@ -3807,7 +3807,7 @@ Elite Trainer Boxes sell all year, as gifts and to players who want the set and 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Sword & Shield—Silver Tempest Elite Trainer Box | Sealed ETB',
-    'seo_desc' => 'Sword & Shield—Silver Tempest Elite Trainer Box, English: Elite Trainer Box, factory sealed. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Sword & Shield—Silver Tempest Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-sword-and-shield-astral-radiance-elite-trainer-box' => 
   array (
@@ -3824,7 +3824,7 @@ Elite Trainer Boxes sell all year, as gifts and to players who want the set and 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Sword & Shield—Astral Radiance Elite Trainer Box | Sealed ETB',
-    'seo_desc' => 'Sword & Shield—Astral Radiance Elite Trainer Box, English: Elite Trainer Box, factory sealed. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Sword & Shield—Astral Radiance Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-sword-and-shield-fusion-strike-elite-trainer-box' => 
   array (
@@ -3841,7 +3841,7 @@ An Elite Trainer Box gives you a set’s packs plus everything you need to play 
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Sword & Shield—Fusion Strike Elite Trainer Box | Sealed ETB',
-    'seo_desc' => 'Sword & Shield—Fusion Strike Elite Trainer Box, English: Elite Trainer Box, factory sealed. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Sword & Shield—Fusion Strike Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-sword-and-shield-chilling-reign-elite-trainer-box' => 
   array (
@@ -3858,7 +3858,7 @@ An Elite Trainer Box gives you a set’s packs plus everything you need to play 
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Sword & Shield—Chilling Reign Elite Trainer Box | Sealed ETB',
-    'seo_desc' => 'Sword & Shield—Chilling Reign Elite Trainer Box, English: Elite Trainer Box, factory sealed. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Sword & Shield—Chilling Reign Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-sword-and-shield-battle-styles-elite-trainer-box' => 
   array (
@@ -3875,7 +3875,7 @@ An Elite Trainer Box gives you a set’s packs plus everything you need to play 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Sword & Shield—Battle Styles Elite Trainer Box | Sealed ETB',
-    'seo_desc' => 'Sword & Shield—Battle Styles Elite Trainer Box, English: Elite Trainer Box, factory sealed. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Sword & Shield—Battle Styles Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-sword-and-shield-shining-fates-elite-trainer-box' => 
   array (
@@ -3892,7 +3892,7 @@ Elite Trainer Boxes sell all year, as gifts and to players who want the set and 
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Sword & Shield—Shining Fates Elite Trainer Box | Sealed ETB',
-    'seo_desc' => 'Sword & Shield—Shining Fates Elite Trainer Box, English: Elite Trainer Box, factory sealed. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Sword & Shield—Shining Fates Elite Trainer Box, factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-sword-and-shield-pokemon-go-elite-trainer-box' => 
   array (
@@ -3909,7 +3909,7 @@ An Elite Trainer Box gives you a set’s packs plus everything you need to play 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Sword & Shield—Pokémon GO Elite Trainer Box | Sealed ETB',
-    'seo_desc' => 'Sword & Shield—Pokémon GO Elite Trainer Box, English: Elite Trainer Box, factory sealed. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Sword & Shield—Pokémon GO Elite Trainer Box, factory sealed with its packs, sleeves, dice and storage box. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-evolving-skies-booster-display-box' => 
   array (
@@ -3924,7 +3924,7 @@ A sealed booster box is the most economical way to open [Evolving Skies](set:evo
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Evolving Skies Booster Display Box | Sealed Booster Box',
-    'seo_desc' => 'Evolving Skies Booster Display Box, English: factory-sealed booster box. Cheaper at 2, 4 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Evolving Skies Booster Display Box, factory sealed. Bulk price from 2 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-fusion-strike-booster-display-box' => 
   array (
@@ -3939,7 +3939,7 @@ Box breakers, card shops and collectors all start here. One display of [Fusion S
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Fusion Strike Booster Display Box | Sealed Booster Box',
-    'seo_desc' => 'Fusion Strike Booster Display Box, English: factory-sealed booster box. Cheaper at 2, 4 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Fusion Strike Booster Display Box, factory sealed. Bulk price from 2 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-lost-origin-booster-display-box' => 
   array (
@@ -3954,7 +3954,7 @@ Box breakers, card shops and collectors all start here. One display of [Lost Ori
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Lost Origin Booster Display Box | Sealed Booster Box',
-    'seo_desc' => 'Lost Origin Booster Display Box, English: factory-sealed booster box. Cheaper at 2, 4 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Lost Origin Booster Display Box, factory sealed. Bulk price from 2 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-brilliant-stars-booster-display-box' => 
   array (
@@ -3969,7 +3969,7 @@ Box breakers, card shops and collectors all start here. One display of [Brillian
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Brilliant Stars Booster Display Box | Sealed Booster Box',
-    'seo_desc' => 'Brilliant Stars Booster Display Box, English: factory-sealed booster box. Cheaper at 2, 4 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Brilliant Stars Booster Display Box, factory sealed. Bulk price from 2 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-silver-tempest-booster-display-box' => 
   array (
@@ -3984,7 +3984,7 @@ If you want the cards of [Silver Tempest](set:silver-tempest) in quantity, start
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Silver Tempest Booster Display Box | Sealed Booster Box',
-    'seo_desc' => 'Silver Tempest Booster Display Box, English: factory-sealed booster box. Cheaper at 2, 4 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Silver Tempest Booster Display Box, factory sealed. Bulk price from 2 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-astral-radiance-booster-display-box' => 
   array (
@@ -3999,7 +3999,7 @@ A sealed booster box is the most economical way to open [Astral Radiance](set:as
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Astral Radiance Booster Display Box | Sealed Booster Box',
-    'seo_desc' => 'Astral Radiance Booster Display Box, English: factory-sealed booster box. Cheaper at 2, 4 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Astral Radiance Booster Display Box, factory sealed. Bulk price from 2 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-battle-styles-booster-display-box' => 
   array (
@@ -4014,7 +4014,7 @@ Box breakers, card shops and collectors all start here. One display of [Battle S
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Battle Styles Booster Display Box | Sealed Booster Box',
-    'seo_desc' => 'Battle Styles Booster Display Box, English: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Battle Styles Booster Display Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-shiny-star-v-s4a-booster-box' => 
   array (
@@ -4029,7 +4029,7 @@ A sealed booster box is the most economical way to open [Shiny Star V](set:shiny
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Shiny Star V (S4a) Booster Box | Sealed Booster Box',
-    'seo_desc' => 'Japanese Shiny Star V (S4a) Booster Box, Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Shiny Star V (S4a) Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-vmax-climax-s8b-booster-box' => 
   array (
@@ -4044,7 +4044,7 @@ A sealed booster box is the most economical way to open [VMAX Climax](set:vmax-c
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese VMAX Climax (S8b) Booster Box | Sealed Booster Box',
-    'seo_desc' => 'Japanese VMAX Climax (S8b) Booster Box, Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese VMAX Climax (S8b) Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-star-birth-s9-booster-box' => 
   array (
@@ -4059,7 +4059,7 @@ If you want the cards of [Star Birth](set:star-birth-s9) in quantity, start with
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Japanese Star Birth (S9) Booster Box | Sealed Booster Box',
-    'seo_desc' => 'Japanese Star Birth (S9) Booster Box, Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Star Birth (S9) Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-battle-region-s9a-booster-box' => 
   array (
@@ -4074,7 +4074,7 @@ A sealed booster box is the most economical way to open [Battle Region](set:batt
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Battle Region (S9a) Booster Box | Sealed Booster Box',
-    'seo_desc' => 'Japanese Battle Region (S9a) Booster Box, Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Battle Region (S9a) Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-dark-phantasma-s10a-booster-box' => 
   array (
@@ -4089,7 +4089,7 @@ If you want the cards of [Dark Phantasma](set:dark-phantasma-s10a) in quantity, 
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Japanese Dark Phantasma (S10a) Booster Box | Sealed Booster Box',
-    'seo_desc' => 'Japanese Dark Phantasma (S10a) Booster Box, Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Dark Phantasma (S10a) Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-incandescent-arcana-s11a-booster-box' => 
   array (
@@ -4104,7 +4104,7 @@ If you want the cards of [Incandescent Arcana](set:incandescent-arcana-s11a) in 
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Japanese Incandescent Arcana (S11a) Booster Box',
-    'seo_desc' => 'Japanese Incandescent Arcana (S11a) Booster Box, Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Incandescent Arcana (S11a) Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-paradigm-trigger-s12-booster-box' => 
   array (
@@ -4119,7 +4119,7 @@ Box breakers, card shops and collectors all start here. One display of [Paradigm
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Paradigm Trigger (S12) Booster Box | Sealed Booster Box',
-    'seo_desc' => 'Japanese Paradigm Trigger (S12) Booster Box, Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Paradigm Trigger (S12) Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-fusion-arts-s8-booster-box' => 
   array (
@@ -4134,7 +4134,7 @@ A sealed booster box is the most economical way to open [Fusion Arts](set:fusion
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Fusion Arts (S8) Booster Box | Sealed Booster Box',
-    'seo_desc' => 'Japanese Fusion Arts (S8) Booster Box, Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Fusion Arts (S8) Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-blue-sky-stream-s7r-booster-box' => 
   array (
@@ -4149,7 +4149,7 @@ A sealed booster box is the most economical way to open [Blue Sky Stream](set:bl
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Blue Sky Stream (S7R) Booster Box | Sealed Booster Box',
-    'seo_desc' => 'Japanese Blue Sky Stream (S7R) Booster Box, Japanese: factory-sealed booster box. Cheaper at 2, 4 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Blue Sky Stream (S7R) Booster Box, factory sealed. Bulk price from 2 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-mega-x-mega-parade-m7a-booster-box' => 
   array (
@@ -4164,7 +4164,7 @@ A sealed booster box is the most economical way to open [MEGA x MEGA Parade](set
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese MEGA x MEGA Parade (M7a) Booster Box',
-    'seo_desc' => 'Japanese MEGA x MEGA Parade (M7a) Booster Box, Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese MEGA x MEGA Parade (M7a) Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-op-20-booster-box' => 
   array (
@@ -4178,7 +4178,7 @@ A sealed booster box is the most economical way to open this set: every pack com
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'One Piece OP-20 — Booster Box | Sealed Booster Box',
-    'seo_desc' => 'One Piece OP-20 — Booster Box, English: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece OP-20 — Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-prb-03-premium-booster-box' => 
   array (
@@ -4192,7 +4192,7 @@ If you want the cards of this set in quantity, start with the box. Sealed displa
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'One Piece PRB-03 — Premium Booster Box | Sealed Booster Box',
-    'seo_desc' => 'One Piece PRB-03 — Premium Booster Box, English: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece PRB-03 — Premium Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-dp-13-double-pack-set-vol-13' => 
   array (
@@ -4208,7 +4208,7 @@ For a quick open, a giveaway or a stream, packs do the job. The price per pack f
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'One Piece DP-13 — Double Pack Set Vol. 13 | Sealed Packs',
-    'seo_desc' => 'One Piece DP-13 — Double Pack Set Vol. 13, English: sealed packs. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy One Piece DP-13 — Double Pack Set Vol. 13, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-gc-2026-heroines-gift-collection' => 
   array (
@@ -4224,7 +4224,7 @@ Part gift box, part promo card: collections like this sell one at a time and in 
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'One Piece GC-2026 — Heroines Gift Collection',
-    'seo_desc' => 'One Piece GC-2026 — Heroines Gift Collection, English: collection box with packs and a promo. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece GC-2026 — Heroines Gift Collection, with booster packs and a promo card. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-illustration-box-vol-9' => 
   array (
@@ -4239,7 +4239,7 @@ Part gift box, part promo card: collections like this sell one at a time and in 
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'One Piece Illustration Box Vol. 9',
-    'seo_desc' => 'One Piece Illustration Box Vol. 9, English: collection box with packs and a promo. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece Illustration Box Vol. 9, with booster packs and a promo card. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-illustration-box-vol-10' => 
   array (
@@ -4254,7 +4254,7 @@ Part gift box, part promo card: collections like this sell one at a time and in 
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'One Piece Illustration Box Vol. 10',
-    'seo_desc' => 'One Piece Illustration Box Vol. 10, English: collection box with packs and a promo. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece Illustration Box Vol. 10, with booster packs and a promo card. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-st-37-the-desert-princess-and-the-pirates-starter-deck-japanese' => 
   array (
@@ -4270,7 +4270,7 @@ Ready-built decks are the easiest way to learn the One Piece Card Game: open the
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'One Piece ST-37 — The Desert Princess and the Pirates Starter D…',
-    'seo_desc' => 'One Piece ST-37 — The Desert Princess and the Pirates Starter Deck (Japanese), Japanese: ready-to-play deck. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece ST-37 — The Desert Princess and the Pirates Starter Deck (Japanese), factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-st-38-baroque-works-starter-deck-japanese' => 
   array (
@@ -4286,7 +4286,7 @@ A deck that plays straight out of the box. Good for new players, for a second pl
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'One Piece ST-38 — Baroque Works Starter Deck (Japanese)',
-    'seo_desc' => 'One Piece ST-38 — Baroque Works Starter Deck (Japanese), Japanese: ready-to-play deck. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece ST-38 — Baroque Works Starter Deck (Japanese), ready to play out of the box. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-premium-card-collection-6-assort-vol-2-japanese' => 
   array (
@@ -4301,7 +4301,7 @@ Collection boxes bring a featured promo together with booster packs and extras, 
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'One Piece Premium Card Collection — 6 Assort Vol. 2 (Japanese)',
-    'seo_desc' => 'One Piece Premium Card Collection — 6 Assort Vol. 2 (Japanese), Japanese: collection box with packs and a promo. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece Premium Card Collection — 6 Assort Vol. 2 (Japanese), with booster packs and a promo card. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-playmat-and-card-set-luffy-and-bonney-japanese' => 
   array (
@@ -4316,7 +4316,7 @@ Protect cards from the moment they leave the pack. Standard Pokémon and One Pie
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'One Piece Playmat & Card Set — Luffy & Bonney (Japanese)',
-    'seo_desc' => 'One Piece Playmat & Card Set — Luffy & Bonney (Japanese), Japanese: card accessories. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy One Piece Playmat & Card Set — Luffy & Bonney (Japanese) to keep your cards mint. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-valentines-box-2027' => 
   array (
@@ -4332,7 +4332,7 @@ Part gift box, part promo card: collections like this sell one at a time and in 
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Valentine\'s Box (2027)',
-    'seo_desc' => 'Valentine\'s Box (2027), English: collection box with packs and a promo. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Valentine\'s Box (2027), with booster packs and a promo card. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-wonderful-waters-mini-tin' => 
   array (
@@ -4347,7 +4347,7 @@ Tins pair booster packs with a promo or art card in a metal tin that stacks well
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Wonderful Waters Mini Tin',
-    'seo_desc' => 'Wonderful Waters Mini Tin, English: packs and a promo in a tin. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Wonderful Waters Mini Tin: booster packs and a promo card in a collector tin. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-wonderful-waters-mini-tin-display-10-tins' => 
   array (
@@ -4362,7 +4362,7 @@ Buying by the case means the lowest price per box and boxes untouched since the 
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Wonderful Waters Mini Tin Display — 10 Tins | Factory Case',
-    'seo_desc' => 'Wonderful Waters Mini Tin Display — 10 Tins, English: factory-sealed case. Cheaper at 2, 4 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Wonderful Waters Mini Tin Display — 10 Tins, a full factory-sealed case. Bulk price from 2 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-eb-06-east-blue-extra-booster-box-japanese' => 
   array (
@@ -4376,7 +4376,7 @@ A sealed booster box is the most economical way to open this set: every pack com
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'One Piece EB-06 — East Blue Extra Booster Box (Japanese)',
-    'seo_desc' => 'One Piece EB-06 — East Blue Extra Booster Box (Japanese), Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece EB-06 — East Blue Extra Booster Box (Japanese), factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'flowing-fists-sleeved-booster-pack' => 
   array (
@@ -4390,7 +4390,7 @@ For a quick open, a giveaway or a stream, packs do the job. The price per pack f
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Flowing Fists Sleeved Booster Pack | Sealed Packs',
-    'seo_desc' => 'Flowing Fists Sleeved Booster Pack, English: sealed packs. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Flowing Fists Sleeved Booster Pack, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'flowing-fists-18-pack-half-booster-display' => 
   array (
@@ -4405,7 +4405,7 @@ Box breakers, card shops and collectors all start here. One display of [Flowing 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Flowing Fists 18-Pack Half Booster Display | Sealed Booster Box',
-    'seo_desc' => 'Flowing Fists 18-Pack Half Booster Display, English: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Flowing Fists 18-Pack Half Booster Display, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'flowing-fists-single-pack-blister-tynamo' => 
   array (
@@ -4420,7 +4420,7 @@ For a quick open, a giveaway or a stream, packs do the job. The price per pack f
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Flowing Fists Single-Pack Blister — Tynamo | Sealed Packs',
-    'seo_desc' => 'Flowing Fists Single-Pack Blister — Tynamo, English: sealed packs. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Flowing Fists Single-Pack Blister — Tynamo, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'flowing-fists-3-pack-blister-wimpod' => 
   array (
@@ -4436,7 +4436,7 @@ For a quick open, a giveaway or a stream, packs do the job. The price per pack f
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Flowing Fists 3-Pack Blister — Wimpod | Sealed Packs',
-    'seo_desc' => 'Flowing Fists 3-Pack Blister — Wimpod, English: sealed packs. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Flowing Fists 3-Pack Blister — Wimpod, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'flowing-fists-premium-checklane-blister-bastiodon' => 
   array (
@@ -4452,7 +4452,7 @@ For a quick open, a giveaway or a stream, packs do the job. The price per pack f
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Flowing Fists Premium Checklane Blister — Bastiodon',
-    'seo_desc' => 'Flowing Fists Premium Checklane Blister — Bastiodon, English: sealed packs. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Flowing Fists Premium Checklane Blister — Bastiodon, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'flowing-fists-premium-checklane-blister-primarina' => 
   array (
@@ -4468,7 +4468,7 @@ For a quick open, a giveaway or a stream, packs do the job. The price per pack f
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Flowing Fists Premium Checklane Blister — Primarina',
-    'seo_desc' => 'Flowing Fists Premium Checklane Blister — Primarina, English: sealed packs. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Flowing Fists Premium Checklane Blister — Primarina, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'flowing-fists-checklane-blister-charcadet-and-armarouge' => 
   array (
@@ -4484,7 +4484,7 @@ For a quick open, a giveaway or a stream, packs do the job. The price per pack f
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Flowing Fists Checklane Blister — Charcadet & Armarouge',
-    'seo_desc' => 'Flowing Fists Checklane Blister — Charcadet & Armarouge, English: sealed packs. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Flowing Fists Checklane Blister — Charcadet & Armarouge, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'flowing-fists-checklane-blister-type-null-and-silvally' => 
   array (
@@ -4500,7 +4500,7 @@ Single packs and blisters are the low-cost way to try [Flowing Fists](set:flowin
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Flowing Fists Checklane Blister — Type: Null & Silvally',
-    'seo_desc' => 'Flowing Fists Checklane Blister — Type: Null & Silvally, English: sealed packs. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Flowing Fists Checklane Blister — Type: Null & Silvally, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-op-19-come-in-world-booster-box-japanese' => 
   array (
@@ -4514,7 +4514,7 @@ A sealed booster box is the most economical way to open this set: every pack com
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'One Piece OP-19 — Come In, World Booster Box (Japanese)',
-    'seo_desc' => 'One Piece OP-19 — Come In, World Booster Box (Japanese), Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece OP-19 — Come In, World Booster Box (Japanese), factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-4th-anniversary-set-japanese' => 
   array (
@@ -4531,7 +4531,7 @@ Collection boxes bring a featured promo together with booster packs and extras, 
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'One Piece 4th Anniversary Set (Japanese)',
-    'seo_desc' => 'One Piece 4th Anniversary Set (Japanese), Japanese: collection box with packs and a promo. Cheaper at 2, 4 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece 4th Anniversary Set (Japanese), with booster packs and a promo card. Bulk price from 2 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-mega-attack-special-set' => 
   array (
@@ -4546,7 +4546,7 @@ Collection boxes bring a featured promo together with booster packs and extras, 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese MEGA Attack Special Set',
-    'seo_desc' => 'Japanese MEGA Attack Special Set, Japanese: collection box with packs and a promo. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese MEGA Attack Special Set, with booster packs and a promo card. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-peb-01-the-drawing-of-your-dreams-premium-extra-booster-box-japanese' => 
   array (
@@ -4560,7 +4560,7 @@ Box breakers, card shops and collectors all start here. One display of this set 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'One Piece PEB-01 — The Drawing of Your Dreams Premium Extra Boo…',
-    'seo_desc' => 'One Piece PEB-01 — The Drawing of Your Dreams Premium Extra Booster Box (Japanese), Japanese: factory-sealed booster box. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece PEB-01 — The Drawing of Your Dreams Premium Extra Booster Box (Japanese), factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-magma-heartbeat-booster-box' => 
   array (
@@ -4575,7 +4575,7 @@ Box breakers, card shops and collectors all start here. One display of [Magma He
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Magma Heartbeat Booster Box | Sealed Booster Box',
-    'seo_desc' => 'Japanese Magma Heartbeat Booster Box, Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Magma Heartbeat Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-lightning-impact-booster-box' => 
   array (
@@ -4590,7 +4590,7 @@ Box breakers, card shops and collectors all start here. One display of [Lightnin
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Lightning Impact Booster Box | Sealed Booster Box',
-    'seo_desc' => 'Japanese Lightning Impact Booster Box, Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Lightning Impact Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-aurora-ripples-booster-box' => 
   array (
@@ -4605,7 +4605,7 @@ If you want the cards of [Aurora Ripples](set:aurora-ripples) in quantity, start
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Japanese Aurora Ripples Booster Box | Sealed Booster Box',
-    'seo_desc' => 'Japanese Aurora Ripples Booster Box, Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Aurora Ripples Booster Box, factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-ex-battle-start-deck-decidueye' => 
   array (
@@ -4619,7 +4619,7 @@ Ready-built decks are the easiest way to learn the Pokémon TCG: open the box, s
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese ex★ Battle Start Deck — Decidueye',
-    'seo_desc' => 'Japanese ex★ Battle Start Deck — Decidueye, Japanese: ready-to-play deck. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese ex★ Battle Start Deck — Decidueye, ready to play out of the box. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-ex-battle-start-deck-blaziken' => 
   array (
@@ -4633,7 +4633,7 @@ A deck that plays straight out of the box. Good for new players, for a second pl
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Japanese ex★ Battle Start Deck — Blaziken',
-    'seo_desc' => 'Japanese ex★ Battle Start Deck — Blaziken, Japanese: ready-to-play deck. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese ex★ Battle Start Deck — Blaziken, ready to play out of the box. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-ex-battle-start-deck-dondozo' => 
   array (
@@ -4647,7 +4647,7 @@ Ready-built decks are the easiest way to learn the Pokémon TCG: open the box, s
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Japanese ex★ Battle Start Deck — Dondozo',
-    'seo_desc' => 'Japanese ex★ Battle Start Deck — Dondozo, Japanese: ready-to-play deck. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese ex★ Battle Start Deck — Dondozo, ready to play out of the box. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-ex-battle-start-deck-dedenne' => 
   array (
@@ -4661,7 +4661,7 @@ Ready-built decks are the easiest way to learn the Pokémon TCG: open the box, s
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese ex★ Battle Start Deck — Dedenne',
-    'seo_desc' => 'Japanese ex★ Battle Start Deck — Dedenne, Japanese: ready-to-play deck. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese ex★ Battle Start Deck — Dedenne, ready to play out of the box. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-ex-battle-start-deck-alcremie' => 
   array (
@@ -4675,7 +4675,7 @@ Ready-built decks are the easiest way to learn the Pokémon TCG: open the box, s
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Japanese ex★ Battle Start Deck — Alcremie',
-    'seo_desc' => 'Japanese ex★ Battle Start Deck — Alcremie, Japanese: ready-to-play deck. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese ex★ Battle Start Deck — Alcremie, ready to play out of the box. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-ex-battle-start-deck-lucario' => 
   array (
@@ -4689,7 +4689,7 @@ Ready-built decks are the easiest way to learn the Pokémon TCG: open the box, s
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Japanese ex★ Battle Start Deck — Lucario',
-    'seo_desc' => 'Japanese ex★ Battle Start Deck — Lucario, Japanese: ready-to-play deck. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese ex★ Battle Start Deck — Lucario, ready to play out of the box. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-op-13-carrying-on-his-will-booster-box-japanese' => 
   array (
@@ -4704,7 +4704,7 @@ Box breakers, card shops and collectors all start here. One display of this set 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'One Piece OP-13 — Carrying On His Will Booster Box (Japanese)',
-    'seo_desc' => 'One Piece OP-13 — Carrying On His Will Booster Box (Japanese), Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece OP-13 — Carrying On His Will Booster Box (Japanese), factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-op-14-the-azure-seas-seven-booster-box-japanese' => 
   array (
@@ -4719,7 +4719,7 @@ Box breakers, card shops and collectors all start here. One display of this set 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'One Piece OP-14 — The Azure Sea\'s Seven Booster Box (Japanese)',
-    'seo_desc' => 'One Piece OP-14 — The Azure Sea\'s Seven Booster Box (Japanese), Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece OP-14 — The Azure Sea\'s Seven Booster Box (Japanese), factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-op-15-adventure-on-kamis-island-booster-box-japanese' => 
   array (
@@ -4734,7 +4734,7 @@ Box breakers, card shops and collectors all start here. One display of this set 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'One Piece OP-15 — Adventure on Kami\'s Island Booster Box (Japan…',
-    'seo_desc' => 'One Piece OP-15 — Adventure on Kami\'s Island Booster Box (Japanese), Japanese: factory-sealed booster box. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece OP-15 — Adventure on Kami\'s Island Booster Box (Japanese), factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-op-16-the-time-of-battle-booster-box-japanese' => 
   array (
@@ -4749,7 +4749,7 @@ If you want the cards of this set in quantity, start with the box. Sealed displa
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'One Piece OP-16 — The Time of Battle Booster Box (Japanese)',
-    'seo_desc' => 'One Piece OP-16 — The Time of Battle Booster Box (Japanese), Japanese: factory-sealed booster box. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece OP-16 — The Time of Battle Booster Box (Japanese), factory sealed. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-op-17-the-worlds-strongest-warriors-booster-box-japanese' => 
   array (
@@ -4764,7 +4764,7 @@ Box breakers, card shops and collectors all start here. One display of this set 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'One Piece OP-17 — The World\'s Strongest Warriors Booster Box (J…',
-    'seo_desc' => 'One Piece OP-17 — The World\'s Strongest Warriors Booster Box (Japanese), Japanese: factory-sealed booster box. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece OP-17 — The World\'s Strongest Warriors Booster Box (Japanese), factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'one-piece-eb-03-one-piece-heroines-edition-extra-booster-box-japanese' => 
   array (
@@ -4779,7 +4779,7 @@ Box breakers, card shops and collectors all start here. One display of this set 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'One Piece EB-03 — One Piece Heroines Edition Extra Booster Box…',
-    'seo_desc' => 'One Piece EB-03 — One Piece Heroines Edition Extra Booster Box (Japanese), Japanese: factory-sealed booster box. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the One Piece EB-03 — One Piece Heroines Edition Extra Booster Box (Japanese), factory sealed. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-prismatic-evolutions-mini-tin-display-8-tins' => 
   array (
@@ -4794,7 +4794,7 @@ A tin is packs plus a keepsake: the promo or art card on show and a sturdy tin t
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Prismatic Evolutions Mini Tin Display (8 Tins)',
-    'seo_desc' => 'Prismatic Evolutions Mini Tin Display (8 Tins), English: packs and a promo in a tin. Cheaper at 2, 4 and 6. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Prismatic Evolutions Mini Tin Display (8 Tins): booster packs and a promo card in a collector tin. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-ascended-heroes-mini-tin' => 
   array (
@@ -4809,7 +4809,7 @@ Tins pair booster packs with a promo or art card in a metal tin that stacks well
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Ascended Heroes Mini Tin',
-    'seo_desc' => 'Ascended Heroes Mini Tin, English: packs and a promo in a tin. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Ascended Heroes Mini Tin: booster packs and a promo card in a collector tin. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-2025-world-championships-deck' => 
   array (
@@ -4824,7 +4824,7 @@ A deck that plays straight out of the box. Good for new players, for a second pl
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => '2025 World Championships Deck',
-    'seo_desc' => '2025 World Championships Deck, English: ready-to-play deck. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the 2025 World Championships Deck, ready to play out of the box. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-special-deck-set-zacian-zamazenta-vs-eternatus' => 
   array (
@@ -4839,7 +4839,7 @@ Ready-built decks are the easiest way to learn the Pokémon TCG: open the box, s
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Japanese Special Deck Set — Zacian & Zamazenta vs Eternatus',
-    'seo_desc' => 'Japanese Special Deck Set — Zacian & Zamazenta vs Eternatus, Japanese: ready-to-play deck. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Special Deck Set — Zacian & Zamazenta vs Eternatus, ready to play out of the box. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-starter-set-ex-sprigatito-meowscarada-ex' => 
   array (
@@ -4854,7 +4854,7 @@ Part gift box, part promo card: collections like this sell one at a time and in 
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese MEGA Starter Set ex — Sprigatito & Meowscarada ex',
-    'seo_desc' => 'Japanese MEGA Starter Set ex — Sprigatito & Meowscarada ex, Japanese: collection box with packs and a promo. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese MEGA Starter Set ex — Sprigatito & Meowscarada ex, with booster packs and a promo card. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-start-deck-generations-special-battle-set' => 
   array (
@@ -4869,7 +4869,7 @@ A deck that plays straight out of the box. Good for new players, for a second pl
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Start Deck Generations Special Battle Set',
-    'seo_desc' => 'Japanese Start Deck Generations Special Battle Set, Japanese: ready-to-play deck. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Start Deck Generations Special Battle Set, ready to play out of the box. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-center-fukuoka-special-box-2025' => 
   array (
@@ -4884,7 +4884,7 @@ Part gift box, part promo card: collections like this sell one at a time and in 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Center Fukuoka Special Box (2025, Japanese)',
-    'seo_desc' => 'Center Fukuoka Special Box (2025, Japanese), Japanese: collection box with packs and a promo. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Center Fukuoka Special Box (2025, Japanese), with booster packs and a promo card. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-center-tohoku-special-box-2025' => 
   array (
@@ -4899,7 +4899,7 @@ Part gift box, part promo card: collections like this sell one at a time and in 
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Center Tohoku Special Box (2025, Japanese)',
-    'seo_desc' => 'Center Tohoku Special Box (2025, Japanese), Japanese: collection box with packs and a promo. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Center Tohoku Special Box (2025, Japanese), with booster packs and a promo card. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-center-hiroshima-special-box-2025' => 
   array (
@@ -4914,7 +4914,7 @@ Collection boxes bring a featured promo together with booster packs and extras, 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Center Hiroshima Special Box (2025, Japanese)',
-    'seo_desc' => 'Center Hiroshima Special Box (2025, Japanese), Japanese: collection box with packs and a promo. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Center Hiroshima Special Box (2025, Japanese), with booster packs and a promo card. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-mega-brave-m1l-booster-pack' => 
   array (
@@ -4929,7 +4929,7 @@ For a quick open, a giveaway or a stream, packs do the job. The price per pack f
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Mega Brave (M1L) Booster Pack | Sealed Packs',
-    'seo_desc' => 'Japanese Mega Brave (M1L) Booster Pack, Japanese: sealed packs. Cheaper at 10, 30 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Japanese Mega Brave (M1L) Booster Pack, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-mega-symphonia-m1s-booster-pack' => 
   array (
@@ -4944,7 +4944,7 @@ Single packs and blisters are the low-cost way to try [Mega Symphonia](set:mega-
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Japanese Mega Symphonia (M1S) Booster Pack | Sealed Packs',
-    'seo_desc' => 'Japanese Mega Symphonia (M1S) Booster Pack, Japanese: sealed packs. Cheaper at 10, 30 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Japanese Mega Symphonia (M1S) Booster Pack, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-inferno-x-m2-booster-pack' => 
   array (
@@ -4959,7 +4959,7 @@ Single packs and blisters are the low-cost way to try [Inferno X](set:inferno-x)
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Inferno X (M2) Booster Pack | Sealed Packs',
-    'seo_desc' => 'Japanese Inferno X (M2) Booster Pack, Japanese: sealed packs. Cheaper at 10, 30 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Japanese Inferno X (M2) Booster Pack, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-nihil-zero-m3-booster-pack' => 
   array (
@@ -4974,7 +4974,7 @@ For a quick open, a giveaway or a stream, packs do the job. The price per pack f
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Nihil Zero (M3) Booster Pack | Sealed Packs',
-    'seo_desc' => 'Japanese Nihil Zero (M3) Booster Pack, Japanese: sealed packs. Cheaper at 10, 30 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Japanese Nihil Zero (M3) Booster Pack, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-ninja-spinner-m4-booster-pack' => 
   array (
@@ -4989,7 +4989,7 @@ Single packs and blisters are the low-cost way to try [Ninja Spinner](set:ninja-
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Ninja Spinner (M4) Booster Pack | Sealed Packs',
-    'seo_desc' => 'Japanese Ninja Spinner (M4) Booster Pack, Japanese: sealed packs. Cheaper at 10, 30 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Japanese Ninja Spinner (M4) Booster Pack, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-abyss-eye-m5-booster-pack' => 
   array (
@@ -5004,7 +5004,7 @@ Single packs and blisters are the low-cost way to try [Abyss Eye](set:abyss-eye)
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Abyss Eye (M5) Booster Pack | Sealed Packs',
-    'seo_desc' => 'Japanese Abyss Eye (M5) Booster Pack, Japanese: sealed packs. Cheaper at 10, 30 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Japanese Abyss Eye (M5) Booster Pack, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-storm-emeralda-m6-booster-pack' => 
   array (
@@ -5019,7 +5019,7 @@ For a quick open, a giveaway or a stream, packs do the job. The price per pack f
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Storm Emeralda (M6) Booster Pack | Sealed Packs',
-    'seo_desc' => 'Japanese Storm Emeralda (M6) Booster Pack, Japanese: sealed packs. Cheaper at 10, 30 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Japanese Storm Emeralda (M6) Booster Pack, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-mega-dream-ex-m2a-booster-pack' => 
   array (
@@ -5034,7 +5034,7 @@ For a quick open, a giveaway or a stream, packs do the job. The price per pack f
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Mega Dream ex (M2a) Booster Pack | Sealed Packs',
-    'seo_desc' => 'Japanese Mega Dream ex (M2a) Booster Pack, Japanese: sealed packs. Cheaper at 10, 30 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Japanese Mega Dream ex (M2a) Booster Pack, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-battle-partners-sv9-booster-pack' => 
   array (
@@ -5049,7 +5049,7 @@ For a quick open, a giveaway or a stream, packs do the job. The price per pack f
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Battle Partners (SV9) Booster Pack | Sealed Packs',
-    'seo_desc' => 'Japanese Battle Partners (SV9) Booster Pack, Japanese: sealed packs. Cheaper at 10, 30 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Japanese Battle Partners (SV9) Booster Pack, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-terastal-festival-ex-sv8a-booster-pack' => 
   array (
@@ -5064,7 +5064,7 @@ Single packs and blisters are the low-cost way to try [Terastal Festival ex](set
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Terastal Festival ex (SV8a) Booster Pack | Sealed Packs',
-    'seo_desc' => 'Japanese Terastal Festival ex (SV8a) Booster Pack, Japanese: sealed packs. Cheaper at 10, 30 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Japanese Terastal Festival ex (SV8a) Booster Pack, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-scarlet-ex-sv1s-booster-pack' => 
   array (
@@ -5079,7 +5079,7 @@ Single packs and blisters are the low-cost way to try [Scarlet ex](set:scarlet-e
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Scarlet ex (SV1S) Booster Pack | Sealed Packs',
-    'seo_desc' => 'Japanese Scarlet ex (SV1S) Booster Pack, Japanese: sealed packs. Cheaper at 10, 30 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Japanese Scarlet ex (SV1S) Booster Pack, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-violet-ex-sv1v-booster-pack' => 
   array (
@@ -5094,7 +5094,7 @@ Single packs and blisters are the low-cost way to try [Violet ex](set:violet-ex-
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Violet ex (SV1V) Booster Pack | Sealed Packs',
-    'seo_desc' => 'Japanese Violet ex (SV1V) Booster Pack, Japanese: sealed packs. Cheaper at 10, 30 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Japanese Violet ex (SV1V) Booster Pack, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-151-sv2a-booster-pack' => 
   array (
@@ -5109,7 +5109,7 @@ Single packs and blisters are the low-cost way to try [151](set:151), and the st
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Japanese 151 (SV2a) Booster Pack | Sealed Packs',
-    'seo_desc' => 'Japanese 151 (SV2a) Booster Pack, Japanese: sealed packs. Cheaper at 10, 30 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Japanese 151 (SV2a) Booster Pack, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-ruler-of-the-black-flame-sv3-booster-pack' => 
   array (
@@ -5124,7 +5124,7 @@ For a quick open, a giveaway or a stream, packs do the job. The price per pack f
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Ruler of the Black Flame (SV3) Booster Pack',
-    'seo_desc' => 'Japanese Ruler of the Black Flame (SV3) Booster Pack, Japanese: sealed packs. Cheaper at 10, 30 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Japanese Ruler of the Black Flame (SV3) Booster Pack, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-raging-surf-sv3a-booster-pack' => 
   array (
@@ -5139,7 +5139,7 @@ For a quick open, a giveaway or a stream, packs do the job. The price per pack f
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Raging Surf (SV3a) Booster Pack | Sealed Packs',
-    'seo_desc' => 'Japanese Raging Surf (SV3a) Booster Pack, Japanese: sealed packs. Cheaper at 10, 30 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Japanese Raging Surf (SV3a) Booster Pack, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-shiny-treasure-ex-sv4a-booster-pack' => 
   array (
@@ -5154,7 +5154,7 @@ For a quick open, a giveaway or a stream, packs do the job. The price per pack f
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Japanese Shiny Treasure ex (SV4a) Booster Pack | Sealed Packs',
-    'seo_desc' => 'Japanese Shiny Treasure ex (SV4a) Booster Pack, Japanese: sealed packs. Cheaper at 10, 30 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Japanese Shiny Treasure ex (SV4a) Booster Pack, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-ancient-roar-sv4k-booster-pack' => 
   array (
@@ -5169,7 +5169,7 @@ For a quick open, a giveaway or a stream, packs do the job. The price per pack f
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Ancient Roar (SV4K) Booster Pack | Sealed Packs',
-    'seo_desc' => 'Japanese Ancient Roar (SV4K) Booster Pack, Japanese: sealed packs. Cheaper at 10, 30 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Japanese Ancient Roar (SV4K) Booster Pack, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-future-flash-sv4m-booster-pack' => 
   array (
@@ -5184,7 +5184,7 @@ For a quick open, a giveaway or a stream, packs do the job. The price per pack f
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Future Flash (SV4M) Booster Pack | Sealed Packs',
-    'seo_desc' => 'Japanese Future Flash (SV4M) Booster Pack, Japanese: sealed packs. Cheaper at 10, 30 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Japanese Future Flash (SV4M) Booster Pack, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-crimson-haze-sv5a-booster-pack' => 
   array (
@@ -5199,7 +5199,7 @@ For a quick open, a giveaway or a stream, packs do the job. The price per pack f
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Japanese Crimson Haze (SV5a) Booster Pack | Sealed Packs',
-    'seo_desc' => 'Japanese Crimson Haze (SV5a) Booster Pack, Japanese: sealed packs. Cheaper at 10, 30 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Japanese Crimson Haze (SV5a) Booster Pack, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-wild-force-sv5k-booster-pack' => 
   array (
@@ -5214,7 +5214,7 @@ For a quick open, a giveaway or a stream, packs do the job. The price per pack f
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Japanese Wild Force (SV5K) Booster Pack | Sealed Packs',
-    'seo_desc' => 'Japanese Wild Force (SV5K) Booster Pack, Japanese: sealed packs. Cheaper at 10, 30 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Japanese Wild Force (SV5K) Booster Pack, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-mask-of-change-sv6-booster-pack' => 
   array (
@@ -5229,7 +5229,7 @@ For a quick open, a giveaway or a stream, packs do the job. The price per pack f
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Japanese Mask of Change (SV6) Booster Pack | Sealed Packs',
-    'seo_desc' => 'Japanese Mask of Change (SV6) Booster Pack, Japanese: sealed packs. Cheaper at 10, 30 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Japanese Mask of Change (SV6) Booster Pack, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-night-wanderer-sv6a-booster-pack' => 
   array (
@@ -5244,7 +5244,7 @@ For a quick open, a giveaway or a stream, packs do the job. The price per pack f
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Night Wanderer (SV6a) Booster Pack | Sealed Packs',
-    'seo_desc' => 'Japanese Night Wanderer (SV6a) Booster Pack, Japanese: sealed packs. Cheaper at 10, 30 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Japanese Night Wanderer (SV6a) Booster Pack, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-stellar-miracle-sv7-booster-pack' => 
   array (
@@ -5259,7 +5259,7 @@ For a quick open, a giveaway or a stream, packs do the job. The price per pack f
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Stellar Miracle (SV7) Booster Pack | Sealed Packs',
-    'seo_desc' => 'Japanese Stellar Miracle (SV7) Booster Pack, Japanese: sealed packs. Cheaper at 10, 30 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Japanese Stellar Miracle (SV7) Booster Pack, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-paradise-dragona-sv7a-booster-pack' => 
   array (
@@ -5274,7 +5274,7 @@ For a quick open, a giveaway or a stream, packs do the job. The price per pack f
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Paradise Dragona (SV7a) Booster Pack | Sealed Packs',
-    'seo_desc' => 'Japanese Paradise Dragona (SV7a) Booster Pack, Japanese: sealed packs. Cheaper at 10, 30 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Japanese Paradise Dragona (SV7a) Booster Pack, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-triplet-beat-sv1a-booster-pack' => 
   array (
@@ -5289,7 +5289,7 @@ For a quick open, a giveaway or a stream, packs do the job. The price per pack f
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Japanese Triplet Beat (SV1a) Booster Pack | Sealed Packs',
-    'seo_desc' => 'Japanese Triplet Beat (SV1a) Booster Pack, Japanese: sealed packs. Cheaper at 10, 30 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Japanese Triplet Beat (SV1a) Booster Pack, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-clay-burst-sv2d-booster-pack' => 
   array (
@@ -5304,7 +5304,7 @@ For a quick open, a giveaway or a stream, packs do the job. The price per pack f
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Japanese Clay Burst (SV2D) Booster Pack | Sealed Packs',
-    'seo_desc' => 'Japanese Clay Burst (SV2D) Booster Pack, Japanese: sealed packs. Cheaper at 10, 30 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Japanese Clay Burst (SV2D) Booster Pack, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-snow-hazard-sv2p-booster-pack' => 
   array (
@@ -5319,7 +5319,7 @@ For a quick open, a giveaway or a stream, packs do the job. The price per pack f
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Snow Hazard (SV2P) Booster Pack | Sealed Packs',
-    'seo_desc' => 'Japanese Snow Hazard (SV2P) Booster Pack, Japanese: sealed packs. Cheaper at 10, 30 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Japanese Snow Hazard (SV2P) Booster Pack, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-lost-abyss-s11-booster-pack' => 
   array (
@@ -5334,7 +5334,7 @@ Single packs and blisters are the low-cost way to try [Lost Abyss](set:lost-abys
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Lost Abyss (S11) Booster Pack | Sealed Packs',
-    'seo_desc' => 'Japanese Lost Abyss (S11) Booster Pack, Japanese: sealed packs. Cheaper at 10, 30 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Japanese Lost Abyss (S11) Booster Pack, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-paradigm-trigger-s12-booster-pack' => 
   array (
@@ -5349,7 +5349,7 @@ Single packs and blisters are the low-cost way to try [Paradigm Trigger](set:par
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Paradigm Trigger (S12) Booster Pack | Sealed Packs',
-    'seo_desc' => 'Japanese Paradigm Trigger (S12) Booster Pack, Japanese: sealed packs. Cheaper at 10, 30 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Japanese Paradigm Trigger (S12) Booster Pack, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-shrouded-fable-booster-pack' => 
   array (
@@ -5364,7 +5364,7 @@ Single packs and blisters are the low-cost way to try [Shrouded Fable](set:shrou
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Shrouded Fable Booster Pack | Sealed Packs',
-    'seo_desc' => 'Shrouded Fable Booster Pack, English: sealed packs. Cheaper at 10, 30 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Shrouded Fable Booster Pack, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-stellar-crown-booster-pack' => 
   array (
@@ -5379,7 +5379,7 @@ For a quick open, a giveaway or a stream, packs do the job. The price per pack f
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Stellar Crown Booster Pack | Sealed Packs',
-    'seo_desc' => 'Stellar Crown Booster Pack, English: sealed packs. Cheaper at 10, 30 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Stellar Crown Booster Pack, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-twilight-masquerade-booster-pack' => 
   array (
@@ -5394,7 +5394,7 @@ Single packs and blisters are the low-cost way to try [Twilight Masquerade](set:
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Twilight Masquerade Booster Pack | Sealed Packs',
-    'seo_desc' => 'Twilight Masquerade Booster Pack, English: sealed packs. Cheaper at 10, 30 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Twilight Masquerade Booster Pack, sealed. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-japanese-clay-burst-snow-hazard-ex-special-set' => 
   array (
@@ -5409,7 +5409,7 @@ Part gift box, part promo card: collections like this sell one at a time and in 
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Japanese Clay Burst & Snow Hazard ex Special Set',
-    'seo_desc' => 'Japanese Clay Burst & Snow Hazard ex Special Set, Japanese: collection box with packs and a promo. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Japanese Clay Burst & Snow Hazard ex Special Set, with booster packs and a promo card. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-center-japan-klara-avery-box-matchless-fighters' => 
   array (
@@ -5424,7 +5424,7 @@ Collection boxes bring a featured promo together with booster packs and extras, 
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Center Japan Klara & Avery Box (Matchless Fighters) (Japanese)',
-    'seo_desc' => 'Center Japan Klara & Avery Box (Matchless Fighters), Japanese: collection box with packs and a promo. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Center Japan Klara & Avery Box (Matchless Fighters), with booster packs and a promo card. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-center-japan-rebellion-crash-box' => 
   array (
@@ -5439,7 +5439,7 @@ Collection boxes bring a featured promo together with booster packs and extras, 
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Center Japan Rebellion Crash Box (Japanese)',
-    'seo_desc' => 'Center Japan Rebellion Crash Box, Japanese: collection box with packs and a promo. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Center Japan Rebellion Crash Box, with booster packs and a promo card. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-center-japan-single-strike-rapid-strike-master-box' => 
   array (
@@ -5454,7 +5454,7 @@ Part gift box, part promo card: collections like this sell one at a time and in 
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Center Japan Single Strike & Rapid Strike Master Box (Japanese)',
-    'seo_desc' => 'Center Japan Single Strike & Rapid Strike Master Box, Japanese: collection box with packs and a promo. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Center Japan Single Strike & Rapid Strike Master Box, with booster packs and a promo card. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-center-japan-pearl-clan-special-set' => 
   array (
@@ -5469,7 +5469,7 @@ Part gift box, part promo card: collections like this sell one at a time and in 
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Center Japan Pearl Clan Special Set (Japanese)',
-    'seo_desc' => 'Center Japan Pearl Clan Special Set, Japanese: collection box with packs and a promo. Cheaper at 4, 6, 10 and 24. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy the Center Japan Pearl Clan Special Set, with booster packs and a promo card. Bulk price from 4 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-mega-evolution-pitch-black-dice-coin-set' => 
   array (
@@ -5484,7 +5484,7 @@ Protect cards from the moment they leave the pack. Standard Pokémon and One Pie
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Pitch Black Dice & Coin Set',
-    'seo_desc' => 'Pitch Black Dice & Coin Set, English: card accessories. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Pitch Black Dice & Coin Set to keep your cards mint. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-30th-celebration-dice-coin-set' => 
   array (
@@ -5499,7 +5499,7 @@ Protect cards from the moment they leave the pack. Standard Pokémon and One Pie
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => '30th Celebration Dice & Coin Set',
-    'seo_desc' => '30th Celebration Dice & Coin Set, English: card accessories. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy 30th Celebration Dice & Coin Set to keep your cards mint. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-30th-anniversary-9-pocket-portfolio' => 
   array (
@@ -5514,7 +5514,7 @@ Good storage keeps cards in the condition they arrived in. Shops can order acces
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => '30th Anniversary 9-Pocket Portfolio',
-    'seo_desc' => '30th Anniversary 9-Pocket Portfolio, English: card accessories. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy 30th Anniversary 9-Pocket Portfolio to keep your cards mint. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'pokemon-chaos-rising-9-pocket-portfolio' => 
   array (
@@ -5529,7 +5529,7 @@ Protect cards from the moment they leave the pack. Standard Pokémon and One Pie
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Chaos Rising 9-Pocket Portfolio',
-    'seo_desc' => 'Chaos Rising 9-Pocket Portfolio, English: card accessories. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Chaos Rising 9-Pocket Portfolio to keep your cards mint. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'ultimate-guard-sidewinder-80-one-piece-luffy' => 
   array (
@@ -5545,7 +5545,7 @@ Protect cards from the moment they leave the pack. Standard Pokémon and One Pie
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Ultimate Guard Sidewinder 80+ Deck Box — One Piece Luffy',
-    'seo_desc' => 'Ultimate Guard Sidewinder 80+ Deck Box — One Piece Luffy, English: card accessories. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Ultimate Guard Sidewinder 80+ Deck Box — One Piece Luffy to keep your cards mint. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'ultimate-guard-sidewinder-80-one-piece-nami' => 
   array (
@@ -5561,7 +5561,7 @@ Good storage keeps cards in the condition they arrived in. Shops can order acces
 
 Every parcel leaves Japan tracked, soon after payment clears. Shipping and an import estimate for your country are shown at checkout.',
     'seo_title' => 'Ultimate Guard Sidewinder 80+ Deck Box — One Piece Nami',
-    'seo_desc' => 'Ultimate Guard Sidewinder 80+ Deck Box — One Piece Nami, English: card accessories. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Ultimate Guard Sidewinder 80+ Deck Box — One Piece Nami to keep your cards mint. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'ultimate-guard-sidewinder-80-one-piece-sanji' => 
   array (
@@ -5577,7 +5577,7 @@ Good storage keeps cards in the condition they arrived in. Shops can order acces
 
 Sent tracked from Japan. Lost or damaged in transit? You choose a replacement or a full refund: see our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Ultimate Guard Sidewinder 80+ Deck Box — One Piece Sanji',
-    'seo_desc' => 'Ultimate Guard Sidewinder 80+ Deck Box — One Piece Sanji, English: card accessories. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Ultimate Guard Sidewinder 80+ Deck Box — One Piece Sanji to keep your cards mint. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
   'ultimate-guard-sidewinder-80-one-piece-zoro' => 
   array (
@@ -5593,6 +5593,6 @@ Protect cards from the moment they leave the pack. Standard Pokémon and One Pie
 
 Ships tracked from Japan with every parcel covered by our [delivery guarantee](page:delivery-guarantee).',
     'seo_title' => 'Ultimate Guard Sidewinder 80+ Deck Box — One Piece Zoro',
-    'seo_desc' => 'Ultimate Guard Sidewinder 80+ Deck Box — One Piece Zoro, English: card accessories. Cheaper at 10, 36 and 100. Shipped tracked from Japan.',
+    'seo_desc' => 'Buy Ultimate Guard Sidewinder 80+ Deck Box — One Piece Zoro to keep your cards mint. Bulk price from 10 units. Genuine stock, shipped tracked from Japan.',
   ),
 );

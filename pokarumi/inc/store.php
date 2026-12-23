@@ -99,7 +99,7 @@ function store_load(){
    replaced item is checked against the exact default it shipped with. Orders, reviews, payment methods,
    photos, stock status, visibility and anything else set in admin are never changed (version 24 takes off
    two rendered pictures that earlier versions put among the product photos themselves). */
-const CONTENT_VERSION = 29;
+const CONTENT_VERSION = 30;
 function content_upgrade($s, $d, $version){
   $new = array_column($d['guides'], null, 'slug');
   /* replace a guide with today's default, but only if it still matches the default it shipped with */
@@ -509,6 +509,71 @@ function content_upgrade($s, $d, $version){
     /* their photos are read straight from assets/catalog-photos (see photos()), so nothing is copied */
     /* the 151 set page described only a box and one card; it now lists the whole set. Replaced only if unedited */
     if(md5((string)($s['sets']['151']['intro'] ?? '')) === '39df16218432414346c94b4fd2fca714' && isset($d['sets']['151']['intro'])) $s['sets']['151']['intro'] = $d['sets']['151']['intro'];
+  }
+  if($version < 30){   /* December 2026: shop wording rewritten (home, categories, the 30th Celebration set, collections, About, FAQ), replaced only where still the old default */
+    foreach(array (
+      'strip_text' => '76df2616d0259342da3fa2aedbb4aa01',
+      'hero_title' => '102ad57251cade7b1bd54d07815d8691',
+      'hero_lede' => 'cfa0d3d3d233fa9a9ffa05451ea4a0fe',
+      'footer_blurb' => 'c333d478787df963b327f529cfb7dc5f',
+      'home_seo_title' => '34a19d92979d5f3c19ebfcb521314f0a',
+      'home_seo_desc' => '79239c3ee122b1a182cb5627a1a80024',
+      'home_intro' => '4453a028244a90982879a3cbeb055dff',
+    ) as $k_=>$m_) if(isset($d['settings'][$k_]) && md5((string)($s['settings'][$k_] ?? '')) === $m_) $s['settings'][$k_] = $d['settings'][$k_];
+    foreach(array (
+      'boxes' => 
+      array (
+        'seo_title' => 'e534f048485aaf9d3e56d031d7040d08',
+        'seo_desc' => 'b97951cee6d7abb87d3ae708a215e38d',
+      ),
+      'etb' => 
+      array (
+        'seo_title' => '25a8b7723ba1a99175dce4cc7032abcf',
+        'seo_desc' => '649f5fe73f5e00ddc6ab709668e81de2',
+      ),
+      'singles' => 
+      array (
+        'seo_title' => '2fef5a2f28d7e7e782d3391e7a136884',
+        'seo_desc' => '6a0e9b3a95b6438bcec9ca6e46be7e8b',
+      ),
+      'accessories' => 
+      array (
+        'seo_title' => '217a7f3a433682847108ad7b97126de3',
+        'seo_desc' => '2ab63da1adb80ea7d02a4a6aac3a5a00',
+      ),
+      'onepiece' => 
+      array (
+        'seo_title' => '40ecf65a8bf446ae3c80267527bfe036',
+        'seo_desc' => 'e891893fae55003d94e8db381df41c3d',
+      ),
+    ) as $c_=>$fs_) foreach($fs_ as $f_=>$m_) if(isset($s['categories'][$c_], $d['categories'][$c_][$f_]) && md5((string)($s['categories'][$c_][$f_] ?? '')) === $m_) $s['categories'][$c_][$f_] = $d['categories'][$c_][$f_];
+    foreach(array (
+      '30th Celebration' => 
+      array (
+        'seo_title' => 'd41d8cd98f00b204e9800998ecf8427e',
+        'seo_desc' => 'd41d8cd98f00b204e9800998ecf8427e',
+      ),
+    ) as $k_=>$fs_) foreach($fs_ as $f_=>$m_) if(isset($s['sets'][$k_], $d['sets'][$k_][$f_]) && md5((string)($s['sets'][$k_][$f_] ?? '')) === $m_) $s['sets'][$k_][$f_] = $d['sets'][$k_][$f_];
+    $dc_ = array_column($d['collections'], null, 'slug');
+    foreach(array (
+      'psa-graded-pokemon-cards' => 
+      array (
+        'seo_title' => '70c5fb390454d5f6eb86314c5291300d',
+      ),
+    ) as $slug_=>$fs_) foreach($s['collections'] ?? [] as $i_=>$c_) if(($c_['slug'] ?? '') === $slug_) foreach($fs_ as $f_=>$m_) if(isset($dc_[$slug_][$f_]) && md5((string)($c_[$f_] ?? '')) === $m_) $s['collections'][$i_][$f_] = $dc_[$slug_][$f_];
+    $dp_ = array_column($d['pages'], null, 'slug');
+    foreach(array (
+      'about' => 'c4af50ccafc7a01529b01d73fd767d46',
+    ) as $slug_=>$m_) foreach($s['pages'] ?? [] as $i_=>$p_) if(($p_['slug'] ?? '') === $slug_ && isset($dp_[$slug_]) && md5(json_encode([$p_['title'] ?? '', $p_['seo_title'] ?? '', $p_['seo_desc'] ?? '', $p_['body'] ?? ''])) === $m_) $s['pages'][$i_] = $dp_[$slug_];
+    $dq_ = array_column($d['faqs'], 1, 0);
+    foreach(array (
+      'Is an Elite Trainer Box English or Japanese?' => '156016ceb393b85f9449dc03ceb0f8a5',
+    ) as $q_=>$m_) foreach($s['faqs'] ?? [] as $i_=>$f_) if(($f_[0] ?? '') === $q_ && md5((string)($f_[1] ?? '')) === $m_ && isset($dq_[$q_])) $s['faqs'][$i_][1] = $dq_[$q_];
+    $have_ = array_column($s['faqs'] ?? [], 0);
+    foreach(array_reverse(array (
+  0 => 5,
+  1 => 6,
+)) as $i_) if(!in_array($d['faqs'][$i_][0], $have_, true)) array_splice($s['faqs'], min($i_, count($s['faqs'] ?? [])), 0, [$d['faqs'][$i_]]);
   }
   $s['settings']['content_version'] = CONTENT_VERSION;
   return $s;

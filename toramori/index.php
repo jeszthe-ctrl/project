@@ -1290,14 +1290,14 @@ $fixed = [
   'cart'     => ['Your order', 'Your order'],
   'checkout' => ['Checkout', 'Checkout'],
   'received' => ['Order received', ''],
-  'how'      => ['How to Order Cards from Japan: Step by Step', 'How ordering works'],
-  'cases'    => ['Factory Cases of Pokémon & One Piece Boxes, Sealed', 'Sealed factory cases'],
+  'how'      => ['How to Order Pokémon Cards from Japan, No Proxy Needed', 'How ordering works'],
+  'cases'    => ['Pokémon Booster Box Cases & ETB Cases, Factory Sealed', 'Sealed factory cases'],
   'moq'      => ['Minimum Quantities & Pack Sizes, Product by Product', 'Minimum quantities'],
   'quote'    => ['Ask for a Bulk Price: Cases, Pallets & Standing Orders', 'Ask for a bulk price'],
   'b2b'      => ['Shop Owners’ List: New Arrivals & Preorder Openings', 'Join the shop owners’ list'],
   'track'    => ['Track Your Order from Japan', 'Track your order'],
-  'reviews'  => ['Customer Reviews: Orders Shipped from Japan', 'Customer reviews'],
-  'shipping' => ['Shipping Cards from Japan: Costs, Times & Import Duty', 'Shipping & customs'],
+  'reviews'  => ['Toramori Reviews: What Collectors Say About Their Orders', 'Customer reviews'],
+  'shipping' => ['Shipping from Japan: Costs, Delivery Times & Import Duty', 'Shipping & customs'],
   'returns'  => ['Returns, Refunds & Cancellations Explained', 'Returns & refunds'],
   'pay'      => ['Pay for your order', ''],
   'payment'  => ['Ways to Pay: Bitcoin, Crypto, Cash App & Bank Transfer', 'Ways to pay'],
@@ -1324,8 +1324,9 @@ switch($page){
       $crumbs[] = [$h1, '', []];
       $tps_ = array_filter($PRODUCTS, fn($p)=>shop_match($p, ['cat'=>$cat, 'lang'=>$f_lang, 'type'=>$f_type, 'series'=>'', 'set'=>'', 'cond'=>'', 'avail'=>'', 'min'=>null, 'max'=>null, 'q'=>'', 'rate'=>1]));
       $from_ = $tps_ ? min(array_map(fn($p)=>min(array_column($p['ladder'], 1)), $tps_)) : 0;
-      $page_title = $h1.' from Japan: Sealed, Priced in the Open';
-      $page_desc = count($tps_).' '.strtolower($h1[0]).substr($h1, 1).' listed with their bulk prices'.($from_ ? ', from $'.number_format($from_, 2) : '').'. '.PTYPES[$f_type][1].' Sent tracked from Japan.';
+      $page_title = $h1.' for sale, shipped from Japan';
+      $hl_ = preg_match('/^(Japanese|English|Pokémon|One Piece|PSA)\b/u', $h1) ? $h1 : mb_strtolower(mb_substr($h1, 0, 1)).mb_substr($h1, 1);
+      $page_desc = 'Shop '.number_format(count($tps_)).' '.$hl_.($from_ ? ', from $'.number_format($from_, 2) : '').', cheaper when you buy more. '.($f_lang !== '' ? 'Genuine and factory fresh, in stock in Japan.' : PTYPES[$f_type][1]).' Tracked shipping from Japan.';
     } elseif($cinfo){
       $crumbs[] = [$cinfo['label'], '', []];
       $page_title = ($cinfo['seo_title'] ?? '') ?: $cinfo['label'].' from Japan';
@@ -1335,8 +1336,8 @@ switch($page){
       [$h1, $page_title, $page_desc] = LANG_PAGES[$f_lang];
       $crumbs[0] = ['Home', 'home', []]; $crumbs[1] = ['Shop', 'catalog', []]; $crumbs[] = [$h1, '', []];
     } else {
-      $page_title = 'Shop All: Pokémon & One Piece Boxes, ETBs, Singles & Slabs';
-      $page_desc  = 'Everything on our shelf: Japanese and English booster boxes, Elite Trainer Boxes, collections, single cards, PSA slabs and One Piece, sent tracked from Japan.';
+      $page_title = 'Shop Pokémon & One Piece Cards: Booster Boxes, ETBs, Singles & PSA';
+      $page_desc  = 'Thousands of Pokémon and One Piece cards in stock in Japan: Japanese and English booster boxes, Elite Trainer Boxes, singles and PSA slabs. Tracked worldwide.';
       $h1 = 'Shop Pokémon & One Piece cards';
     }
     if($pg_num > 1) $page_title .= ' — Page '.$pg_num;
@@ -1356,7 +1357,7 @@ switch($page){
     if(stripos($auto, $plang) === false && strlen($auto) < 34) $auto .= $plang === 'Japanese' ? ' – Japanese, Sealed from Japan' : ' – '.$plang.' Pokémon TCG, Sealed';
     $page_title = ($prod['seo_title'] ?? '') ?: $auto;
     $from = unit_price($prod, $prod['moq']);
-    $page_desc  = ($prod['seo_desc'] ?? '') ?: plain(desc_parts($prod['desc'])[0], 105).' From $'.number_format($from, 2).', shipped tracked from Japan.';
+    $page_desc  = ($prod['seo_desc'] ?? '') ?: plain(desc_parts($prod['desc'])[0], 105).' From $'.number_format($from, 2).'. Genuine, tracked shipping from Japan.';
     break;
   case 'sets':
     $crumbs[] = ['Sets', '', []];
@@ -1392,7 +1393,7 @@ switch($page){
   case 'guides':
     $crumbs[] = ['Guides', '', []];
     $page_title = 'Pokémon Card Guides: Values, Rarity, Grading & Buying';
-    $page_desc  = 'Our Pokémon card guides: what cards are worth, rarity symbols, grading costs, spotting fakes, Japanese vs English cards, where to buy and where to sell.';
+    $page_desc  = 'Free Pokémon card guides: what your cards are worth, rarity symbols, PSA grading, spotting fakes, Japanese vs English cards, and where to buy and sell.';
     $h1 = 'Pokémon card guides';
     break;
   case 'page':
@@ -1404,7 +1405,7 @@ switch($page){
   case 'customs':
     $cname = $COUNTRIES[$ccode];
     $crumbs[] = ['Shipping & customs', 'shipping', []]; $crumbs[] = [$cname, '', []];
-    $page_title = 'Shipping Cards from Japan to '.$cname.': Duty, Tax & Times';
+    $page_title = 'Pokémon Cards from Japan to '.$cname.': Shipping, Duty & Delivery Time';
     $page_desc  = 'Pokémon and One Piece cards sent tracked from Japan to '.$cname.' in '.ship_days($STORE, $ccode, 'standard').'. Import charges: '.lcfirst(customs_brief($cr_ = customs_rule($STORE, $ccode))).($cr_ && !(isset($cr_['estimate']) && !$cr_['estimate']) ? ', estimated at checkout.' : '.');
     $h1 = 'Pokémon cards shipped to '.$cname;
     break;
@@ -1424,19 +1425,19 @@ switch($page){
                     .'How Toramori ships from Japan: tracked delivery, what it costs, how long it takes, and import duty and taxes country by country.',
                   'returns'=>'What can be returned to {brand}, how refunds are paid, what happens with damaged or missing items, and how to cancel an order or preorder.',
                   'faq'=>'Answers about ordering from {brand}: accounts, genuine stock, Japanese or English cards, delivery times, import duty, paying, preorders and returns.',
-                  'how'=>'How to order from {brand}: choose quantities, see the bulk price, check out without an account, pay your way and get tracked delivery from Japan.',
+                  'how'=>'Order Pokémon and One Piece cards from Japan in four steps: no proxy, no lottery, no account. See duty before you pay and track your parcel to the door.',
                   'legal'=>'{brand} seller information under Japan\'s Act on Specified Commercial Transactions: company, address, pricing, payment, delivery and returns.',
                   'legal_ja'=>'{brand}（株式会社一歩）の特定商取引法に基づく表記：販売業者、所在地、販売価格、支払方法、引渡時期、返品について。',
-                  'cases'=>'Sealed factory cases of booster boxes, Elite Trainer Boxes and collections, priced per case and cheaper per box than buying loose, sent from Japan.',
+                  'cases'=>'Factory-sealed Pokémon booster box cases, ETB cases and One Piece cases, cheaper per box than buying loose. Tracked shipping from Japan.',
                   'moq'=>'Every product’s minimum quantity, pack step and best bulk price at {brand}, from single cards at one to booster boxes by the six.',
                   'quote'=>'Send {brand} your list for one price on cases, mixed pallets, standing orders or preorder allocations. Reply within '.(int)$CONFIG['reply_hours'].' hours.',
                   'b2b'=>'A short email for shop owners when new Japanese sets arrive, preorders open or a bulk offer comes up at {brand}.',
                   'track'=>'Look up your {brand} order and its tracking with your order reference and email address.',
-                  'reviews'=>'What collectors and card shops say about ordering from {brand}: product condition, packing and delivery from Japan.',
+                  'reviews'=>'Real reviews from collectors and card shops who ordered from {brand}: how the cards arrived, how they were packed and how fast they came from Japan.',
                   'payment'=>'How to pay {brand}: Bitcoin on your order page, other crypto, Cash App, Apple Pay, UK bank transfer, and how stock holds and invoices work.',
                   'contact'=>'Email or live-chat {brand} about stock, bulk prices, delivery to your country or an existing order. Reply within '.(int)$CONFIG['reply_hours'].' hours.'][$page] ?? '';
 }
-if($page_desc === '') $page_desc = 'Pokémon and One Piece cards from Japan: booster boxes, Elite Trainer Boxes, collections, singles and slabs, with bulk prices and tracked delivery.';
+if($page_desc === '') $page_desc = 'Japanese and English Pokémon cards and One Piece booster boxes, in stock in Japan. No proxy, no lottery, tracked shipping and duty shown at checkout.';
 if($pg_num > 1 && in_array($page, ['set', 'collection'], true)) $page_title .= ' — Page '.$pg_num;
 /* admin-written titles can use {brand} and the other placeholders, like the page text */
 $page_title = fill($page_title); $page_desc = fill($page_desc); $h1 = fill($h1);
@@ -3371,16 +3372,16 @@ footer .legal a{color:#E9E2D6}
   ])); ?>
   <section class="hero thero"><div class="wrap hgrid">
     <div class="hcopy">
-      <span class="ey">Shipped tracked from Japan · <span lang="ja">日本から発送</span></span>
+      <span class="ey">In stock in Japan · ships in <?= (int)$CONFIG['hold_hours'] ?> hours · <span lang="ja">日本から発送</span></span>
       <h1><?= h($CONFIG['hero_title']) ?></h1>
       <p class="lede"><?= h($CONFIG['hero_lede']) ?></p>
       <form class="search hero-search" action="<?= empty($CONFIG['pretty_urls']) ? 'index.php' : 'shop' ?>" method="get" role="search">
         <?php if(empty($CONFIG['pretty_urls'])): ?><input type="hidden" name="p" value="catalog"><?php endif; ?>
         <label class="sr" for="hq">Search the catalogue</label>
-        <input id="hq" type="search" name="q" placeholder="Try 151 booster box, Charizard or OP-09">
+        <input id="hq" type="search" name="q" placeholder="Try 151, Charizard or OP-09">
         <button type="submit">Search</button>
       </form>
-      <p class="hpop"><span>Popular:</span>
+      <p class="hpop"><span>Collectors are buying:</span>
         <?php foreach(array_filter([nav_type('booster-boxes', 'Japanese booster boxes', ['lang'=>'japanese']), nav_type('etb'), nav_type('singles', 'Japanese singles', ['lang'=>'japanese']), nav_type('graded'), nav_cat('onepiece', 'One Piece'), ['Preorders', url('catalog', ['avail'=>'preorder'])]]) as [$pl_, $pu_]): ?><a href="<?= h($pu_) ?>"><?= h($pl_) ?></a><?php endforeach; ?></p>
     </div>
     <?php if(count($htiles) >= 2): ?>
@@ -3396,22 +3397,22 @@ footer .legal a{color:#E9E2D6}
   </div></section>
   <?php $max_off = 0; foreach($in_stock as $p_){ $t_ = tiers($p_); $max_off = max($max_off, (int)end($t_)[2]); } ?>
   <section class="statband"><div class="wrap stats<?= $max_off >= 5 ? '' : ' n3' ?>">
-    <div><strong><?= number_format(count($in_stock)) ?></strong>products ready to ship</div>
-    <?php if($max_off >= 5): ?><div><strong>Up to <?= $max_off ?>%</strong>off at bulk quantities</div><?php endif; ?>
-    <div><strong><?= (int)$CONFIG['hold_hours'] ?> hours</strong>from payment to dispatch</div>
-    <div><strong>No account</strong>needed to see or order</div>
+    <div><strong><?= number_format(count($in_stock)) ?></strong>boxes and cards in stock now</div>
+    <?php if($max_off >= 5): ?><div><strong>Up to <?= $max_off ?>% off</strong>when you buy more of one item</div><?php endif; ?>
+    <div><strong><?= (int)$CONFIG['hold_hours'] ?> hours</strong>from payment to tracked dispatch</div>
+    <div><strong>No proxy</strong>no lottery, no Japanese address needed</div>
   </div></section>
 
   <?php /* shop by brand: six equal cards, all in the same white style, so no range is favoured.
      Each card shows one photo of its newest product, never the same product twice */
   $lang_ = fn($l)=>array_filter($PRODUCTS, fn($p)=>$p['cat'] !== 'onepiece' && $p['cat'] !== 'accessories' && product_lang($p) === $l);
   $bt_ = [];
-  if($ps_ = $lang_('English')) $bt_[] = ['Pokémon English', url('catalog', ['lang'=>'english']), $ps_, 'ETBs, booster boxes, bundles and UPCs.'];
-  if($ps_ = $lang_('Japanese')) $bt_[] = ['Pokémon Japanese', url('catalog', ['lang'=>'japanese']), $ps_, 'Sealed boxes and singles, printed and sent from Japan.'];
-  if(isset($CATEGORIES['onepiece']) && ($ps_ = array_filter($PRODUCTS, fn($p)=>$p['cat'] === 'onepiece'))) $bt_[] = ['One Piece Card Game', url('catalog', ['cat'=>'onepiece']), $ps_, 'Main sets, Extra and Premium Boosters, starter decks.'];
-  if(($c_ = collection_by_slug('pokemon-center-elite-trainer-boxes')) && ($ps_ = collection_products($c_))) $bt_[] = ['Pokémon Center ETBs', url('collection', ['c'=>'pokemon-center-elite-trainer-boxes']), $ps_, 'The official-store ETB for every recent set.'];
-  if(($c_ = collection_by_slug('pokemon-ultra-premium-collections')) && ($ps_ = collection_products($c_))) $bt_[] = ['Ultra-Premium Collections', url('collection', ['c'=>'pokemon-ultra-premium-collections']), $ps_, 'The top tier of Pokémon sealed product.'];
-  if(isset($CATEGORIES['accessories']) && ($ps_ = array_filter($PRODUCTS, fn($p)=>$p['cat'] === 'accessories'))) $bt_[] = ['Accessories', url('catalog', ['cat'=>'accessories']), $ps_, 'Sleeves, binders, deck boxes and playmats.'];
+  if($ps_ = $lang_('English')) $bt_[] = ['Pokémon English', url('catalog', ['lang'=>'english']), $ps_, 'Elite Trainer Boxes, booster boxes and UPCs, factory sealed.'];
+  if($ps_ = $lang_('Japanese')) $bt_[] = ['Pokémon Japanese', url('catalog', ['lang'=>'japanese']), $ps_, 'Boxes and singles from sets that land months before English.'];
+  if(isset($CATEGORIES['onepiece']) && ($ps_ = array_filter($PRODUCTS, fn($p)=>$p['cat'] === 'onepiece'))) $bt_[] = ['One Piece Card Game', url('catalog', ['cat'=>'onepiece']), $ps_, 'OP booster boxes, Extra Boosters and starter decks.'];
+  if(($c_ = collection_by_slug('pokemon-center-elite-trainer-boxes')) && ($ps_ = collection_products($c_))) $bt_[] = ['Pokémon Center ETBs', url('collection', ['c'=>'pokemon-center-elite-trainer-boxes']), $ps_, 'The Pokémon Center edition of every recent ETB.'];
+  if(($c_ = collection_by_slug('pokemon-ultra-premium-collections')) && ($ps_ = collection_products($c_))) $bt_[] = ['Ultra-Premium Collections', url('collection', ['c'=>'pokemon-ultra-premium-collections']), $ps_, 'The biggest, most collectable boxes Pokémon makes.'];
+  if(isset($CATEGORIES['accessories']) && ($ps_ = array_filter($PRODUCTS, fn($p)=>$p['cat'] === 'accessories'))) $bt_[] = ['Accessories', url('catalog', ['cat'=>'accessories']), $ps_, 'Sleeves, binders and deck boxes to keep cards mint.'];
   $used_ = [];
   foreach($bt_ as &$b_){
     $b_[4] = '';
@@ -3419,8 +3420,8 @@ footer .legal a{color:#E9E2D6}
   } unset($b_);
   if($bt_): ?>
   <section class="hsec brands"><div class="wrap">
-    <div class="sechead" data-rv><div><span class="ey">Start here · はじめに</span><h2>Pick your game and language</h2>
-      <p>Japanese or English Pokémon, the One Piece Card Game, and the sleeves and binders to keep it all safe.</p></div>
+    <div class="sechead" data-rv><div><span class="ey">Shop by game · ゲーム別</span><h2>What do you collect?</h2>
+      <p>Japanese or English Pokémon, the One Piece Card Game, or the sleeves and binders that keep your pulls mint.</p></div>
       <a href="<?= url('catalog') ?>">See everything →</a></div>
     <ul class="bgrid">
       <?php foreach($bt_ as [$bl, $bu, $bps, $bd, $bph]): ?>
@@ -3443,13 +3444,13 @@ footer .legal a{color:#E9E2D6}
   $eng_ = $orderable(array_filter($PRODUCTS, fn($p)=>product_lang($p) === 'English' && in_array($p['cat'], ['etb', 'boxes', 'premium'], true) && $p['status'] !== 'preorder' && empty($p['pack'])));
   usort($eng_, fn($a, $b)=>[$a['status'] !== 'new', $b['ladder'][0][1]] <=> [$b['status'] !== 'new', $a['ladder'][0][1]]);
   $rails = [
-    ['Just landed & coming soon', 'The newest sets on our shelf and the next ones to arrive. Preorders are paid only when stock is allocated to you.',
+    ['New in & up for preorder', 'Fresh releases and the sets landing next. Reserve yours now: you only pay once your stock is confirmed.',
       new_first($orderable(array_filter($PRODUCTS, fn($p)=>in_array($p['status'], ['new', 'preorder'], true)))), 'All preorders', url('catalog', ['avail'=>'preorder']), count(array_filter($PRODUCTS, fn($p)=>$p['status'] === 'preorder'))],
-    ['English Pokémon, sealed', 'Elite Trainer Boxes and their Pokémon Center editions, 36-pack booster boxes and Ultra-Premium Collections.',
+    ['English Pokémon, factory sealed', 'Elite Trainer Boxes, Pokémon Center editions, 36-pack booster boxes and Ultra-Premium Collections, ready to ship.',
       $eng_, 'All English', url('catalog', ['lang'=>'english'])],
-    ['Straight from Japan: booster boxes', 'Japanese boxes in their shrink wrap, from this year’s Mega Evolution sets back to Eevee Heroes and Blue Sky Stream.',
+    ['Japanese Pokémon booster boxes', 'Shrink-wrapped boxes straight from Japan, from the newest Mega Evolution sets back to fan favourites like Eevee Heroes.',
       $orderable($coll_('japanese-pokemon-booster-boxes')), 'All Japanese boxes', url('collection', ['c'=>'japanese-pokemon-booster-boxes'])],
-    ['One Piece Card Game', 'Booster boxes from OP-01 Romance Dawn to the newest release, Extra and Premium Boosters and ready-to-play starter decks.',
+    ['One Piece Card Game booster boxes', 'Every main set from OP-01 Romance Dawn to the newest release, plus Extra Boosters, Premium Boosters and starter decks.',
       isset($CATEGORIES['onepiece']) ? $orderable(array_filter($PRODUCTS, fn($p)=>$p['cat'] === 'onepiece')) : [], 'All One Piece', isset($CATEGORIES['onepiece']) ? url('catalog', ['cat'=>'onepiece']) : ''],
   ];
   foreach($rails as $ri_=>$rail_): [$rt, $rs, $rp, $rl, $ru] = $rail_; $rn_ = $rail_[5] ?? count($rp); if(count($rp) < 3) continue;
@@ -3478,8 +3479,8 @@ footer .legal a{color:#E9E2D6}
   }
   if(count($types_) > 3): ?>
   <section class="hsec types"><div class="wrap">
-    <div class="sechead" data-rv><div><span class="ey">Browse by format · 種類</span><h2>What are you looking for?</h2>
-      <p>Choose a format, then filter by game, language, series or set.</p></div>
+    <div class="sechead" data-rv><div><span class="ey">Shop by product · 種類</span><h2>Booster box, ETB or a single card?</h2>
+      <p>Pick what you are after, then narrow it down by game, language or set.</p></div>
       <a href="<?= url('catalog') ?>">All products →</a></div>
     <ul class="tgrid">
       <?php foreach($types_ as [$tl_, $tu_, $tn_, $tp_]): ?>
@@ -3531,23 +3532,23 @@ footer .legal a{color:#E9E2D6}
   <?php endif; ?>
 
   <section class="hsec steps-sec"><div class="wrap">
-    <div class="sechead" data-rv><div><span class="ey">Ordering · ご注文の流れ</span><h2>From our shelf to your door</h2><p>No account, no quote to wait for: four steps and it is on its way.</p></div><a href="<?= url('how') ?>">How ordering works →</a></div>
+    <div class="sechead" data-rv><div><span class="ey">Ordering · ご注文の流れ</span><h2>Ordering takes about a minute</h2><p>No account to make and no quote to wait for. Four steps and your cards are on their way from Japan.</p></div><a href="<?= url('how') ?>">How ordering works →</a></div>
     <?php steps_block($CONFIG); ?>
   </div></section>
 
   <section class="hsec why"><div class="wrap">
-    <div class="sechead" data-rv><div><span class="ey">The tiger’s promise · 虎の約束</span><h2>Why order from <?= h($CONFIG['brand']) ?></h2>
-      <p>Whether it is one card or a case of boxes, every order gets the same care.</p></div>
+    <div class="sechead" data-rv><div><span class="ey">The tiger’s promise · 虎の約束</span><h2>Japanese cards, without the usual hassle</h2>
+      <p>Buying from Japan used to mean proxy fees, raffles and surprise bills at the door. Here is what you get instead, whether you order one card or a case.</p></div>
       <?php if(info_page('authenticity')): ?><a href="<?= h(url('page', ['pg'=>'authenticity'])) ?>">Our authenticity guarantee →</a><?php endif; ?></div>
     <div class="whygrid">
       <div data-rv><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5v-9ZM3.5 7.5 12 12m0 0 8.5-4.5M12 12v9"/></svg></span>
-        <b>Genuine, sealed</b><span>Stock comes through Japanese distribution and leaves in its factory wrap. Never resealed, never reprinted.</span></div>
+        <b>Genuine, factory sealed</b><span>Our stock comes through Japanese distribution and ships in its original wrap. Never resealed, never reprinted, never a fake.</span></div>
       <div data-rv><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 18 10 12l3 3 7-8M15 7h5v5"/></svg></span>
-        <b>Prices in the open</b><span>Everyone sees every price break, and the cart applies it as you add more. No account, no code.</span></div>
+        <b>No proxy, no lottery</b><span>You buy straight from our stock in Japan at the price on the page. Add more of one item and the bulk price kicks in by itself.</span></div>
       <div data-rv><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg></span>
-        <b>Guarded to your door</b><span>Every parcel leaves Japan tracked. Lost or damaged? You choose a replacement or a full refund<?= info_page('delivery-guarantee') ? ': <a href="'.h(url('page', ['pg'=>'delivery-guarantee'])).'">our delivery guarantee</a>' : '' ?>.</span></div>
+        <b>Tracked and guaranteed</b><span>Every parcel leaves Japan tracked, and checkout shows the import duty before you pay. Lost or damaged? Pick a replacement or a full refund<?= info_page('delivery-guarantee') ? ': <a href="'.h(url('page', ['pg'=>'delivery-guarantee'])).'">our delivery guarantee</a>' : '' ?>.</span></div>
       <div data-rv><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 5h16v11H9l-5 4V5Z"/></svg></span>
-        <b>Real people, quick replies</b><span>Email answered within <?= (int)$CONFIG['reply_hours'] ?> hours<?= trim($CONFIG['chat_code'] ?? '') !== '' ? ', or live chat' : '' ?>.</span></div>
+        <b>A real team in Japan</b><span>Questions about a set, a card or a big order? We answer email within <?= (int)$CONFIG['reply_hours'] ?> hours<?= trim($CONFIG['chat_code'] ?? '') !== '' ? ', and live chat is open on every page' : '' ?>.</span></div>
     </div>
   </div></section>
 
@@ -3559,10 +3560,10 @@ footer .legal a{color:#E9E2D6}
     </div>
     <aside data-rv>
       <div class="spec">
-        <div class="spech">Toramori in numbers</div>
+        <div class="spech">The short version</div>
         <div><span>Ranges</span><span>Pokémon English &amp; Japanese · One Piece</span></div>
         <div><span>Bulk tiers</span><span>4+ · 6+ · 10+ · 24+</span></div>
-        <div><span>Account needed</span><span>No</span></div>
+        <div><span>Account needed</span><span>None, just check out</span></div>
         <div><span>Stock hold on order</span><span><?= (int)$CONFIG['hold_hours'] ?> hours</span></div>
         <div><span>Dispatch after payment</span><span>Within <?= (int)$CONFIG['hold_hours'] ?> hours</span></div>
         <?php if(free_ship_usd($STORE)): ?><div><span>Free shipping</span><span>Orders over <?= money_whole(free_ship_usd($STORE)) ?></span></div><?php endif; ?>
@@ -3577,12 +3578,12 @@ footer .legal a{color:#E9E2D6}
 
 
   <?php /* the questions buyers ask most, answered on the page */
-  $hq_ = []; foreach($STORE['faqs'] ?? [] as $f_) if(preg_match('/minimum order|have to order|wholesale account|ship worldwide|international shipping|import duty|preorder|reserve a set|authentic|genuine|English or Japanese|damaged|lost/i', $f_[0])) $hq_[] = [fill($f_[0]), fill($f_[1])];
+  $hq_ = []; foreach($STORE['faqs'] ?? [] as $f_) if(preg_match('/proxy|fewer packs|minimum order|have to order|wholesale account|ship worldwide|international shipping|import duty|preorder|reserve a set|authentic|genuine|English or Japanese|damaged|lost/i', $f_[0])) $hq_[] = [fill($f_[0]), fill($f_[1])];
   if($hq_): ?>
   <section class="hsec"><div class="wrap two2 hfaq">
     <div>
-      <h2>Good to know before you order</h2>
-      <p class="sub">The questions we are asked most. Something else? <a href="<?= url('contact') ?>">Write to us</a> and a member of our team answers within <?= (int)$CONFIG['reply_hours'] ?> hours.</p>
+      <h2>Questions before you buy?</h2>
+      <p class="sub">The answers collectors ask for most. Still unsure? <a href="<?= url('contact') ?>">Write to us</a> and someone from our team replies within <?= (int)$CONFIG['reply_hours'] ?> hours.</p>
       <p><a class="btn g" href="<?= url('faq') ?>">All questions →</a></p>
     </div>
     <div class="faqlist" data-rv>
@@ -3595,8 +3596,8 @@ footer .legal a{color:#E9E2D6}
 
   <?php if($GUIDES): ?>
   <section class="hsec alt"><div class="wrap">
-    <div class="sechead" data-rv><div><span class="ey">Guides · ガイド</span><h2>Card guides from our team</h2>
-      <p>What cards are worth, how rarity and grading work, how to spot a fake and where to buy and sell.</p></div>
+    <div class="sechead" data-rv><div><span class="ey">Guides · ガイド</span><h2>Know your cards</h2>
+      <p>What your Pokémon cards are worth, Japanese vs English, rarity symbols, grading and how to spot a fake, from people who handle cards every day.</p></div>
       <a href="<?= url('guides') ?>">All <?= count($GUIDES) ?> guides →</a></div>
     <?php $hg_ = guides_list(PAGE_GUIDES['home']); if(count($hg_) < 8) $hg_ = array_merge($hg_, array_filter($GUIDES, fn($g)=>!in_array($g['slug'], PAGE_GUIDES['home'], true)));
     guide_cards(array_slice($hg_, 0, 8)); ?>
@@ -3790,7 +3791,7 @@ footer .legal a{color:#E9E2D6}
         <?php endif; ?>
         <div class="buyrow">
           <?php if(can_order($prod)): stepper($prod, 'qty', $prod['moq'], $prod['moq']); ?>
-          <button class="btn" type="submit"><?= $prod['status']==='preorder'?'Add preorder':'Add to order' ?></button>
+          <button class="btn" type="submit"><?= $prod['status']==='preorder'?'Preorder now':'Add to cart' ?></button>
           <?php else: ?>
           <button class="btn" type="submit" disabled>Sold out</button>
           <?php endif; ?>
@@ -5142,7 +5143,7 @@ function include_card($p){
       <input type="hidden" name="id" value="<?= h($p['id']) ?>"><input type="hidden" name="from" value="<?= h(here_path()) ?>"><button type="submit" class="hp" tabindex="-1" aria-hidden="true">Add</button>
       <?php if(can_order($p)): tier_chips($p); ?>
       <div class="buyrow"><?php stepper($p, 'qty', $p['moq'], $p['moq']); ?>
-      <button class="btn" type="submit">Add</button></div>
+      <button class="btn" type="submit"><?= $p['status'] === 'preorder' ? 'Preorder' : 'Add to cart' ?></button></div>
       <div class="live" aria-live="polite"></div>
       <?php else: ?>
       <button class="btn" type="submit" disabled>Sold out</button>
@@ -5516,13 +5517,13 @@ function guide_cards($guides){ ?>
 
 function steps_block($CONFIG){ ?>
   <div class="steps" data-rv>
-    <div><div class="n">01</div><h3>Fill your cart</h3>
-      <p>Add what you want. Buy more of one item and the bulk price appears in the cart straight away. No sign-up needed.</p></div>
-    <div><div class="n">02</div><h3>Check out in a minute</h3>
-      <p>Your name, email and delivery address, nothing more. Your items are set aside for <?= (int)$CONFIG['hold_hours'] ?> hours while you pay.</p></div>
-    <div><div class="n">03</div><h3>Pay the way you prefer</h3>
-      <p>Bitcoin is paid on your order page. For other methods we email payment details within <?= (int)$CONFIG['reply_hours'] ?> hours.</p></div>
-    <div><div class="n">04</div><h3>Packed and on its way</h3>
-      <p>We pack within <?= (int)$CONFIG['hold_hours'] ?> hours of payment and send it tracked by EMS, DHL or FedEx. The tracking number comes by email.</p></div>
+    <div><div class="n">01</div><h3>Add your cards</h3>
+      <p>Pick a box, a single or a whole case. Buy more of one item and the lower price shows in your cart right away.</p></div>
+    <div><div class="n">02</div><h3>Check out, no account</h3>
+      <p>Just your name, email and address. You see shipping and import duty before you confirm, and we hold your items for <?= (int)$CONFIG['hold_hours'] ?> hours while you pay.</p></div>
+    <div><div class="n">03</div><h3>Pay your way</h3>
+      <p>Choose a payment method at checkout. Bitcoin is paid on the spot; for other methods your invoice arrives by email within <?= (int)$CONFIG['reply_hours'] ?> hours.</p></div>
+    <div><div class="n">04</div><h3>Tracked from Japan</h3>
+      <p>We pack your order with care within <?= (int)$CONFIG['hold_hours'] ?> hours of payment and ship it by EMS, DHL or FedEx. Your tracking number comes by email.</p></div>
   </div>
 <?php }

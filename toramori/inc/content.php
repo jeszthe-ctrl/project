@@ -12,31 +12,37 @@ if(!defined('FK_ROOT')){ http_response_code(404); exit; }
 return array (
   'settings' => 
   array (
-    'strip_text' => 'Shipped tracked from Japan · Japanese & English Pokémon, One Piece · Every bulk price on show',
-    'hero_title' => 'Japan’s card shelf, open to the world.',
-    'hero_lede' => 'Pokémon and One Piece cards sent from Japan: Japanese and English booster boxes, Elite Trainer Boxes, collections, singles and graded slabs. One price list for everyone, from a collector buying one card to a shop buying by the case. No sign-up, no waiting for a quote.',
-    'footer_blurb' => 'Toramori (トラモリ) is an independent trading card distributor in Japan. Tora is tiger and mori is to guard: a tiger looking after your order, from our shelf to your door.',
-    'home_seo_title' => 'Toramori: Japanese & English Pokémon Cards Shipped from Japan',
-    'home_seo_desc' => 'Pokémon and One Piece cards from Japan: booster boxes, Elite Trainer Boxes, singles and PSA slabs, priced in the open with bulk breaks, shipped tracked worldwide.',
-    'home_intro' => '## A card shop in Japan with its doors open to everyone
+    'strip_text' => 'Ships tracked from Japan in 48 hours · No proxy, no lottery · Bulk prices on every listing',
+    'hero_title' => 'Japanese Pokémon cards, sent straight from Japan.',
+    'hero_lede' => 'Skip the proxy fees and the Pokémon Center lottery. Order booster boxes, singles, PSA slabs and One Piece cards from our stock in Japan, see the import duty before you pay, and follow your parcel all the way to your door.',
+    'footer_blurb' => 'Toramori (トラモリ) is an independent card shop in Japan. Tora means tiger and mori means to guard: we look after your order from our shelf to your door.',
+    'home_seo_title' => 'Japanese Pokémon Cards & Booster Boxes from Japan | Toramori',
+    'home_seo_desc' => 'Buy Japanese and English Pokémon booster boxes, singles, PSA graded cards and One Piece cards from Japan. No proxy, no lottery, duty shown at checkout.',
+    'home_intro' => '## Buy Japanese Pokémon cards online, straight from Japan
 
-{brand} sells Pokémon Trading Card Game and One Piece Card Game product from Japan, sealed and single, Japanese and English. The prices you see are the prices everyone sees: a collector buying one card and a shop buying a case of booster boxes use the same listings, and the unit price drops as the quantity rises.
+{brand} is a card shop in Japan that ships worldwide. We stock Japanese and English Pokémon cards and the One Piece Card Game: sealed booster boxes, Elite Trainer Boxes, single cards and PSA graded slabs. You buy from our own stock at the price on the page. No proxy service, no Pokémon Center lottery, no Japanese address.
 
-### Sealed Pokémon, both languages
+Everyone pays the same prices, whether you want one card or a case of boxes. Add more of the same item and the unit price drops in your cart, with no code and no account.
 
-Japanese sets come out first, often months ahead, and Japanese prints are loved for their finish. Start with the [Japanese booster boxes](cards:japanese-pokemon-booster-boxes): new [Mega Evolution](set:mega-evolution) sets, [30th Celebration](set:30th-celebration) and older favourites such as [Eevee Heroes](set:eevee-heroes-s6a). On the English side there are [Elite Trainer Boxes](category:etb), the [Pokémon Center editions](cards:pokemon-center-elite-trainer-boxes), [36-pack booster boxes](cards:english-pokemon-booster-boxes) and [Ultra-Premium Collections](cards:pokemon-ultra-premium-collections), from [Flowing Fists](set:flowing-fists) preorders back to [Evolving Skies](set:evolving-skies).
+### Japanese Pokémon booster boxes
 
-### Single cards and slabs
+Japanese sets come out months before their English versions, and collectors love them for their print quality and crisp card stock. Start with our [Japanese booster boxes](cards:japanese-pokemon-booster-boxes): the newest [Mega Evolution](set:mega-evolution) sets, [30th Celebration](set:30th-celebration) and fan favourites like [Eevee Heroes](set:eevee-heroes-s6a). New to Japanese cards? Our guide to [Japanese vs English Pokémon cards](guide:japanese-pokemon-cards) explains the differences.
 
-Thousands of [single cards](category:singles), each listed with its set, number, rarity and finish, so you buy the exact print you want. Chase cards sit alongside the commons and uncommons that finish a set, and [PSA graded cards](cards:psa-graded-pokemon-cards) come in their original slabs. New to the symbols? Read [Pokémon card rarities](guide:pokemon-card-rarities).
+### English Pokémon, factory sealed
+
+[Elite Trainer Boxes](category:etb), their [Pokémon Center editions](cards:pokemon-center-elite-trainer-boxes), [36-pack booster boxes](cards:english-pokemon-booster-boxes) and [Ultra-Premium Collections](cards:pokemon-ultra-premium-collections), from [Flowing Fists](set:flowing-fists) preorders back to [Evolving Skies](set:evolving-skies).
+
+### Single cards and PSA slabs
+
+Thousands of [single cards](category:singles), each listed by set, number, rarity and finish, so you get the exact print you want, from chase cards to the last commons you need to finish a set. [PSA graded cards](cards:psa-graded-pokemon-cards) ship in their original slabs with a certification number you can check. Not sure what a symbol means? See [Pokémon card rarities](guide:pokemon-card-rarities).
 
 ### One Piece Card Game
 
-[One Piece booster boxes](cards:one-piece-booster-boxes) from OP-01 Romance Dawn onwards, Extra and Premium Boosters, and [starter decks](cards:one-piece-starter-decks) for new players and event tables.
+[One Piece booster boxes](cards:one-piece-booster-boxes) from OP-01 Romance Dawn to the newest set, Extra and Premium Boosters, and [starter decks](cards:one-piece-starter-decks) for new players and event tables.
 
-## How an order works here
+## What happens when you order
 
-Pick your quantities and the cart applies the bulk price on its own. Checkout shows shipping and an estimate of import charges for your country before you pay. Your stock is held while you pay, then it leaves Japan with tracking. [Preorders](page:preorders) are invoiced when stock is allocated. Every parcel is covered by our [delivery guarantee](page:delivery-guarantee), and everything we sell is [genuine and factory sealed](page:authenticity).',
+Your cart shows the bulk price as you add items. Checkout shows shipping and an estimate of import duty for your country before you pay, so there are no surprises at the door. We hold your stock while you pay, then pack it and send it tracked from Japan. [Preorders](page:preorders) are only invoiced once your stock is confirmed. Every parcel is covered by our [delivery guarantee](page:delivery-guarantee), and everything we sell is [genuine and factory sealed](page:authenticity).',
     'shipping_policy' => 'Every {brand} order leaves Japan tracked. This page explains, in plain words, how we ship, what it costs, how long it takes and how customs works. The shipping price at checkout is the one that applies to your order.
 
 ## Rates
@@ -199,75 +205,85 @@ Email [{email}](mailto:{email}) with your order reference, your tracking number 
     ),
     2 => 
     array (
+      0 => 'Why does a Japanese booster box have fewer packs than an English one?',
+      1 => 'Japanese main-set boxes hold 30 packs of 5 cards, English boxes 36 packs of 10. Special Japanese sets use smaller boxes, often 20 packs of 7 cards. Japanese boxes cost less, come out months earlier and are loved for their print quality.',
+    ),
+    3 => 
+    array (
+      0 => 'Do I need a proxy service to buy Japanese Pokémon cards?',
+      1 => 'No. {brand} is a shop in Japan, so you buy straight from our stock and we ship to you. There is no proxy fee, no Japanese address, no Pokémon Center lottery and no second shipping leg through a forwarding warehouse.',
+    ),
+    4 => 
+    array (
       0 => 'Do you sell Japanese or English Pokémon cards?',
       1 => 'Both. Every listing names its language in the title and the details. Elite Trainer Boxes only exist in English; most booster boxes and singles come in both languages, and the two versions are listed separately.',
     ),
-    3 => 
+    5 => 
     array (
       0 => 'Which countries do you ship to?',
       1 => 'Every country we can reach by post or courier. Orders leave Japan tracked, and checkout shows the exact shipping cost for your address before you pay. If your country is missing from the list, email {email} and we will quote it.',
     ),
-    4 => 
+    6 => 
     array (
       0 => 'How long does delivery take?',
       1 => 'We ship within {hold_hours} hours of payment. After that, {standard} takes {standard_days} and {express} takes {express_days}, tracked door to door. Customs checks and public holidays can add a few days.',
     ),
-    5 => 
+    7 => 
     array (
       0 => 'What does shipping cost?',
       1 => 'It depends on the packed weight and where it is going. Checkout works it out for your order before you pay, and {standard} delivery is free once the goods come to more than {free_ship}.',
     ),
-    6 => 
+    8 => 
     array (
       0 => 'Will I pay import duty or VAT?',
       1 => 'Usually, yes: our prices do not include import charges. Checkout shows an estimate for your country. For US orders sent by {standard} with goods up to US$2,500, we prepay the duty and add it to the order, so nothing is due when the parcel arrives.',
     ),
-    7 => 
+    9 => 
     array (
       0 => 'How do bulk prices work?',
       1 => 'Each listing shows its price ladder, for example cheaper at 4, 6, 10 and 24 units. Change the quantity and the unit price changes with it, in the cart and on the invoice. There is no code to enter.',
     ),
-    8 => 
+    10 => 
     array (
       0 => 'Is there a minimum order?',
       1 => 'Each product sets its own minimum. Single cards and most accessories start at one; sealed boxes usually start at the quantity they are packed in, often 4 or 6. The quantity box only lets you pick amounts that ship cleanly.',
     ),
-    9 => 
+    11 => 
     array (
       0 => 'How can I pay?',
       1 => 'Choose at checkout from the methods offered for your country. Some are paid straight away on the next page; for the rest we email an invoice with payment details within {reply_hours} hours. Our payment page lists every option.',
     ),
-    10 => 
+    12 => 
     array (
       0 => 'How long is my stock held?',
       1 => 'From the moment you order, the stock is reserved in your name for {hold_hours} hours while you pay. If payment does not arrive in that time, it goes back on sale.',
     ),
-    11 => 
+    13 => 
     array (
       0 => 'Can I preorder new sets?',
       1 => 'Yes. Coming sets are marked Preorder. You lock in the quantity and price now, we invoice once stock is allocated to you, and the order ships as soon as it reaches us.',
     ),
-    12 => 
+    14 => 
     array (
       0 => 'Where is my order?',
       1 => 'The tracking number is emailed the moment your label is created. You can also look up your order at any time on the Track an order page with your order reference and email address.',
     ),
-    13 => 
+    15 => 
     array (
       0 => 'What if my parcel arrives damaged or something is missing?',
       1 => 'Email us within 7 days of delivery with your order reference and photos. For each damaged, missing or wrong item you choose a replacement or a full refund, shipping included. Our delivery guarantee page explains it in full.',
     ),
-    14 => 
+    16 => 
     array (
       0 => 'Can I return an item I no longer want?',
       1 => 'Unopened sealed product can come back if you ask within 7 days of delivery and we agree. Opened boxes and packs cannot be returned, because their contents can no longer be checked.',
     ),
-    15 => 
+    17 => 
     array (
       0 => 'Can I cancel an order?',
       1 => 'Yes, free of charge at any time before it ships. Email {email} with your order reference.',
     ),
-    16 => 
+    18 => 
     array (
       0 => 'Do Japanese and English cards fit the same sleeves?',
       1 => 'Yes. Both are 63 × 88 mm, about 2.5 × 3.5 inches, so standard sleeves, toploaders and binders fit either.',
@@ -279,10 +295,10 @@ Email [{email}](mailto:{email}) with your order reference, your tracking number 
     array (
       'label' => 'Booster Boxes',
       'slug' => 'booster-boxes',
-      'blurb' => 'Sealed booster boxes in Japanese and English, plus bundles, loose packs and factory cases.',
+      'blurb' => 'Japanese and English booster boxes, bundles, loose packs and factory cases.',
       'h1' => 'Pokémon booster boxes from Japan, Japanese and English',
-      'seo_title' => 'Pokémon Booster Boxes: Japanese & English, Shipped from Japan',
-      'seo_desc' => 'Japanese 30-pack and English 36-pack Pokémon booster boxes, booster bundles and factory cases, sealed and shipped tracked from Japan, cheaper by the box.',
+      'seo_title' => 'Pokémon Booster Boxes for Sale: Japanese & English, Shipped from Japan',
+      'seo_desc' => 'Buy sealed Pokémon booster boxes: Japanese 30-pack boxes, English 36-pack displays, bundles and factory cases. Cheaper per box when you buy more.',
       'intro' => '## What a booster box is
 
 A booster box is a sealed display of one set’s packs, and it is the cheapest way to open a set: per pack, it always beats buying loose. The box size depends on the language.
@@ -317,10 +333,10 @@ Always. Each box leaves Japan in its original factory seal, padded so it cannot 
     array (
       'label' => 'Elite Trainer Boxes',
       'slug' => 'elite-trainer-boxes',
-      'blurb' => 'English Elite Trainer Boxes and Pokémon Center editions, one at a time or by the case.',
+      'blurb' => 'Elite Trainer Boxes and Pokémon Center editions, one box or a full case.',
       'h1' => 'Pokémon Elite Trainer Boxes and Pokémon Center ETBs',
-      'seo_title' => 'Pokémon Elite Trainer Boxes & Pokémon Center ETBs from Japan',
-      'seo_desc' => 'Sealed Pokémon Elite Trainer Boxes and Pokémon Center ETBs: Perfect Order, Ascended Heroes, Chaos Rising, 30th Celebration and more, cheaper at 4, 6, 10 and 24.',
+      'seo_title' => 'Pokémon Elite Trainer Boxes & Pokémon Center ETBs for Sale',
+      'seo_desc' => 'Sealed Pokémon Elite Trainer Boxes and Pokémon Center ETBs, from the newest Mega Evolution sets to 30th Celebration. One box or a case, shipped tracked.',
       'intro' => '## What comes in an Elite Trainer Box
 
 An Elite Trainer Box (ETB) is a set’s booster packs plus everything a player needs to use them: 65 card sleeves, 45 Energy cards, damage-counter dice, a coin-flip die, condition markers, a player’s guide and a sturdy storage box with dividers. Most recent ETBs hold 9 packs. They sell all year as gifts, and they are the easiest way into a special set that has no booster box.
@@ -351,8 +367,8 @@ In their factory shrink wrap, boxed with padding on every side. Cases travel in 
       'slug' => 'premium-special-sets',
       'blurb' => 'Ultra-Premium Collections, collection boxes, tins, blisters, decks and Build & Battle Boxes.',
       'h1' => 'Pokémon collections, Ultra-Premium Collections, tins and decks',
-      'seo_title' => 'Pokémon Collection Boxes, UPCs, Tins & Decks from Japan',
-      'seo_desc' => 'Sealed Pokémon Ultra-Premium Collections, collection boxes, tins, mini tins, blisters, starter decks and Build & Battle Boxes, shipped tracked from Japan.',
+      'seo_title' => 'Pokémon Ultra-Premium Collections, Collection Boxes & Tins',
+      'seo_desc' => 'Sealed Pokémon Ultra-Premium Collections, collection boxes, tins, blisters and Build & Battle Boxes. Genuine stock, shipped tracked from Japan.',
       'intro' => '## Boxes with more than packs
 
 Not every Pokémon box is about the packs alone. These products pair booster packs with something extra: a foil promo card, a figure, a pin, a binder or a ready-to-play deck.
@@ -378,10 +394,10 @@ Many do, especially once a product goes out of print, but nothing is guaranteed.
     array (
       'label' => 'Single Cards',
       'slug' => 'single-cards',
-      'blurb' => 'Single cards and PSA graded slabs, listed by set, number, rarity and finish.',
+      'blurb' => 'Single cards and PSA graded slabs, listed by set, number and rarity.',
       'h1' => 'Pokémon single cards and graded slabs',
-      'seo_title' => 'Pokémon Single Cards & PSA Graded Slabs, Shipped from Japan',
-      'seo_desc' => 'Buy the exact Pokémon card you want: singles listed by set, number, rarity and finish, from commons to Special Illustration Rares, plus PSA graded slabs.',
+      'seo_title' => 'Pokémon Single Cards & PSA Graded Pokémon Cards for Sale',
+      'seo_desc' => 'Buy the exact Pokémon card you want: Japanese and English singles by set, number and rarity, from commons to Special Illustration Rares, plus PSA slabs.',
       'intro' => '## Buy the card, not the pack
 
 Opening packs is fun, but if you want one particular card, buying it as a single is cheaper and certain. Each listing names the set, the card number, the rarity and the finish (regular, reverse holo, Poké Ball or Master Ball pattern), so you get exactly the print you are after. Filter by set and rarity to finish a set, build a deck or hunt a chase card.
@@ -396,8 +412,8 @@ Popular searches: [Charizard](cards:charizard-pokemon-cards), [Pikachu](cards:pi
       'slug' => 'accessories',
       'blurb' => 'Card sleeves, binders, deck boxes, playmats and storage.',
       'h1' => 'Pokémon card sleeves, binders and deck boxes',
-      'seo_title' => 'Pokémon Card Sleeves, Binders & Deck Boxes from Japan',
-      'seo_desc' => 'Card sleeves, 9-pocket binders, deck boxes, playmats and storage for Pokémon and One Piece cards, from single packs to bulk quantities for shops.',
+      'seo_title' => 'Pokémon Card Binders, Sleeves & Deck Boxes',
+      'seo_desc' => 'Pokémon card binders, 9-pocket binders, card sleeves and deck boxes that keep your cards mint. Buy one or stock up, shipped tracked from Japan.',
       'intro' => '## Keep cards in the condition they arrived in
 
 A card stays Near Mint when it goes straight into a sleeve and then into a binder or deck box. Our accessories cover the basics: character sleeves such as [Ultra PRO Pikachu Deck Protectors](product:ultra-pro-pikachu-deck-protector-sleeves-65-ct), [9-pocket binders](product:pokemon-tcg-9-pocket-binder-mega-evolution-series), deck boxes and playmats.
@@ -410,8 +426,8 @@ Pokémon and One Piece cards are both standard size, 63 × 88 mm, so standard sl
       'slug' => 'one-piece-card-game',
       'blurb' => 'One Piece Card Game booster boxes, extra and premium boosters and starter decks.',
       'h1' => 'One Piece Card Game booster boxes and starter decks',
-      'seo_title' => 'One Piece Card Game Booster Boxes & Starter Decks from Japan',
-      'seo_desc' => 'One Piece Card Game booster boxes from OP-01 Romance Dawn onwards, Extra and Premium Boosters and starter decks, English and Japanese, shipped from Japan.',
+      'seo_title' => 'One Piece Cards: Booster Boxes & Starter Decks, Japanese & English',
+      'seo_desc' => 'Buy One Piece cards from Japan: One Piece Card Game booster boxes from OP-01 Romance Dawn to the newest set, Extra Boosters and starter decks.',
       'intro' => '## Bandai’s One Piece Card Game
 
 The One Piece Card Game has become one of the biggest trading card games in Japan and abroad, and its booster boxes sell out quickly at release. Our shelf has the main sets from [OP-01 Romance Dawn](product:one-piece-op-01-romance-dawn-booster-box) onwards, the Extra Booster (EB) and Premium Booster (PRB) lines, and [starter decks](cards:one-piece-starter-decks) built around a single Leader. Most stock is the English edition; Japanese boxes and decks say Japanese in the title. Coming sets are open for preorder.
@@ -560,7 +576,7 @@ The record price for any Pokémon card belongs to a Pikachu: read [the story of 
       array (
       ),
       'cond' => 'Graded',
-      'seo_title' => 'PSA Graded Pokémon Cards: PSA 10 & PSA 9 Slabs from Japan',
+      'seo_title' => 'PSA Graded Pokémon Cards for Sale: PSA 10 & PSA 9 Slabs',
       'seo_desc' => 'PSA graded Pokémon cards in their original slabs, PSA 10 Gem Mint and PSA 9 Mint, each with a certification number you can check on the PSA website.',
       'intro' => 'A graded card has been inspected by a grading company and sealed in a tamper-evident case with its grade on the label. On the PSA scale, 10 (Gem Mint) means a card with virtually no flaws, 9 is Mint and 8 is Near Mint–Mint. The grade settles the question of condition, which is why PSA 10s often sell for several times the price of an ungraded copy.
 
@@ -852,6 +868,8 @@ New to Japanese cards? Read [Japanese vs English Pokémon cards](guide:japanese-
       'intro' => 'Pokémon’s 30th birthday set (M6a). Mewtwo ex and Mew ex lead the list, with Umbreon ex, Salamence ex and Greninja ex close behind, and every pack carries one of 30 different Pikachu rares.
 
 We stock the booster boxes, [Elite Trainer Boxes](product:30th-celebration-elite-trainer-box) and full cases, the Greninja ex and Sylveon ex boxes, the Espeon & Umbreon Premium Deck Set and the Tech Sticker Collection.',
+      'seo_title' => 'Pokémon 30th Anniversary Cards: 30th Celebration Boxes & Singles',
+      'seo_desc' => 'Shop Pokémon 30th Anniversary cards from the 30th Celebration set: Japanese booster boxes, Elite Trainer Boxes, UPCs and single cards, shipped from Japan.',
     ),
     'Abyss Eye' => 
     array (
@@ -1463,28 +1481,32 @@ We sell sealed boxes and packs, and the singles one by one in card-number order,
     array (
       'slug' => 'about',
       'title' => 'About {brand}',
-      'seo_title' => 'About Toramori (トラモリ): Trading Cards from Japan',
-      'seo_desc' => 'Toramori (トラモリ) is an independent trading card distributor in Japan, sending Pokémon and One Piece cards, sealed and single, tracked to buyers worldwide.',
-      'body' => '**{brand} (トラモリ) is an independent trading card distributor in Japan.** We send Pokémon Trading Card Game and One Piece Card Game product, sealed and single, Japanese and English, from our shelf in Japan to collectors, card shops, online sellers and event organisers around the world.
+      'seo_title' => 'About Us: A Pokémon & One Piece Card Shop in Japan',
+      'seo_desc' => 'Toramori is an independent Pokémon and One Piece card shop in Japan. See how we source genuine stock, price for everyone and look after every order.',
+      'body' => '**{brand} (トラモリ) is an independent card shop in Japan.** We send Pokémon and One Piece cards, sealed and single, Japanese and English, from our shelf to collectors, players and card shops all over the world.
+
+## Why we started
+
+Buying cards from Japan used to be hard work. You needed a proxy service, a Japanese address, luck in the Pokémon Center lottery, and patience for the extra fees that turned up along the way. We set up {brand} to make it simple: real stock, real prices, one checkout and a parcel that leaves Japan tracked.
 
 ## Where the name comes from
 
-In Japanese, tora (虎) means tiger and mori (守) means to guard or look after. Put together: a tiger looking after your order. It is the job we set ourselves, from the moment you order until the parcel is in your hands.
+In Japanese, tora (虎) means tiger and mori (守) means to guard. A tiger looking after your order is the job we give ourselves, from the moment you click order until the parcel is in your hands.
 
-## How we work
+## What you can count on
 
-- **Prices in the open.** Every visitor sees the full price ladder on every listing. There is no account to apply for, no trade-only price list and no quote to wait for.
-- **Genuine stock only.** Sealed product comes through Japanese distribution and leaves in its factory packaging. Resealed, reprinted or counterfeit items never enter our stock. See our [authenticity guarantee](page:authenticity).
-- **Fast, tracked dispatch.** Paid orders leave Japan within {hold_hours} hours, tracked from our door to yours, and every parcel is covered by our [delivery guarantee](page:delivery-guarantee).
-- **A real catalogue.** Thousands of products: booster boxes, Elite Trainer Boxes, collections, single cards by set and number, and graded slabs.
+- **Genuine cards only.** Our sealed stock comes through Japanese distribution and ships in its factory wrap. Resealed, reprinted or fake items never make it onto our shelf. Read our [authenticity guarantee](page:authenticity).
+- **Prices for everyone.** Every visitor sees every price, including the bulk breaks. There is no account to apply for and no trade-only list.
+- **Fast, tracked shipping.** Paid orders leave Japan within {hold_hours} hours, and every parcel is covered by our [delivery guarantee](page:delivery-guarantee).
+- **No surprises at the door.** Checkout shows the import duty for your country before you pay.
 
-## Who orders from us
+## Who buys from us
 
-Collectors who want Japanese sets on release day, players finishing a deck, card shops restocking the shelf, online sellers buying by the case and organisers stocking prize support. Everyone uses the same prices, and the more you buy, the less each unit costs.
+Collectors who want Japanese sets the week they come out. Players finishing a deck. Card shops restocking their shelves, online sellers buying by the case, and organisers stocking prize support. Everyone gets the same prices, and the more you buy, the less each unit costs.
 
-## Talk to us
+## Say hello
 
-Questions about a product, a delivery or a bigger order? Email [{email}](mailto:{email}) or open the live chat on any page. We reply within {reply_hours} hours.
+Questions about a card, a delivery or a big order? Email [{email}](mailto:{email}) or open the live chat on any page. We reply within {reply_hours} hours.
 
 {company} · {address}',
     ),

@@ -50,6 +50,22 @@ Toramori is bright and block-based: tiger orange (#E8681A) for the hero, buttons
 - **Guides:** 32 guides (Admin → Guides) on card values, rarity, grading, fakes, Japanese vs English, where to buy and sell, plus the Logan Paul Pikachu Illustrator story.
 - **Pages:** About, Wholesale, Privacy, Terms, Authenticity, Delivery guarantee, How our prices work, Preorders, Editorial policy, Buy with confidence, Paying safely, Cookies and Accessibility.
 
+### Keyword targets (December 2026, US search volumes)
+
+Toramori speaks to collectors and players, and to shops that buy from the same pages. Each main keyword has one page:
+
+- Home: "Japanese Pokémon cards" (14,800/month) and "Pokémon booster box" (40,500).
+- Booster Boxes: "Pokémon booster box(es)", "Pokémon booster box for sale".
+- Japanese language page and Japanese booster boxes: "Japanese Pokémon cards for sale", "where to buy Japanese Pokémon cards".
+- 30th Celebration set: "30th anniversary Pokémon cards" (27,100).
+- Elite Trainer Boxes: "Pokémon Elite Trainer Box", "Pokémon ETB for sale".
+- Single Cards and the PSA collection: "PSA graded Pokémon cards" (8,100), "graded Pokémon cards".
+- Accessories: "Pokémon card binder" (about 22,000).
+- One Piece: "One Piece cards" (40,500), "One Piece card game starter decks" (6,600).
+- How it works: "order Pokémon cards from Japan", with no proxy and no lottery as the hook.
+
+When you edit text in the admin, keep these phrases in each page's SEO title and description.
+
 ## Payments
 
 Bitcoin (paid on the order page, watched on the blockchain), other crypto, Cash App and Apple Pay (US), UK bank transfer, and "other" (we email details). Set them in **Payments**.

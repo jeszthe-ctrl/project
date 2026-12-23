@@ -154,6 +154,21 @@ The Tawk.to chat code is in **Settings → Live chat**. It loads after each page
 - **Footer:** four columns — Shop (the categories), Wholesale (How it works, Sealed cases, Browse by set, Join the B2B list, Request a quote, Track an order, Minimum order quantities), Support (Shipping & customs, Payment methods, Returns, Contact, FAQ, Buyer guides) and Company (About, Terms of service, Privacy policy) — plus a line of popular sets, collections and guides for search engines.
 - **Formatting in intros, guides and descriptions:** a blank line starts a new paragraph, `## ` makes a heading, `- ` makes a bullet, `**bold**`. Links look like `[text](product:ID)`; you can also link to `category:KEY`, `set:SLUG`, `cards:SLUG`, `guide:SLUG`, `page:about` or a full `https://` address. In product descriptions, the first paragraph is the summary shown under the title.
 
+### Keyword targets (December 2026, US search volumes)
+
+Pokarumi speaks to card shops and resellers. Each main keyword has one page:
+
+- Home: "bulk Pokémon cards" (4,400/month, low competition), "wholesale Pokémon cards" and "Pokémon booster box".
+- Booster Boxes: "Pokémon booster box wholesale".
+- Elite Trainer Boxes and Cases: "ETB case", "booster box case".
+- 30th Celebration set: "30th anniversary Pokémon cards" (27,100).
+- Singles and the PSA collection: "PSA graded Pokémon cards".
+- Accessories: "Pokémon card binders wholesale".
+- One Piece: "One Piece cards wholesale", "One Piece booster box".
+- How it works: "how to buy Pokémon cards wholesale" and "Pokémon card distributor".
+
+When you edit text in the admin, keep these phrases in each page's SEO title and description.
+
 ## Backups
 
 Every save keeps the previous version in `data/backups/`. To restore one, copy it over `data/store.php`. To back up everything, download the `data/` and `assets/products/` folders.

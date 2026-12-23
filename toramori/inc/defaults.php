@@ -27,12 +27,12 @@ $d = [
     'reply_hours'   => 12,
     'hold_hours'    => 48,
     'min_order_usd' => 100,
-    'strip_text'    => 'Tracked from Japan · Sealed Japanese & English product · Bulk prices shown on every item',
+    'strip_text'    => 'Ships tracked from Japan in 48 hours · No proxy, no lottery · Bulk prices on every listing',
     'strip_link_text' => 'Aura Seeker preorders open →',
     'strip_link_url'  => 'index.php?p=product&id=aura-seeker-booster-box',
-    'hero_title'    => 'Sealed in Japan. Priced in the open.',
-    'hero_lede'     => 'Sealed Pokémon cards in Japanese and English, plus the One Piece Card Game: booster boxes, Elite Trainer Boxes, Pokémon Center ETBs, collections, sealed cases and graded singles. Built for card shops, online stores, event organizers and distributors. Nothing to apply for: each listing shows its minimum and every bulk price.',
-    'footer_blurb'  => 'An independent Japanese distributor of Pokémon and One Piece trading cards, sending sealed product and singles from Japan to card shops, online stores, event organizers and distributors in every country.',
+    'hero_title'    => 'Japanese Pokémon cards, sent straight from Japan.',
+    'hero_lede'     => 'Skip the proxy fees and the Pokémon Center lottery. Order booster boxes, singles, PSA slabs and One Piece cards from our stock in Japan, see the import duty before you pay, and follow your parcel all the way to your door.',
+    'footer_blurb'  => 'Toramori (トラモリ) is an independent card shop in Japan. Tora means tiger and mori means to guard: we look after your order from our shelf to your door.',
     'shipping_reviewed' => true,         /* the TCGplayer-based starting rates below are the shop's rates (Admin → Shipping) */
     'pretty_urls'   => false,            /* clean addresses like /products/151-booster-box: switched on by themselves when the host supports them */
     'pretty_auto'   => false,            /* set once that automatic switch has happened, so turning them off in the admin sticks */

@@ -9,38 +9,38 @@
    {brand} {company} {address} {email} are filled in with current values. */
 if(!defined('FK_ROOT')){ http_response_code(404); exit; }
 
-return [
-  'settings' => [
-    'strip_text'    => 'Tracked from Japan · Sealed Japanese & English product · Bulk prices shown on every item',
-    'hero_title'    => 'Sealed in Japan. Priced in the open.',
-    'hero_lede'     => 'Sealed Pokémon cards in Japanese and English, plus the One Piece Card Game: booster boxes, Elite Trainer Boxes, Pokémon Center ETBs, collections, sealed cases and graded singles. Built for card shops, online stores, event organizers and distributors. Nothing to apply for: each listing shows its minimum and every bulk price.',
-    'footer_blurb'  => 'An independent Japanese distributor of Pokémon and One Piece trading cards, sending sealed product and singles from Japan to card shops, online stores, event organizers and distributors in every country.',
-    'home_seo_title'=> 'Wholesale Pokémon Cards from Japan: Booster Boxes, ETBs, Cases',
-    'home_seo_desc' => 'Buy Pokémon and One Piece cards wholesale, shipped tracked from Japan: Japanese and English booster boxes, ETBs, Pokémon Center ETBs, sealed cases and singles.',
-    'home_intro'    => '## Pokémon and One Piece cards, wholesale from Japan
+return array (
+  'settings' => 
+  array (
+    'strip_text' => 'Trade prices on every listing · No account, no approval · Tracked from Japan',
+    'hero_title' => 'Stock your shop at trade prices.',
+    'hero_lede' => 'Sealed Japanese and English booster boxes, Elite Trainer Boxes, cases and singles at bulk prices, with no account to open and no approval to wait for. Every listing shows its full price ladder, and every order leaves Japan tracked.',
+    'footer_blurb' => 'Pokarumi (ポカルミ) is an independent wholesale supplier in Japan, sending sealed Pokémon and One Piece product and singles to card shops, online sellers and event organisers worldwide.',
+    'home_seo_title' => 'Bulk & Wholesale Pokémon Cards and Booster Boxes | Pokarumi',
+    'home_seo_desc' => 'Buy bulk Pokémon cards wholesale from Japan: Japanese and English booster boxes, ETB cases, booster bundles and One Piece cards. Trade prices, no account.',
+    'home_intro' => '## Bulk Pokémon cards, wholesale from Japan
 
-{brand} is an independent supplier of sealed Pokémon Trading Card Game and One Piece Card Game product, Japanese and English, at wholesale prices. Card shops, online stores, box breakers, tournament organizers and box-buying collectors order from us, with bulk prices on every listing and tracked delivery to any country.
+{brand} is an independent wholesale supplier in Japan. We sell sealed Pokémon Trading Card Game and One Piece Card Game product, Japanese and English, to card shops, online stores, box breakers, tournament organisers and collectors who buy by the box. Every listing shows its bulk prices, and every order leaves Japan tracked.
 
-### English Pokémon TCG
+### English Pokémon booster boxes and ETBs
 
-The English range covers [Elite Trainer Boxes](category:etb), [Pokémon Center Elite Trainer Boxes](cards:pokemon-center-elite-trainer-boxes), [booster boxes](cards:english-pokemon-booster-boxes), [booster bundles](cards:pokemon-booster-bundles) and [Ultra-Premium Collections](cards:pokemon-ultra-premium-collections). It runs from Mega Evolution preorders such as [Delta Reign](set:delta-reign) and [Flowing Fists](set:flowing-fists) back to out-of-print sets collectors still chase: [151](set:scarlet-violet-151), [Prismatic Evolutions](set:prismatic-evolutions) and [Evolving Skies](set:evolving-skies).
+Restock with [Elite Trainer Boxes](category:etb), [Pokémon Center ETBs](cards:pokemon-center-elite-trainer-boxes), 36-pack [booster boxes](cards:english-pokemon-booster-boxes), [booster bundles](cards:pokemon-booster-bundles) and [Ultra-Premium Collections](cards:pokemon-ultra-premium-collections). The range runs from Mega Evolution preorders such as [Delta Reign](set:delta-reign) and [Flowing Fists](set:flowing-fists) back to the out-of-print sets your customers still ask for: [151](set:scarlet-violet-151), [Prismatic Evolutions](set:prismatic-evolutions) and [Evolving Skies](set:evolving-skies).
 
-### Japanese Pokémon cards
+### Japanese Pokémon booster boxes
 
-Japan gets each set first, often months ahead of the English version, and plenty of collectors rate the Japanese print quality higher. Our sealed [Japanese booster boxes](cards:japanese-pokemon-booster-boxes) go straight from Japan to you: new releases like [Storm Emeralda](set:storm-emeralda) and [30th Celebration](set:30th-celebration), and classics like [Eevee Heroes](set:eevee-heroes-s6a) and [VSTAR Universe](set:vstar-universe-s12a). First time buying Japanese? Read our guide to [Japanese Pokémon cards](guide:japanese-pokemon-cards).
+Japanese sets come out months before their English versions, which makes them strong sellers for shops that want new cards first. Our sealed [Japanese booster boxes](cards:japanese-pokemon-booster-boxes) ship straight from Japan: new releases like [Storm Emeralda](set:storm-emeralda) and [30th Celebration](set:30th-celebration), and proven sellers like [Eevee Heroes](set:eevee-heroes-s6a) and [VSTAR Universe](set:vstar-universe-s12a). New to stocking Japanese cards? Read our guide to [Japanese Pokémon cards](guide:japanese-pokemon-cards).
 
-### One Piece Card Game
+### One Piece Card Game wholesale
 
-English [One Piece booster boxes](category:onepiece) from OP-01 Romance Dawn to the latest set, with extra boosters, premium boosters, starter decks and preorders for upcoming releases. The [One Piece booster box guide](guide:one-piece-card-game-booster-box-guide) walks through every set.
+[One Piece booster boxes](category:onepiece) in English and Japanese, from OP-01 Romance Dawn to the latest set, with Extra Boosters, Premium Boosters, starter decks and preorders for upcoming releases. The [One Piece booster box guide](guide:one-piece-card-game-booster-box-guide) covers every set.
 
-## Buying wholesale here
+## How wholesale works here
 
-You don\'t open an account or wait to be approved. Each listing shows its bulk prices, falling at 4, 6, 10 and 24 units and lower still on [factory-sealed cases](page:cases), and the cart shows exactly what your invoice will say. [Preorders](page:preorders) are invoiced when stock is allocated rather than when you order. Every parcel leaves Japan tracked; delivery times and import duty are on [shipping & customs](page:shipping). For minimum orders, cases and allocations, see our guide to [buying Pokémon cards wholesale](guide:how-to-buy-pokemon-cards-wholesale).
+There is no account to open and no approval to wait for. Each listing shows its price at 4, 6, 10 and 24 units, with lower prices again on [factory-sealed cases](page:cases), and your cart shows exactly what your invoice will say. Checkout adds shipping and an estimate of import duty for your country, so you know your landed cost before you pay. [Preorders](page:preorders) are invoiced only once stock is allocated to you. For allocations and standing orders, see our guide to [buying Pokémon cards wholesale](guide:how-to-buy-pokemon-cards-wholesale).
 
-## Genuine product in its factory seal
+## Genuine stock in its factory seal
 
-All our stock is genuine and reaches you in the manufacturer\'s original seal, never resealed, repacked or reprinted. See our [authenticity guarantee](page:authenticity), or learn [how to spot a resealed box](guide:how-to-spot-resealed-pokemon-products) from any seller.',
-    /* the Shipping & customs page and, from its returns sections on, the Returns page ({rates} = the delivery options and rate tables) */
+Everything we sell is genuine and arrives in the manufacturer\'s original seal, never resealed, repacked or reprinted. See our [authenticity guarantee](page:authenticity), or learn [how to spot a resealed box](guide:how-to-spot-resealed-pokemon-products) from any seller.',
     'shipping_policy' => 'Each {brand} order leaves Japan tracked. Below, in plain language: how we ship, what it costs, how long it takes and how customs works. For damaged, short or wrong deliveries, see [Returns](page:returns). Whatever this page says, the shipping price at checkout is the one that applies to your order.
 
 ## Delivery options and rates
@@ -219,20 +219,20 @@ They go to a wallet address you confirm by email, for the US-dollar value of the
 Email [{email}](mailto:{email}) with your order reference, your tracking number if you have it, what went wrong, and photos where useful. You\'ll hear back within {reply_hours} hours.
 
 {company} · {address}',
-  ],
-
-  /* h1 and seo_title fall back to the label, seo_desc to the blurb */
-  'categories' => [
-    'boxes' => [
-      'label' => 'Booster Boxes', 'slug' => 'booster-boxes',
+  ),
+  'categories' => 
+  array (
+    'boxes' => 
+    array (
+      'label' => 'Booster Boxes',
+      'slug' => 'booster-boxes',
       'blurb' => 'Sealed Pokémon booster boxes in English and Japanese, with bundles, loose packs and full cases.',
       'h1' => 'Pokémon booster boxes, English & Japanese',
-      'seo_title' => 'Pokémon Booster Boxes Wholesale: Japanese & English Sealed',
-      'seo_desc' => 'Wholesale Pokémon booster boxes from Japan: Japanese 30-pack boxes, English 36-pack displays, booster bundles and factory cases, with the price per box shown at every quantity.',
-      'intro' => <<<'MD'
-## Japanese Pokémon booster boxes
+      'seo_title' => 'Pokémon Booster Box Wholesale: Japanese & English, Bulk Prices',
+      'seo_desc' => 'Buy Pokémon booster boxes wholesale from Japan: Japanese 30-pack boxes, English 36-pack displays, booster bundles and factory cases, with bulk prices at every quantity.',
+      'intro' => '## Japanese Pokémon booster boxes
 
-A booster box is one set's packs in a single sealed display, and it's the cheapest way to buy Pokémon packs in quantity. Japanese boxes run smaller than English ones. A typical Japanese main-set box has 30 packs of 5 cards; special sets vary, so a [151](set:151) box, for example, has 20 packs of 7.
+A booster box is one set\'s packs in a single sealed display, and it\'s the cheapest way to buy Pokémon packs in quantity. Japanese boxes run smaller than English ones. A typical Japanese main-set box has 30 packs of 5 cards; special sets vary, so a [151](set:151) box, for example, has 20 packs of 7.
 
 Our Japanese shelf covers the current [Mega Evolution](set:mega-evolution) sets and the [Scarlet & Violet](set:scarlet-violet) sets collectors still ask for, with sealed cases for larger orders. Each box leaves Japan in its factory seal, and each listing shows how the price per box falls as the quantity rises.
 
@@ -260,21 +260,21 @@ Yes. An English case holds 6 boxes. Browse our [sealed cases](page:cases), or [a
 
 ### Where do you ship booster boxes?
 
-Anywhere in the world, from Japan, with tracking on every parcel. Details are on [Shipping & customs](page:shipping).
-MD,
-    ],
-    'etb' => [
-      'label' => 'Elite Trainer Boxes', 'slug' => 'elite-trainer-boxes',
+Anywhere in the world, from Japan, with tracking on every parcel. Details are on [Shipping & customs](page:shipping).',
+    ),
+    'etb' => 
+    array (
+      'label' => 'Elite Trainer Boxes',
+      'slug' => 'elite-trainer-boxes',
       'blurb' => 'English Elite Trainer Boxes, single or by the case: packs plus sleeves, dice and storage.',
       'h1' => 'Pokémon Elite Trainer Boxes',
-      'seo_title' => 'Pokémon Elite Trainer Box Wholesale: Ascended Heroes & More',
-      'seo_desc' => 'Wholesale Pokémon Elite Trainer Boxes, factory sealed: Perfect Order, Ascended Heroes, Chaos Rising, 30th Celebration and more, by the box or by the case.',
-      'intro' => <<<'MD'
-## Elite Trainer Boxes
+      'seo_title' => 'Pokémon Elite Trainer Box Wholesale: ETB Cases & Pokémon Center ETBs',
+      'seo_desc' => 'Pokémon Elite Trainer Boxes wholesale, by the box or the 10-box case: Mega Evolution, 30th Celebration and Pokémon Center ETBs, factory sealed, from Japan.',
+      'intro' => '## Elite Trainer Boxes
 
 An Elite Trainer Box (ETB) puts booster packs together with sleeves, dice, damage counters and a storage box. That makes it a favourite gift and a reliable seller in any card shop.
 
-Our ETBs span the Pokémon Trading Card Game's Mega Evolution series, including [Perfect Order](product:perfect-order-elite-trainer-box), [Ascended Heroes](product:mega-evolution-ascended-heroes-elite-trainer-box), [Chaos Rising](product:chaos-rising-elite-trainer-box) and [Pitch Black](product:pitch-black-elite-trainer-box), plus the [30th Celebration](set:30th-celebration) ETB and its full case.
+Our ETBs span the Pokémon Trading Card Game\'s Mega Evolution series, including [Perfect Order](product:perfect-order-elite-trainer-box), [Ascended Heroes](product:mega-evolution-ascended-heroes-elite-trainer-box), [Chaos Rising](product:chaos-rising-elite-trainer-box) and [Pitch Black](product:pitch-black-elite-trainer-box), plus the [30th Celebration](set:30th-celebration) ETB and its full case.
 
 The Elite Trainer Box is an English-language product, so every ETB here is the English edition; for Japanese product, look at our Japanese booster boxes.
 
@@ -282,13 +282,13 @@ ETBs sell in fours or in 10-box cases, and the price per box falls from 24. Ever
 
 ## Pokémon Center Elite Trainer Boxes
 
-Each recent set also has a Pokémon Center edition, sold only through the official Pokémon Center. It carries more packs than the regular box (11 against 9 in most recent sets) and a promo you won't find elsewhere. Browse every [Pokémon Center Elite Trainer Box](cards:pokemon-center-elite-trainer-boxes), or read [Pokémon Center ETB vs regular ETB](guide:pokemon-center-elite-trainer-box-vs-elite-trainer-box) for the full comparison.
+Each recent set also has a Pokémon Center edition, sold only through the official Pokémon Center. It carries more packs than the regular box (11 against 9 in most recent sets) and a promo you won\'t find elsewhere. Browse every [Pokémon Center Elite Trainer Box](cards:pokemon-center-elite-trainer-boxes), or read [Pokémon Center ETB vs regular ETB](guide:pokemon-center-elite-trainer-box-vs-elite-trainer-box) for the full comparison.
 
 ## Questions
 
-### What's inside an Elite Trainer Box?
+### What\'s inside an Elite Trainer Box?
 
-Booster packs (9 in most recent sets), 65 sleeves, 45 Energy cards, a player's guide, damage-counter dice, a coin-flip die, condition markers and a storage box with dividers.
+Booster packs (9 in most recent sets), 65 sleeves, 45 Energy cards, a player\'s guide, damage-counter dice, a coin-flip die, condition markers and a storage box with dividers.
 
 ### Are the Elite Trainer Boxes English?
 
@@ -300,21 +300,21 @@ Yes. The price per box steps down at 4, 6, 10 and 24, and the cart applies it fo
 
 ### Where do you ship Elite Trainer Boxes?
 
-Worldwide, tracked, from Japan.
-MD,
-    ],
-    'premium' => [
-      'label' => 'Premium & Special Sets', 'slug' => 'premium-special-sets',
+Worldwide, tracked, from Japan.',
+    ),
+    'premium' => 
+    array (
+      'label' => 'Premium & Special Sets',
+      'slug' => 'premium-special-sets',
       'blurb' => 'Ultra-Premium Collections, collection boxes, tins, blisters, decks and Build & Battle Boxes.',
       'h1' => 'Pokémon collections, UPCs, tins & blisters',
       'seo_title' => 'Pokémon Collection Boxes, Ultra-Premium Collections & Tins Wholesale',
       'seo_desc' => 'Wholesale Pokémon collection boxes, Ultra-Premium Collections, tins, mini tins, blisters, battle decks and Build & Battle Boxes, factory sealed and shipped from Japan.',
-      'intro' => <<<'MD'
-## Pokémon boxes that aren't booster boxes
+      'intro' => '## Pokémon boxes that aren\'t booster boxes
 
 Plenty of Pokémon boxes hold more than packs. Collection boxes like the [30th Celebration Greninja ex Box](product:30th-celebration-greninja-ex-box) and the [Sylveon ex Box](product:30th-celebration-sylveon-ex-box) add a promo card to their packs. [Starter Set ex](product:starter-set-ex-eevee-ex) decks and the [MEGA Start Deck 100 Battle Collection](product:mega-start-deck-100-battle-collection) hand new players a deck they can use straight away.
 
-Collectors marking Pokémon's 30th anniversary can pick up the [30th Celebration Premium Deck Set](product:30th-celebration-premium-deck-set-espeon-and-umbreon). Starter decks, meanwhile, are the gentlest way to learn the Pokémon Trading Card Game, and a cheap extra for any card shop.
+Collectors marking Pokémon\'s 30th anniversary can pick up the [30th Celebration Premium Deck Set](product:30th-celebration-premium-deck-set-espeon-and-umbreon). Starter decks, meanwhile, are the gentlest way to learn the Pokémon Trading Card Game, and a cheap extra for any card shop.
 
 ## Ultra-Premium Collections, tins and blisters
 
@@ -332,47 +332,47 @@ The biggest Pokémon TCG collection boxes, with many packs, several foil promos 
 
 ### Are these products in English?
 
-Yes, unless the listing says Japanese. Each product page names its language.
-MD,
-    ],
-    'singles' => [
-      'label' => 'Single Cards', 'slug' => 'single-cards',
+Yes, unless the listing says Japanese. Each product page names its language.',
+    ),
+    'singles' => 
+    array (
+      'label' => 'Single Cards',
+      'slug' => 'single-cards',
       'blurb' => 'Japanese single cards at the top of each set: Special Illustration Rares, full art, gold and PSA graded.',
       'h1' => 'Rare Pokémon cards: Japanese singles',
-      'seo_title' => 'Rare Japanese Pokémon Cards: Full Art, Gold & PSA Graded Singles',
-      'seo_desc' => 'Rare Japanese Pokémon single cards: Special Illustration Rares, full art and gold Hyper Rares of Charizard, Pikachu, Gengar and Mega Rayquaza, Near Mint or PSA graded.',
-      'intro' => <<<'MD'
-## Rare and high-value Pokémon cards
+      'seo_title' => 'Rare Pokémon Singles & PSA Graded Pokémon Cards in Bulk',
+      'seo_desc' => 'Rare Pokémon single cards and PSA graded slabs: Special Illustration Rares, full art and gold cards, Japanese and English, at bulk prices for shops and resellers.',
+      'intro' => '## Rare and high-value Pokémon cards
 
 We only stock singles from the top of each set: full-art Special Illustration Rares, textured gold Hyper Rares and the highest Mega Evolution rarities, such as the [Mega Rayquaza ex Master Ultra Rare](product:mega-rayquaza-ex-mur). Browse [Charizard cards](cards:charizard-pokemon-cards), [Pikachu cards](cards:pikachu-pokemon-cards), [Gengar](cards:gengar-pokemon-cards) and a [PSA 10 Pikachu](cards:psa-graded-pokemon-cards).
 
-Ungraded cards are Near Mint and travel in a sleeve and toploader. To decode SAR, SR, UR and the other rarity marks, see [Pokémon card rarities](guide:pokemon-card-rarities); for what moves prices, read [how much Pokémon cards are worth](guide:pokemon-card-values).
-MD,
-    ],
-    'accessories' => [
-      'label' => 'Accessories', 'slug' => 'accessories',
+Ungraded cards are Near Mint and travel in a sleeve and toploader. To decode SAR, SR, UR and the other rarity marks, see [Pokémon card rarities](guide:pokemon-card-rarities); for what moves prices, read [how much Pokémon cards are worth](guide:pokemon-card-values).',
+    ),
+    'accessories' => 
+    array (
+      'label' => 'Accessories',
+      'slug' => 'accessories',
       'blurb' => 'Binders, sleeves, deck boxes, playmats and card storage.',
       'h1' => 'Pokémon card binders, sleeves & deck boxes',
-      'seo_title' => 'Pokémon Card Sleeves, Binders & Deck Boxes Wholesale',
-      'seo_desc' => 'Wholesale Pokémon card sleeves, binders, deck boxes, playmats and storage, from 9-pocket Mega Evolution binders to Ultra PRO Pikachu sleeves, in bulk packs.',
-      'intro' => <<<'MD'
-## Pokémon card binders and sleeves
+      'seo_title' => 'Pokémon Card Binders, Sleeves & Deck Boxes Wholesale',
+      'seo_desc' => 'Wholesale Pokémon card binders, sleeves, deck boxes and playmats for your counter, from 9-pocket Mega Evolution binders to Ultra PRO sleeves, in bulk packs.',
+      'intro' => '## Pokémon card binders and sleeves
 
 Cards stay Near Mint when they live in the right sleeve and a decent binder. Our [9-pocket Pokémon card binder](product:pokemon-tcg-9-pocket-binder-mega-evolution-series) fits nine cards to a page behind Mega Evolution artwork. For sleeves, choose from [Ultra PRO Pikachu Deck Protectors](product:ultra-pro-pikachu-deck-protector-sleeves-65-ct) or character designs such as [Celebi & Furret](product:celebi-and-furret-deck-sleeves) and [Mega Rayquaza](product:storm-emeralda-mega-rayquaza-deck-sleeves).
 
-Pokémon cards measure 63 × 88 mm and take standard-size sleeves; the [Pokémon card size guide](guide:pokemon-card-size) explains the fit. Accessories come in bulk packs for shops, and the unit price drops as quantities rise.
-MD,
-    ],
-    'onepiece' => [
-      'label' => 'One Piece Card Game', 'slug' => 'one-piece-card-game',
+Pokémon cards measure 63 × 88 mm and take standard-size sleeves; the [Pokémon card size guide](guide:pokemon-card-size) explains the fit. Accessories come in bulk packs for shops, and the unit price drops as quantities rise.',
+    ),
+    'onepiece' => 
+    array (
+      'label' => 'One Piece Card Game',
+      'slug' => 'one-piece-card-game',
       'blurb' => 'One Piece Card Game booster boxes, extra boosters and starter decks, in English and Japanese.',
       'h1' => 'One Piece Card Game booster boxes & starter decks',
-      'seo_title' => 'One Piece Card Game Booster Box Wholesale: OP-01 to OP-19',
-      'seo_desc' => 'Wholesale One Piece Card Game booster boxes, OP-01 Romance Dawn to OP-19, extra boosters EB-01 to EB-06, premium boosters and starter decks, English and Japanese.',
-      'intro' => <<<'MD'
-## One Piece Card Game booster boxes
+      'seo_title' => 'One Piece Cards Wholesale: Booster Boxes & Starter Decks',
+      'seo_desc' => 'Wholesale One Piece cards from Japan: One Piece Card Game booster boxes OP-01 to OP-19, Extra Boosters, Premium Boosters and starter decks, English and Japanese.',
+      'intro' => '## One Piece Card Game booster boxes
 
-Our One Piece Card Game shelf carries Bandai's sealed product: every main booster set from OP-01 Romance Dawn on, the Extra Booster (EB) and Premium Booster (PRB) lines, and starter decks for new players and event nights. Most of it is the English edition, with selected Japanese boxes, decks and Premium Bandai items shipped from Japan. Coming sets are open for preorder.
+Our One Piece Card Game shelf carries Bandai\'s sealed product: every main booster set from OP-01 Romance Dawn on, the Extra Booster (EB) and Premium Booster (PRB) lines, and starter decks for new players and event nights. Most of it is the English edition, with selected Japanese boxes, decks and Premium Bandai items shipped from Japan. Coming sets are open for preorder.
 
 Each listing shows its bulk prices: the box price drops at 4, 6, 10 and 24, and the cart applies the right one. Orders leave Japan tracked to any country; see [Shipping & customs](page:shipping), or [ask for a quote](page:quote) on full cases and standing orders.
 
@@ -392,297 +392,949 @@ The main booster sets from [OP-01 Romance Dawn](product:one-piece-op-01-romance-
 
 ### Where do you ship One Piece booster boxes?
 
-Worldwide, tracked, from Japan, and the price per box falls at 4, 6, 10 and 24.
-MD,
-    ],
-  ],
-
-  'series' => [
-    'mega' => [
-      'name' => 'Mega Evolution', 'slug' => 'mega-evolution',
+Worldwide, tracked, from Japan, and the price per box falls at 4, 6, 10 and 24.',
+    ),
+  ),
+  'series' => 
+  array (
+    'mega' => 
+    array (
+      'name' => 'Mega Evolution',
+      'slug' => 'mega-evolution',
       'h1' => 'Pokémon TCG Mega Evolution sets: Japanese booster boxes & singles',
       'seo_title' => 'Japanese Pokémon Mega Evolution Sets: Booster Boxes Wholesale',
       'seo_desc' => 'Japanese Mega Evolution sets from Japan: Mega Brave, Mega Symphonia, Inferno X, Mega Dream ex, Nihil Zero, Ninja Spinner, Abyss Eye, Storm Emeralda and more.',
-      'intro' => <<<'MD'
-Japan relaunched Mega Evolution in the Pokémon Trading Card Game in 2025 with a pair of sets, [Mega Brave](set:mega-brave) and [Mega Symphonia](set:mega-symphonia). Every release since has added more Mega Pokémon ex, from Mega Gengar ex in [Mega Dream ex](set:mega-dream-ex) to Mega Rayquaza ex in [Storm Emeralda](set:storm-emeralda).
+      'intro' => 'Japan relaunched Mega Evolution in the Pokémon Trading Card Game in 2025 with a pair of sets, [Mega Brave](set:mega-brave) and [Mega Symphonia](set:mega-symphonia). Every release since has added more Mega Pokémon ex, from Mega Gengar ex in [Mega Dream ex](set:mega-dream-ex) to Mega Rayquaza ex in [Storm Emeralda](set:storm-emeralda).
 
-Each Mega Evolution set we carry is listed below, with its sealed booster boxes, Elite Trainer Boxes and the key singles. Japan always gets these sets first, so Japanese Mega Evolution packs land well ahead of the English editions.
-MD,
-    ],
-    'sv' => [
-      'name' => 'Scarlet & Violet', 'slug' => 'scarlet-violet',
+Each Mega Evolution set we carry is listed below, with its sealed booster boxes, Elite Trainer Boxes and the key singles. Japan always gets these sets first, so Japanese Mega Evolution packs land well ahead of the English editions.',
+    ),
+    'sv' => 
+    array (
+      'name' => 'Scarlet & Violet',
+      'slug' => 'scarlet-violet',
       'h1' => 'Pokémon TCG Scarlet & Violet sets from Japan',
       'seo_title' => 'Japanese Scarlet & Violet Pokémon Sets: Booster Boxes Wholesale',
       'seo_desc' => 'Japanese Scarlet & Violet Pokémon sets from Japan: 151, Terastal Festival ex, Heat Wave Arena and Glory of Team Rocket booster boxes and singles, at bulk prices.',
-      'intro' => <<<'MD'
-Scarlet & Violet ran in the Pokémon Trading Card Game from 2023 until Mega Evolution took over in 2025, and it left behind some of the most collected Japanese sets of any era: [151](set:151), which returns to the first 151 Pokémon, and [Terastal Festival ex](set:terastal-festival-ex) among them.
+      'intro' => 'Scarlet & Violet ran in the Pokémon Trading Card Game from 2023 until Mega Evolution took over in 2025, and it left behind some of the most collected Japanese sets of any era: [151](set:151), which returns to the first 151 Pokémon, and [Terastal Festival ex](set:terastal-festival-ex) among them.
 
-We still have sealed Scarlet & Violet boxes from Japan, [Heat Wave Arena](set:heat-wave-arena) and [Glory of Team Rocket](set:glory-of-team-rocket) included. Once a set goes out of print, sealed boxes only get scarcer.
-MD,
-    ],
-    'mega-en' => [
-      'name' => 'Mega Evolution (English)', 'slug' => 'mega-evolution-english',
+We still have sealed Scarlet & Violet boxes from Japan, [Heat Wave Arena](set:heat-wave-arena) and [Glory of Team Rocket](set:glory-of-team-rocket) included. Once a set goes out of print, sealed boxes only get scarcer.',
+    ),
+    'mega-en' => 
+    array (
+      'name' => 'Mega Evolution (English)',
+      'slug' => 'mega-evolution-english',
       'h1' => 'Pokémon TCG Mega Evolution in English: ETBs, booster boxes & bundles',
       'seo_title' => 'English Mega Evolution Pokémon Sets: ETBs & Booster Boxes Wholesale',
       'seo_desc' => 'English Mega Evolution Pokémon sets: Delta Reign, Phantasmal Flames, Ascended Heroes, Perfect Order, Chaos Rising and Pitch Black ETBs, booster boxes and bundles.',
       'intro' => 'In English, the Mega Evolution series returned Mega Pokémon to the Pokémon Trading Card Game. We carry each English Mega Evolution set across the formats: Elite Trainer Boxes, Pokémon Center ETBs, booster displays, bundles, Build & Battle Boxes and blisters, all priced lower in bulk.',
-    ],
-    'sv-en' => [
-      'name' => 'Scarlet & Violet (English)', 'slug' => 'scarlet-violet-english',
+    ),
+    'sv-en' => 
+    array (
+      'name' => 'Scarlet & Violet (English)',
+      'slug' => 'scarlet-violet-english',
       'h1' => 'Pokémon TCG Scarlet & Violet in English',
       'seo_title' => 'English Scarlet & Violet Pokémon Sets: ETBs & Booster Boxes Wholesale',
       'seo_desc' => 'English Scarlet & Violet Pokémon sets: Prismatic Evolutions, 151, Destined Rivals, Surging Sparks, Black Bolt, White Flare and more, as ETBs, boxes and bundles.',
       'intro' => 'Some of the most collected English Pokémon sets of all came out of Scarlet & Violet, from 151 and Paldean Fates to Prismatic Evolutions. Across the series we carry sealed Elite Trainer Boxes, Pokémon Center ETBs, booster displays, bundles and collections, each priced lower in bulk.',
-    ],
-    'swsh-en' => [
-      'name' => 'Sword & Shield (English)', 'slug' => 'sword-shield-english',
+    ),
+    'swsh-en' => 
+    array (
+      'name' => 'Sword & Shield (English)',
+      'slug' => 'sword-shield-english',
       'h1' => 'Pokémon TCG Sword & Shield in English',
       'seo_title' => 'English Sword & Shield Pokémon Sets: Crown Zenith & Celebrations',
       'seo_desc' => 'Sealed English Sword & Shield Pokémon product: Crown Zenith Elite Trainer Boxes and figure collections, and the Celebrations Ultra-Premium Collection.',
       'intro' => 'Sword & Shield sealed product is no longer printed, which is exactly why collectors hold it unopened. Our stock covers Crown Zenith Elite Trainer Boxes, its premium figure collections and the Celebrations Ultra-Premium Collection.',
-    ],
-    'exstar' => [
-      'name' => 'ex★ (Japanese)', 'slug' => 'ex-star-japanese',
+    ),
+    'exstar' => 
+    array (
+      'name' => 'ex★ (Japanese)',
+      'slug' => 'ex-star-japanese',
       'h1' => 'Pokémon TCG ex★ sets from Japan: booster boxes & Battle Start Decks',
       'seo_title' => 'Japanese Pokémon ex★ Sets: Magma Heartbeat Preorders & More',
       'seo_desc' => 'Preorder Japanese Pokémon ex★ booster boxes: Magma Heartbeat, Lightning Impact and Aurora Ripples, releasing May 21, 2027, shipped factory sealed from Japan.',
       'intro' => 'Japan opens the Pokémon TCG ex★ series on May 21, 2027 with three expansions on the same day, [Magma Heartbeat](set:magma-heartbeat), [Lightning Impact](set:lightning-impact) and [Aurora Ripples](set:aurora-ripples), plus six ex★ Battle Start Decks. Booster boxes are open for preorder now, and they leave Japan as soon as they\'re released.',
-    ],
-    'swsh' => [
-      'name' => 'Sword & Shield (Japanese)', 'slug' => 'sword-shield-japanese',
+    ),
+    'swsh' => 
+    array (
+      'name' => 'Sword & Shield (Japanese)',
+      'slug' => 'sword-shield-japanese',
       'h1' => 'Pokémon TCG Sword & Shield sets from Japan',
       'seo_title' => 'Japanese Sword & Shield Pokémon Booster Boxes: VSTAR Universe & More',
       'seo_desc' => 'Sealed Japanese Sword & Shield booster boxes shipped from Japan: VSTAR Universe (S12a), Lost Abyss (S11), Pokémon GO (S10b) and Eevee Heroes (S6a).',
       'intro' => 'Japan stopped printing Sword & Shield booster boxes long ago, and sets such as Eevee Heroes and VSTAR Universe now rank among the most collected Japanese boxes there are. Ours ship sealed, directly from Japan.',
-    ],
-  ],
+    ),
+  ),
+  'sets' => 
+  array (
+    'Aura Seeker (Hadou Seeker)' => 
+    array (
+      'slug' => 'aura-seeker',
+      'series' => 'mega',
+      'code' => '',
+      'intro' => 'Aura Seeker (Hadou Seeker) is a coming Japanese set in the Mega Evolution series. Booster boxes are on preorder now, and you\'re only invoiced once stock is allocated to you, not on the day you order.',
+    ),
+    'Storm Emeralda' => 
+    array (
+      'slug' => 'storm-emeralda',
+      'series' => 'mega',
+      'code' => 'M6',
+      'intro' => 'Mega Rayquaza ex fronts Storm Emeralda (M6), a Japanese Mega Evolution expansion. Our range runs from sealed booster boxes, 12-box cases and Elite Trainer Boxes to the Mega Rayquaza ex Master Ultra Rare and Special Illustration Rare, with Mega Rayquaza sleeves to match.',
+    ),
+    '30th Celebration' => 
+    array (
+      'slug' => '30th-celebration',
+      'series' => 'mega',
+      'code' => 'M6a',
+      'intro' => 'Pokémon turned 30 in 2026, and 30th Celebration is the set that marks it. Mewtwo ex and Mew ex lead, Umbreon ex, Salamence ex and Greninja ex follow, and each booster pack holds a Pikachu, drawn from 30 different Pikachu rares.
 
-  /* keyed by the set name used on products; series is a key of 'series' above */
-  'sets' => [
-    'Aura Seeker (Hadou Seeker)' => ['slug'=>'aura-seeker', 'series'=>'mega', 'code'=>'',
-      'intro'=>'Aura Seeker (Hadou Seeker) is a coming Japanese set in the Mega Evolution series. Booster boxes are on preorder now, and you\'re only invoiced once stock is allocated to you, not on the day you order.'],
-    'Storm Emeralda' => ['slug'=>'storm-emeralda', 'series'=>'mega', 'code'=>'M6',
-      'intro'=>'Mega Rayquaza ex fronts Storm Emeralda (M6), a Japanese Mega Evolution expansion. Our range runs from sealed booster boxes, 12-box cases and Elite Trainer Boxes to the Mega Rayquaza ex Master Ultra Rare and Special Illustration Rare, with Mega Rayquaza sleeves to match.'],
-    '30th Celebration' => ['slug'=>'30th-celebration', 'series'=>'mega', 'code'=>'M6a',
-      'intro'=>'Pokémon turned 30 in 2026, and 30th Celebration is the set that marks it. Mewtwo ex and Mew ex lead, Umbreon ex, Salamence ex and Greninja ex follow, and each booster pack holds a Pikachu, drawn from 30 different Pikachu rares.
-
-We carry the booster boxes, [Elite Trainer Boxes](product:30th-celebration-elite-trainer-box) and their cases, the Greninja ex and Sylveon ex boxes, the Espeon & Umbreon Premium Deck Set and the Tech Sticker Collection.'],
-    'Abyss Eye' => ['slug'=>'abyss-eye', 'series'=>'mega', 'code'=>'M5',
-      'intro'=>'Mega Darkrai ex and Mega Excadrill ex headline Abyss Eye (M5) in the Japanese Mega Evolution series. Here you\'ll find sealed Abyss Eye booster boxes and ETBs, the English Pitch Black Elite Trainer Box, and the Mega Darkrai ex and Mega Excadrill ex singles.'],
-    'Ninja Spinner' => ['slug'=>'ninja-spinner', 'series'=>'mega', 'code'=>'M4',
-      'intro'=>'Ninja Spinner (M4) adds Mega Greninja ex and Mega Floette ex to Mega Evolution. Our stock covers a limited run of sealed Ninja Spinner booster boxes, the English Chaos Rising Elite Trainer Box, and singles of Mega Greninja ex and Mega Floette ex.'],
-    'Nihil Zero' => ['slug'=>'nihil-zero', 'series'=>'mega', 'code'=>'M3',
-      'intro'=>'Nihil Zero (M3) belongs to the Japanese Mega Evolution series. We carry its sealed booster boxes and the English Perfect Order Elite Trainer Box.'],
-    'Mega Dream ex' => ['slug'=>'mega-dream-ex', 'series'=>'mega', 'code'=>'M2a',
-      'intro'=>'The Mega Evolution series\' special set, Mega Dream ex (M2a), is where the Mega Gengar ex Special Illustration Rare lives. We carry sealed Mega Dream ex booster boxes, the English Ascended Heroes Elite Trainer Box and the Mega Gengar ex SIR itself.'],
-    'Inferno X' => ['slug'=>'inferno-x', 'series'=>'mega', 'code'=>'M2',
-      'intro'=>'Inferno X (M2) is the Mega Evolution series\' second main set in Japan, stocked here as sealed booster boxes.'],
-    'Mega Symphonia' => ['slug'=>'mega-symphonia', 'series'=>'mega', 'code'=>'M1S',
-      'intro'=>'Released in Japan in 2025 beside Mega Brave, Mega Symphonia (M1S) is one of the two sets that opened the Mega Evolution series.'],
-    'Mega Brave' => ['slug'=>'mega-brave', 'series'=>'mega', 'code'=>'M1L',
-      'intro'=>'Mega Brave (M1L) and its twin, Mega Symphonia, opened Japan\'s Mega Evolution series in 2025.'],
-    'Glory of Team Rocket' => ['slug'=>'glory-of-team-rocket', 'series'=>'sv', 'code'=>'SV10',
-      'intro'=>'Team Rocket\'s Pokémon return to the Pokémon TCG in Glory of Team Rocket (SV10), one of the most wanted Japanese Scarlet & Violet sets. We carry it as sealed booster boxes.'],
-    'Heat Wave Arena' => ['slug'=>'heat-wave-arena', 'series'=>'sv', 'code'=>'SV9a',
-      'intro'=>'Heat Wave Arena (SV9a) is a Japanese expansion from the Scarlet & Violet era; we carry it as sealed booster boxes.'],
-    'Terastal Festival ex' => ['slug'=>'terastal-festival-ex', 'series'=>'sv', 'code'=>'SV8a',
-      'intro'=>'Terastal Pokémon and every Eevee evolution fill Terastal Festival ex (SV8a), Scarlet & Violet\'s special set, which English players know as Prismatic Evolutions. A Japanese box contains 10 packs of 10 cards.'],
-    '151' => ['slug'=>'151', 'series'=>'sv', 'code'=>'SV2a',
-      'seo_title'=>'151 Pokémon Cards — Japanese 151 Booster Box & Charizard',
-      'seo_desc'=>'Japanese 151 Pokémon cards (SV2a): sealed 151 booster boxes and the Charizard ex Special Illustration Rare, shipped from Japan to the USA.',
-      'intro'=>'Pokémon Card 151 (SV2a) is the Japanese special set that goes back to the first 151 Pokémon of Red and Green, Bulbasaur through Mew. It\'s one of the most collected sets of Scarlet & Violet and came to English as Scarlet & Violet—151. A Japanese 151 box contains 20 packs of 7 cards, and the Charizard ex Special Illustration Rare is the card most people hope for.
+We carry the booster boxes, [Elite Trainer Boxes](product:30th-celebration-elite-trainer-box) and their cases, the Greninja ex and Sylveon ex boxes, the Espeon & Umbreon Premium Deck Set and the Tech Sticker Collection.',
+      'seo_title' => 'Pokémon 30th Anniversary Cards Wholesale: 30th Celebration Boxes',
+      'seo_desc' => 'Pokémon 30th Anniversary cards in bulk: 30th Celebration Japanese booster boxes, Elite Trainer Boxes, Ultra-Premium Collections and singles, from Japan.',
+    ),
+    'Abyss Eye' => 
+    array (
+      'slug' => 'abyss-eye',
+      'series' => 'mega',
+      'code' => 'M5',
+      'intro' => 'Mega Darkrai ex and Mega Excadrill ex headline Abyss Eye (M5) in the Japanese Mega Evolution series. Here you\'ll find sealed Abyss Eye booster boxes and ETBs, the English Pitch Black Elite Trainer Box, and the Mega Darkrai ex and Mega Excadrill ex singles.',
+    ),
+    'Ninja Spinner' => 
+    array (
+      'slug' => 'ninja-spinner',
+      'series' => 'mega',
+      'code' => 'M4',
+      'intro' => 'Ninja Spinner (M4) adds Mega Greninja ex and Mega Floette ex to Mega Evolution. Our stock covers a limited run of sealed Ninja Spinner booster boxes, the English Chaos Rising Elite Trainer Box, and singles of Mega Greninja ex and Mega Floette ex.',
+    ),
+    'Nihil Zero' => 
+    array (
+      'slug' => 'nihil-zero',
+      'series' => 'mega',
+      'code' => 'M3',
+      'intro' => 'Nihil Zero (M3) belongs to the Japanese Mega Evolution series. We carry its sealed booster boxes and the English Perfect Order Elite Trainer Box.',
+    ),
+    'Mega Dream ex' => 
+    array (
+      'slug' => 'mega-dream-ex',
+      'series' => 'mega',
+      'code' => 'M2a',
+      'intro' => 'The Mega Evolution series\' special set, Mega Dream ex (M2a), is where the Mega Gengar ex Special Illustration Rare lives. We carry sealed Mega Dream ex booster boxes, the English Ascended Heroes Elite Trainer Box and the Mega Gengar ex SIR itself.',
+    ),
+    'Inferno X' => 
+    array (
+      'slug' => 'inferno-x',
+      'series' => 'mega',
+      'code' => 'M2',
+      'intro' => 'Inferno X (M2) is the Mega Evolution series\' second main set in Japan, stocked here as sealed booster boxes.',
+    ),
+    'Mega Symphonia' => 
+    array (
+      'slug' => 'mega-symphonia',
+      'series' => 'mega',
+      'code' => 'M1S',
+      'intro' => 'Released in Japan in 2025 beside Mega Brave, Mega Symphonia (M1S) is one of the two sets that opened the Mega Evolution series.',
+    ),
+    'Mega Brave' => 
+    array (
+      'slug' => 'mega-brave',
+      'series' => 'mega',
+      'code' => 'M1L',
+      'intro' => 'Mega Brave (M1L) and its twin, Mega Symphonia, opened Japan\'s Mega Evolution series in 2025.',
+    ),
+    'Glory of Team Rocket' => 
+    array (
+      'slug' => 'glory-of-team-rocket',
+      'series' => 'sv',
+      'code' => 'SV10',
+      'intro' => 'Team Rocket\'s Pokémon return to the Pokémon TCG in Glory of Team Rocket (SV10), one of the most wanted Japanese Scarlet & Violet sets. We carry it as sealed booster boxes.',
+    ),
+    'Heat Wave Arena' => 
+    array (
+      'slug' => 'heat-wave-arena',
+      'series' => 'sv',
+      'code' => 'SV9a',
+      'intro' => 'Heat Wave Arena (SV9a) is a Japanese expansion from the Scarlet & Violet era; we carry it as sealed booster boxes.',
+    ),
+    'Terastal Festival ex' => 
+    array (
+      'slug' => 'terastal-festival-ex',
+      'series' => 'sv',
+      'code' => 'SV8a',
+      'intro' => 'Terastal Pokémon and every Eevee evolution fill Terastal Festival ex (SV8a), Scarlet & Violet\'s special set, which English players know as Prismatic Evolutions. A Japanese box contains 10 packs of 10 cards.',
+    ),
+    151 => 
+    array (
+      'slug' => '151',
+      'series' => 'sv',
+      'code' => 'SV2a',
+      'seo_title' => '151 Pokémon Cards — Japanese 151 Booster Box & Charizard',
+      'seo_desc' => 'Japanese 151 Pokémon cards (SV2a): sealed 151 booster boxes and the Charizard ex Special Illustration Rare, shipped from Japan to the USA.',
+      'intro' => 'Pokémon Card 151 (SV2a) is the Japanese special set that goes back to the first 151 Pokémon of Red and Green, Bulbasaur through Mew. It\'s one of the most collected sets of Scarlet & Violet and came to English as Scarlet & Violet—151. A Japanese 151 box contains 20 packs of 7 cards, and the Charizard ex Special Illustration Rare is the card most people hope for.
 
 ## Pokémon 151 card list
 
 Japanese 151 came out on 16 June 2023 with 210 cards: a 165-card main set of the original 151 Pokémon plus Trainers and Energy, then 45 secret rares, made up of 18 Art Rares (AR), 16 Super Rares (SR), 8 Special Art Rares (SAR) and 3 gold Ultra Rares (UR). Our [Pokémon card database](guide:pokemon-card-database) has more.
 
-We carry sealed 151 booster boxes and packs, and the single cards of the set one by one, from the commons to the Charizard ex SAR, listed below in card-number order. Looking for more Charizard? See all our [Charizard Pokémon cards](cards:charizard-pokemon-cards).'],
-    'Delta Reign' => ['slug'=>'delta-reign', 'series'=>'mega-en', 'code'=>'', 'intro'=>''],
-    'Phantasmal Flames' => ['slug'=>'phantasmal-flames', 'series'=>'mega-en', 'code'=>'', 'intro'=>'Mega Charizard X ex leads Phantasmal Flames, an English expansion in the Mega Evolution series, and that alone makes it one of the series\' most wanted sets. Japan saw the cards first in [Inferno X](set:inferno-x). We carry Phantasmal Flames booster boxes, Elite Trainer Boxes and the Pokémon Center ETB.'],
-    'Ascended Heroes' => ['slug'=>'ascended-heroes', 'series'=>'mega-en', 'code'=>'', 'intro'=>'Ascended Heroes is the Mega Evolution series\' English special set, matching Japan\'s [Mega Dream ex](set:mega-dream-ex). With no booster box for special sets, the Elite Trainer Box and Pokémon Center ETB are how it gets opened.'],
-    'Perfect Order' => ['slug'=>'perfect-order', 'series'=>'mega-en', 'code'=>'', 'intro'=>'Perfect Order is an English Mega Evolution expansion that mirrors Japan\'s [Nihil Zero](set:nihil-zero). Our range: booster boxes, bundles, Build & Battle Boxes, Elite Trainer Boxes and the Pokémon Center ETB.'],
-    'Chaos Rising' => ['slug'=>'chaos-rising', 'series'=>'mega-en', 'code'=>'', 'intro'=>'Chaos Rising is an English Mega Evolution expansion that mirrors Japan\'s [Ninja Spinner](set:ninja-spinner), Mega Greninja ex and all. Our range: booster boxes, bundles, Build & Battle Boxes, Elite Trainer Boxes and the Pokémon Center ETB.'],
-    'Pitch Black' => ['slug'=>'pitch-black', 'series'=>'mega-en', 'code'=>'', 'intro'=>'Pitch Black is an English Mega Evolution expansion that mirrors Japan\'s [Abyss Eye](set:abyss-eye), with Mega Darkrai ex. Our range: booster boxes, bundles, Build & Battle Boxes, Elite Trainer Boxes and the Pokémon Center ETB.'],
-    'Mega Evolution' => ['slug'=>'mega-evolution-english-base-set', 'series'=>'mega-en', 'code'=>'', 'intro'=>'The English Mega Evolution series began in 2025 with this set, which put Mega Pokémon back in the game through Mega Lucario ex and Mega Gardevoir ex. Japan had its cards first, in the twin sets [Mega Brave](set:mega-brave) and [Mega Symphonia](set:mega-symphonia). We carry its booster boxes, both Elite Trainer Boxes (Mega Lucario and Mega Gardevoir) and their Pokémon Center editions.'],
-    'Black Bolt' => ['slug'=>'black-bolt', 'series'=>'sv-en', 'code'=>'', 'intro'=>'Black Bolt is one half of Scarlet & Violet\'s 2025 pair of Unova special sets: Zekrom ex leads here, while Reshiram ex leads its twin, [White Flare](set:white-flare). Special sets come without booster boxes, so people open it through Elite Trainer Boxes and booster bundles. Japan\'s version uses the same name: see [Japanese Black Bolt (SV11B)](set:black-bolt-sv11b).'],
-    'White Flare' => ['slug'=>'white-flare', 'series'=>'sv-en', 'code'=>'', 'intro'=>'White Flare is one half of Scarlet & Violet\'s 2025 pair of Unova special sets: Reshiram ex leads here, while Zekrom ex leads its twin, [Black Bolt](set:black-bolt). Special sets come without booster boxes, so people open it through Elite Trainer Boxes and booster bundles. Japan\'s version uses the same name: see [Japanese White Flare (SV11W)](set:white-flare-sv11w).'],
-    'Destined Rivals' => ['slug'=>'destined-rivals', 'series'=>'sv-en', 'code'=>'', 'intro'=>'Team Rocket\'s Pokémon and more Trainer\'s Pokémon returned in Destined Rivals (2025), and it soon became one of the hardest Scarlet & Violet sets to find. Japan had the cards first, in [Glory of Team Rocket](set:glory-of-team-rocket) and [Heat Wave Arena](set:heat-wave-arena).'],
-    'Journey Together' => ['slug'=>'journey-together', 'series'=>'sv-en', 'code'=>'', 'intro'=>'With Journey Together (2025), Trainer\'s Pokémon came back to the Pokémon TCG, pairing each Pokémon with the Trainer who raised it. Japan had the cards first, in [Battle Partners](set:battle-partners-sv9).'],
-    'Prismatic Evolutions' => ['slug'=>'prismatic-evolutions', 'series'=>'sv-en', 'code'=>'', 'intro'=>'Eevee and its evolutions are the whole story of Prismatic Evolutions (2025), the Scarlet & Violet special set that became one of the most in-demand Pokémon releases of all. There\'s no booster box for special sets, so Elite Trainer Boxes, booster bundles and collections are how it\'s opened. Japan\'s version is [Terastal Festival ex](set:terastal-festival-ex).'],
-    'Surging Sparks' => ['slug'=>'surging-sparks', 'series'=>'sv-en', 'code'=>'', 'intro'=>'Pikachu ex leads Surging Sparks (2024), one of the best-selling English expansions of Scarlet & Violet. Japan had the cards first, in [Super Electric Breaker](set:super-electric-breaker-sv8).'],
-    'Stellar Crown' => ['slug'=>'stellar-crown', 'series'=>'sv-en', 'code'=>'', 'intro'=>'Stellar Crown (2024) centres on Terapagos ex and the Stellar Tera type. Japan had the cards first, in [Stellar Miracle](set:stellar-miracle-sv7).'],
-    'Shrouded Fable' => ['slug'=>'shrouded-fable', 'series'=>'sv-en', 'code'=>'', 'intro'=>'Pecharunt ex and the Loyal Three star in Shrouded Fable (2024), a Scarlet & Violet special set. Japan had the cards first, in [Night Wanderer](set:night-wanderer-sv6a).'],
-    'Twilight Masquerade' => ['slug'=>'twilight-masquerade', 'series'=>'sv-en', 'code'=>'', 'intro'=>'Twilight Masquerade (2024) took the Pokémon TCG to the Kitakami region and Ogerpon\'s masks. Japan had the cards first, in [Mask of Change](set:mask-of-change-sv6).'],
-    'Temporal Forces' => ['slug'=>'temporal-forces', 'series'=>'sv-en', 'code'=>'', 'intro'=>'ACE SPEC cards joined the Scarlet & Violet era in Temporal Forces (2024), together with Ancient and Future Pokémon. Japan had the cards first, in [Wild Force](set:wild-force-sv5k) and [Cyber Judge](set:cyber-judge-sv5m).'],
-    'Paldean Fates' => ['slug'=>'paldean-fates', 'series'=>'sv-en', 'code'=>'', 'intro'=>'Paldean Fates (2024) is Scarlet & Violet\'s shiny special set, and its large shiny subset is what collectors open it for. Japan had the cards first, in the high-class set [Shiny Treasure ex](set:shiny-treasure-ex-sv4a).'],
-    'Scarlet & Violet—151' => ['slug'=>'scarlet-violet-151', 'series'=>'sv-en', 'code'=>'', 'intro'=>'Scarlet & Violet—151 (2023) goes back to the first 151 Pokémon, Bulbasaur to Mew, and ranks among the most collected English Pokémon sets ever made. As a special set it has no English booster box, so ETBs, the Ultra-Premium Collection, bundles, mini tins and collections are the ways in. Japan\'s version is [151 (SV2a)](set:151).'],
-    'Obsidian Flames' => ['slug'=>'obsidian-flames', 'series'=>'sv-en', 'code'=>'', 'intro'=>'A Darkness-type Tera Charizard ex fronts Obsidian Flames (2023), a Scarlet & Violet expansion. Japan had the cards first, in [Ruler of the Black Flame](set:ruler-of-the-black-flame-sv3).'],
-    'Paldea Evolved' => ['slug'=>'paldea-evolved', 'series'=>'sv-en', 'code'=>'', 'intro'=>'Paldea Evolved (2023) gave the Paldea starters their final evolutions in the Pokémon TCG. Japan had the cards first, in [Clay Burst](set:clay-burst-sv2d) and [Snow Hazard](set:snow-hazard-sv2p).'],
-    'Scarlet & Violet Base Set' => ['slug'=>'scarlet-violet-base-set', 'series'=>'sv-en', 'code'=>'', 'intro'=>'The Scarlet & Violet era opened with this 2023 set, led by Koraidon ex and Miraidon ex, each with an Elite Trainer Box of its own. Japan had the cards first, in [Scarlet ex](set:scarlet-ex-sv1s) and [Violet ex](set:violet-ex-sv1v).'],
-    'Crown Zenith' => ['slug'=>'crown-zenith', 'series'=>'swsh-en', 'code'=>'', 'intro'=>'Sword & Shield ended with Crown Zenith (2023) and its Galarian Gallery of full-art cards. Special sets come without booster boxes, so the Elite Trainer Box, the Pokémon Center ETB Plus and the Shiny Zacian and Zamazenta figure collections are how it\'s opened. Many of its cards appeared first in Japan\'s [VSTAR Universe](set:vstar-universe-s12a).'],
-    'Celebrations' => ['slug'=>'celebrations', 'series'=>'swsh-en', 'code'=>'', 'intro'=>'Celebrations (2021) marked 25 years of the Pokémon TCG with a Classic Collection of reprints from across the game\'s history. Sealed Celebrations product went out of print long ago, which is why collectors prize the Ultra-Premium Collection.'],
-    'Black Bolt (Japanese)' => ['slug'=>'black-bolt-sv11b', 'series'=>'sv', 'code'=>'SV11B', 'intro'=>'Japan\'s Black Bolt (SV11B) is a Unova special set led by Zekrom ex, released in 2025 alongside [White Flare (SV11W)](set:white-flare-sv11w). The English set shares its name: see [Black Bolt](set:black-bolt).'],
-    'White Flare (Japanese)' => ['slug'=>'white-flare-sv11w', 'series'=>'sv', 'code'=>'SV11W', 'intro'=>'Japan\'s White Flare (SV11W) is a Unova special set led by Reshiram ex, released in 2025 alongside [Black Bolt (SV11B)](set:black-bolt-sv11b). The English set shares its name: see [White Flare](set:white-flare).'],
-    'Battle Partners' => ['slug'=>'battle-partners-sv9', 'series'=>'sv', 'code'=>'SV9', 'intro'=>'Trainer\'s Pokémon came back to the game in Japan with Battle Partners (SV9) in 2025. English players got the cards in [Journey Together](set:journey-together).'],
-    'Super Electric Breaker' => ['slug'=>'super-electric-breaker-sv8', 'series'=>'sv', 'code'=>'SV8', 'intro'=>'Pikachu ex leads Super Electric Breaker (SV8) in Japan. English players got the cards in [Surging Sparks](set:surging-sparks).'],
-    'Paradise Dragona' => ['slug'=>'paradise-dragona-sv7a', 'series'=>'sv', 'code'=>'SV7a', 'intro'=>''],
-    'Stellar Miracle' => ['slug'=>'stellar-miracle-sv7', 'series'=>'sv', 'code'=>'SV7', 'intro'=>'Stellar Miracle (SV7) is the Japanese set built on Terapagos ex and the Stellar Tera type. English players got the cards in [Stellar Crown](set:stellar-crown).'],
-    'Night Wanderer' => ['slug'=>'night-wanderer-sv6a', 'series'=>'sv', 'code'=>'SV6a', 'intro'=>'Pecharunt ex and the Loyal Three feature in Japan\'s Night Wanderer (SV6a). English players got the cards in [Shrouded Fable](set:shrouded-fable).'],
-    'Mask of Change' => ['slug'=>'mask-of-change-sv6', 'series'=>'sv', 'code'=>'SV6', 'intro'=>'Ogerpon\'s masks entered the Pokémon TCG through Japan\'s Mask of Change (SV6). English players got the cards in [Twilight Masquerade](set:twilight-masquerade).'],
-    'Crimson Haze' => ['slug'=>'crimson-haze-sv5a', 'series'=>'sv', 'code'=>'SV5a', 'intro'=>''],
-    'Wild Force' => ['slug'=>'wild-force-sv5k', 'series'=>'sv', 'code'=>'SV5K', 'intro'=>'Wild Force (SV5K) and its twin [Cyber Judge](set:cyber-judge-sv5m) are the two Japanese sets whose cards became English [Temporal Forces](set:temporal-forces).'],
-    'Cyber Judge' => ['slug'=>'cyber-judge-sv5m', 'series'=>'sv', 'code'=>'SV5M', 'intro'=>'Cyber Judge (SV5M) and its twin [Wild Force](set:wild-force-sv5k) are the two Japanese sets whose cards became English [Temporal Forces](set:temporal-forces).'],
-    'Shiny Treasure ex' => ['slug'=>'shiny-treasure-ex-sv4a', 'series'=>'sv', 'code'=>'SV4a', 'intro'=>'Shiny Treasure ex (SV4a) is a Japanese high-class set devoted to shiny Pokémon, with 10 packs of 10 cards in every box. English players got the cards in [Paldean Fates](set:paldean-fates).'],
-    'Ancient Roar' => ['slug'=>'ancient-roar-sv4k', 'series'=>'sv', 'code'=>'SV4K', 'intro'=>'Ancient Roar (SV4K) pairs with [Future Flash](set:future-flash-sv4m): two Japanese sets built on the Ancient and Future Paradox Pokémon, later combined in English as Paradox Rift.'],
-    'Future Flash' => ['slug'=>'future-flash-sv4m', 'series'=>'sv', 'code'=>'SV4M', 'intro'=>'Future Flash (SV4M) pairs with [Ancient Roar](set:ancient-roar-sv4k): two Japanese sets built on the Ancient and Future Paradox Pokémon, later combined in English as Paradox Rift.'],
-    'Raging Surf' => ['slug'=>'raging-surf-sv3a', 'series'=>'sv', 'code'=>'SV3a', 'intro'=>''],
-    'Ruler of the Black Flame' => ['slug'=>'ruler-of-the-black-flame-sv3', 'series'=>'sv', 'code'=>'SV3', 'intro'=>'A Darkness-type Tera Charizard ex leads Japan\'s Ruler of the Black Flame (SV3). English players got the cards in [Obsidian Flames](set:obsidian-flames).'],
-    'Clay Burst' => ['slug'=>'clay-burst-sv2d', 'series'=>'sv', 'code'=>'SV2D', 'intro'=>'Clay Burst (SV2D) pairs with [Snow Hazard](set:snow-hazard-sv2p); together their cards became English [Paldea Evolved](set:paldea-evolved).'],
-    'Snow Hazard' => ['slug'=>'snow-hazard-sv2p', 'series'=>'sv', 'code'=>'SV2P', 'intro'=>'Snow Hazard (SV2P) pairs with [Clay Burst](set:clay-burst-sv2d); together their cards became English [Paldea Evolved](set:paldea-evolved).'],
-    'Triplet Beat' => ['slug'=>'triplet-beat-sv1a', 'series'=>'sv', 'code'=>'SV1a', 'intro'=>''],
-    'Violet ex' => ['slug'=>'violet-ex-sv1v', 'series'=>'sv', 'code'=>'SV1V', 'intro'=>'Violet ex (SV1V) and [Scarlet ex](set:scarlet-ex-sv1s) opened the Scarlet & Violet era in Japan. In English, their cards make up the [Scarlet & Violet base set](set:scarlet-violet-base-set).'],
-    'Scarlet ex' => ['slug'=>'scarlet-ex-sv1s', 'series'=>'sv', 'code'=>'SV1S', 'intro'=>'Scarlet ex (SV1S) and [Violet ex](set:violet-ex-sv1v) opened the Scarlet & Violet era in Japan. In English, their cards make up the [Scarlet & Violet base set](set:scarlet-violet-base-set).'],
-    'VSTAR Universe' => ['slug'=>'vstar-universe-s12a', 'series'=>'swsh', 'code'=>'S12a', 'intro'=>'Japan closed Sword & Shield with VSTAR Universe (S12a), a high-class set of 10 packs of 10 cards per box. Its alternate arts are some of the most collected Japanese cards there are, and many of them came to English in [Crown Zenith](set:crown-zenith).'],
-    'Lost Abyss' => ['slug'=>'lost-abyss-s11', 'series'=>'swsh', 'code'=>'S11', 'intro'=>'Giratina VSTAR and the Lost Zone are at the heart of Lost Abyss (S11), from Japan\'s Sword & Shield era. English players got the cards in Lost Origin.'],
-    'Pokémon GO' => ['slug'=>'pokemon-go-s10b', 'series'=>'swsh', 'code'=>'S10b', 'intro'=>'Pokémon GO (S10b) is the Japanese Sword & Shield set drawn from the Pokémon GO mobile game; the English release kept the same name.'],
-    'Eevee Heroes' => ['slug'=>'eevee-heroes-s6a', 'series'=>'swsh', 'code'=>'S6a', 'intro'=>'Eevee and all its evolutions star in Eevee Heroes (S6a), the Japanese Sword & Shield set behind some of the era\'s most valuable alternate arts. English players got the cards in Evolving Skies, and sealed Japanese boxes are now serious collectibles.'],
-    /* added December 2026 */
-    'Flowing Fists' => ['slug'=>'flowing-fists', 'series'=>'mega-en', 'code'=>'ME07', 'intro'=>'Flowing Fists (ME07) is the coming English expansion in the Mega Evolution series: prereleases from January 23, release on February 6, 2027. Elite Trainer Boxes, Pokémon Center ETBs, booster boxes, bundles, Build & Battle Boxes and factory cases are all open for preorder at bulk prices, and we only invoice once stock is allocated to you.'],
-    'Paradox Rift' => ['slug'=>'paradox-rift', 'series'=>'sv-en', 'code'=>'', 'intro'=>'The Ancient and Future Paradox Pokémon arrived in Paradox Rift (2023), fronted by Roaring Moon ex and Iron Valiant ex, which also feature on its two Elite Trainer Boxes. Japan had the cards first, in [Ancient Roar](set:ancient-roar-sv4k) and [Future Flash](set:future-flash-sv4m).'],
-    'Evolving Skies' => ['slug'=>'evolving-skies', 'series'=>'swsh-en', 'code'=>'', 'intro'=>'No English Sword & Shield set is chased harder than Evolving Skies (2021), thanks to its Eeveelution and Dragon-type alternate arts, Umbreon VMAX and Rayquaza VMAX above all. Its sealed booster boxes and Elite Trainer Boxes have become collector pieces.'],
-    'Lost Origin' => ['slug'=>'lost-origin', 'series'=>'swsh-en', 'code'=>'', 'intro'=>'Lost Origin (2022) revolves around Giratina VSTAR and the Lost Zone, with a Trainer Gallery subset of character art. Japan had the cards first, in [Lost Abyss](set:lost-abyss-s11).'],
-    'Brilliant Stars' => ['slug'=>'brilliant-stars', 'series'=>'swsh-en', 'code'=>'', 'intro'=>'Pokémon VSTAR arrived in English with Brilliant Stars (2022), led by Charizard VSTAR and Arceus VSTAR, along with the very first Trainer Gallery subset. Japan had the cards first, in [Star Birth](set:star-birth-s9).'],
-    'Silver Tempest' => ['slug'=>'silver-tempest', 'series'=>'swsh-en', 'code'=>'', 'intro'=>'Lugia VSTAR leads Silver Tempest (2022), and its alternate art is one of the most valuable modern Pokémon cards. Japan had the cards first, in [Paradigm Trigger](set:paradigm-trigger-s12).'],
-    'Astral Radiance' => ['slug'=>'astral-radiance', 'series'=>'swsh-en', 'code'=>'', 'intro'=>'Astral Radiance (2022) took the Pokémon TCG to the Hisui region, with Origin Forme Dialga VSTAR, Origin Forme Palkia VSTAR and the first Radiant Pokémon.'],
-    'Fusion Strike' => ['slug'=>'fusion-strike', 'series'=>'swsh-en', 'code'=>'', 'intro'=>'The biggest English Sword & Shield set, Fusion Strike (2021) is led by Mew VMAX and Gengar VMAX and holds some of the era\'s most collected alternate arts. Japan had the cards first, in [Fusion Arts](set:fusion-arts-s8).'],
-    'Chilling Reign' => ['slug'=>'chilling-reign', 'series'=>'swsh-en', 'code'=>'', 'intro'=>'Ice Rider and Shadow Rider Calyrex share Chilling Reign (2021) with the Galarian legendary birds, and its alternate arts are still in demand.'],
-    'Battle Styles' => ['slug'=>'battle-styles', 'series'=>'swsh-en', 'code'=>'', 'intro'=>'Battle Styles (2021) split Pokémon into Single Strike and Rapid Strike, with an Urshifu VMAX leading each side.'],
-    'Shining Fates' => ['slug'=>'shining-fates', 'series'=>'swsh-en', 'code'=>'', 'intro'=>'Shining Fates (2021) is a special set whose Shiny Vault is packed with shiny Pokémon, Shiny Charizard VMAX among them. Special sets come without booster boxes, so the Elite Trainer Box is the usual way in.'],
-    'Pokémon GO (English)' => ['slug'=>'pokemon-go-english', 'series'=>'swsh-en', 'code'=>'', 'intro'=>'Pokémon TCG: Pokémon GO (2022) is the English special set drawn from the mobile game, with Radiant Charizard and Mewtwo VSTAR. Japan\'s equivalent is [Pokémon GO (S10b)](set:pokemon-go-s10b).'],
-    'Shiny Star V' => ['slug'=>'shiny-star-v-s4a', 'series'=>'swsh', 'code'=>'S4a', 'intro'=>'Shiny Star V (S4a) is Japan\'s high-class set of shiny Pokémon, 10 packs of 10 cards in each box. English players got the cards in Shining Fates.'],
-    'VMAX Climax' => ['slug'=>'vmax-climax-s8b', 'series'=>'swsh', 'code'=>'S8b', 'intro'=>'VMAX Climax (S8b) is a Japanese high-class set celebrating Pokémon VMAX, with Character Rare cards; each box holds 10 packs of 11.'],
-    'Star Birth' => ['slug'=>'star-birth-s9', 'series'=>'swsh', 'code'=>'S9', 'intro'=>'Pokémon VSTAR debuted in Japan with Star Birth (S9), fronted by Charizard VSTAR and Arceus VSTAR. English players got the cards in [Brilliant Stars](set:brilliant-stars).'],
-    'Battle Region' => ['slug'=>'battle-region-s9a', 'series'=>'swsh', 'code'=>'S9a', 'intro'=>'Battle Region (S9a) is a Japanese Sword & Shield expansion; English players got its cards in Astral Radiance.'],
-    'Dark Phantasma' => ['slug'=>'dark-phantasma-s10a', 'series'=>'swsh', 'code'=>'S10a', 'intro'=>'Dark Phantasma (S10a) is a Japanese Sword & Shield expansion; English players got its cards in Lost Origin.'],
-    'Incandescent Arcana' => ['slug'=>'incandescent-arcana-s11a', 'series'=>'swsh', 'code'=>'S11a', 'intro'=>'Incandescent Arcana (S11a) is a Japanese Sword & Shield expansion; English players got its cards in Silver Tempest.'],
-    'Paradigm Trigger' => ['slug'=>'paradigm-trigger-s12', 'series'=>'swsh', 'code'=>'S12', 'intro'=>'Lugia VSTAR leads Paradigm Trigger (S12), from Japan\'s Sword & Shield era. English players got the cards in [Silver Tempest](set:silver-tempest).'],
-    'Fusion Arts' => ['slug'=>'fusion-arts-s8', 'series'=>'swsh', 'code'=>'S8', 'intro'=>'Mew VMAX leads Fusion Arts (S8), from Japan\'s Sword & Shield era. English players got the cards in [Fusion Strike](set:fusion-strike).'],
-    'Blue Sky Stream' => ['slug'=>'blue-sky-stream-s7r', 'series'=>'swsh', 'code'=>'S7R', 'intro'=>'Blue Sky Stream (S7R) gathers Dragon-type Pokémon behind Rayquaza VMAX, and its sealed boxes are some of the most valuable Japanese boxes of the period. English players got the cards in [Evolving Skies](set:evolving-skies).'],
-    'MEGA x MEGA Parade' => ['slug'=>'mega-x-mega-parade-m7a', 'series'=>'mega', 'code'=>'M7a', 'intro'=>'MEGA x MEGA Parade (M7a) is the coming Japanese high-class set in the Mega Evolution series, reported for February 19, 2027 but not yet confirmed. Booster boxes are on preorder now, and we invoice once stock is allocated to you, not when you order.'],
-    'Magma Heartbeat' => ['slug'=>'magma-heartbeat', 'series'=>'exstar', 'code'=>'', 'intro'=>'Magma Heartbeat (ex★ 拡張パック「マグマの鼓動」) is one of three Japanese expansions opening the Pokémon TCG ex★ series on May 21, 2027, with [Lightning Impact](set:lightning-impact) and [Aurora Ripples](set:aurora-ripples). A 5-card pack costs ¥230. Sealed booster boxes are on preorder now, invoiced once stock is allocated to you.'],
-    'Lightning Impact' => ['slug'=>'lightning-impact', 'series'=>'exstar', 'code'=>'', 'intro'=>'Lightning Impact (ex★ 拡張パック「イナズマの衝撃」) is one of three Japanese expansions opening the Pokémon TCG ex★ series on May 21, 2027, with [Magma Heartbeat](set:magma-heartbeat) and [Aurora Ripples](set:aurora-ripples). A 5-card pack costs ¥230. Sealed booster boxes are on preorder now, invoiced once stock is allocated to you.'],
-    'Aurora Ripples' => ['slug'=>'aurora-ripples', 'series'=>'exstar', 'code'=>'', 'intro'=>'Aurora Ripples (ex★ 拡張パック「オーロラの波紋」) is one of three Japanese expansions opening the Pokémon TCG ex★ series on May 21, 2027, with [Magma Heartbeat](set:magma-heartbeat) and [Lightning Impact](set:lightning-impact). A 5-card pack costs ¥230. Sealed booster boxes are on preorder now, invoiced once stock is allocated to you.'],
-  ],
+We carry sealed 151 booster boxes and packs, and the single cards of the set one by one, from the commons to the Charizard ex SAR, listed below in card-number order. Looking for more Charizard? See all our [Charizard Pokémon cards](cards:charizard-pokemon-cards).',
+    ),
+    'Delta Reign' => 
+    array (
+      'slug' => 'delta-reign',
+      'series' => 'mega-en',
+      'code' => '',
+      'intro' => '',
+    ),
+    'Phantasmal Flames' => 
+    array (
+      'slug' => 'phantasmal-flames',
+      'series' => 'mega-en',
+      'code' => '',
+      'intro' => 'Mega Charizard X ex leads Phantasmal Flames, an English expansion in the Mega Evolution series, and that alone makes it one of the series\' most wanted sets. Japan saw the cards first in [Inferno X](set:inferno-x). We carry Phantasmal Flames booster boxes, Elite Trainer Boxes and the Pokémon Center ETB.',
+    ),
+    'Ascended Heroes' => 
+    array (
+      'slug' => 'ascended-heroes',
+      'series' => 'mega-en',
+      'code' => '',
+      'intro' => 'Ascended Heroes is the Mega Evolution series\' English special set, matching Japan\'s [Mega Dream ex](set:mega-dream-ex). With no booster box for special sets, the Elite Trainer Box and Pokémon Center ETB are how it gets opened.',
+    ),
+    'Perfect Order' => 
+    array (
+      'slug' => 'perfect-order',
+      'series' => 'mega-en',
+      'code' => '',
+      'intro' => 'Perfect Order is an English Mega Evolution expansion that mirrors Japan\'s [Nihil Zero](set:nihil-zero). Our range: booster boxes, bundles, Build & Battle Boxes, Elite Trainer Boxes and the Pokémon Center ETB.',
+    ),
+    'Chaos Rising' => 
+    array (
+      'slug' => 'chaos-rising',
+      'series' => 'mega-en',
+      'code' => '',
+      'intro' => 'Chaos Rising is an English Mega Evolution expansion that mirrors Japan\'s [Ninja Spinner](set:ninja-spinner), Mega Greninja ex and all. Our range: booster boxes, bundles, Build & Battle Boxes, Elite Trainer Boxes and the Pokémon Center ETB.',
+    ),
+    'Pitch Black' => 
+    array (
+      'slug' => 'pitch-black',
+      'series' => 'mega-en',
+      'code' => '',
+      'intro' => 'Pitch Black is an English Mega Evolution expansion that mirrors Japan\'s [Abyss Eye](set:abyss-eye), with Mega Darkrai ex. Our range: booster boxes, bundles, Build & Battle Boxes, Elite Trainer Boxes and the Pokémon Center ETB.',
+    ),
+    'Mega Evolution' => 
+    array (
+      'slug' => 'mega-evolution-english-base-set',
+      'series' => 'mega-en',
+      'code' => '',
+      'intro' => 'The English Mega Evolution series began in 2025 with this set, which put Mega Pokémon back in the game through Mega Lucario ex and Mega Gardevoir ex. Japan had its cards first, in the twin sets [Mega Brave](set:mega-brave) and [Mega Symphonia](set:mega-symphonia). We carry its booster boxes, both Elite Trainer Boxes (Mega Lucario and Mega Gardevoir) and their Pokémon Center editions.',
+    ),
+    'Black Bolt' => 
+    array (
+      'slug' => 'black-bolt',
+      'series' => 'sv-en',
+      'code' => '',
+      'intro' => 'Black Bolt is one half of Scarlet & Violet\'s 2025 pair of Unova special sets: Zekrom ex leads here, while Reshiram ex leads its twin, [White Flare](set:white-flare). Special sets come without booster boxes, so people open it through Elite Trainer Boxes and booster bundles. Japan\'s version uses the same name: see [Japanese Black Bolt (SV11B)](set:black-bolt-sv11b).',
+    ),
+    'White Flare' => 
+    array (
+      'slug' => 'white-flare',
+      'series' => 'sv-en',
+      'code' => '',
+      'intro' => 'White Flare is one half of Scarlet & Violet\'s 2025 pair of Unova special sets: Reshiram ex leads here, while Zekrom ex leads its twin, [Black Bolt](set:black-bolt). Special sets come without booster boxes, so people open it through Elite Trainer Boxes and booster bundles. Japan\'s version uses the same name: see [Japanese White Flare (SV11W)](set:white-flare-sv11w).',
+    ),
+    'Destined Rivals' => 
+    array (
+      'slug' => 'destined-rivals',
+      'series' => 'sv-en',
+      'code' => '',
+      'intro' => 'Team Rocket\'s Pokémon and more Trainer\'s Pokémon returned in Destined Rivals (2025), and it soon became one of the hardest Scarlet & Violet sets to find. Japan had the cards first, in [Glory of Team Rocket](set:glory-of-team-rocket) and [Heat Wave Arena](set:heat-wave-arena).',
+    ),
+    'Journey Together' => 
+    array (
+      'slug' => 'journey-together',
+      'series' => 'sv-en',
+      'code' => '',
+      'intro' => 'With Journey Together (2025), Trainer\'s Pokémon came back to the Pokémon TCG, pairing each Pokémon with the Trainer who raised it. Japan had the cards first, in [Battle Partners](set:battle-partners-sv9).',
+    ),
+    'Prismatic Evolutions' => 
+    array (
+      'slug' => 'prismatic-evolutions',
+      'series' => 'sv-en',
+      'code' => '',
+      'intro' => 'Eevee and its evolutions are the whole story of Prismatic Evolutions (2025), the Scarlet & Violet special set that became one of the most in-demand Pokémon releases of all. There\'s no booster box for special sets, so Elite Trainer Boxes, booster bundles and collections are how it\'s opened. Japan\'s version is [Terastal Festival ex](set:terastal-festival-ex).',
+    ),
+    'Surging Sparks' => 
+    array (
+      'slug' => 'surging-sparks',
+      'series' => 'sv-en',
+      'code' => '',
+      'intro' => 'Pikachu ex leads Surging Sparks (2024), one of the best-selling English expansions of Scarlet & Violet. Japan had the cards first, in [Super Electric Breaker](set:super-electric-breaker-sv8).',
+    ),
+    'Stellar Crown' => 
+    array (
+      'slug' => 'stellar-crown',
+      'series' => 'sv-en',
+      'code' => '',
+      'intro' => 'Stellar Crown (2024) centres on Terapagos ex and the Stellar Tera type. Japan had the cards first, in [Stellar Miracle](set:stellar-miracle-sv7).',
+    ),
+    'Shrouded Fable' => 
+    array (
+      'slug' => 'shrouded-fable',
+      'series' => 'sv-en',
+      'code' => '',
+      'intro' => 'Pecharunt ex and the Loyal Three star in Shrouded Fable (2024), a Scarlet & Violet special set. Japan had the cards first, in [Night Wanderer](set:night-wanderer-sv6a).',
+    ),
+    'Twilight Masquerade' => 
+    array (
+      'slug' => 'twilight-masquerade',
+      'series' => 'sv-en',
+      'code' => '',
+      'intro' => 'Twilight Masquerade (2024) took the Pokémon TCG to the Kitakami region and Ogerpon\'s masks. Japan had the cards first, in [Mask of Change](set:mask-of-change-sv6).',
+    ),
+    'Temporal Forces' => 
+    array (
+      'slug' => 'temporal-forces',
+      'series' => 'sv-en',
+      'code' => '',
+      'intro' => 'ACE SPEC cards joined the Scarlet & Violet era in Temporal Forces (2024), together with Ancient and Future Pokémon. Japan had the cards first, in [Wild Force](set:wild-force-sv5k) and [Cyber Judge](set:cyber-judge-sv5m).',
+    ),
+    'Paldean Fates' => 
+    array (
+      'slug' => 'paldean-fates',
+      'series' => 'sv-en',
+      'code' => '',
+      'intro' => 'Paldean Fates (2024) is Scarlet & Violet\'s shiny special set, and its large shiny subset is what collectors open it for. Japan had the cards first, in the high-class set [Shiny Treasure ex](set:shiny-treasure-ex-sv4a).',
+    ),
+    'Scarlet & Violet—151' => 
+    array (
+      'slug' => 'scarlet-violet-151',
+      'series' => 'sv-en',
+      'code' => '',
+      'intro' => 'Scarlet & Violet—151 (2023) goes back to the first 151 Pokémon, Bulbasaur to Mew, and ranks among the most collected English Pokémon sets ever made. As a special set it has no English booster box, so ETBs, the Ultra-Premium Collection, bundles, mini tins and collections are the ways in. Japan\'s version is [151 (SV2a)](set:151).',
+    ),
+    'Obsidian Flames' => 
+    array (
+      'slug' => 'obsidian-flames',
+      'series' => 'sv-en',
+      'code' => '',
+      'intro' => 'A Darkness-type Tera Charizard ex fronts Obsidian Flames (2023), a Scarlet & Violet expansion. Japan had the cards first, in [Ruler of the Black Flame](set:ruler-of-the-black-flame-sv3).',
+    ),
+    'Paldea Evolved' => 
+    array (
+      'slug' => 'paldea-evolved',
+      'series' => 'sv-en',
+      'code' => '',
+      'intro' => 'Paldea Evolved (2023) gave the Paldea starters their final evolutions in the Pokémon TCG. Japan had the cards first, in [Clay Burst](set:clay-burst-sv2d) and [Snow Hazard](set:snow-hazard-sv2p).',
+    ),
+    'Scarlet & Violet Base Set' => 
+    array (
+      'slug' => 'scarlet-violet-base-set',
+      'series' => 'sv-en',
+      'code' => '',
+      'intro' => 'The Scarlet & Violet era opened with this 2023 set, led by Koraidon ex and Miraidon ex, each with an Elite Trainer Box of its own. Japan had the cards first, in [Scarlet ex](set:scarlet-ex-sv1s) and [Violet ex](set:violet-ex-sv1v).',
+    ),
+    'Crown Zenith' => 
+    array (
+      'slug' => 'crown-zenith',
+      'series' => 'swsh-en',
+      'code' => '',
+      'intro' => 'Sword & Shield ended with Crown Zenith (2023) and its Galarian Gallery of full-art cards. Special sets come without booster boxes, so the Elite Trainer Box, the Pokémon Center ETB Plus and the Shiny Zacian and Zamazenta figure collections are how it\'s opened. Many of its cards appeared first in Japan\'s [VSTAR Universe](set:vstar-universe-s12a).',
+    ),
+    'Celebrations' => 
+    array (
+      'slug' => 'celebrations',
+      'series' => 'swsh-en',
+      'code' => '',
+      'intro' => 'Celebrations (2021) marked 25 years of the Pokémon TCG with a Classic Collection of reprints from across the game\'s history. Sealed Celebrations product went out of print long ago, which is why collectors prize the Ultra-Premium Collection.',
+    ),
+    'Black Bolt (Japanese)' => 
+    array (
+      'slug' => 'black-bolt-sv11b',
+      'series' => 'sv',
+      'code' => 'SV11B',
+      'intro' => 'Japan\'s Black Bolt (SV11B) is a Unova special set led by Zekrom ex, released in 2025 alongside [White Flare (SV11W)](set:white-flare-sv11w). The English set shares its name: see [Black Bolt](set:black-bolt).',
+    ),
+    'White Flare (Japanese)' => 
+    array (
+      'slug' => 'white-flare-sv11w',
+      'series' => 'sv',
+      'code' => 'SV11W',
+      'intro' => 'Japan\'s White Flare (SV11W) is a Unova special set led by Reshiram ex, released in 2025 alongside [Black Bolt (SV11B)](set:black-bolt-sv11b). The English set shares its name: see [White Flare](set:white-flare).',
+    ),
+    'Battle Partners' => 
+    array (
+      'slug' => 'battle-partners-sv9',
+      'series' => 'sv',
+      'code' => 'SV9',
+      'intro' => 'Trainer\'s Pokémon came back to the game in Japan with Battle Partners (SV9) in 2025. English players got the cards in [Journey Together](set:journey-together).',
+    ),
+    'Super Electric Breaker' => 
+    array (
+      'slug' => 'super-electric-breaker-sv8',
+      'series' => 'sv',
+      'code' => 'SV8',
+      'intro' => 'Pikachu ex leads Super Electric Breaker (SV8) in Japan. English players got the cards in [Surging Sparks](set:surging-sparks).',
+    ),
+    'Paradise Dragona' => 
+    array (
+      'slug' => 'paradise-dragona-sv7a',
+      'series' => 'sv',
+      'code' => 'SV7a',
+      'intro' => '',
+    ),
+    'Stellar Miracle' => 
+    array (
+      'slug' => 'stellar-miracle-sv7',
+      'series' => 'sv',
+      'code' => 'SV7',
+      'intro' => 'Stellar Miracle (SV7) is the Japanese set built on Terapagos ex and the Stellar Tera type. English players got the cards in [Stellar Crown](set:stellar-crown).',
+    ),
+    'Night Wanderer' => 
+    array (
+      'slug' => 'night-wanderer-sv6a',
+      'series' => 'sv',
+      'code' => 'SV6a',
+      'intro' => 'Pecharunt ex and the Loyal Three feature in Japan\'s Night Wanderer (SV6a). English players got the cards in [Shrouded Fable](set:shrouded-fable).',
+    ),
+    'Mask of Change' => 
+    array (
+      'slug' => 'mask-of-change-sv6',
+      'series' => 'sv',
+      'code' => 'SV6',
+      'intro' => 'Ogerpon\'s masks entered the Pokémon TCG through Japan\'s Mask of Change (SV6). English players got the cards in [Twilight Masquerade](set:twilight-masquerade).',
+    ),
+    'Crimson Haze' => 
+    array (
+      'slug' => 'crimson-haze-sv5a',
+      'series' => 'sv',
+      'code' => 'SV5a',
+      'intro' => '',
+    ),
+    'Wild Force' => 
+    array (
+      'slug' => 'wild-force-sv5k',
+      'series' => 'sv',
+      'code' => 'SV5K',
+      'intro' => 'Wild Force (SV5K) and its twin [Cyber Judge](set:cyber-judge-sv5m) are the two Japanese sets whose cards became English [Temporal Forces](set:temporal-forces).',
+    ),
+    'Cyber Judge' => 
+    array (
+      'slug' => 'cyber-judge-sv5m',
+      'series' => 'sv',
+      'code' => 'SV5M',
+      'intro' => 'Cyber Judge (SV5M) and its twin [Wild Force](set:wild-force-sv5k) are the two Japanese sets whose cards became English [Temporal Forces](set:temporal-forces).',
+    ),
+    'Shiny Treasure ex' => 
+    array (
+      'slug' => 'shiny-treasure-ex-sv4a',
+      'series' => 'sv',
+      'code' => 'SV4a',
+      'intro' => 'Shiny Treasure ex (SV4a) is a Japanese high-class set devoted to shiny Pokémon, with 10 packs of 10 cards in every box. English players got the cards in [Paldean Fates](set:paldean-fates).',
+    ),
+    'Ancient Roar' => 
+    array (
+      'slug' => 'ancient-roar-sv4k',
+      'series' => 'sv',
+      'code' => 'SV4K',
+      'intro' => 'Ancient Roar (SV4K) pairs with [Future Flash](set:future-flash-sv4m): two Japanese sets built on the Ancient and Future Paradox Pokémon, later combined in English as Paradox Rift.',
+    ),
+    'Future Flash' => 
+    array (
+      'slug' => 'future-flash-sv4m',
+      'series' => 'sv',
+      'code' => 'SV4M',
+      'intro' => 'Future Flash (SV4M) pairs with [Ancient Roar](set:ancient-roar-sv4k): two Japanese sets built on the Ancient and Future Paradox Pokémon, later combined in English as Paradox Rift.',
+    ),
+    'Raging Surf' => 
+    array (
+      'slug' => 'raging-surf-sv3a',
+      'series' => 'sv',
+      'code' => 'SV3a',
+      'intro' => '',
+    ),
+    'Ruler of the Black Flame' => 
+    array (
+      'slug' => 'ruler-of-the-black-flame-sv3',
+      'series' => 'sv',
+      'code' => 'SV3',
+      'intro' => 'A Darkness-type Tera Charizard ex leads Japan\'s Ruler of the Black Flame (SV3). English players got the cards in [Obsidian Flames](set:obsidian-flames).',
+    ),
+    'Clay Burst' => 
+    array (
+      'slug' => 'clay-burst-sv2d',
+      'series' => 'sv',
+      'code' => 'SV2D',
+      'intro' => 'Clay Burst (SV2D) pairs with [Snow Hazard](set:snow-hazard-sv2p); together their cards became English [Paldea Evolved](set:paldea-evolved).',
+    ),
+    'Snow Hazard' => 
+    array (
+      'slug' => 'snow-hazard-sv2p',
+      'series' => 'sv',
+      'code' => 'SV2P',
+      'intro' => 'Snow Hazard (SV2P) pairs with [Clay Burst](set:clay-burst-sv2d); together their cards became English [Paldea Evolved](set:paldea-evolved).',
+    ),
+    'Triplet Beat' => 
+    array (
+      'slug' => 'triplet-beat-sv1a',
+      'series' => 'sv',
+      'code' => 'SV1a',
+      'intro' => '',
+    ),
+    'Violet ex' => 
+    array (
+      'slug' => 'violet-ex-sv1v',
+      'series' => 'sv',
+      'code' => 'SV1V',
+      'intro' => 'Violet ex (SV1V) and [Scarlet ex](set:scarlet-ex-sv1s) opened the Scarlet & Violet era in Japan. In English, their cards make up the [Scarlet & Violet base set](set:scarlet-violet-base-set).',
+    ),
+    'Scarlet ex' => 
+    array (
+      'slug' => 'scarlet-ex-sv1s',
+      'series' => 'sv',
+      'code' => 'SV1S',
+      'intro' => 'Scarlet ex (SV1S) and [Violet ex](set:violet-ex-sv1v) opened the Scarlet & Violet era in Japan. In English, their cards make up the [Scarlet & Violet base set](set:scarlet-violet-base-set).',
+    ),
+    'VSTAR Universe' => 
+    array (
+      'slug' => 'vstar-universe-s12a',
+      'series' => 'swsh',
+      'code' => 'S12a',
+      'intro' => 'Japan closed Sword & Shield with VSTAR Universe (S12a), a high-class set of 10 packs of 10 cards per box. Its alternate arts are some of the most collected Japanese cards there are, and many of them came to English in [Crown Zenith](set:crown-zenith).',
+    ),
+    'Lost Abyss' => 
+    array (
+      'slug' => 'lost-abyss-s11',
+      'series' => 'swsh',
+      'code' => 'S11',
+      'intro' => 'Giratina VSTAR and the Lost Zone are at the heart of Lost Abyss (S11), from Japan\'s Sword & Shield era. English players got the cards in Lost Origin.',
+    ),
+    'Pokémon GO' => 
+    array (
+      'slug' => 'pokemon-go-s10b',
+      'series' => 'swsh',
+      'code' => 'S10b',
+      'intro' => 'Pokémon GO (S10b) is the Japanese Sword & Shield set drawn from the Pokémon GO mobile game; the English release kept the same name.',
+    ),
+    'Eevee Heroes' => 
+    array (
+      'slug' => 'eevee-heroes-s6a',
+      'series' => 'swsh',
+      'code' => 'S6a',
+      'intro' => 'Eevee and all its evolutions star in Eevee Heroes (S6a), the Japanese Sword & Shield set behind some of the era\'s most valuable alternate arts. English players got the cards in Evolving Skies, and sealed Japanese boxes are now serious collectibles.',
+    ),
+    'Flowing Fists' => 
+    array (
+      'slug' => 'flowing-fists',
+      'series' => 'mega-en',
+      'code' => 'ME07',
+      'intro' => 'Flowing Fists (ME07) is the coming English expansion in the Mega Evolution series: prereleases from January 23, release on February 6, 2027. Elite Trainer Boxes, Pokémon Center ETBs, booster boxes, bundles, Build & Battle Boxes and factory cases are all open for preorder at bulk prices, and we only invoice once stock is allocated to you.',
+    ),
+    'Paradox Rift' => 
+    array (
+      'slug' => 'paradox-rift',
+      'series' => 'sv-en',
+      'code' => '',
+      'intro' => 'The Ancient and Future Paradox Pokémon arrived in Paradox Rift (2023), fronted by Roaring Moon ex and Iron Valiant ex, which also feature on its two Elite Trainer Boxes. Japan had the cards first, in [Ancient Roar](set:ancient-roar-sv4k) and [Future Flash](set:future-flash-sv4m).',
+    ),
+    'Evolving Skies' => 
+    array (
+      'slug' => 'evolving-skies',
+      'series' => 'swsh-en',
+      'code' => '',
+      'intro' => 'No English Sword & Shield set is chased harder than Evolving Skies (2021), thanks to its Eeveelution and Dragon-type alternate arts, Umbreon VMAX and Rayquaza VMAX above all. Its sealed booster boxes and Elite Trainer Boxes have become collector pieces.',
+    ),
+    'Lost Origin' => 
+    array (
+      'slug' => 'lost-origin',
+      'series' => 'swsh-en',
+      'code' => '',
+      'intro' => 'Lost Origin (2022) revolves around Giratina VSTAR and the Lost Zone, with a Trainer Gallery subset of character art. Japan had the cards first, in [Lost Abyss](set:lost-abyss-s11).',
+    ),
+    'Brilliant Stars' => 
+    array (
+      'slug' => 'brilliant-stars',
+      'series' => 'swsh-en',
+      'code' => '',
+      'intro' => 'Pokémon VSTAR arrived in English with Brilliant Stars (2022), led by Charizard VSTAR and Arceus VSTAR, along with the very first Trainer Gallery subset. Japan had the cards first, in [Star Birth](set:star-birth-s9).',
+    ),
+    'Silver Tempest' => 
+    array (
+      'slug' => 'silver-tempest',
+      'series' => 'swsh-en',
+      'code' => '',
+      'intro' => 'Lugia VSTAR leads Silver Tempest (2022), and its alternate art is one of the most valuable modern Pokémon cards. Japan had the cards first, in [Paradigm Trigger](set:paradigm-trigger-s12).',
+    ),
+    'Astral Radiance' => 
+    array (
+      'slug' => 'astral-radiance',
+      'series' => 'swsh-en',
+      'code' => '',
+      'intro' => 'Astral Radiance (2022) took the Pokémon TCG to the Hisui region, with Origin Forme Dialga VSTAR, Origin Forme Palkia VSTAR and the first Radiant Pokémon.',
+    ),
+    'Fusion Strike' => 
+    array (
+      'slug' => 'fusion-strike',
+      'series' => 'swsh-en',
+      'code' => '',
+      'intro' => 'The biggest English Sword & Shield set, Fusion Strike (2021) is led by Mew VMAX and Gengar VMAX and holds some of the era\'s most collected alternate arts. Japan had the cards first, in [Fusion Arts](set:fusion-arts-s8).',
+    ),
+    'Chilling Reign' => 
+    array (
+      'slug' => 'chilling-reign',
+      'series' => 'swsh-en',
+      'code' => '',
+      'intro' => 'Ice Rider and Shadow Rider Calyrex share Chilling Reign (2021) with the Galarian legendary birds, and its alternate arts are still in demand.',
+    ),
+    'Battle Styles' => 
+    array (
+      'slug' => 'battle-styles',
+      'series' => 'swsh-en',
+      'code' => '',
+      'intro' => 'Battle Styles (2021) split Pokémon into Single Strike and Rapid Strike, with an Urshifu VMAX leading each side.',
+    ),
+    'Shining Fates' => 
+    array (
+      'slug' => 'shining-fates',
+      'series' => 'swsh-en',
+      'code' => '',
+      'intro' => 'Shining Fates (2021) is a special set whose Shiny Vault is packed with shiny Pokémon, Shiny Charizard VMAX among them. Special sets come without booster boxes, so the Elite Trainer Box is the usual way in.',
+    ),
+    'Pokémon GO (English)' => 
+    array (
+      'slug' => 'pokemon-go-english',
+      'series' => 'swsh-en',
+      'code' => '',
+      'intro' => 'Pokémon TCG: Pokémon GO (2022) is the English special set drawn from the mobile game, with Radiant Charizard and Mewtwo VSTAR. Japan\'s equivalent is [Pokémon GO (S10b)](set:pokemon-go-s10b).',
+    ),
+    'Shiny Star V' => 
+    array (
+      'slug' => 'shiny-star-v-s4a',
+      'series' => 'swsh',
+      'code' => 'S4a',
+      'intro' => 'Shiny Star V (S4a) is Japan\'s high-class set of shiny Pokémon, 10 packs of 10 cards in each box. English players got the cards in Shining Fates.',
+    ),
+    'VMAX Climax' => 
+    array (
+      'slug' => 'vmax-climax-s8b',
+      'series' => 'swsh',
+      'code' => 'S8b',
+      'intro' => 'VMAX Climax (S8b) is a Japanese high-class set celebrating Pokémon VMAX, with Character Rare cards; each box holds 10 packs of 11.',
+    ),
+    'Star Birth' => 
+    array (
+      'slug' => 'star-birth-s9',
+      'series' => 'swsh',
+      'code' => 'S9',
+      'intro' => 'Pokémon VSTAR debuted in Japan with Star Birth (S9), fronted by Charizard VSTAR and Arceus VSTAR. English players got the cards in [Brilliant Stars](set:brilliant-stars).',
+    ),
+    'Battle Region' => 
+    array (
+      'slug' => 'battle-region-s9a',
+      'series' => 'swsh',
+      'code' => 'S9a',
+      'intro' => 'Battle Region (S9a) is a Japanese Sword & Shield expansion; English players got its cards in Astral Radiance.',
+    ),
+    'Dark Phantasma' => 
+    array (
+      'slug' => 'dark-phantasma-s10a',
+      'series' => 'swsh',
+      'code' => 'S10a',
+      'intro' => 'Dark Phantasma (S10a) is a Japanese Sword & Shield expansion; English players got its cards in Lost Origin.',
+    ),
+    'Incandescent Arcana' => 
+    array (
+      'slug' => 'incandescent-arcana-s11a',
+      'series' => 'swsh',
+      'code' => 'S11a',
+      'intro' => 'Incandescent Arcana (S11a) is a Japanese Sword & Shield expansion; English players got its cards in Silver Tempest.',
+    ),
+    'Paradigm Trigger' => 
+    array (
+      'slug' => 'paradigm-trigger-s12',
+      'series' => 'swsh',
+      'code' => 'S12',
+      'intro' => 'Lugia VSTAR leads Paradigm Trigger (S12), from Japan\'s Sword & Shield era. English players got the cards in [Silver Tempest](set:silver-tempest).',
+    ),
+    'Fusion Arts' => 
+    array (
+      'slug' => 'fusion-arts-s8',
+      'series' => 'swsh',
+      'code' => 'S8',
+      'intro' => 'Mew VMAX leads Fusion Arts (S8), from Japan\'s Sword & Shield era. English players got the cards in [Fusion Strike](set:fusion-strike).',
+    ),
+    'Blue Sky Stream' => 
+    array (
+      'slug' => 'blue-sky-stream-s7r',
+      'series' => 'swsh',
+      'code' => 'S7R',
+      'intro' => 'Blue Sky Stream (S7R) gathers Dragon-type Pokémon behind Rayquaza VMAX, and its sealed boxes are some of the most valuable Japanese boxes of the period. English players got the cards in [Evolving Skies](set:evolving-skies).',
+    ),
+    'MEGA x MEGA Parade' => 
+    array (
+      'slug' => 'mega-x-mega-parade-m7a',
+      'series' => 'mega',
+      'code' => 'M7a',
+      'intro' => 'MEGA x MEGA Parade (M7a) is the coming Japanese high-class set in the Mega Evolution series, reported for February 19, 2027 but not yet confirmed. Booster boxes are on preorder now, and we invoice once stock is allocated to you, not when you order.',
+    ),
+    'Magma Heartbeat' => 
+    array (
+      'slug' => 'magma-heartbeat',
+      'series' => 'exstar',
+      'code' => '',
+      'intro' => 'Magma Heartbeat (ex★ 拡張パック「マグマの鼓動」) is one of three Japanese expansions opening the Pokémon TCG ex★ series on May 21, 2027, with [Lightning Impact](set:lightning-impact) and [Aurora Ripples](set:aurora-ripples). A 5-card pack costs ¥230. Sealed booster boxes are on preorder now, invoiced once stock is allocated to you.',
+    ),
+    'Lightning Impact' => 
+    array (
+      'slug' => 'lightning-impact',
+      'series' => 'exstar',
+      'code' => '',
+      'intro' => 'Lightning Impact (ex★ 拡張パック「イナズマの衝撃」) is one of three Japanese expansions opening the Pokémon TCG ex★ series on May 21, 2027, with [Magma Heartbeat](set:magma-heartbeat) and [Aurora Ripples](set:aurora-ripples). A 5-card pack costs ¥230. Sealed booster boxes are on preorder now, invoiced once stock is allocated to you.',
+    ),
+    'Aurora Ripples' => 
+    array (
+      'slug' => 'aurora-ripples',
+      'series' => 'exstar',
+      'code' => '',
+      'intro' => 'Aurora Ripples (ex★ 拡張パック「オーロラの波紋」) is one of three Japanese expansions opening the Pokémon TCG ex★ series on May 21, 2027, with [Magma Heartbeat](set:magma-heartbeat) and [Lightning Impact](set:lightning-impact). A 5-card pack costs ¥230. Sealed booster boxes are on preorder now, invoiced once stock is allocated to you.',
+    ),
+  ),
+  'collections' => 
+  array (
+    0 => 
+    array (
+      'slug' => 'charizard-pokemon-cards',
+      'title' => 'Charizard Pokémon cards',
+      'h1' => 'Charizard Pokémon cards (Japanese)',
+      'match' => 'charizard',
+      'ids' => 
+      array (
+      ),
+      'cond' => '',
+      'seo_title' => 'Japanese Charizard Pokémon Cards: SAR & Gold Hyper Rare',
+      'seo_desc' => 'Japanese Charizard cards shipped from Japan: the 151 Charizard ex Special Illustration Rare and the gold Mega Charizard Y ex Hyper Rare, Near Mint, sleeved and toploaded.',
+      'intro' => 'Few Pokémon are collected as widely as Charizard, and in most sets its cards are the ones with the highest prices. Our Japanese Charizard singles include the full-art Charizard ex Special Illustration Rare from [151](set:151) and the textured gold Mega Charizard Y ex Hyper Rare from the Mega Evolution era.
 
-  /* products are included if their id is listed, or their name contains a match term
-     (comma-separated); cond limits to one condition, or lists every product in it when there are no terms */
-  'collections' => [
-    ['slug'=>'charizard-pokemon-cards', 'title'=>'Charizard Pokémon cards', 'h1'=>'Charizard Pokémon cards (Japanese)',
-     'match'=>'charizard', 'ids'=>[], 'cond'=>'',
-     'seo_title'=>'Japanese Charizard Pokémon Cards: SAR & Gold Hyper Rare',
-     'seo_desc'=>'Japanese Charizard cards shipped from Japan: the 151 Charizard ex Special Illustration Rare and the gold Mega Charizard Y ex Hyper Rare, Near Mint, sleeved and toploaded.',
-     'intro'=><<<'MD'
-Few Pokémon are collected as widely as Charizard, and in most sets its cards are the ones with the highest prices. Our Japanese Charizard singles include the full-art Charizard ex Special Illustration Rare from [151](set:151) and the textured gold Mega Charizard Y ex Hyper Rare from the Mega Evolution era.
+Every copy is Near Mint and travels in a sleeve and toploader. Why do some Charizard cards cost so much more than others? [How much Pokémon cards are worth](guide:pokemon-card-values) explains.',
+    ),
+    1 => 
+    array (
+      'slug' => 'pikachu-pokemon-cards',
+      'title' => 'Pikachu Pokémon cards',
+      'h1' => 'Pikachu Pokémon cards',
+      'match' => 'pikachu',
+      'ids' => 
+      array (
+      ),
+      'cond' => '',
+      'seo_title' => 'Pikachu Pokémon Cards: Special Illustration Rares & PSA 10',
+      'seo_desc' => 'Pikachu ex Special Illustration Rares from Japan, a PSA 10 Gem Mint copy among them, plus Pikachu deck sleeves and an Ultra PRO Pikachu deck box, in bulk.',
+      'intro' => 'Pikachu is Pokémon\'s mascot, and Pikachu cards find buyers among every type of collector. Here you\'ll find Pikachu ex Special Illustration Rares, one of them a [PSA 10 Gem Mint](cards:psa-graded-pokemon-cards) graded copy, along with Pikachu deck sleeves and an Ultra PRO Pikachu deck box.
 
-Every copy is Near Mint and travels in a sleeve and toploader. Why do some Charizard cards cost so much more than others? [How much Pokémon cards are worth](guide:pokemon-card-values) explains.
-MD],
-    ['slug'=>'pikachu-pokemon-cards', 'title'=>'Pikachu Pokémon cards', 'h1'=>'Pikachu Pokémon cards',
-     'match'=>'pikachu', 'ids'=>[], 'cond'=>'',
-     'seo_title'=>'Pikachu Pokémon Cards: Special Illustration Rares & PSA 10',
-     'seo_desc'=>'Pikachu ex Special Illustration Rares from Japan, a PSA 10 Gem Mint copy among them, plus Pikachu deck sleeves and an Ultra PRO Pikachu deck box, in bulk.',
-     'intro'=><<<'MD'
-Pikachu is Pokémon's mascot, and Pikachu cards find buyers among every type of collector. Here you'll find Pikachu ex Special Illustration Rares, one of them a [PSA 10 Gem Mint](cards:psa-graded-pokemon-cards) graded copy, along with Pikachu deck sleeves and an Ultra PRO Pikachu deck box.
+Ungraded Pikachu cards travel in a sleeve and toploader; graded ones stay in their PSA slab.',
+    ),
+    2 => 
+    array (
+      'slug' => 'gengar-pokemon-cards',
+      'title' => 'Gengar Pokémon cards',
+      'h1' => 'Gengar Pokémon cards',
+      'match' => 'gengar',
+      'ids' => 
+      array (
+        0 => 'mega-dream-ex-m2a-booster-box',
+      ),
+      'cond' => '',
+      'seo_title' => 'Mega Gengar ex Special Illustration Rare (Japanese) & Boxes',
+      'seo_desc' => 'Mega Gengar ex Special Illustration Rare from Japanese Mega Dream ex, Near Mint, and sealed Mega Dream ex booster boxes for anyone who\'d rather pull it.',
+      'intro' => 'Gengar\'s fans are among the most loyal in the Pokémon TCG, and the Mega Gengar ex Special Illustration Rare from [Mega Dream ex](set:mega-dream-ex) stands out even in the Mega Evolution era. Buy the card itself in Near Mint, or open sealed Mega Dream ex boxes and try your luck.',
+    ),
+    3 => 
+    array (
+      'slug' => 'psa-graded-pokemon-cards',
+      'title' => 'PSA graded Pokémon cards',
+      'h1' => 'PSA graded Pokémon cards',
+      'match' => '',
+      'ids' => 
+      array (
+      ),
+      'cond' => 'Graded',
+      'seo_title' => 'PSA Graded Pokémon Cards: PSA 10 Slabs from Japan',
+      'seo_desc' => 'PSA graded Pokémon cards from Japan, including a PSA 10 Gem Mint Pikachu ex Special Illustration Rare, shipped in the original PSA slab.',
+      'intro' => 'A graded card has been inspected by a grading company and sealed in a tamper-evident holder. PSA grades from 1 to 10: PSA 10 (Gem Mint) is a card with virtually no flaws, PSA 9 is Mint and PSA 8 is Near Mint–Mint. A grade settles the question of condition, which is why graded cards, and PSA 10s above all, usually sell well above ungraded copies.
 
-Ungraded Pikachu cards travel in a sleeve and toploader; graded ones stay in their PSA slab.
-MD],
-    ['slug'=>'gengar-pokemon-cards', 'title'=>'Gengar Pokémon cards', 'h1'=>'Gengar Pokémon cards',
-     'match'=>'gengar', 'ids'=>['mega-dream-ex-m2a-booster-box'], 'cond'=>'',
-     'seo_title'=>'Mega Gengar ex Special Illustration Rare (Japanese) & Boxes',
-     'seo_desc'=>'Mega Gengar ex Special Illustration Rare from Japanese Mega Dream ex, Near Mint, and sealed Mega Dream ex booster boxes for anyone who\'d rather pull it.',
-     'intro'=>'Gengar\'s fans are among the most loyal in the Pokémon TCG, and the Mega Gengar ex Special Illustration Rare from [Mega Dream ex](set:mega-dream-ex) stands out even in the Mega Evolution era. Buy the card itself in Near Mint, or open sealed Mega Dream ex boxes and try your luck.'],
-    ['slug'=>'psa-graded-pokemon-cards', 'title'=>'PSA graded Pokémon cards', 'h1'=>'PSA graded Pokémon cards',
-     'match'=>'', 'ids'=>[], 'cond'=>'Graded',
-     'seo_title'=>'PSA Graded Pokémon Cards: PSA 10 Gem Mint Singles',
-     'seo_desc'=>'PSA graded Pokémon cards from Japan, including a PSA 10 Gem Mint Pikachu ex Special Illustration Rare, shipped in the original PSA slab.',
-     'intro'=><<<'MD'
-A graded card has been inspected by a grading company and sealed in a tamper-evident holder. PSA grades from 1 to 10: PSA 10 (Gem Mint) is a card with virtually no flaws, PSA 9 is Mint and PSA 8 is Near Mint–Mint. A grade settles the question of condition, which is why graded cards, and PSA 10s above all, usually sell well above ungraded copies.
+Our graded cards ship in their original PSA slab. Looking for ungraded cards? See our [rare single cards](category:singles), and read [how much Pokémon cards are worth](guide:pokemon-card-values) to see how grading moves prices.',
+    ),
+    4 => 
+    array (
+      'slug' => 'pokemon-center-elite-trainer-boxes',
+      'title' => 'Pokémon Center Elite Trainer Boxes',
+      'h1' => 'Pokémon Center Elite Trainer Boxes',
+      'match' => 'pokémon center elite trainer',
+      'ids' => 
+      array (
+      ),
+      'cond' => '',
+      'seo_title' => 'Pokémon Center Elite Trainer Box Wholesale: Every Recent Set',
+      'seo_desc' => 'Wholesale Pokémon Center Elite Trainer Boxes for recent sets: Prismatic Evolutions, 151, Delta Reign, Phantasmal Flames and more, priced lower at 4, 6, 10 and 24.',
+      'intro' => 'Each set\'s Pokémon Center Elite Trainer Box is the exclusive edition of its ETB. You get more packs than the regular box (11 against 9 in most sets) and a promo card of its own, plus the familiar sleeves, Energy and dice. Only the official Pokémon Center sells them, so they\'re the ETBs collectors want most.
 
-Our graded cards ship in their original PSA slab. Looking for ungraded cards? See our [rare single cards](category:singles), and read [how much Pokémon cards are worth](guide:pokemon-card-values) to see how grading moves prices.
-MD],
-    ['slug'=>'pokemon-center-elite-trainer-boxes', 'title'=>'Pokémon Center Elite Trainer Boxes', 'h1'=>'Pokémon Center Elite Trainer Boxes',
-     'match'=>'pokémon center elite trainer', 'ids'=>[], 'cond'=>'',
-     'seo_title'=>'Pokémon Center Elite Trainer Box Wholesale: Every Recent Set',
-     'seo_desc'=>'Wholesale Pokémon Center Elite Trainer Boxes for recent sets: Prismatic Evolutions, 151, Delta Reign, Phantasmal Flames and more, priced lower at 4, 6, 10 and 24.',
-     'intro'=><<<'MD'
-Each set's Pokémon Center Elite Trainer Box is the exclusive edition of its ETB. You get more packs than the regular box (11 against 9 in most sets) and a promo card of its own, plus the familiar sleeves, Energy and dice. Only the official Pokémon Center sells them, so they're the ETBs collectors want most.
+Our range covers Pokémon Center ETBs from Mega Evolution and Scarlet & Violet, along with the Crown Zenith ETB Plus. The box price drops at 4, 6, 10 and 24. For the regular boxes, see every [Elite Trainer Box](category:etb).',
+    ),
+    5 => 
+    array (
+      'slug' => 'pokemon-ultra-premium-collections',
+      'title' => 'Pokémon Ultra-Premium Collections',
+      'h1' => 'Pokémon Ultra-Premium Collections (UPC)',
+      'match' => 'ultra-premium,super-premium,upc —',
+      'ids' => 
+      array (
+      ),
+      'cond' => '',
+      'seo_title' => 'Pokémon Ultra-Premium Collection Wholesale: UPCs, Sealed',
+      'seo_desc' => 'Sealed Pokémon Ultra-Premium Collections: 30th Celebration Day and Night, Mega Charizard X ex, 151, Celebrations, Charizard and Arceus VSTAR UPCs, shipped from Japan.',
+      'intro' => 'Ultra-Premium Collections (UPCs) sit at the top of Pokémon TCG sealed product: big boxes of booster packs, foil promos and premium collector pieces. Some buyers open them, many keep them sealed for display, and older UPCs like [Celebrations](set:celebrations) and the Sword & Shield Charizard UPC are among the most hunted Pokémon products of all.
 
-Our range covers Pokémon Center ETBs from Mega Evolution and Scarlet & Violet, along with the Crown Zenith ETB Plus. The box price drops at 4, 6, 10 and 24. For the regular boxes, see every [Elite Trainer Box](category:etb).
-MD],
-    ['slug'=>'pokemon-ultra-premium-collections', 'title'=>'Pokémon Ultra-Premium Collections', 'h1'=>'Pokémon Ultra-Premium Collections (UPC)',
-     'match'=>'ultra-premium,super-premium,upc —', 'ids'=>[], 'cond'=>'',
-     'seo_title'=>'Pokémon Ultra-Premium Collection Wholesale: UPCs, Sealed',
-     'seo_desc'=>'Sealed Pokémon Ultra-Premium Collections: 30th Celebration Day and Night, Mega Charizard X ex, 151, Celebrations, Charizard and Arceus VSTAR UPCs, shipped from Japan.',
-     'intro'=><<<'MD'
-Ultra-Premium Collections (UPCs) sit at the top of Pokémon TCG sealed product: big boxes of booster packs, foil promos and premium collector pieces. Some buyers open them, many keep them sealed for display, and older UPCs like [Celebrations](set:celebrations) and the Sword & Shield Charizard UPC are among the most hunted Pokémon products of all.
+Each UPC we sell is the English edition in its factory seal, with bulk prices on the listing. Buying by the case? Try the [30th Celebration UPC case](product:pokemon-30th-celebration-upc-factory-sealed-case-configuration).',
+    ),
+    6 => 
+    array (
+      'slug' => 'english-pokemon-booster-boxes',
+      'title' => 'English Pokémon booster boxes',
+      'h1' => 'English Pokémon booster boxes (36 packs)',
+      'match' => 'booster display box,factory-sealed booster case',
+      'ids' => 
+      array (
+      ),
+      'cond' => '',
+      'seo_title' => 'English Pokémon Booster Box Wholesale: 36-Pack Displays & Cases',
+      'seo_desc' => 'English Pokémon booster displays of 36 packs: Delta Reign, Phantasmal Flames, Destined Rivals, Surging Sparks and more, plus factory cases of 6, at bulk prices.',
+      'intro' => 'The English Pokémon booster box (booster display) holds 36 sealed packs of 10 cards. It\'s the cheapest way to open a set, and the box card shops sell packs from at the counter. We carry displays from the current Mega Evolution sets back through Scarlet & Violet, plus factory cases of 6 boxes for the lowest price per pack.
 
-Each UPC we sell is the English edition in its factory seal, with bulk prices on the listing. Buying by the case? Try the [30th Celebration UPC case](product:pokemon-30th-celebration-upc-factory-sealed-case-configuration).
-MD],
-    ['slug'=>'english-pokemon-booster-boxes', 'title'=>'English Pokémon booster boxes', 'h1'=>'English Pokémon booster boxes (36 packs)',
-     'match'=>'booster display box,factory-sealed booster case', 'ids'=>[], 'cond'=>'',
-     'seo_title'=>'English Pokémon Booster Box Wholesale: 36-Pack Displays & Cases',
-     'seo_desc'=>'English Pokémon booster displays of 36 packs: Delta Reign, Phantasmal Flames, Destined Rivals, Surging Sparks and more, plus factory cases of 6, at bulk prices.',
-     'intro'=><<<'MD'
-The English Pokémon booster box (booster display) holds 36 sealed packs of 10 cards. It's the cheapest way to open a set, and the box card shops sell packs from at the counter. We carry displays from the current Mega Evolution sets back through Scarlet & Violet, plus factory cases of 6 boxes for the lowest price per pack.
+Prefer Japanese? Browse our [Japanese Pokémon booster boxes](cards:japanese-pokemon-booster-boxes).',
+    ),
+    7 => 
+    array (
+      'slug' => 'japanese-pokemon-booster-boxes',
+      'title' => 'Japanese Pokémon booster boxes',
+      'h1' => 'Japanese Pokémon booster boxes',
+      'match' => ') booster box',
+      'ids' => 
+      array (
+        0 => '30th-celebration-m6a-booster-box',
+        1 => 'storm-emeralda-m6-booster-box',
+        2 => 'heat-wave-arena-sv9a-booster-box',
+        3 => 'glory-of-team-rocket-sv10-booster-box',
+        4 => '151-booster-box',
+        5 => 'aura-seeker-booster-box',
+        6 => 'mega-dream-ex-m2a-booster-box',
+        7 => 'inferno-x-booster-box',
+        8 => 'mega-symphonia-booster-box',
+        9 => 'mega-brave-booster-box',
+        10 => 'abyss-eye-m5-booster-box',
+        11 => 'ninja-spinner-m4-booster-box',
+        12 => 'nihil-zero-booster-box',
+        13 => 'terastal-festival-booster-box',
+        14 => 'storm-emeralda-booster-box-case-12-ct',
+      ),
+      'cond' => '',
+      'seo_title' => 'Japanese Pokémon Booster Box Wholesale, Shipped from Japan',
+      'seo_desc' => 'Japanese Pokémon booster boxes in their original shrink wrap, shipped from Japan: Mega Evolution sets, 151, Shiny Treasure ex, VSTAR Universe, Eevee Heroes and more.',
+      'intro' => 'Our Japanese Pokémon booster boxes ship directly from Japan in the factory\'s shrink wrap. Most hold 30 packs of 5 cards; high-class sets such as [Shiny Treasure ex](set:shiny-treasure-ex-sv4a) and [VSTAR Universe](set:vstar-universe-s12a) hold 10 packs of 10. Japan gets each set before the English release, and collectors value the Japanese prints for their quality.
 
-Prefer Japanese? Browse our [Japanese Pokémon booster boxes](cards:japanese-pokemon-booster-boxes).
-MD],
-    ['slug'=>'japanese-pokemon-booster-boxes', 'title'=>'Japanese Pokémon booster boxes', 'h1'=>'Japanese Pokémon booster boxes',
-     'match'=>') booster box', 'ids'=>['30th-celebration-m6a-booster-box','storm-emeralda-m6-booster-box','heat-wave-arena-sv9a-booster-box','glory-of-team-rocket-sv10-booster-box','151-booster-box','aura-seeker-booster-box','mega-dream-ex-m2a-booster-box','inferno-x-booster-box','mega-symphonia-booster-box','mega-brave-booster-box','abyss-eye-m5-booster-box','ninja-spinner-m4-booster-box','nihil-zero-booster-box','terastal-festival-booster-box','storm-emeralda-booster-box-case-12-ct'], 'cond'=>'',
-     'seo_title'=>'Japanese Pokémon Booster Box Wholesale, Shipped from Japan',
-     'seo_desc'=>'Japanese Pokémon booster boxes in their original shrink wrap, shipped from Japan: Mega Evolution sets, 151, Shiny Treasure ex, VSTAR Universe, Eevee Heroes and more.',
-     'intro'=><<<'MD'
-Our Japanese Pokémon booster boxes ship directly from Japan in the factory's shrink wrap. Most hold 30 packs of 5 cards; high-class sets such as [Shiny Treasure ex](set:shiny-treasure-ex-sv4a) and [VSTAR Universe](set:vstar-universe-s12a) hold 10 packs of 10. Japan gets each set before the English release, and collectors value the Japanese prints for their quality.
-
-Buying Japanese for the first time? Read [Japanese Pokémon cards explained](guide:japanese-pokemon-cards).
-MD],
-    ['slug'=>'pokemon-booster-bundles', 'title'=>'Pokémon booster bundles', 'h1'=>'Pokémon booster bundles (6 packs)',
-     'match'=>'booster bundle', 'ids'=>[], 'cond'=>'',
-     'seo_title'=>'Pokémon Booster Bundle Wholesale: 6-Pack Bundles',
-     'seo_desc'=>'English Pokémon booster bundles, 6 sealed packs each: Prismatic Evolutions, 151, Destined Rivals, Black Bolt, White Flare, Delta Reign and more, at bulk prices.',
-     'intro'=>'Six sealed packs from a single set: the booster bundle lets buyers open a set without paying for a whole [booster box](cards:english-pokemon-booster-boxes), and shops sell them steadily. The price per bundle drops at 4, 6, 10 and 24.'],
-    ['slug'=>'pokemon-tins', 'title'=>'Pokémon tins & mini tins', 'h1'=>'Pokémon tins & mini tins',
-     'match'=>'tin collection,ex tin,forces tin', 'ids'=>[], 'cond'=>'',
-     'seo_title'=>'Pokémon Tins & Mini Tins Wholesale: Packs & Promos',
-     'seo_desc'=>'Sealed Pokémon TCG tins and mini tins: Mega Forces tins, 30th Celebration Sylveon ex and Greninja ex tins, and 151 and 30th Celebration mini tins, in bulk.',
-     'intro'=>'A Pokémon tin packs booster packs with a promo or art card into a collectible tin. They stack neatly, make easy gifts and sell in every season.'],
-    ['slug'=>'pokemon-build-and-battle-boxes', 'title'=>'Pokémon Build & Battle Boxes', 'h1'=>'Pokémon Build & Battle Boxes',
-     'match'=>'build & battle', 'ids'=>[], 'cond'=>'',
-     'seo_title'=>'Pokémon Build & Battle Box Wholesale: Prerelease Kits',
-     'seo_desc'=>'Sealed Pokémon Build & Battle Boxes for Delta Reign, Pitch Black, Chaos Rising and Perfect Order: 4 packs, a 40-card deck and a foil promo, priced for events.',
-     'intro'=>'The Build & Battle Box is the Pokémon TCG\'s prerelease kit: 4 booster packs, a 40-card base deck and a foil promo. Organizers buy them by the case to run prerelease events.'],
-    ['slug'=>'pokemon-booster-packs-and-blisters', 'title'=>'Pokémon booster packs & blisters', 'h1'=>'Pokémon booster packs & blisters',
-     'match'=>'blister,booster pack', 'ids'=>[], 'cond'=>'',
-     'seo_title'=>'Pokémon Booster Packs & Blisters Wholesale',
-     'seo_desc'=>'Sealed Pokémon booster packs and blisters: sleeved and loose packs, 3-pack blisters, checklane and premium checklane blisters, with bulk prices from 10 packs.',
-     'intro'=>'Loose packs and blisters for the counter, the peg, opening streams and prize support. Bulk pricing starts at 10 units.'],
-    ['slug'=>'one-piece-booster-boxes', 'title'=>'One Piece booster boxes', 'h1'=>'One Piece Card Game booster boxes (English)',
-     'match'=>'one piece op,one piece eb,one piece prb,one piece peb', 'ids'=>[], 'cond'=>'',
-     'seo_title'=>'One Piece Booster Boxes in English & Japanese, Wholesale',
-     'seo_desc'=>'Sealed One Piece Card Game booster boxes: OP-01 Romance Dawn to OP-19, Extra Boosters EB-01 to EB-06 and Premium Boosters, at bulk prices, shipped from Japan.',
-     'intro'=>'All the One Piece Card Game booster boxes we carry, from OP-01 Romance Dawn to the newest sets on preorder, with Extra Booster and Premium Booster boxes alongside. An English main-set box holds 24 packs of 12 cards. Our [One Piece booster box guide](guide:one-piece-card-game-booster-box-guide) explains each line.'],
-    ['slug'=>'one-piece-starter-decks', 'title'=>'One Piece starter decks', 'h1'=>'One Piece Card Game starter decks (English)',
-     'match'=>'one piece st-', 'ids'=>[], 'cond'=>'',
-     'seo_title'=>'One Piece Card Game Starter Deck Wholesale: Ready to Play',
-     'seo_desc'=>'One Piece Card Game starter decks with a Leader, 50 cards and DON!! cards, ready to play, including decks on preorder, at bulk prices for shops and events.',
-     'intro'=>'One Piece Card Game starter decks you can play straight away: a Leader, 50 cards and DON!! cards in each. They\'re the easiest way to start the game, and shops that run tournaments sell them all year.'],
-  ],
-
-  'guides' => [
-    ['slug'=>'japanese-pokemon-cards', 'updated'=>'2026-09-24',
-     'title'=>'Japanese Pokémon cards: how they differ and why collectors want them',
-     'seo_title'=>'Japanese Pokémon Cards Explained: Sets, Packs & Buying Them',
-     'seo_desc'=>'How Japanese Pokémon cards differ from English: earlier release dates, print quality, booster box contents and price, and how to buy them in the USA.',
-     'body'=>'Every modern Pokémon Trading Card Game set starts life in Japanese. The cards reach English later, yet plenty of collectors, and a good number of players, would rather have the Japanese originals. This guide covers what sets them apart and what to check before buying.
+Buying Japanese for the first time? Read [Japanese Pokémon cards explained](guide:japanese-pokemon-cards).',
+    ),
+    8 => 
+    array (
+      'slug' => 'pokemon-booster-bundles',
+      'title' => 'Pokémon booster bundles',
+      'h1' => 'Pokémon booster bundles (6 packs)',
+      'match' => 'booster bundle',
+      'ids' => 
+      array (
+      ),
+      'cond' => '',
+      'seo_title' => 'Pokémon Booster Bundle Wholesale: 6-Pack Bundles',
+      'seo_desc' => 'English Pokémon booster bundles, 6 sealed packs each: Prismatic Evolutions, 151, Destined Rivals, Black Bolt, White Flare, Delta Reign and more, at bulk prices.',
+      'intro' => 'Six sealed packs from a single set: the booster bundle lets buyers open a set without paying for a whole [booster box](cards:english-pokemon-booster-boxes), and shops sell them steadily. The price per bundle drops at 4, 6, 10 and 24.',
+    ),
+    9 => 
+    array (
+      'slug' => 'pokemon-tins',
+      'title' => 'Pokémon tins & mini tins',
+      'h1' => 'Pokémon tins & mini tins',
+      'match' => 'tin collection,ex tin,forces tin',
+      'ids' => 
+      array (
+      ),
+      'cond' => '',
+      'seo_title' => 'Pokémon Tins & Mini Tins Wholesale: Packs & Promos',
+      'seo_desc' => 'Sealed Pokémon TCG tins and mini tins: Mega Forces tins, 30th Celebration Sylveon ex and Greninja ex tins, and 151 and 30th Celebration mini tins, in bulk.',
+      'intro' => 'A Pokémon tin packs booster packs with a promo or art card into a collectible tin. They stack neatly, make easy gifts and sell in every season.',
+    ),
+    10 => 
+    array (
+      'slug' => 'pokemon-build-and-battle-boxes',
+      'title' => 'Pokémon Build & Battle Boxes',
+      'h1' => 'Pokémon Build & Battle Boxes',
+      'match' => 'build & battle',
+      'ids' => 
+      array (
+      ),
+      'cond' => '',
+      'seo_title' => 'Pokémon Build & Battle Box Wholesale: Prerelease Kits',
+      'seo_desc' => 'Sealed Pokémon Build & Battle Boxes for Delta Reign, Pitch Black, Chaos Rising and Perfect Order: 4 packs, a 40-card deck and a foil promo, priced for events.',
+      'intro' => 'The Build & Battle Box is the Pokémon TCG\'s prerelease kit: 4 booster packs, a 40-card base deck and a foil promo. Organizers buy them by the case to run prerelease events.',
+    ),
+    11 => 
+    array (
+      'slug' => 'pokemon-booster-packs-and-blisters',
+      'title' => 'Pokémon booster packs & blisters',
+      'h1' => 'Pokémon booster packs & blisters',
+      'match' => 'blister,booster pack',
+      'ids' => 
+      array (
+      ),
+      'cond' => '',
+      'seo_title' => 'Pokémon Booster Packs & Blisters Wholesale',
+      'seo_desc' => 'Sealed Pokémon booster packs and blisters: sleeved and loose packs, 3-pack blisters, checklane and premium checklane blisters, with bulk prices from 10 packs.',
+      'intro' => 'Loose packs and blisters for the counter, the peg, opening streams and prize support. Bulk pricing starts at 10 units.',
+    ),
+    12 => 
+    array (
+      'slug' => 'one-piece-booster-boxes',
+      'title' => 'One Piece booster boxes',
+      'h1' => 'One Piece Card Game booster boxes (English)',
+      'match' => 'one piece op,one piece eb,one piece prb,one piece peb',
+      'ids' => 
+      array (
+      ),
+      'cond' => '',
+      'seo_title' => 'One Piece Booster Boxes in English & Japanese, Wholesale',
+      'seo_desc' => 'Sealed One Piece Card Game booster boxes: OP-01 Romance Dawn to OP-19, Extra Boosters EB-01 to EB-06 and Premium Boosters, at bulk prices, shipped from Japan.',
+      'intro' => 'All the One Piece Card Game booster boxes we carry, from OP-01 Romance Dawn to the newest sets on preorder, with Extra Booster and Premium Booster boxes alongside. An English main-set box holds 24 packs of 12 cards. Our [One Piece booster box guide](guide:one-piece-card-game-booster-box-guide) explains each line.',
+    ),
+    13 => 
+    array (
+      'slug' => 'one-piece-starter-decks',
+      'title' => 'One Piece starter decks',
+      'h1' => 'One Piece Card Game starter decks (English)',
+      'match' => 'one piece st-',
+      'ids' => 
+      array (
+      ),
+      'cond' => '',
+      'seo_title' => 'One Piece Card Game Starter Deck Wholesale: Ready to Play',
+      'seo_desc' => 'One Piece Card Game starter decks with a Leader, 50 cards and DON!! cards, ready to play, including decks on preorder, at bulk prices for shops and events.',
+      'intro' => 'One Piece Card Game starter decks you can play straight away: a Leader, 50 cards and DON!! cards in each. They\'re the easiest way to start the game, and shops that run tournaments sell them all year.',
+    ),
+  ),
+  'guides' => 
+  array (
+    0 => 
+    array (
+      'slug' => 'japanese-pokemon-cards',
+      'updated' => '2026-09-24',
+      'title' => 'Japanese Pokémon cards: how they differ and why collectors want them',
+      'seo_title' => 'Japanese Pokémon Cards Explained: Sets, Packs & Buying Them',
+      'seo_desc' => 'How Japanese Pokémon cards differ from English: earlier release dates, print quality, booster box contents and price, and how to buy them in the USA.',
+      'body' => 'Every modern Pokémon Trading Card Game set starts life in Japanese. The cards reach English later, yet plenty of collectors, and a good number of players, would rather have the Japanese originals. This guide covers what sets them apart and what to check before buying.
 
 ## Japan gets every set first
 
@@ -708,12 +1360,16 @@ For casual games they\'re identical to English cards: same attacks, same HP, sam
 
 Big US retailers like Walmart and Target stock English cards ([where to buy Pokémon cards](guide:where-to-buy-pokemon-cards)), so Japanese product usually comes through importers. Official Chinese-language cards are another product altogether: see [Chinese Pokémon cards](guide:chinese-pokemon-cards).
 
-Each [booster box](category:boxes) and [single card](category:singles) we sell is bought in Japan and shipped to the USA, tracked. Checkout calculates shipping, orders over {free_ship} ship free, and US import duty may be due on delivery; [Shipping & customs](page:shipping) has the details.'],
-    ['slug'=>'most-expensive-pokemon-cards', 'updated'=>'2026-09-25',
-     'title'=>'Record prices: the most expensive Pokémon cards ever sold',
-     'seo_title'=>'The Most Expensive Pokémon Cards Ever Sold (2026 Records)',
-     'seo_desc'=>'The record for a Pokémon card is $16.49M, paid for a PSA 10 Pikachu Illustrator in 2026. The top sales, first edition prints and what drives the prices.',
-     'body'=>'No Pokémon card has sold for more than the **PSA 10 Pikachu Illustrator**. Goldin Auctions sold it in February 2026 for **$16,492,000**, a figure that puts it among the priciest trading cards of any kind. Below: why it fetched that, and the other cards at the top of the price list.
+Each [booster box](category:boxes) and [single card](category:singles) we sell is bought in Japan and shipped to the USA, tracked. Checkout calculates shipping, orders over {free_ship} ship free, and US import duty may be due on delivery; [Shipping & customs](page:shipping) has the details.',
+    ),
+    1 => 
+    array (
+      'slug' => 'most-expensive-pokemon-cards',
+      'updated' => '2026-09-25',
+      'title' => 'Record prices: the most expensive Pokémon cards ever sold',
+      'seo_title' => 'The Most Expensive Pokémon Cards Ever Sold (2026 Records)',
+      'seo_desc' => 'The record for a Pokémon card is $16.49M, paid for a PSA 10 Pikachu Illustrator in 2026. The top sales, first edition prints and what drives the prices.',
+      'body' => 'No Pokémon card has sold for more than the **PSA 10 Pikachu Illustrator**. Goldin Auctions sold it in February 2026 for **$16,492,000**, a figure that puts it among the priciest trading cards of any kind. Below: why it fetched that, and the other cards at the top of the price list.
 
 ## What is the most expensive Pokémon card?
 
@@ -773,12 +1429,16 @@ Yes, above all the 1999 Base Set holo rares in high grades. Price comes down to 
 
 ### Which Charizard card costs the most?
 
-A PSA 10 1st Edition Base Set holo Charizard, sold for $420,000 in 2022; another copy reportedly went for $550,000 in late 2025.'],
-    ['slug'=>'rarest-pokemon-cards', 'updated'=>'2026-09-25',
-     'title'=>'The rarest Pokémon cards and the gold cards every collector hunts',
-     'seo_title'=>'The Rarest Pokémon Cards, and Gold Cards Explained',
-     'seo_desc'=>'Which Pokémon card is rarest? The 39-copy Pikachu Illustrator, trophy cards and Gold Stars, plus today\'s gold Hyper Rares and how hard they are to pull.',
-     'body'=>'A Pokémon card can be rare for two reasons: hardly any were ever made, or it\'s difficult to pull from a pack. Cards of the first type are the rarest Pokémon cards anywhere. Cards of the second type, today\'s gold cards among them, are the chase cards of each new set.
+A PSA 10 1st Edition Base Set holo Charizard, sold for $420,000 in 2022; another copy reportedly went for $550,000 in late 2025.',
+    ),
+    2 => 
+    array (
+      'slug' => 'rarest-pokemon-cards',
+      'updated' => '2026-09-25',
+      'title' => 'The rarest Pokémon cards and the gold cards every collector hunts',
+      'seo_title' => 'The Rarest Pokémon Cards, and Gold Cards Explained',
+      'seo_desc' => 'Which Pokémon card is rarest? The 39-copy Pikachu Illustrator, trophy cards and Gold Stars, plus today\'s gold Hyper Rares and how hard they are to pull.',
+      'body' => 'A Pokémon card can be rare for two reasons: hardly any were ever made, or it\'s difficult to pull from a pack. Cards of the first type are the rarest Pokémon cards anywhere. Cards of the second type, today\'s gold cards among them, are the chase cards of each new set.
 
 ## Which Pokémon card is the rarest?
 
@@ -824,12 +1484,16 @@ Modern gold cards (Hyper Rares in English, UR in Japanese) rank among a set\'s h
 
 ### How much are gold Pokémon cards worth?
 
-That depends on the card, the set and its condition. Modern gold cards run from a few dollars to hundreds, popular Pokémon in high grades go for more, and Gold Star cards can reach thousands.'],
-    ['slug'=>'pokemon-card-price-checker', 'updated'=>'2026-09-25',
-     'title'=>'Pokémon card price checker: live prices on Japanese Pokémon cards',
-     'seo_title'=>'Pokémon Card Price Checker: Live Box, ETB & Single Prices',
-     'seo_desc'=>'Look up live prices for Japanese Pokémon booster boxes, Elite Trainer Boxes and rare singles, and learn how to price check any Pokémon card in 2026.',
-     'body'=>'Search for a set, product or card below to see our live prices on Japanese Pokémon booster boxes, Elite Trainer Boxes, rare singles and accessories. Each figure is the per-unit price you\'d pay at checkout, quantity breaks included.
+That depends on the card, the set and its condition. Modern gold cards run from a few dollars to hundreds, popular Pokémon in high grades go for more, and Gold Star cards can reach thousands.',
+    ),
+    3 => 
+    array (
+      'slug' => 'pokemon-card-price-checker',
+      'updated' => '2026-09-25',
+      'title' => 'Pokémon card price checker: live prices on Japanese Pokémon cards',
+      'seo_title' => 'Pokémon Card Price Checker: Live Box, ETB & Single Prices',
+      'seo_desc' => 'Look up live prices for Japanese Pokémon booster boxes, Elite Trainer Boxes and rare singles, and learn how to price check any Pokémon card in 2026.',
+      'body' => 'Search for a set, product or card below to see our live prices on Japanese Pokémon booster boxes, Elite Trainer Boxes, rare singles and accessories. Each figure is the per-unit price you\'d pay at checkout, quantity breaks included.
 
 ## Look up Pokémon card prices
 
@@ -864,12 +1528,16 @@ They\'re our prices for the Japanese products we sell, shipped from Japan.
 
 ### Why does the unit price fall in quantity?
 
-Sealed product is sold by the case and every listing shows its quantity breaks, so the more you buy, the less each unit costs.'],
-    ['slug'=>'pokemon-card-database', 'updated'=>'2026-09-25',
-     'title'=>'Pokémon card database: Japanese sets, codes and card lists',
-     'seo_title'=>'Japanese Pokémon Card Database: Set Codes & Card Lists',
-     'seo_desc'=>'Japanese Pokémon card sets by code: Mega Evolution and Scarlet & Violet sets, the full 151 card list, and the Japanese matches for Perfect Order and Ascended Heroes.',
-     'body'=>'Below is our database of the Japanese Pokémon Trading Card Game sets in our range: set codes, contents, and the English set each one corresponds to.
+Sealed product is sold by the case and every listing shows its quantity breaks, so the more you buy, the less each unit costs.',
+    ),
+    4 => 
+    array (
+      'slug' => 'pokemon-card-database',
+      'updated' => '2026-09-25',
+      'title' => 'Pokémon card database: Japanese sets, codes and card lists',
+      'seo_title' => 'Japanese Pokémon Card Database: Set Codes & Card Lists',
+      'seo_desc' => 'Japanese Pokémon card sets by code: Mega Evolution and Scarlet & Violet sets, the full 151 card list, and the Japanese matches for Perfect Order and Ascended Heroes.',
+      'body' => 'Below is our database of the Japanese Pokémon Trading Card Game sets in our range: set codes, contents, and the English set each one corresponds to.
 
 ## Japanese Pokémon card sets
 
@@ -917,12 +1585,16 @@ Mega Evolution—Perfect Order launched in English on 27 March 2026.
 
 ### How big is Ascended Heroes?
 
-Over 290 cards, more than 30 of them Trainers. It launched in English on 30 January 2026.'],
-    ['slug'=>'where-to-buy-pokemon-cards', 'updated'=>'2026-09-25',
-     'title'=>'Where to buy Pokémon cards: Walmart, Target, Costco, GameStop and others',
-     'seo_title'=>'Where to Buy Pokémon Cards in the USA: Stores Compared',
-     'seo_desc'=>'Buying Pokémon cards at Walmart, Target, Costco, GameStop, Best Buy, CVS, Walgreens, Dollar General, Barnes & Noble or TCGplayer, and ordering Japanese cards online.',
-     'body'=>'In the USA you can buy Pokémon cards almost anywhere: big-box chains, pharmacies, game stores and online marketplaces. Below is what each type of store tends to stock, how restocking works, and when online is the better bet.
+Over 290 cards, more than 30 of them Trainers. It launched in English on 30 January 2026.',
+    ),
+    5 => 
+    array (
+      'slug' => 'where-to-buy-pokemon-cards',
+      'updated' => '2026-09-25',
+      'title' => 'Where to buy Pokémon cards: Walmart, Target, Costco, GameStop and others',
+      'seo_title' => 'Where to Buy Pokémon Cards in the USA: Stores Compared',
+      'seo_desc' => 'Buying Pokémon cards at Walmart, Target, Costco, GameStop, Best Buy, CVS, Walgreens, Dollar General, Barnes & Noble or TCGplayer, and ordering Japanese cards online.',
+      'body' => 'In the USA you can buy Pokémon cards almost anywhere: big-box chains, pharmacies, game stores and online marketplaces. Below is what each type of store tends to stock, how restocking works, and when online is the better bet.
 
 {brand} is an independent distributor and online store with no affiliation to any retailer named here. Store names appear only to describe where Pokémon cards are sold, and they are trademarks of their owners.
 
@@ -986,12 +1658,16 @@ At times, normally as multi-product bundles online and in some warehouses.
 
 ### Where do I buy Japanese Pokémon cards in the USA?
 
-From sellers who import them from Japan. We send Japanese booster boxes, Elite Trainer Boxes and singles from Japan to the USA, tracked.'],
-    ['slug'=>'pokemon-card-shops-near-me', 'updated'=>'2026-09-25',
-     'title'=>'Pokémon card shops near me: local stores, card shows or online',
-     'seo_title'=>'Finding Pokémon Card Shops Near Me: Stores & Card Shows',
-     'seo_desc'=>'Find trading card shops and Pokémon card shows near you, know what to check when you visit, and when buying Japanese Pokémon cards online makes more sense.',
-     'body'=>'Need a Pokémon card shop nearby? This guide covers finding local trading card stores and card shows, what to check once you\'re there, and when buying online works better. {brand} sells online only, so there\'s no store to visit, but we deliver to every US state and around the world.
+From sellers who import them from Japan. We send Japanese booster boxes, Elite Trainer Boxes and singles from Japan to the USA, tracked.',
+    ),
+    6 => 
+    array (
+      'slug' => 'pokemon-card-shops-near-me',
+      'updated' => '2026-09-25',
+      'title' => 'Pokémon card shops near me: local stores, card shows or online',
+      'seo_title' => 'Finding Pokémon Card Shops Near Me: Stores & Card Shows',
+      'seo_desc' => 'Find trading card shops and Pokémon card shows near you, know what to check when you visit, and when buying Japanese Pokémon cards online makes more sense.',
+      'body' => 'Need a Pokémon card shop nearby? This guide covers finding local trading card stores and card shows, what to check once you\'re there, and when buying online works better. {brand} sells online only, so there\'s no store to visit, but we deliver to every US state and around the world.
 
 ## How to find Pokémon card shops near me
 
@@ -1045,12 +1721,16 @@ No, {brand} is online only. We ship from Japan to every US state and worldwide, 
 
 ### How can I find Pokémon card shows near me?
 
-Ask local card shops and collector groups, and search event listings and social media for trading card shows nearby.'],
-    ['slug'=>'pokemon-card-scanner', 'updated'=>'2026-09-25',
-     'title'=>'Pokémon card scanner apps: scanning and pricing your cards',
-     'seo_title'=>'Pokémon Card Scanner: Apps to Identify & Price Cards (2026)',
-     'seo_desc'=>'How Pokémon card scanner apps such as TCGplayer and Collectr identify and price a card, how accurate they are, and how to get good scans of Japanese cards.',
-     'body'=>'A Pokémon card scanner is a phone app that reads a card through your camera and gives you its name, set and market price in seconds. Nothing sorts a stack of cards and picks out the valuable ones faster.
+Ask local card shops and collector groups, and search event listings and social media for trading card shows nearby.',
+    ),
+    7 => 
+    array (
+      'slug' => 'pokemon-card-scanner',
+      'updated' => '2026-09-25',
+      'title' => 'Pokémon card scanner apps: scanning and pricing your cards',
+      'seo_title' => 'Pokémon Card Scanner: Apps to Identify & Price Cards (2026)',
+      'seo_desc' => 'How Pokémon card scanner apps such as TCGplayer and Collectr identify and price a card, how accurate they are, and how to get good scans of Japanese cards.',
+      'body' => 'A Pokémon card scanner is a phone app that reads a card through your camera and gives you its name, set and market price in seconds. Nothing sorts a stack of cards and picks out the valuable ones faster.
 
 ## How a Pokémon card scanner works
 
@@ -1091,12 +1771,16 @@ Most are free to download and use for scanning, with some charging for extras.
 
 ### Will a scanner spot a fake Pokémon card?
 
-No. It tells you which card it is, not whether it\'s genuine or what condition it\'s in.'],
-    ['slug'=>'pokemon-card-template', 'updated'=>'2026-09-25',
-     'title'=>'Pokémon card template: design your own custom cards',
-     'seo_title'=>'Free Printable Pokémon Card Template (63 × 88 mm)',
-     'seo_desc'=>'Download a blank, printable Pokémon card template at true card size, 63 × 88 mm with bleed and safe area, then design, print and sleeve your own custom card.',
-     'body'=>'Whether it\'s for a birthday, a school project or fun, a custom Pokémon card begins with getting the size right. The free template below matches a real Pokémon card exactly, so whatever you make fits standard sleeves, toploaders and binders.
+No. It tells you which card it is, not whether it\'s genuine or what condition it\'s in.',
+    ),
+    8 => 
+    array (
+      'slug' => 'pokemon-card-template',
+      'updated' => '2026-09-25',
+      'title' => 'Pokémon card template: design your own custom cards',
+      'seo_title' => 'Free Printable Pokémon Card Template (63 × 88 mm)',
+      'seo_desc' => 'Download a blank, printable Pokémon card template at true card size, 63 × 88 mm with bleed and safe area, then design, print and sleeve your own custom card.',
+      'body' => 'Whether it\'s for a birthday, a school project or fun, a custom Pokémon card begins with getting the size right. The free template below matches a real Pokémon card exactly, so whatever you make fits standard sleeves, toploaders and binders.
 
 ## Free Pokémon card template
 
@@ -1140,12 +1824,16 @@ Heavy card stock (300 gsm or more) or matte photo paper. Slip a real card behind
 
 ### Are custom Pokémon cards allowed in tournaments?
 
-No. Play! Pokémon events only allow official Pokémon cards.'],
-    ['slug'=>'how-to-play-pokemon-cards', 'updated'=>'2026-09-25',
-     'title'=>'How to play Pokémon cards: a beginner\'s guide to the rules',
-     'seo_title'=>'How to Play the Pokémon Card Game: Rules for Beginners',
-     'seo_desc'=>'Learn the Pokémon card game step by step: building a deck, setting up, playing a turn, attacks, Trainer cards, Prize cards and every way to win.',
-     'body'=>'Two players face off in the Pokémon Trading Card Game, each with a 60-card deck, each trying to Knock Out the other\'s Pokémon. This guide takes you from setting up the table to your first win.
+No. Play! Pokémon events only allow official Pokémon cards.',
+    ),
+    9 => 
+    array (
+      'slug' => 'how-to-play-pokemon-cards',
+      'updated' => '2026-09-25',
+      'title' => 'How to play Pokémon cards: a beginner\'s guide to the rules',
+      'seo_title' => 'How to Play the Pokémon Card Game: Rules for Beginners',
+      'seo_desc' => 'Learn the Pokémon card game step by step: building a deck, setting up, playing a turn, attacks, Trainer cards, Prize cards and every way to win.',
+      'body' => 'Two players face off in the Pokémon Trading Card Game, each with a 60-card deck, each trying to Knock Out the other\'s Pokémon. This guide takes you from setting up the table to your first win.
 
 ## What you need to play
 
@@ -1214,12 +1902,16 @@ Take all 6 Prize cards, Knock Out your opponent\'s last Pokémon in play, or lea
 
 ### Can Japanese Pokémon cards be played?
 
-At home, yes: Japanese and English cards share the same rules and layout, and you can [read a Japanese card](guide:how-to-read-a-pokemon-card) from its numbers and symbols. Official tournaments set their own language rules.'],
-    ['slug'=>'how-to-read-a-pokemon-card', 'updated'=>'2026-09-25',
-     'title'=>'Reading a Pokémon card: what every part means',
-     'seo_title'=>'How to Read a Pokémon Card: HP, Attacks, Symbols & Numbers',
-     'seo_desc'=>'What each part of a Pokémon card means: name, HP, type, stage, attacks and Energy costs, Weakness, Resistance, Retreat, set code, card number, rarity and regulation mark.',
-     'body'=>'English or Japanese, every Pokémon card uses the same layout. Learn where each piece of information sits and you can read any card in a second. Here they are, top to bottom.
+At home, yes: Japanese and English cards share the same rules and layout, and you can [read a Japanese card](guide:how-to-read-a-pokemon-card) from its numbers and symbols. Official tournaments set their own language rules.',
+    ),
+    10 => 
+    array (
+      'slug' => 'how-to-read-a-pokemon-card',
+      'updated' => '2026-09-25',
+      'title' => 'Reading a Pokémon card: what every part means',
+      'seo_title' => 'How to Read a Pokémon Card: HP, Attacks, Symbols & Numbers',
+      'seo_desc' => 'What each part of a Pokémon card means: name, HP, type, stage, attacks and Energy costs, Weakness, Resistance, Retreat, set code, card number, rarity and regulation mark.',
+      'body' => 'English or Japanese, every Pokémon card uses the same layout. Learn where each piece of information sits and you can read any card in a second. Here they are, top to bottom.
 
 ## The top of the card
 
@@ -1276,12 +1968,16 @@ That\'s the card\'s number within its set, like 185/165. If the first number is 
 
 ### What\'s the letter in the bottom corner?
 
-The regulation mark, telling you which tournament formats the card is legal in.'],
-    ['slug'=>'how-much-does-it-cost-to-grade-a-pokemon-card', 'updated'=>'2026-09-25',
-     'title'=>'What does it cost to grade a Pokémon card?',
-     'seo_title'=>'Pokémon Card Grading Cost in 2026: PSA, CGC & Beckett',
-     'seo_desc'=>'What Pokémon card grading costs in 2026 at PSA, CGC and Beckett, the extras such as insured shipping, and how to tell whether a card is worth grading.',
-     'body'=>'To grade a card, you send it to a company that confirms it\'s genuine, scores its condition from 1 to 10, and seals it in a tamper-evident case known as a slab. This guide covers the 2026 costs and when grading pays off.
+The regulation mark, telling you which tournament formats the card is legal in.',
+    ),
+    11 => 
+    array (
+      'slug' => 'how-much-does-it-cost-to-grade-a-pokemon-card',
+      'updated' => '2026-09-25',
+      'title' => 'What does it cost to grade a Pokémon card?',
+      'seo_title' => 'Pokémon Card Grading Cost in 2026: PSA, CGC & Beckett',
+      'seo_desc' => 'What Pokémon card grading costs in 2026 at PSA, CGC and Beckett, the extras such as insured shipping, and how to tell whether a card is worth grading.',
+      'body' => 'To grade a card, you send it to a company that confirms it\'s genuine, scores its condition from 1 to 10, and seals it in a tamper-evident case known as a slab. This guide covers the 2026 costs and when grading pays off.
 
 ## What does it cost to grade a Pokémon card?
 
@@ -1330,12 +2026,16 @@ Submit several cards at once on the slowest tier at a grader like CGC or Beckett
 
 ### How long does grading take?
 
-Roughly a week on express tiers, up to several months on bulk tiers.'],
-    ['slug'=>'chinese-pokemon-cards', 'updated'=>'2026-09-25',
-     'title'=>'Chinese Pokémon cards: official sets versus imitations',
-     'seo_title'=>'Chinese Pokémon Cards: Official Sets or Imitations?',
-     'seo_desc'=>'Real or fake? Official Simplified and Traditional Chinese Pokémon cards explained, how they compare with Japanese sets, and how to recognise imitation cards.',
-     'body'=>'People use "Chinese Pokémon cards" for two quite different things: **official** Pokémon cards printed in Chinese, and **imitation** cards produced without permission. This guide shows how to tell which is which.
+Roughly a week on express tiers, up to several months on bulk tiers.',
+    ),
+    12 => 
+    array (
+      'slug' => 'chinese-pokemon-cards',
+      'updated' => '2026-09-25',
+      'title' => 'Chinese Pokémon cards: official sets versus imitations',
+      'seo_title' => 'Chinese Pokémon Cards: Official Sets or Imitations?',
+      'seo_desc' => 'Real or fake? Official Simplified and Traditional Chinese Pokémon cards explained, how they compare with Japanese sets, and how to recognise imitation cards.',
+      'body' => 'People use "Chinese Pokémon cards" for two quite different things: **official** Pokémon cards printed in Chinese, and **imitation** cards produced without permission. This guide shows how to tell which is which.
 
 ## Official Chinese Pokémon cards
 
@@ -1378,12 +2078,16 @@ The official ones are collectible, and certain exclusive cards sell well. Imitat
 
 ### How do I spot an imitation Pokémon card?
 
-Put it next to a genuine card and compare the text, colours, texture and edges, then hold it up to a light. Our [fake card guide](guide:how-to-tell-if-a-pokemon-card-is-fake) lists nine checks.'],
-    ['slug'=>'coolest-pokemon-cards', 'updated'=>'2026-09-25',
-     'title'=>'The coolest Pokémon cards to collect: best looking and cutest',
-     'seo_title'=>'The Coolest Pokémon Cards to Collect: Full Arts, SIRs & More',
-     'seo_desc'=>'The best looking Pokémon cards to collect: Special Illustration Rares, full arts, Tag Teams, gold cards and the cutest Pokémon art, with Japanese picks to start.',
-     'body'=>'"Cool" is a matter of taste, but collectors broadly agree on the kinds of card that look best, feel special and keep their value. Here\'s our pick of the best Pokémon cards to collect, and where to get them.
+Put it next to a genuine card and compare the text, colours, texture and edges, then hold it up to a light. Our [fake card guide](guide:how-to-tell-if-a-pokemon-card-is-fake) lists nine checks.',
+    ),
+    13 => 
+    array (
+      'slug' => 'coolest-pokemon-cards',
+      'updated' => '2026-09-25',
+      'title' => 'The coolest Pokémon cards to collect: best looking and cutest',
+      'seo_title' => 'The Coolest Pokémon Cards to Collect: Full Arts, SIRs & More',
+      'seo_desc' => 'The best looking Pokémon cards to collect: Special Illustration Rares, full arts, Tag Teams, gold cards and the cutest Pokémon art, with Japanese picks to start.',
+      'body' => '"Cool" is a matter of taste, but collectors broadly agree on the kinds of card that look best, feel special and keep their value. Here\'s our pick of the best Pokémon cards to collect, and where to get them.
 
 ## Today\'s coolest Pokémon cards
 
@@ -1426,12 +2130,16 @@ A card with artwork across the whole face, usually with a textured finish, print
 
 ### What is a Tag Team Pokémon card?
 
-A card with two or three Pokémon together, printed in 2019. Knock one Out and the opponent takes 3 Prize cards.'],
-    ['slug'=>'mew-mewtwo-arceus-pokemon-cards', 'updated'=>'2026-09-25',
-     'title'=>'Mew, Mewtwo and Arceus cards collectors want',
-     'seo_title'=>'Best Mew, Mewtwo & Arceus Pokémon Cards to Collect',
-     'seo_desc'=>'The most collected Mew, Mewtwo and Arceus Pokémon cards: Base Set Mewtwo, Ancient Mew, Arceus LV.X and VSTAR, and the new Mewtwo ex and Mew ex from 30th Celebration.',
-     'body'=>'Among Legendary and Mythical Pokémon, few are collected as keenly as Mew, Mewtwo and Arceus. These are their most famous cards, plus where to get the latest ones.
+A card with two or three Pokémon together, printed in 2019. Knock one Out and the opponent takes 3 Prize cards.',
+    ),
+    14 => 
+    array (
+      'slug' => 'mew-mewtwo-arceus-pokemon-cards',
+      'updated' => '2026-09-25',
+      'title' => 'Mew, Mewtwo and Arceus cards collectors want',
+      'seo_title' => 'Best Mew, Mewtwo & Arceus Pokémon Cards to Collect',
+      'seo_desc' => 'The most collected Mew, Mewtwo and Arceus Pokémon cards: Base Set Mewtwo, Ancient Mew, Arceus LV.X and VSTAR, and the new Mewtwo ex and Mew ex from 30th Celebration.',
+      'body' => 'Among Legendary and Mythical Pokémon, few are collected as keenly as Mew, Mewtwo and Arceus. These are their most famous cards, plus where to get the latest ones.
 
 ## Mewtwo Pokémon card
 
@@ -1472,12 +2180,16 @@ A promotional Mew card handed out with Pokémon: The Movie 2000, printed in an i
 
 ### Is Arceus a Legendary or a Mythical Pokémon?
 
-Mythical, the same as Mew.'],
-    ['slug'=>'where-to-sell-pokemon-cards', 'updated'=>'2026-09-25',
-     'title'=>'Selling Pokémon cards: where to get the best price',
-     'seo_title'=>'Where to Sell Pokémon Cards in 2026: Shops, eBay & Auctions',
-     'seo_desc'=>'The best places to sell Pokémon cards, from card shops and shows to eBay, TCGplayer, collector groups and auction houses, with pros, cons and tips for each.',
-     'body'=>'The place you sell your Pokémon cards determines both how much you make and how quickly. Below are the main routes, from fast cash to the highest prices.
+Mythical, the same as Mew.',
+    ),
+    15 => 
+    array (
+      'slug' => 'where-to-sell-pokemon-cards',
+      'updated' => '2026-09-25',
+      'title' => 'Selling Pokémon cards: where to get the best price',
+      'seo_title' => 'Where to Sell Pokémon Cards in 2026: Shops, eBay & Auctions',
+      'seo_desc' => 'The best places to sell Pokémon cards, from card shops and shows to eBay, TCGplayer, collector groups and auction houses, with pros, cons and tips for each.',
+      'body' => 'The place you sell your Pokémon cards determines both how much you make and how quickly. Below are the main routes, from fast cash to the highest prices.
 
 ## Before selling: know your cards
 
@@ -1526,12 +2238,16 @@ Many will, normally below market price, in cash or store credit.
 
 ### Is it worth grading cards before selling them?
 
-Only for valuable cards in near-perfect condition, where a high grade adds more than the grading costs.'],
-    ['slug'=>'pokemon-card-size', 'updated'=>'2026-09-24',
-     'title'=>'How big is a Pokémon card? Size in mm and inches',
-     'seo_title'=>'Pokémon Card Dimensions: Size in mm & Inches, Sleeves That Fit',
-     'seo_desc'=>'A Pokémon card is 63 × 88 mm (2.48 × 3.46 in). Standard card size, whether Japanese cards match, and the sleeves, toploaders and binders that fit them.',
-     'body'=>'Standard Pokémon cards are **63 × 88 mm**, roughly **2.48 × 3.46 inches**, which most people round to 2.5 × 3.5 inches. Most trading cards share that size, Magic: The Gathering included, so Pokémon cards work with standard-size card accessories.
+Only for valuable cards in near-perfect condition, where a high grade adds more than the grading costs.',
+    ),
+    16 => 
+    array (
+      'slug' => 'pokemon-card-size',
+      'updated' => '2026-09-24',
+      'title' => 'How big is a Pokémon card? Size in mm and inches',
+      'seo_title' => 'Pokémon Card Dimensions: Size in mm & Inches, Sleeves That Fit',
+      'seo_desc' => 'A Pokémon card is 63 × 88 mm (2.48 × 3.46 in). Standard card size, whether Japanese cards match, and the sleeves, toploaders and binders that fit them.',
+      'body' => 'Standard Pokémon cards are **63 × 88 mm**, roughly **2.48 × 3.46 inches**, which most people round to 2.5 × 3.5 inches. Most trading cards share that size, Magic: The Gathering included, so Pokémon cards work with standard-size card accessories.
 
 ## Pokémon card dimensions at a glance
 
@@ -1558,12 +2274,16 @@ A [9-pocket Pokémon card binder](product:pokemon-tcg-9-pocket-binder-mega-evolu
 
 ## Oversized and graded cards
 
-Jumbo promo cards are far bigger than standard ones and need oversized sleeves or binders. Graded cards live in the grading company\'s slab; see our [PSA graded Pokémon cards](cards:psa-graded-pokemon-cards) and [what it costs to grade a Pokémon card](guide:how-much-does-it-cost-to-grade-a-pokemon-card).'],
-    ['slug'=>'how-to-tell-if-a-pokemon-card-is-fake', 'updated'=>'2026-09-24',
-     'title'=>'Spotting a fake Pokémon card: nine checks',
-     'seo_title'=>'Is My Pokémon Card Fake? 9 Ways to Spot a Counterfeit',
-     'seo_desc'=>'Nine quick checks to catch fake or imitation Pokémon cards before you buy: compare text, colour, texture and holo, do the light test, and inspect the edges.',
-     'body'=>'Counterfeit Pokémon cards turn up all over, from blatant imitation packs to convincing copies of high-value cards listed online. Nearly every fake fails one of the checks below, and the pricier the card, the more of them you should run.
+Jumbo promo cards are far bigger than standard ones and need oversized sleeves or binders. Graded cards live in the grading company\'s slab; see our [PSA graded Pokémon cards](cards:psa-graded-pokemon-cards) and [what it costs to grade a Pokémon card](guide:how-much-does-it-cost-to-grade-a-pokemon-card).',
+    ),
+    17 => 
+    array (
+      'slug' => 'how-to-tell-if-a-pokemon-card-is-fake',
+      'updated' => '2026-09-24',
+      'title' => 'Spotting a fake Pokémon card: nine checks',
+      'seo_title' => 'Is My Pokémon Card Fake? 9 Ways to Spot a Counterfeit',
+      'seo_desc' => 'Nine quick checks to catch fake or imitation Pokémon cards before you buy: compare text, colour, texture and holo, do the light test, and inspect the edges.',
+      'body' => 'Counterfeit Pokémon cards turn up all over, from blatant imitation packs to convincing copies of high-value cards listed online. Nearly every fake fails one of the checks below, and the pricier the card, the more of them you should run.
 
 ## Imitation Pokémon cards
 
@@ -1607,12 +2327,16 @@ The surest way to avoid fakes and imitations is buying sealed product from a rep
 
 A [Pokémon card scanner](guide:pokemon-card-scanner) app identifies the card in your hand, but can\'t confirm it\'s real. Graded cards have already been checked by the grader: see [what it costs to grade a Pokémon card](guide:how-much-does-it-cost-to-grade-a-pokemon-card).
 
-All our stock comes through Japanese distribution and ships sealed exactly as it left the factory. Browse our [booster boxes](category:boxes), read [where to buy Pokémon cards](guide:where-to-buy-pokemon-cards) safely, or look at [graded cards](cards:psa-graded-pokemon-cards), already authenticated by the grading company.'],
-    ['slug'=>'pokemon-card-rarities', 'updated'=>'2026-09-24',
-     'title'=>'Pokémon card rarities: rare, full art and gold cards explained',
-     'seo_title'=>'Pokémon Card Rarity Symbols & Codes: AR, SR, SAR, UR Explained',
-     'seo_desc'=>'How to read Pokémon card rarity: Japanese codes AR, SR, SAR and UR and their English names, what full art and gold cards are, and which cards are rarest.',
-     'body'=>'The bottom corner of every Pokémon card shows its rarity: a letter code on Japanese cards, a symbol or name on English ones. This guide explains how to read it, and which cards count as rare.
+All our stock comes through Japanese distribution and ships sealed exactly as it left the factory. Browse our [booster boxes](category:boxes), read [where to buy Pokémon cards](guide:where-to-buy-pokemon-cards) safely, or look at [graded cards](cards:psa-graded-pokemon-cards), already authenticated by the grading company.',
+    ),
+    18 => 
+    array (
+      'slug' => 'pokemon-card-rarities',
+      'updated' => '2026-09-24',
+      'title' => 'Pokémon card rarities: rare, full art and gold cards explained',
+      'seo_title' => 'Pokémon Card Rarity Symbols & Codes: AR, SR, SAR, UR Explained',
+      'seo_desc' => 'How to read Pokémon card rarity: Japanese codes AR, SR, SAR and UR and their English names, what full art and gold cards are, and which cards are rarest.',
+      'body' => 'The bottom corner of every Pokémon card shows its rarity: a letter code on Japanese cards, a symbol or name on English ones. This guide explains how to read it, and which cards count as rare.
 
 ## Japanese rarity codes
 
@@ -1639,12 +2363,16 @@ The very rarest never came in packs: they were contest and tournament prizes giv
 
 ## Rarity is only part of the price
 
-Cards sharing a rarity can differ hugely in value. Which Pokémon is on the card matters, with [Charizard](cards:charizard-pokemon-cards), [Pikachu](cards:pikachu-pokemon-cards) and [Gengar](cards:gengar-pokemon-cards) always in demand, and so do condition and grading. To see what cards fetch, try our [Pokémon card price checker](guide:pokemon-card-price-checker) or read about [the most expensive Pokémon cards](guide:most-expensive-pokemon-cards).'],
-    ['slug'=>'pokemon-card-values', 'updated'=>'2026-09-24',
-     'title'=>'What are Pokémon cards worth? A guide to card values',
-     'seo_title'=>'How Much Are Pokémon Cards Worth? Card Values Explained',
-     'seo_desc'=>'What makes a Pokémon card valuable: rarity, the Pokémon, condition, PSA grade and language. How to check what your cards are worth, and the record sale.',
-     'body'=>'The vast majority of Pokémon cards are worth very little, but the right card in the right condition can fetch hundreds or thousands of dollars. This guide covers what sets a card\'s value and how to find out what yours is worth.
+Cards sharing a rarity can differ hugely in value. Which Pokémon is on the card matters, with [Charizard](cards:charizard-pokemon-cards), [Pikachu](cards:pikachu-pokemon-cards) and [Gengar](cards:gengar-pokemon-cards) always in demand, and so do condition and grading. To see what cards fetch, try our [Pokémon card price checker](guide:pokemon-card-price-checker) or read about [the most expensive Pokémon cards](guide:most-expensive-pokemon-cards).',
+    ),
+    19 => 
+    array (
+      'slug' => 'pokemon-card-values',
+      'updated' => '2026-09-24',
+      'title' => 'What are Pokémon cards worth? A guide to card values',
+      'seo_title' => 'How Much Are Pokémon Cards Worth? Card Values Explained',
+      'seo_desc' => 'What makes a Pokémon card valuable: rarity, the Pokémon, condition, PSA grade and language. How to check what your cards are worth, and the record sale.',
+      'body' => 'The vast majority of Pokémon cards are worth very little, but the right card in the right condition can fetch hundreds or thousands of dollars. This guide covers what sets a card\'s value and how to find out what yours is worth.
 
 ## Pokémon cards worth money: what makes a card valuable?
 
@@ -1673,8 +2401,16 @@ The **Pikachu Illustrator**, awarded as a prize in Japanese illustration contest
 
 ## Can modern Pokémon cards be valuable?
 
-Yes. Chase cards from recent Japanese sets, such as the [Mega Rayquaza ex Master Ultra Rare](product:mega-rayquaza-ex-mur) or the [Mega Gengar ex Special Illustration Rare](product:mega-gengar-ex-sir), can sell for hundreds or even thousands of dollars shortly after release. Every listing among our [rare single cards](category:singles) shows its current price, which drops when you buy more. Selling some of your own? Read [where to sell Pokémon cards](guide:where-to-sell-pokemon-cards) and [what it costs to grade a Pokémon card](guide:how-much-does-it-cost-to-grade-a-pokemon-card).'],
-    ['slug'=>'pokemon-center-elite-trainer-box-vs-elite-trainer-box', 'updated'=>'2026-11-08', 'title'=>'Pokémon Center Elite Trainer Box or regular ETB: how they differ', 'seo_title'=>'Pokémon Center ETB or Standard ETB? Packs, Promo & Value', 'seo_desc'=>'Pokémon Center Elite Trainer Box versus the standard ETB: pack counts, the exclusive promo, where each is sold, and which one is better value to open or keep.', 'body'=>'Each new Pokémon TCG set comes with two Elite Trainer Boxes: the standard ETB stocked by shops everywhere, and a Pokémon Center edition available only from the official Pokémon Center. On a shelf they look nearly identical, but they\'re different boxes. This guide covers what sets them apart and which to choose.
+Yes. Chase cards from recent Japanese sets, such as the [Mega Rayquaza ex Master Ultra Rare](product:mega-rayquaza-ex-mur) or the [Mega Gengar ex Special Illustration Rare](product:mega-gengar-ex-sir), can sell for hundreds or even thousands of dollars shortly after release. Every listing among our [rare single cards](category:singles) shows its current price, which drops when you buy more. Selling some of your own? Read [where to sell Pokémon cards](guide:where-to-sell-pokemon-cards) and [what it costs to grade a Pokémon card](guide:how-much-does-it-cost-to-grade-a-pokemon-card).',
+    ),
+    20 => 
+    array (
+      'slug' => 'pokemon-center-elite-trainer-box-vs-elite-trainer-box',
+      'updated' => '2026-11-08',
+      'title' => 'Pokémon Center Elite Trainer Box or regular ETB: how they differ',
+      'seo_title' => 'Pokémon Center ETB or Standard ETB? Packs, Promo & Value',
+      'seo_desc' => 'Pokémon Center Elite Trainer Box versus the standard ETB: pack counts, the exclusive promo, where each is sold, and which one is better value to open or keep.',
+      'body' => 'Each new Pokémon TCG set comes with two Elite Trainer Boxes: the standard ETB stocked by shops everywhere, and a Pokémon Center edition available only from the official Pokémon Center. On a shelf they look nearly identical, but they\'re different boxes. This guide covers what sets them apart and which to choose.
 
 ## Inside a standard Elite Trainer Box
 
@@ -1727,8 +2463,16 @@ Yes. The official Pokémon Center only ships to certain countries, but we send P
 
 ### Do you sell Pokémon Center ETBs in bulk?
 
-Yes. The per-box price falls at 4, 6, 10 and 24 boxes, and the cart applies it automatically. For larger quantities, [request a quote](page:quote).'],
-    ['slug'=>'what-is-a-pokemon-ultra-premium-collection', 'updated'=>'2026-11-08', 'title'=>'Pokémon Ultra-Premium Collections (UPC) explained', 'seo_title'=>'Pokémon Ultra-Premium Collection (UPC): Contents & Best Boxes', 'seo_desc'=>'What a Pokémon Ultra-Premium Collection contains, the UPCs collectors want most (Charizard, 151, Celebrations), and whether to open yours or keep it sealed.', 'body'=>'The Ultra-Premium Collection (UPC) is the largest and most lavish box in the Pokémon Trading Card Game. An Elite Trainer Box is designed for opening a set; a UPC is designed for collectors, with plenty of booster packs, special promo cards and display-quality extras in a big presentation box.
+Yes. The per-box price falls at 4, 6, 10 and 24 boxes, and the cart applies it automatically. For larger quantities, [request a quote](page:quote).',
+    ),
+    21 => 
+    array (
+      'slug' => 'what-is-a-pokemon-ultra-premium-collection',
+      'updated' => '2026-11-08',
+      'title' => 'Pokémon Ultra-Premium Collections (UPC) explained',
+      'seo_title' => 'Pokémon Ultra-Premium Collection (UPC): Contents & Best Boxes',
+      'seo_desc' => 'What a Pokémon Ultra-Premium Collection contains, the UPCs collectors want most (Charizard, 151, Celebrations), and whether to open yours or keep it sealed.',
+      'body' => 'The Ultra-Premium Collection (UPC) is the largest and most lavish box in the Pokémon Trading Card Game. An Elite Trainer Box is designed for opening a set; a UPC is designed for collectors, with plenty of booster packs, special promo cards and display-quality extras in a big presentation box.
 
 ## What a UPC contains
 
@@ -1778,8 +2522,16 @@ Yes, every UPC we sell is the English edition in its factory seal.
 
 ### Can you ship UPCs internationally?
 
-Yes, worldwide from Japan, tracked.'],
-    ['slug'=>'pokemon-booster-box-vs-etb-vs-booster-bundle', 'updated'=>'2026-11-08', 'title'=>'Booster box, ETB or bundle? Pokémon sealed product formats explained', 'seo_title'=>'Booster Box, ETB or Booster Bundle? Pokémon Formats Compared', 'seo_desc'=>'Every Pokémon sealed format compared: booster boxes, ETBs, booster bundles, Build & Battle Boxes, blisters, tins, UPCs and cases, with pack counts and who each suits.', 'body'=>'Sealed Pokémon TCG product comes in about a dozen formats, and their names don\'t always tell you what\'s inside. Below is each format, its pack count, and who it suits best.
+Yes, worldwide from Japan, tracked.',
+    ),
+    22 => 
+    array (
+      'slug' => 'pokemon-booster-box-vs-etb-vs-booster-bundle',
+      'updated' => '2026-11-08',
+      'title' => 'Booster box, ETB or bundle? Pokémon sealed product formats explained',
+      'seo_title' => 'Booster Box, ETB or Booster Bundle? Pokémon Formats Compared',
+      'seo_desc' => 'Every Pokémon sealed format compared: booster boxes, ETBs, booster bundles, Build & Battle Boxes, blisters, tins, UPCs and cases, with pack counts and who each suits.',
+      'body' => 'Sealed Pokémon TCG product comes in about a dozen formats, and their names don\'t always tell you what\'s inside. Below is each format, its pack count, and who it suits best.
 
 ## Every format at a glance
 
@@ -1830,8 +2582,16 @@ Special sets such as Prismatic Evolutions, 151 and Paldean Fates come out withou
 
 ### Can I buy all of these in bulk?
 
-Yes. Each product lists its bulk prices, the cart applies them automatically, and we ship worldwide from Japan.'],
-    ['slug'=>'one-piece-card-game-booster-box-guide', 'updated'=>'2026-11-08', 'title'=>'One Piece Card Game booster boxes: a guide to every English set', 'seo_title'=>'One Piece Card Game Booster Box Guide: English Sets OP-01 Onward', 'seo_desc'=>'A guide to English One Piece Card Game booster boxes from OP-01 Romance Dawn, plus Extra Boosters, Premium Boosters and starter decks, and how each one differs.', 'body'=>'Bandai\'s One Piece Card Game is among the fastest-growing trading card games, and its sealed range splits into four types: main booster sets, Extra Boosters, Premium Boosters and starter decks. This guide explains the differences and the sets we carry, all in English.
+Yes. Each product lists its bulk prices, the cart applies them automatically, and we ship worldwide from Japan.',
+    ),
+    23 => 
+    array (
+      'slug' => 'one-piece-card-game-booster-box-guide',
+      'updated' => '2026-11-08',
+      'title' => 'One Piece Card Game booster boxes: a guide to every English set',
+      'seo_title' => 'One Piece Card Game Booster Box Guide: English Sets OP-01 Onward',
+      'seo_desc' => 'A guide to English One Piece Card Game booster boxes from OP-01 Romance Dawn, plus Extra Boosters, Premium Boosters and starter decks, and how each one differs.',
+      'body' => 'Bandai\'s One Piece Card Game is among the fastest-growing trading card games, and its sealed range splits into four types: main booster sets, Extra Boosters, Premium Boosters and starter decks. This guide explains the differences and the sets we carry, all in English.
 
 ## Main booster sets (OP)
 
@@ -1867,9 +2627,16 @@ OP boxes are main booster sets, EB (Extra Booster) boxes are smaller special rel
 
 ### Can you ship One Piece booster boxes internationally?
 
-Yes, worldwide from Japan, tracked.'],
-    /* added December 2026 */
-    ['slug'=>'flowing-fists', 'updated'=>'2026-11-30', 'title'=>'Flowing Fists (ME07): release date, products and US prices', 'seo_title'=>'Flowing Fists ME07: Release Date, Booster Box & ETB Prices', 'seo_desc'=>'Mega Evolution—Flowing Fists (ME07) launches February 6, 2027. Every product in the release, its contents and US retail price, and how to preorder in bulk.', 'body'=>'Flowing Fists, set code ME07, is the seventh main English expansion in the Pokémon TCG Mega Evolution series. This guide covers the release date, each launch product and its contents, and how to buy in bulk.
+Yes, worldwide from Japan, tracked.',
+    ),
+    24 => 
+    array (
+      'slug' => 'flowing-fists',
+      'updated' => '2026-11-30',
+      'title' => 'Flowing Fists (ME07): release date, products and US prices',
+      'seo_title' => 'Flowing Fists ME07: Release Date, Booster Box & ETB Prices',
+      'seo_desc' => 'Mega Evolution—Flowing Fists (ME07) launches February 6, 2027. Every product in the release, its contents and US retail price, and how to preorder in bulk.',
+      'body' => 'Flowing Fists, set code ME07, is the seventh main English expansion in the Pokémon TCG Mega Evolution series. This guide covers the release date, each launch product and its contents, and how to buy in bulk.
 
 ## Release date
 
@@ -1898,8 +2665,16 @@ Shops and breakers get the lowest unit price from the [6-box booster case](produ
 
 ## Bulk preorders for Flowing Fists
 
-You can [preorder](page:preorders) every Flowing Fists product at bulk prices, cheaper from 4, 6, 10 and 24 units and on full cases. Invoices go out when stock is allocated rather than when you order, and we ship worldwide from Japan the moment it lands. See all [Flowing Fists products](set:flowing-fists).'],
-    ['slug'=>'pokemon-tcg-release-dates-2027', 'updated'=>'2026-11-30', 'title'=>'Pokémon TCG release dates for 2027: English, Japanese and One Piece', 'seo_title'=>'2027 Pokémon TCG Release Dates: English, Japanese & One Piece', 'seo_desc'=>'Upcoming Pokémon TCG releases for early 2027 in English and Japanese, confirmed or reported, plus English One Piece Card Game dates and links to preorder.', 'body'=>'Here are the Pokémon Trading Card Game and One Piece Card Game releases due over the coming months. A date marked **confirmed** has been announced by the publisher; **reported** means it comes from retailer listings or news coverage and isn\'t official yet. We revise this page as announcements come in.
+You can [preorder](page:preorders) every Flowing Fists product at bulk prices, cheaper from 4, 6, 10 and 24 units and on full cases. Invoices go out when stock is allocated rather than when you order, and we ship worldwide from Japan the moment it lands. See all [Flowing Fists products](set:flowing-fists).',
+    ),
+    25 => 
+    array (
+      'slug' => 'pokemon-tcg-release-dates-2027',
+      'updated' => '2026-11-30',
+      'title' => 'Pokémon TCG release dates for 2027: English, Japanese and One Piece',
+      'seo_title' => '2027 Pokémon TCG Release Dates: English, Japanese & One Piece',
+      'seo_desc' => 'Upcoming Pokémon TCG releases for early 2027 in English and Japanese, confirmed or reported, plus English One Piece Card Game dates and links to preorder.',
+      'body' => 'Here are the Pokémon Trading Card Game and One Piece Card Game releases due over the coming months. A date marked **confirmed** has been announced by the publisher; **reported** means it comes from retailer listings or news coverage and isn\'t official yet. We revise this page as announcements come in.
 
 ## English Pokémon TCG
 
@@ -1938,8 +2713,16 @@ Reports say Japanese packs go up from ¥200 to ¥230 from May 2027. Japanese set
 
 ## Preorders
 
-Any release above that we list can be [preordered](page:preorders) at bulk prices. We invoice preorders when stock is allocated, not at the time of ordering, and if a date shifts, your preorder shifts with it.'],
-    ['slug'=>'sword-and-shield-booster-boxes', 'updated'=>'2026-11-30', 'title'=>'Sword & Shield booster boxes and ETBs: values and which to buy', 'seo_title'=>'Sealed Sword & Shield Booster Boxes & ETBs: Values in 2026', 'seo_desc'=>'What sealed Sword & Shield booster boxes and ETBs are worth now, from Evolving Skies to Silver Tempest, what each set is famous for, and which one to buy.', 'body'=>'The Sword & Shield era ran from 2020 to 2023 and is now out of print, and its sealed booster boxes and Elite Trainer Boxes rank among the most collected modern Pokémon TCG product. Below, each main English set\'s claim to fame and its approximate sealed value.
+Any release above that we list can be [preordered](page:preorders) at bulk prices. We invoice preorders when stock is allocated, not at the time of ordering, and if a date shifts, your preorder shifts with it.',
+    ),
+    26 => 
+    array (
+      'slug' => 'sword-and-shield-booster-boxes',
+      'updated' => '2026-11-30',
+      'title' => 'Sword & Shield booster boxes and ETBs: values and which to buy',
+      'seo_title' => 'Sealed Sword & Shield Booster Boxes & ETBs: Values in 2026',
+      'seo_desc' => 'What sealed Sword & Shield booster boxes and ETBs are worth now, from Evolving Skies to Silver Tempest, what each set is famous for, and which one to buy.',
+      'body' => 'The Sword & Shield era ran from 2020 to 2023 and is now out of print, and its sealed booster boxes and Elite Trainer Boxes rank among the most collected modern Pokémon TCG product. Below, each main English set\'s claim to fame and its approximate sealed value.
 
 ## Sword & Shield booster boxes by value
 
@@ -1966,8 +2749,16 @@ Main-set Sword & Shield ETBs contain 8 booster packs, while the special sets [Sh
 - **Cheapest per pack:** Battle Styles and Astral Radiance.
 - **Japanese options:** the Japanese editions of these sets cost much less per box. See [Japanese Sword & Shield booster boxes](guide:japanese-sword-and-shield-booster-boxes).
 
-Out-of-print boxes rarely come back into stock, so quantities are limited. If you need more than a few boxes, [request a quote](page:quote). Browse every [Sword & Shield English set](set:sword-shield-english).'],
-    ['slug'=>'japanese-sword-and-shield-booster-boxes', 'updated'=>'2026-11-30', 'title'=>'Japanese Sword & Shield booster boxes: each set and its value', 'seo_title'=>'Japanese Sword & Shield Booster Box Values: S1 to S12a Guide', 'seo_desc'=>'Every Japanese Sword & Shield (S-era) booster box from Shiny Star V to VSTAR Universe: contents, the matching English set, and what each is worth sealed.', 'body'=>'Japanese Sword & Shield boxes, set codes S1 through S12a, are smaller than their English counterparts and normally cost less per box, yet several now rank among the most valuable sealed Japanese product. Here is every Japanese S-era box in our range, with its English equivalent and rough value.
+Out-of-print boxes rarely come back into stock, so quantities are limited. If you need more than a few boxes, [request a quote](page:quote). Browse every [Sword & Shield English set](set:sword-shield-english).',
+    ),
+    27 => 
+    array (
+      'slug' => 'japanese-sword-and-shield-booster-boxes',
+      'updated' => '2026-11-30',
+      'title' => 'Japanese Sword & Shield booster boxes: each set and its value',
+      'seo_title' => 'Japanese Sword & Shield Booster Box Values: S1 to S12a Guide',
+      'seo_desc' => 'Every Japanese Sword & Shield (S-era) booster box from Shiny Star V to VSTAR Universe: contents, the matching English set, and what each is worth sealed.',
+      'body' => 'Japanese Sword & Shield boxes, set codes S1 through S12a, are smaller than their English counterparts and normally cost less per box, yet several now rank among the most valuable sealed Japanese product. Here is every Japanese S-era box in our range, with its English equivalent and rough value.
 
 ## Our Japanese Sword & Shield boxes
 
@@ -1995,8 +2786,16 @@ These values are approximate, drawn from Japanese retail asking prices and recen
 - **High-class sets** (Shiny Star V, VMAX Climax, VSTAR Universe) fit more hits into 10 packs, and have no English box equivalent.
 - **Print quality:** Japanese cards are prized for consistent centring and finish, which counts when grading.
 
-Most official tournaments outside Asia don\'t allow Japanese cards, so these boxes are chiefly for collecting and opening. Every box ships sealed from Japan; [Japanese Pokémon cards](guide:japanese-pokemon-cards) explains how they differ from English. Browse every [Japanese Sword & Shield set](set:sword-shield-japanese).'],
-    ['slug'=>'how-to-buy-pokemon-cards-wholesale', 'updated'=>'2026-11-30', 'title'=>'Buying Pokémon cards wholesale: a guide for shops and resellers', 'seo_title'=>'Pokémon Cards Wholesale: How Shops & Resellers Buy in Bulk', 'seo_desc'=>'How card shops and online sellers source Pokémon cards wholesale: distributors versus wholesalers, allocations, minimum orders, cases and comparing price per pack.', 'body'=>'Card shops, online stores and box breakers buy Pokémon cards wholesale to get sealed product at a price that leaves room to resell. Here\'s how the wholesale market works, and what to check before a bulk order.
+Most official tournaments outside Asia don\'t allow Japanese cards, so these boxes are chiefly for collecting and opening. Every box ships sealed from Japan; [Japanese Pokémon cards](guide:japanese-pokemon-cards) explains how they differ from English. Browse every [Japanese Sword & Shield set](set:sword-shield-japanese).',
+    ),
+    28 => 
+    array (
+      'slug' => 'how-to-buy-pokemon-cards-wholesale',
+      'updated' => '2026-11-30',
+      'title' => 'Buying Pokémon cards wholesale: a guide for shops and resellers',
+      'seo_title' => 'Pokémon Cards Wholesale: How Shops & Resellers Buy in Bulk',
+      'seo_desc' => 'How card shops and online sellers source Pokémon cards wholesale: distributors versus wholesalers, allocations, minimum orders, cases and comparing price per pack.',
+      'body' => 'Card shops, online stores and box breakers buy Pokémon cards wholesale to get sealed product at a price that leaves room to resell. Here\'s how the wholesale market works, and what to check before a bulk order.
 
 ## Distributors, wholesalers and allocations
 
@@ -2026,8 +2825,16 @@ Wholesale orders weigh a lot, so shipping is charged by weight. Import duty and 
 - Read the seller\'s [authenticity guarantee](page:authenticity) and [returns policy](page:returns).
 - Begin with a smaller order to test delivery times and packing.
 
-Ready to go? [Request a quote](page:quote) for mixed or large orders, or [join our B2B list](page:b2b) for restock and new-release alerts.'],
-    ['slug'=>'how-to-spot-resealed-pokemon-products', 'updated'=>'2026-11-30', 'title'=>'Spotting a resealed Pokémon booster box or ETB', 'seo_title'=>'Resealed Pokémon Booster Box or ETB? How to Check', 'seo_desc'=>'Signs a Pokémon booster box, Elite Trainer Box or pack has been resealed or tampered with: the shrink wrap and seams, the box, the weight, and the seller.', 'body'=>'A resealed product has been opened, searched or swapped, then rewrapped to pass as new. It\'s the most widespread scam in sealed Pokémon TCG product, and it\'s easier to avoid than many people expect. Run through these checks.
+Ready to go? [Request a quote](page:quote) for mixed or large orders, or [join our B2B list](page:b2b) for restock and new-release alerts.',
+    ),
+    29 => 
+    array (
+      'slug' => 'how-to-spot-resealed-pokemon-products',
+      'updated' => '2026-11-30',
+      'title' => 'Spotting a resealed Pokémon booster box or ETB',
+      'seo_title' => 'Resealed Pokémon Booster Box or ETB? How to Check',
+      'seo_desc' => 'Signs a Pokémon booster box, Elite Trainer Box or pack has been resealed or tampered with: the shrink wrap and seams, the box, the weight, and the seller.',
+      'body' => 'A resealed product has been opened, searched or swapped, then rewrapped to pass as new. It\'s the most widespread scam in sealed Pokémon TCG product, and it\'s easier to avoid than many people expect. Run through these checks.
 
 ## Inspect the shrink wrap
 
@@ -2048,8 +2855,16 @@ Ready to go? [Request a quote](page:quote) for mixed or large orders, or [join o
 - **Buy from sellers who guarantee authenticity** and take returns. Ours is our [authenticity guarantee](page:authenticity).
 - **Keep proof.** Film yourself opening expensive boxes from the sealed state, so you can show the seal was unbroken.
 
-If you suspect a resealed product from any seller, contact them immediately with photos. For singles, see [how to tell if a Pokémon card is fake](guide:how-to-tell-if-a-pokemon-card-is-fake).'],
-    ['slug'=>'how-to-store-sealed-pokemon-products', 'updated'=>'2026-11-30', 'title'=>'Storing sealed Pokémon product so it holds its value', 'seo_title'=>'Storing Sealed Pokémon Booster Boxes, ETBs & Cases Safely', 'seo_desc'=>'Keep sealed Pokémon booster boxes, ETBs and cases mint: protect them from light, humidity and heat, use protective cases, stack safely and keep records.', 'body'=>'Sealed Pokémon product keeps its value only as long as the box and wrap stay in good shape. A handful of easy habits keep booster boxes, Elite Trainer Boxes and cases looking new for years.
+If you suspect a resealed product from any seller, contact them immediately with photos. For singles, see [how to tell if a Pokémon card is fake](guide:how-to-tell-if-a-pokemon-card-is-fake).',
+    ),
+    30 => 
+    array (
+      'slug' => 'how-to-store-sealed-pokemon-products',
+      'updated' => '2026-11-30',
+      'title' => 'Storing sealed Pokémon product so it holds its value',
+      'seo_title' => 'Storing Sealed Pokémon Booster Boxes, ETBs & Cases Safely',
+      'seo_desc' => 'Keep sealed Pokémon booster boxes, ETBs and cases mint: protect them from light, humidity and heat, use protective cases, stack safely and keep records.',
+      'body' => 'Sealed Pokémon product keeps its value only as long as the box and wrap stay in good shape. A handful of easy habits keep booster boxes, Elite Trainer Boxes and cases looking new for years.
 
 ## Keep light off it
 
@@ -2075,16 +2890,18 @@ Stack boxes flat and square with the heaviest at the bottom, and keep stacks low
 
 Record what you paid and when, and photograph valuable boxes in their cases. That helps with insurance and resale, and proves their condition when you sell.
 
-Want boxes worth keeping sealed? Read our guides to [Sword & Shield booster boxes](guide:sword-and-shield-booster-boxes) and [Japanese Sword & Shield boxes](guide:japanese-sword-and-shield-booster-boxes).'],
-  ],
-
-  /* About, Returns, Privacy and Terms. Shown at /{slug} (or index.php?p=page&pg={slug}) and linked in the footer.
-     Extra placeholders here: {brand} {company} {address} {email}. Review the policies for your own business. */
-  'pages' => [
-    ['slug'=>'about', 'title'=>'About {brand}',
-     'seo_title'=>'About {brand}: Pokémon & One Piece Card Wholesale from Japan',
-     'seo_desc'=>'{brand} is an independent Japanese distributor of authentic Pokémon and One Piece trading card products, selling wholesale and shipping worldwide from Japan.',
-     'body'=>'{brand} is an independent trading card distributor based in Japan. We sell authentic Pokémon Trading Card Game product wholesale, along with the One Piece Card Game: sealed booster boxes, Elite Trainer Boxes, premium sets, singles and accessories, sent from Japan to buyers around the world.
+Want boxes worth keeping sealed? Read our guides to [Sword & Shield booster boxes](guide:sword-and-shield-booster-boxes) and [Japanese Sword & Shield boxes](guide:japanese-sword-and-shield-booster-boxes).',
+    ),
+  ),
+  'pages' => 
+  array (
+    0 => 
+    array (
+      'slug' => 'about',
+      'title' => 'About {brand}',
+      'seo_title' => 'About Pokarumi (ポカルミ): Wholesale Pokémon Cards from Japan',
+      'seo_desc' => 'Pokarumi is an independent wholesale supplier of genuine Pokémon and One Piece cards in Japan, selling at open bulk prices to shops worldwide.',
+      'body' => '{brand} is an independent trading card distributor based in Japan. We sell authentic Pokémon Trading Card Game product wholesale, along with the One Piece Card Game: sealed booster boxes, Elite Trainer Boxes, premium sets, singles and accessories, sent from Japan to buyers around the world.
 
 ## Our mark
 
@@ -2115,11 +2932,15 @@ Card shops, online stores, tournament organizers and independent distributors ma
 
 ## Company details
 
-{company} · {address} · [{email}](mailto:{email})'],
-    ['slug'=>'wholesale', 'title'=>'Pokémon card wholesale from Japan for shops and distributors',
-     'seo_title'=>'Pokémon Card Wholesale from Japan: Terms for Shops & Distributors',
-     'seo_desc'=>'Pokémon and One Piece card wholesale from Japan for card shops, online stores, event organizers and distributors: open bulk prices, case quantities, no application.',
-     'body'=>'{brand} sells authentic Pokémon Trading Card Game and One Piece Card Game product wholesale from Japan: sealed booster boxes, Elite Trainer Boxes, collections, singles and accessories, shipped to businesses in any country.
+{company} · {address} · [{email}](mailto:{email})',
+    ),
+    1 => 
+    array (
+      'slug' => 'wholesale',
+      'title' => 'Pokémon card wholesale from Japan for shops and distributors',
+      'seo_title' => 'Pokémon Card Wholesale from Japan: Terms for Shops & Distributors',
+      'seo_desc' => 'Pokémon and One Piece card wholesale from Japan for card shops, online stores, event organizers and distributors: open bulk prices, case quantities, no application.',
+      'body' => '{brand} sells authentic Pokémon Trading Card Game and One Piece Card Game product wholesale from Japan: sealed booster boxes, Elite Trainer Boxes, collections, singles and accessories, shipped to businesses in any country.
 
 ## No application, no price list request
 
@@ -2191,11 +3012,15 @@ Every bulk tier applies automatically. If you need more than our largest tier, w
 
 ### Are your cards authentic?
 
-Yes. All stock comes through Japanese distribution, in the factory seal.'],
-    ['slug'=>'privacy-policy', 'title'=>'Privacy policy',
-     'seo_title'=>'Privacy Policy',
-     'seo_desc'=>'The information {brand} collects when you order or chat with us, what we use it for, who sees it, and how to ask for a copy, a correction or deletion.',
-     'body'=>'Here is what {brand} collects about you, and what we do with it.
+Yes. All stock comes through Japanese distribution, in the factory seal.',
+    ),
+    2 => 
+    array (
+      'slug' => 'privacy-policy',
+      'title' => 'Privacy policy',
+      'seo_title' => 'Privacy Policy',
+      'seo_desc' => 'The information {brand} collects when you order or chat with us, what we use it for, who sees it, and how to ask for a copy, a correction or deletion.',
+      'body' => 'Here is what {brand} collects about you, and what we do with it.
 
 ## Information we collect
 
@@ -2223,11 +3048,15 @@ Email [{email}](mailto:{email}) to get a copy of what we hold about you, or to h
 
 ## Contact
 
-{company}, {address}: [{email}](mailto:{email})'],
-    ['slug'=>'terms', 'title'=>'Terms of sale',
-     'seo_title'=>'Terms of Sale: Ordering Wholesale Cards from {brand}',
-     'seo_desc'=>'The terms behind every {brand} order: pricing and currency, stock holds, payment, preorders, shipping and import charges, damage claims and authenticity.',
-     'body'=>'Every order placed with {brand} is made on these terms.
+{company}, {address}: [{email}](mailto:{email})',
+    ),
+    3 => 
+    array (
+      'slug' => 'terms',
+      'title' => 'Terms of sale',
+      'seo_title' => 'Terms of Sale: Ordering Wholesale Cards from {brand}',
+      'seo_desc' => 'The terms behind every {brand} order: pricing and currency, stock holds, payment, preorders, shipping and import charges, damage claims and authenticity.',
+      'body' => 'Every order placed with {brand} is made on these terms.
 
 ## Pricing and currency
 
@@ -2255,12 +3084,15 @@ Tell us about damage, shortages or wrong items within seven days of delivery. Lo
 
 ## Genuine product and trademarks
 
-Everything we sell is genuine and comes through Japanese distribution. {company} is an independent distributor and reseller, with no affiliation with, endorsement from or licence from The Pokémon Company, Nintendo, Creatures Inc. or GAME FREAK Inc.'],
-    /* added December 2026: trust pages */
-    ['slug'=>'authenticity', 'title'=>'Genuine product guarantee',
-     'seo_title'=>'Genuine Product Guarantee: Sealed Pokémon & One Piece TCG',
-     'seo_desc'=>'{brand} only sells genuine product in its original factory seal. Where our stock comes from, the checks every order gets, and what we do if something is wrong.',
-     'body'=>'{brand} sells only genuine product, still in the manufacturer\'s seal. We never sell anything resealed, repacked or reprinted. Below is what that promise covers, how we check it and how we put things right.
+Everything we sell is genuine and comes through Japanese distribution. {company} is an independent distributor and reseller, with no affiliation with, endorsement from or licence from The Pokémon Company, Nintendo, Creatures Inc. or GAME FREAK Inc.',
+    ),
+    4 => 
+    array (
+      'slug' => 'authenticity',
+      'title' => 'Genuine product guarantee',
+      'seo_title' => 'Genuine Product Guarantee: Sealed Pokémon & One Piece TCG',
+      'seo_desc' => '{brand} only sells genuine product in its original factory seal. Where our stock comes from, the checks every order gets, and what we do if something is wrong.',
+      'body' => '{brand} sells only genuine product, still in the manufacturer\'s seal. We never sell anything resealed, repacked or reprinted. Below is what that promise covers, how we check it and how we put things right.
 
 ## Sealed means untouched
 
@@ -2288,11 +3120,15 @@ Two of our guides show you how: [spotting a resealed booster box or ETB](guide:h
 
 ## Independent
 
-{company} is an independent business, with no affiliation with, endorsement from or licence from The Pokémon Company, Nintendo, Creatures Inc., GAME FREAK Inc. or Bandai.'],
-    ['slug'=>'delivery-guarantee', 'title'=>'Delivery guarantee',
-     'seo_title'=>'Delivery Guarantee: Replacement or Full Refund, Your Choice',
-     'seo_desc'=>'When a {brand} parcel is lost, damaged, short or wrong, choose a free replacement or a full refund including shipping. What\'s covered and how to claim.',
-     'body'=>'From the moment your {brand} order leaves Japan until it reaches you, it\'s covered. If something goes wrong in transit, there\'s no carrier dispute or insurance claim for you to chase: **you pick a replacement package or a full refund, and we handle everything else.**
+{company} is an independent business, with no affiliation with, endorsement from or licence from The Pokémon Company, Nintendo, Creatures Inc., GAME FREAK Inc. or Bandai.',
+    ),
+    5 => 
+    array (
+      'slug' => 'delivery-guarantee',
+      'title' => 'Delivery guarantee',
+      'seo_title' => 'Delivery Guarantee: Replacement or Full Refund, Your Choice',
+      'seo_desc' => 'When a {brand} parcel is lost, damaged, short or wrong, choose a free replacement or a full refund including shipping. What\'s covered and how to claim.',
+      'body' => 'From the moment your {brand} order leaves Japan until it reaches you, it\'s covered. If something goes wrong in transit, there\'s no carrier dispute or insurance claim for you to chase: **you pick a replacement package or a full refund, and we handle everything else.**
 
 ## Covered problems
 
@@ -2361,11 +3197,15 @@ Each affected item is covered. You choose a replacement or refund for those item
 
 ### Is my order insured?
 
-That\'s our concern, not yours: this guarantee is ours whether or not the carrier pays us, and we make it right for you.'],
-    ['slug'=>'how-we-price', 'title'=>'How our pricing works',
-     'seo_title'=>'How {brand} Prices Work: Bulk Tiers, Cases & Base Prices',
-     'seo_desc'=>'How {brand} wholesale prices are set: bulk tiers from 4+, 6+, 10+ and 24+, cheaper sealed cases, in-print versus out-of-print pricing, currency and shipping.',
-     'body'=>'Every {brand} price is a wholesale price, and the more you buy the lower it goes, automatically. You don\'t open an account or wait for approval. Here is how we arrive at our prices.
+That\'s our concern, not yours: this guarantee is ours whether or not the carrier pays us, and we make it right for you.',
+    ),
+    6 => 
+    array (
+      'slug' => 'how-we-price',
+      'title' => 'How our pricing works',
+      'seo_title' => 'How {brand} Prices Work: Bulk Tiers, Cases & Base Prices',
+      'seo_desc' => 'How {brand} wholesale prices are set: bulk tiers from 4+, 6+, 10+ and 24+, cheaper sealed cases, in-print versus out-of-print pricing, currency and shipping.',
+      'body' => 'Every {brand} price is a wholesale price, and the more you buy the lower it goes, automatically. You don\'t open an account or wait for approval. Here is how we arrive at our prices.
 
 ## Bulk tiers on each product
 
@@ -2388,11 +3228,15 @@ Per box, a factory-sealed case always costs less than the same number of loose b
 
 ## Currency, shipping and bigger orders
 
-Prices are fixed in US dollars, and other currencies are shown at our current rates as a guide. Checkout works out shipping by weight, and Standard delivery is free on orders over {free_ship}. For mixed pallets, standing orders or quantities past the top tier, [ask for a quote](page:quote).'],
-    ['slug'=>'preorders', 'title'=>'Preorders',
-     'seo_title'=>'Preorder Pokémon & One Piece Cards: How It Works',
-     'seo_desc'=>'Preordering at {brand}: reserve new releases at bulk prices, pay only once stock is allocated, follow date changes, and get it shipped from Japan on release.',
-     'body'=>'A preorder reserves an upcoming Pokémon TCG or One Piece Card Game release for you before launch, at bulk prices. Each preorder listing shows the release date we\'re planning around. See [all preorders](page:preorder-list).
+Prices are fixed in US dollars, and other currencies are shown at our current rates as a guide. Checkout works out shipping by weight, and Standard delivery is free on orders over {free_ship}. For mixed pallets, standing orders or quantities past the top tier, [ask for a quote](page:quote).',
+    ),
+    7 => 
+    array (
+      'slug' => 'preorders',
+      'title' => 'Preorders',
+      'seo_title' => 'Preorder Pokémon & One Piece Cards: How It Works',
+      'seo_desc' => 'Preordering at {brand}: reserve new releases at bulk prices, pay only once stock is allocated, follow date changes, and get it shipped from Japan on release.',
+      'body' => 'A preorder reserves an upcoming Pokémon TCG or One Piece Card Game release for you before launch, at bulk prices. Each preorder listing shows the release date we\'re planning around. See [all preorders](page:preorder-list).
 
 ## Step by step
 
@@ -2415,11 +3259,15 @@ Until a preorder is invoiced you can change or cancel it at no cost: email [{ema
 
 ## Japanese and English sets
 
-Japanese sets tend to come out months ahead of their English versions, often under different names. Both appear in our guide to [Pokémon TCG release dates 2027](guide:pokemon-tcg-release-dates-2027).'],
-    ['slug'=>'editorial-policy', 'title'=>'Editorial standards',
-     'seo_title'=>'Editorial Standards: How {brand} Writes Its Card Guides',
-     'seo_desc'=>'How the {brand} team researches and updates its Pokémon TCG and One Piece guides, the sources behind our facts and prices, and how to send us a correction.',
-     'body'=>'The {brand} team writes our buyer guides: the people who buy, check and ship sealed Pokémon TCG and One Piece Card Game product every working day. Here is how we put them together.
+Japanese sets tend to come out months ahead of their English versions, often under different names. Both appear in our guide to [Pokémon TCG release dates 2027](guide:pokemon-tcg-release-dates-2027).',
+    ),
+    8 => 
+    array (
+      'slug' => 'editorial-policy',
+      'title' => 'Editorial standards',
+      'seo_title' => 'Editorial Standards: How {brand} Writes Its Card Guides',
+      'seo_desc' => 'How the {brand} team researches and updates its Pokémon TCG and One Piece guides, the sources behind our facts and prices, and how to send us a correction.',
+      'body' => 'The {brand} team writes our buyer guides: the people who buy, check and ship sealed Pokémon TCG and One Piece Card Game product every working day. Here is how we put them together.
 
 ## Our sources
 
@@ -2437,26 +3285,105 @@ If something looks wrong, email [{email}](mailto:{email}) with the page and the 
 
 ## Independence
 
-We sell many of the products our guides cover, and the guides link to them. That doesn\'t change what we say: when something isn\'t good value, the guide tells you. {company} is independent, with no affiliation with, endorsement from or licence from The Pokémon Company, Nintendo, Creatures Inc., GAME FREAK Inc. or Bandai, and no publisher or other seller pays for or checks our guides.'],
-  ],
-
-  'faqs' => [
-    ['Is an Elite Trainer Box English or Japanese?', 'Always English. The Elite Trainer Box is an English-language product line, so every ETB on {brand} is the English edition. Booster boxes, premium sets and singles are Japanese unless a listing says otherwise, and each product page states its language.'],
-    ['What countries can you deliver to?', 'All of them. Orders go out from Japan to any country, tracked. Rates and the full country list are on our Shipping & customs page, and checkout shows your exact shipping cost before you pay. If your country isn\'t listed, email {email} for a quote.'],
-    ['How long will my order take to arrive?', 'Your order leaves Japan within {hold_hours} hours of payment. From there, {standard} takes {standard_days} and {express} takes {express_days}, tracked all the way to your door.'],
-    ['Where can I follow my parcel?', 'Your tracking number is emailed the moment the order ships. You can also look up the order whenever you like on the Track an order page, using your order reference and email address.'],
-    ['Can I order Japanese Pokémon cards to the United States?', 'Yes, every order ships tracked from Japan to the US. At checkout pick {standard} by Japan Post EMS (normally 4–8 working days) or {express} by DHL or FedEx (normally 2–5 working days). Shipping is priced on the weight of the order.'],
-    ['Must I open a wholesale account to see prices?', 'No. The minimum order quantity, case multiple and every quantity-break price are public on each product, so you can cost a whole order without contacting anyone. There\'s no form to fill in and no approval to wait for.'],
-    ['Who are your customers?', 'Local card shops, online stores, tournament organizers and independent distributors, plus collectors who buy by the box. The wholesale terms are on every listing, and you don\'t need to register.'],
-    ['Is international shipping available?', 'Yes, to anywhere in the world. Each order leaves Japan tracked, by Standard or Express delivery, priced by weight and shown at checkout.'],
-    ['How much do I have to order?', 'It depends on the product: each listing shows its own minimum. Sealed product comes in case quantities, normally multiples of four or six, while single cards start from one.'],
-    ['Are Japanese and English Pokémon cards the same size?', 'Yes. Both measure 63 × 88 mm (roughly 2.5 × 3.5 inches), so standard sleeves, toploaders and binders fit either.'],
-    ['What payment options are there?', 'Pick one at checkout; which methods you see depends on your country. Some are paid on the next page right after ordering. For the rest, we email payment details with your invoice within {reply_hours} hours. Our payment methods page lists what\'s currently offered.'],
-    ['Is shipping ever free?', 'Yes. When the goods total is over {free_ship}, Standard delivery is free to every country we ship to, and checkout applies it automatically. If you pick Express, you pay only the difference.'],
-    ['How long is stock held for me?', 'The moment you order, your stock is reserved for {hold_hours} hours. Once your payment arrives it\'s yours, and it ships within {hold_hours} hours. If payment doesn\'t arrive in that time, the stock is released for sale again.'],
-    ['Is there import duty on orders to the USA?', 'Yes. US duty on Japanese-made products is 12.5% of the declared value, with no duty-free allowance. With {standard} (Japan Post EMS) and goods up to US$2,500, we prepay the duty and add it to your order, so nothing is due on delivery. With {express}, the carrier collects the duty plus its own fee when it delivers. You see the amount at checkout before ordering.'],
-    ['Can I reserve a set before it comes out?', 'Yes. Preorder at the listed bulk prices to lock in stock ahead of release. Preorders are invoiced when the stock reaches us, not at the time you order.'],
-    ['Are the cards you sell genuine?', 'Yes. All our stock comes through Japanese distribution and arrives in its original, unbroken factory shrink wrap. We never sell resealed, reprinted or counterfeit product.'],
-    ['What happens if my order is damaged or incomplete?', 'Email us within 7 days of delivery with your order reference and photos. For any damaged, missing or wrong item you decide: a replacement or a full refund including shipping. The delivery guarantee page explains it in full.'],
-  ],
-];
+We sell many of the products our guides cover, and the guides link to them. That doesn\'t change what we say: when something isn\'t good value, the guide tells you. {company} is independent, with no affiliation with, endorsement from or licence from The Pokémon Company, Nintendo, Creatures Inc., GAME FREAK Inc. or Bandai, and no publisher or other seller pays for or checks our guides.',
+    ),
+  ),
+  'faqs' => 
+  array (
+    0 => 
+    array (
+      0 => 'Is an Elite Trainer Box English or Japanese?',
+      1 => 'Always English. The Elite Trainer Box is an English-language product line, so every ETB on {brand} is the English edition. Booster boxes, collections and singles come in both languages, and every listing names its language in the title.',
+    ),
+    1 => 
+    array (
+      0 => 'What countries can you deliver to?',
+      1 => 'All of them. Orders go out from Japan to any country, tracked. Rates and the full country list are on our Shipping & customs page, and checkout shows your exact shipping cost before you pay. If your country isn\'t listed, email {email} for a quote.',
+    ),
+    2 => 
+    array (
+      0 => 'How long will my order take to arrive?',
+      1 => 'Your order leaves Japan within {hold_hours} hours of payment. From there, {standard} takes {standard_days} and {express} takes {express_days}, tracked all the way to your door.',
+    ),
+    3 => 
+    array (
+      0 => 'Where can I follow my parcel?',
+      1 => 'Your tracking number is emailed the moment the order ships. You can also look up the order whenever you like on the Track an order page, using your order reference and email address.',
+    ),
+    4 => 
+    array (
+      0 => 'Can I order Japanese Pokémon cards to the United States?',
+      1 => 'Yes, every order ships tracked from Japan to the US. At checkout pick {standard} by Japan Post EMS (normally 4–8 working days) or {express} by DHL or FedEx (normally 2–5 working days). Shipping is priced on the weight of the order.',
+    ),
+    5 => 
+    array (
+      0 => 'Can I buy bulk Pokémon cards without a business account?',
+      1 => 'Yes. Anyone can order at the listed bulk prices: no account, no reseller certificate, no approval. Add your business name at checkout if you want it on the invoice.',
+    ),
+    6 => 
+    array (
+      0 => 'Do you sell Pokémon booster box cases?',
+      1 => 'Yes. Where a factory case is available it is listed on its own (6 booster boxes or 10 Elite Trainer Boxes, for example), and it costs less per box than buying the same number loose.',
+    ),
+    7 => 
+    array (
+      0 => 'Must I open a wholesale account to see prices?',
+      1 => 'No. The minimum order quantity, case multiple and every quantity-break price are public on each product, so you can cost a whole order without contacting anyone. There\'s no form to fill in and no approval to wait for.',
+    ),
+    8 => 
+    array (
+      0 => 'Who are your customers?',
+      1 => 'Local card shops, online stores, tournament organizers and independent distributors, plus collectors who buy by the box. The wholesale terms are on every listing, and you don\'t need to register.',
+    ),
+    9 => 
+    array (
+      0 => 'Is international shipping available?',
+      1 => 'Yes, to anywhere in the world. Each order leaves Japan tracked, by Standard or Express delivery, priced by weight and shown at checkout.',
+    ),
+    10 => 
+    array (
+      0 => 'How much do I have to order?',
+      1 => 'It depends on the product: each listing shows its own minimum. Sealed product comes in case quantities, normally multiples of four or six, while single cards start from one.',
+    ),
+    11 => 
+    array (
+      0 => 'Are Japanese and English Pokémon cards the same size?',
+      1 => 'Yes. Both measure 63 × 88 mm (roughly 2.5 × 3.5 inches), so standard sleeves, toploaders and binders fit either.',
+    ),
+    12 => 
+    array (
+      0 => 'What payment options are there?',
+      1 => 'Pick one at checkout; which methods you see depends on your country. Some are paid on the next page right after ordering. For the rest, we email payment details with your invoice within {reply_hours} hours. Our payment methods page lists what\'s currently offered.',
+    ),
+    13 => 
+    array (
+      0 => 'Is shipping ever free?',
+      1 => 'Yes. When the goods total is over {free_ship}, Standard delivery is free to every country we ship to, and checkout applies it automatically. If you pick Express, you pay only the difference.',
+    ),
+    14 => 
+    array (
+      0 => 'How long is stock held for me?',
+      1 => 'The moment you order, your stock is reserved for {hold_hours} hours. Once your payment arrives it\'s yours, and it ships within {hold_hours} hours. If payment doesn\'t arrive in that time, the stock is released for sale again.',
+    ),
+    15 => 
+    array (
+      0 => 'Is there import duty on orders to the USA?',
+      1 => 'Yes. US duty on Japanese-made products is 12.5% of the declared value, with no duty-free allowance. With {standard} (Japan Post EMS) and goods up to US$2,500, we prepay the duty and add it to your order, so nothing is due on delivery. With {express}, the carrier collects the duty plus its own fee when it delivers. You see the amount at checkout before ordering.',
+    ),
+    16 => 
+    array (
+      0 => 'Can I reserve a set before it comes out?',
+      1 => 'Yes. Preorder at the listed bulk prices to lock in stock ahead of release. Preorders are invoiced when the stock reaches us, not at the time you order.',
+    ),
+    17 => 
+    array (
+      0 => 'Are the cards you sell genuine?',
+      1 => 'Yes. All our stock comes through Japanese distribution and arrives in its original, unbroken factory shrink wrap. We never sell resealed, reprinted or counterfeit product.',
+    ),
+    18 => 
+    array (
+      0 => 'What happens if my order is damaged or incomplete?',
+      1 => 'Email us within 7 days of delivery with your order reference and photos. For any damaged, missing or wrong item you decide: a replacement or a full refund including shipping. The delivery guarantee page explains it in full.',
+    ),
+  ),
+);
