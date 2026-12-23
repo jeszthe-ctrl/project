@@ -3650,6 +3650,62 @@ html[data-view=compact] .shop .pgrid{grid-template-columns:repeat(6,minmax(0,1fr
 .r-RR{background:#17202C;color:#A9C4E6;box-shadow:inset 0 0 0 1px #2C3E57}.r-U{background:#16211A;color:#A9D19D}.r-PR{background:#1C1C1F;color:#B7A6F2;box-shadow:inset 0 0 0 1px #3A3360}.r-CLC{background:#B7A6F2;color:#0A0A0B}.r-E{background:#1C1C1F;color:#CFC8BC}
 .cltable.pk .cnm a{color:var(--ink)}
 .clgh{font-family:var(--display);font-weight:600}
+
+/* ---------------- Track an order ---------------- */
+.tk{max-width:920px}
+.tk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tk-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:40px;overflow:hidden}
+.tk-head{padding:24px 20px 4px}
+.tk-head p{font-size:16px;line-height:1.55;color:var(--ink2);max-width:58ch}
+.tk-head .tk-ref{font-size:14px;color:var(--muted);margin-bottom:6px}.tk-ref b{color:var(--ink);font-variant-numeric:tabular-nums}
+.tk-head h2{font-size:clamp(25px,3.4vw,34px);line-height:1.2;margin:0 0 8px;text-wrap:balance;outline:none}
+.tk-head .btn{margin-top:18px}
+.tk .btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.tk .btn[hidden]{display:none}
+.tk-steps{list-style:none;margin:0;padding:24px 20px 6px}
+.tk-step{position:relative;display:grid;grid-template-columns:32px 1fr;gap:14px;padding-bottom:22px}
+.tk-dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--muted);background:var(--card);border:2px solid var(--line-strong,#8A94A3)}
+.tk-bar{position:absolute;left:15px;top:36px;bottom:4px;width:2px;background:var(--line)}
+.tk-step:last-child .tk-bar{display:none}
+.tk-step.ok .tk-dot{background:var(--green);border-color:var(--green);color:var(--bg)}
+.tk-step.ok .tk-bar{background:var(--green)}
+.tk-step.now .tk-dot{border-color:var(--indigo);color:var(--ink);box-shadow:0 0 0 4px var(--tint)}
+.tk-txt{display:grid;gap:2px;align-content:start;padding-top:4px}
+.tk-txt b{font-size:16px;line-height:1.35;color:var(--ink)}.tk-txt>span{font-size:14px;color:var(--muted)}
+.tk-step:not(.ok):not(.now) .tk-txt b{color:var(--muted);font-weight:600}
+.tk-parcel{display:grid;gap:16px;padding:20px;border-top:1px solid var(--line);background:var(--card2)}
+.tk-no span{display:block;font-size:14px;color:var(--ink2);margin-bottom:4px}
+.tk-no code{font-family:inherit;font-size:22px;font-weight:700;letter-spacing:.03em;font-variant-numeric:tabular-nums;color:var(--ink);overflow-wrap:anywhere}
+.tk-acts{display:flex;flex-wrap:wrap;gap:10px}.tk-acts .btn{flex:1 1 auto}
+.tk-hint{padding:0 20px 18px;background:var(--card2);font-size:14px;color:var(--ink2)}
+.tk-body{display:grid;gap:28px;padding:24px 20px 26px;border-top:1px solid var(--line)}
+.tk-body section{padding:0;margin:0}
+.tk-body h3{font-size:17px;margin:0 0 12px}
+.tk-items{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.tk-items li{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;font-size:15px;line-height:1.4;color:var(--ink)}
+.tk-ph{width:56px;height:56px;border-radius:min(var(--r),8px);background:var(--plate,var(--card2));overflow:hidden}
+.tk-ph img{width:100%;height:100%;object-fit:contain}
+.tk-nm small{display:block;font-size:14px;color:var(--muted)}.tk-pr{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tk-dl{margin:0;display:grid;gap:12px;font-size:15px}
+.tk-dl dt{font-size:14px;color:var(--muted)}.tk-dl dd{margin:0;color:var(--ink)}
+.tk-sum{padding-top:12px;border-top:1px solid var(--line)}.tk-sum dd{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.tk-again{font-size:21px;margin:0 0 14px}
+.tk-form .fld input{min-height:48px;font-size:16px;border-color:var(--line-strong,#8A94A3)}
+.tk-form #t_ref{text-transform:uppercase}
+.tk-form .fld [aria-invalid=true]{border-color:var(--red)}
+.tk-help{display:block;font-size:14px;color:var(--muted);margin-top:6px}
+.tk-foot{margin-top:18px;font-size:15px;line-height:1.6;color:var(--ink2);max-width:70ch}
+@media(max-width:559px){.tk-form .btn{width:100%}}
+@media(min-width:760px){
+  .tk-head{padding:32px 32px 4px}
+  .tk-steps{display:grid;grid-template-columns:repeat(4,1fr);padding:28px 32px 30px}
+  .tk-step{display:block;padding:0 16px 0 0}
+  .tk-bar{left:40px;right:8px;top:15px;bottom:auto;width:auto;height:2px}
+  .tk-txt{padding-top:12px}
+  .tk-parcel{grid-template-columns:1fr auto;align-items:center;padding:22px 32px}
+  .tk-hint{padding:0 32px 20px}
+  .tk-body{grid-template-columns:1.6fr 1fr;gap:48px;padding:28px 32px 32px}
+}
 </style>
 </head>
 <body class="pg-<?= h($page) ?>">
@@ -5001,39 +5057,79 @@ document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target
   </div></section>
 
 <?php elseif($page==='track'): $f = $form ?? []; $o = $tracked ?? null; ?>
-  <section class="top"><div class="wrap" style="max-width:860px">
+  <section class="top"><div class="wrap tk">
     <div class="sechead"><div><h1><?= h($h1) ?></h1>
-      <p>Type your order reference, which begins with PR- and appears in your confirmation email, plus the email address you used to order.</p></div></div>
-    <?php if($errors): ?><div class="errs"><?php foreach($errors as $e) echo '<div>'.h($e).'</div>'; ?></div><?php endif; ?>
-    <?php if($o): $st = $o['status'] ?? 'new'; $paid = in_array($st, ['paid','shipped'], true) || (!empty($o['btc']) && in_array(btc_state($o), ['seen','confirmed'], true)); ?>
-      <div class="panel" style="margin-bottom:22px">
-        <h2>Order <?= h($o['ref']) ?> · <?= h(status_label(ORDER_STATUSES, $st)) ?></h2>
-        <?php if($st === 'cancelled'): ?><p>This order was cancelled. Questions? Email <a href="mailto:<?= h($CONFIG['email']) ?>"><?= h($CONFIG['email']) ?></a>.</p>
-        <?php else: ?>
-        <ol class="timeline">
-          <li class="ok"><b>Order placed</b><span><?= h($o['time']) ?></span></li>
-          <li class="<?= $paid ? 'ok' : 'now' ?>"><b>Payment</b><span><?= $paid ? 'Received — thank you' : (!empty($o['btc']) ? 'Waiting for your Bitcoin payment' : 'Payment details are sent to your email; quote '.h($o['ref']).' when you pay') ?></span></li>
-          <li class="<?= $st === 'shipped' ? 'ok' : ($paid ? 'now' : '') ?>"><b>Shipped from Japan</b><span><?= $st === 'shipped' ? 'On its way'.(!empty($o['tracking']) ? ' — tracking number <b>'.h($o['tracking']).'</b>' : ' — tracking is in your email') : 'Within '.(int)$CONFIG['hold_hours'].' hours of payment, with tracking' ?></span></li>
-        </ol>
-        <?php if(!empty($o['btc']) && !$paid): ?><p><a class="btn" href="<?= h(url('pay', ['ref'=>$o['ref'], 'k'=>order_key($o['ref'])])) ?>">Go to your payment page</a></p><?php endif; ?>
-        <?php endif; ?>
-        <div style="margin-top:16px">
-          <?php foreach($o['lines'] as $l): ?><div class="sl"><span><?= h($l['name']) ?> <span class="q">× <?= (int)$l['qty'] ?></span></span><span><?= h($l['total']) ?></span></div><?php endforeach; ?>
-          <div class="tot"><span>Order total</span><span><?= h($o['total']) ?></span></div>
-          <p class="sk" style="margin-top:8px">Ships to <?= h($o['city']) ?>, <?= h($o['country_name']) ?> · <?= h($o['ship_label'] ?? '') ?></p>
+      <?php if(!$o): ?><p>See where your order is. You’ll need the order reference from your confirmation email and the email address you used.</p><?php endif; ?></div></div>
+    <?php if($o): $tv = track_view($o, $CONFIG['email'], (int)$CONFIG['hold_hours']); $parcels = ($o['status'] ?? '') === 'shipped' ? order_parcels($o) : []; ?>
+      <article class="tk-card" data-trk aria-labelledby="tk-title">
+        <header class="tk-head">
+          <p class="tk-ref">Order <b><?= h($o['ref']) ?></b></p>
+          <h2 id="tk-title" tabindex="-1"><?= h($tv['title']) ?></h2>
+          <p><?= h($tv['text']) ?></p>
+          <?php if($tv['pay']): ?><a class="btn" href="<?= h(url('pay', ['ref'=>$o['ref'], 'k'=>order_key($o['ref'])])) ?>">Go to your payment page</a><?php endif; ?>
+        </header>
+        <?php if($tv['steps']): ?><ol class="tk-steps">
+          <?php foreach($tv['steps'] as $i=>[$name, $note, $state]): ?><li class="tk-step <?= $state ?>"<?= $state === 'now' ? ' aria-current="step"' : '' ?>>
+            <span class="tk-bar" aria-hidden="true"></span>
+            <span class="tk-dot" aria-hidden="true"><?php if($state === 'ok'): ?><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><?php else: echo $i + 1; endif; ?></span>
+            <span class="tk-txt"><b><?= h($name) ?><?php if($state === 'ok'): ?><span class="tk-sr"> (done)</span><?php endif; ?></b><span><?= h($note) ?></span></span></li>
+          <?php endforeach; ?>
+        </ol><?php endif; ?>
+        <?php foreach($parcels as $n=>$pc): ?><div class="tk-parcel">
+          <div class="tk-no"><span><?= count($parcels) > 1 ? 'Parcel '.($n + 1).' of '.count($parcels).' · ' : '' ?><?= $pc['carrier'] !== '' ? h($pc['carrier']).' tracking number' : 'Tracking number' ?></span>
+            <code><?= h($pc['no']) ?></code></div>
+          <div class="tk-acts"><button type="button" class="btn g" data-tk-copy="<?= h($pc['no']) ?>" aria-label="Copy tracking number <?= h($pc['no']) ?>" hidden>Copy number</button>
+            <?php if($pc['link'] !== ''): ?><a class="btn" href="<?= h($pc['link']) ?>" target="_blank" rel="noopener noreferrer">Track with <?= h($pc['carrier']) ?><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="tk-sr"> (opens in a new tab)</span></a><?php endif; ?></div>
+        </div><?php endforeach; ?>
+        <?php if($parcels): ?><p class="tk-hint">New numbers can take 24–48 hours to show a first scan.</p><p class="tk-sr" role="status" id="tk-live"></p><?php endif; ?>
+        <div class="tk-body">
+          <section aria-labelledby="tk-items"><h3 id="tk-items">Your items</h3>
+            <ul class="tk-items"><?php foreach($o['lines'] as $l): $ph = photos($l['id'] ?? ''); ?><li>
+              <span class="tk-ph"><?php if($ph): ?><img src="<?= h(thumb($ph[0])) ?>" alt="" width="56" height="56" loading="lazy" decoding="async"><?php endif; ?></span>
+              <span class="tk-nm"><?= h($l['name']) ?><small>Quantity <?= (int)$l['qty'] ?></small></span><span class="tk-pr"><?= h($l['total']) ?></span></li><?php endforeach; ?></ul>
+          </section>
+          <section aria-labelledby="tk-del"><h3 id="tk-del">Delivery and total</h3>
+            <dl class="tk-dl">
+              <div><dt>Shipping to</dt><dd><?= h($o['country_name'] ?? '') ?></dd></div>
+              <?php if(!empty($o['ship_label'])): ?><div><dt>Service</dt><dd><?= h($o['ship_label']) ?></dd></div><?php endif; ?>
+              <div class="tk-sum"><dt>Order total</dt><dd><?= h($o['total']) ?></dd></div>
+            </dl>
+          </section>
         </div>
-      </div>
+      </article>
+      <h2 class="tk-again">Look up another order</h2>
     <?php endif; ?>
-    <form method="post" action="index.php" class="panel trackform">
+    <form method="post" action="index.php" class="panel tk-form" id="tk-form">
       <input type="hidden" name="action" value="track">
+      <?php if($errors): ?><div class="errs" id="tk-err" role="alert" tabindex="-1"><?php foreach($errors as $e) echo '<div>'.h($e).'</div>'; ?></div><?php endif; ?>
       <div class="two">
-        <div class="fld"><label for="t_ref">Order reference</label><input id="t_ref" name="ref" required placeholder="PR-26-XXXXX" autocomplete="off" value="<?= h($f['ref'] ?? '') ?>" style="text-transform:uppercase"></div>
-        <div class="fld"><label for="t_email">Email used for the order</label><input id="t_email" name="email" type="email" required autocomplete="email" value="<?= h($f['email'] ?? '') ?>"></div>
+        <div class="fld"><label for="t_ref">Order reference</label><input id="t_ref" name="ref" required autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="t_ref_h<?= $errors ? ' tk-err' : '' ?>"<?= $errors ? ' aria-invalid="true"' : '' ?> value="<?= $o ? '' : h($f['ref'] ?? '') ?>">
+          <span class="tk-help" id="t_ref_h">Looks like PR-26-AB12C</span></div>
+        <div class="fld"><label for="t_email">Email address</label><input id="t_email" name="email" type="email" required autocomplete="email" aria-describedby="t_email_h<?= $errors ? ' tk-err' : '' ?>"<?= $errors ? ' aria-invalid="true"' : '' ?> value="<?= h($f['email'] ?? '') ?>">
+          <span class="tk-help" id="t_email_h">The one you ordered with</span></div>
       </div>
       <button class="btn" type="submit">Find my order</button>
     </form>
-    <p style="margin-top:18px;font-size:14px;color:var(--ink2)">Lost your reference? Write to <a href="mailto:<?= h($CONFIG['email']) ?>"><?= h($CONFIG['email']) ?></a> from the email you ordered with. A new tracking number may need 24–48 hours before its first scan shows; see <a href="<?= h(url('shipping')) ?>">Shipping &amp; customs</a>.</p>
+    <p class="tk-foot">Lost your reference? Write to <a href="mailto:<?= h($CONFIG['email']) ?>"><?= h($CONFIG['email']) ?></a> from the address you ordered with. For delivery times and import charges, see <a href="<?= h(url('shipping')) ?>">Shipping &amp; customs</a>.</p>
   </div></section>
+  <script>
+  /* Track an order: copy buttons, and a "Looking…" state while the order loads */
+  (function(){
+    const live = document.getElementById('tk-live'), res = document.getElementById('tk-title') || document.getElementById('tk-err');
+    if(res) res.focus({preventScroll: true});   /* screen readers start at the result; the page doesn't jump */
+    document.querySelectorAll('[data-tk-copy]').forEach(b => {
+      if(!navigator.clipboard || !window.isSecureContext) return;   /* no clipboard: the number can still be selected by hand */
+      b.hidden = false;
+      b.addEventListener('click', () => navigator.clipboard.writeText(b.dataset.tkCopy).then(() => {
+        b.textContent = 'Copied'; if(live) live.textContent = 'Tracking number copied';
+        setTimeout(() => { b.textContent = 'Copy number'; if(live) live.textContent = ''; }, 2000);
+      }, () => { b.textContent = 'Couldn’t copy'; }));
+    });
+    const f = document.getElementById('tk-form'), s = f.querySelector('[type=submit]');
+    f.addEventListener('submit', () => { s.disabled = true; s.textContent = 'Looking…'; });
+    addEventListener('pageshow', () => { s.disabled = false; s.textContent = 'Find my order'; });
+  })();
+  </script>
 
 <?php elseif($page==='reviews'): ?>
   <section class="top"><div class="wrap">

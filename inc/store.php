@@ -706,4 +706,50 @@ function orders_all(){
   return $out;
 }
 
+/* ---------------- Track an order ---------------- */
+const CARRIERS = ['jp'=>'Japan Post', 'dhl'=>'DHL Express', 'fedex'=>'FedEx'];
+
+/* The parcels on an order: each tracking number with its carrier and the link to that carrier's own tracking page.
+   The carrier picked in the admin wins; otherwise it is worked out from the number. An unknown format gets no link. */
+function order_parcels($o){
+  $out = [];
+  foreach(preg_split('/[,;\r\n]+/', (string)($o['tracking'] ?? '')) as $raw){
+    $no = strtoupper(preg_replace('/[\s-]+/', '', $raw));
+    if($no === '') continue;
+    $c = $o['carrier'] ?? '';
+    if(!isset(CARRIERS[$c])) $c = preg_match('/^[A-Z]{2}\d{9}JP$/', $no) ? 'jp'
+      : (preg_match('/^(\d{10}|JJ?D\d{10,})$/', $no) ? 'dhl' : (preg_match('/^(\d{12}|\d{15})$/', $no) ? 'fedex' : ''));
+    $q = rawurlencode($no);
+    $out[] = ['no'=>$no, 'carrier'=>CARRIERS[$c] ?? '', 'link'=>[
+      'jp'    => 'https://trackings.post.japanpost.jp/services/srv/search/direct?locale=en&reqCodeNo1='.$q,
+      'dhl'   => 'https://www.dhl.com/global-en/home/tracking/tracking-express.html?submit=1&tracking-id='.$q,
+      'fedex' => 'https://www.fedex.com/fedextrack/?trknbr='.$q][$c] ?? ''];
+  }
+  return $out;
+}
+
+/* What the customer sees: a headline, one line of explanation and four steps (ok = done, now = in progress, '' = to come).
+   Only dates the shop has recorded are shown. */
+function track_view($o, $email, $hours){
+  $st = $o['status'] ?? 'new'; $btc = !empty($o['btc']) ? btc_state($o) : ''; $at = $o['status_at'] ?? [];
+  $day = fn($t)=>$t && ($t = is_int($t) ? $t : strtotime($t)) ? gmdate('j F Y', $t) : '';
+  if($st === 'cancelled') return ['title'=>'This order was cancelled', 'text'=>"If you weren’t expecting this, email $email and we’ll look into it.", 'steps'=>[], 'pay'=>false];
+  $shipped = $st === 'shipped';
+  $paid = $shipped || $st === 'paid' || $btc === 'confirmed';
+  $payday = $day($at['paid'] ?? ($o['btc']['seen_at'] ?? ''));
+  if($shipped)                 [$title, $text] = ['Your order is on its way', order_parcels($o) ? 'It has left Japan. Follow it with the carrier below.' : "It has left Japan. If you haven’t had your tracking number by email yet, write to $email."];
+  elseif($paid)                [$title, $text] = ['We’re packing your order', "Your payment is in. Orders leave Japan within $hours hours of payment, and your tracking number will appear here."];
+  elseif($btc === 'seen')      [$title, $text] = ['Your payment is confirming', 'We can see your Bitcoin payment. We’ll start packing once the network confirms it, usually within an hour.'];
+  elseif($btc === 'reported')  [$title, $text] = ['We’re checking your payment', 'You told us you’ve paid. We’ll update this page when your payment shows on the Bitcoin network.'];
+  elseif($btc === 'short')     [$title, $text] = ['Your payment was less than the total', "Email $email and we’ll help you complete it."];
+  elseif($btc === 'awaiting')  [$title, $text] = ['Waiting for your payment', 'Your payment page has the amount and address. We pack your order once the payment is confirmed.'];
+  else                         [$title, $text] = ['Waiting for your payment', "Payment details are sent to your email. Quote {$o['ref']} when you pay."];
+  return ['title'=>$title, 'text'=>$text, 'pay'=>in_array($btc, ['awaiting', 'reported', 'seen'], true) && !$paid, 'steps'=>[
+    ['Order placed', $day($o['time_iso'] ?? ($o['time'] ?? '')), 'ok'],
+    ['Payment', $paid ? ($payday ?: 'Received') : ($btc === 'seen' ? 'Confirming' : ($btc === 'reported' ? 'Checking' : ($btc === 'short' ? 'Part paid' : 'Waiting'))), $paid ? 'ok' : 'now'],
+    ['Packing', $shipped ? 'Done' : ($paid ? 'In progress' : 'After payment'), $shipped ? 'ok' : ($paid ? 'now' : '')],
+    ['Shipped from Japan', $shipped ? ($day($at['shipped'] ?? '') ?: 'On its way') : "Within $hours hours of payment", $shipped ? 'ok' : ''],
+  ]];
+}
+
 require FK_ROOT.'/inc/customs.php';

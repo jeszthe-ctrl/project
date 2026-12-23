@@ -41,6 +41,18 @@
       }
     }
 
+    /* Track an order: the finished steps fill in one after another, once */
+    var trk = document.querySelector('[data-trk]');
+    if(trk){
+      var axis = matchMedia('(min-width:760px)').matches ? 'scaleX' : 'scaleY', line = { duration: .3, ease: 'power2.inOut', transformOrigin: '0 0' };
+      line[axis] = 0;
+      var tl = gsap.timeline({ delay: .1 });
+      gsap.utils.toArray(trk.querySelectorAll('.tk-step.ok, .tk-step.now')).forEach(function(s){
+        tl.from(s.querySelector('.tk-dot'), { scale: .6, opacity: 0, duration: .25, ease: 'power2.out' }, '>-.08');
+        if(s.classList.contains('ok')) tl.from(s.querySelector('.tk-bar'), line, '>-.08');
+      });
+    }
+
     /* 3D tilt on mouse and trackpad only: the scene turns toward the pointer, a few degrees at most,
        and eases back when the pointer leaves. Its layers sit at different depths, so they move apart a little */
     if(c.fine) gsap.utils.toArray('[data-tilt]').forEach(function(el){

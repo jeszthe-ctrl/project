@@ -42,7 +42,7 @@ function images_in($dir){
 }
 function orders_in($dir){
   $n = 0; $new = 0;
-  foreach((@scandir($dir) ?: []) as $f) if(preg_match('/^[FP][KR]-\d{2}-[A-F0-9]{5}\.php$/', $f)){ $n++; $new = max($new, (int)@filemtime("$dir/$f")); }
+  foreach((@scandir($dir) ?: []) as $f) if(preg_match('/^(TM|PR|PK|FK)-\d{2}-[A-F0-9]{5}\.php$/', $f)){ $n++; $new = max($new, (int)@filemtime("$dir/$f")); }
   return [$n, $new];
 }
 function store_info($f){
@@ -115,7 +115,7 @@ if($ok && isset($_POST['do']) && hash_equals($tok, (string)($_POST['t'] ?? '')))
   }
   if($_POST['do'] === 'orders' && inside($src, $found['orders'])){
     @mkdir("$HERE/data/orders", 0755, true); $n = 0; $had = 0;
-    foreach((@scandir($src) ?: []) as $f) if(preg_match('/^[FP][KR]-\d{2}-[A-F0-9]{5}\.php$/', $f)){
+    foreach((@scandir($src) ?: []) as $f) if(preg_match('/^(TM|PR|PK|FK)-\d{2}-[A-F0-9]{5}\.php$/', $f)){
       if(is_file("$HERE/data/orders/$f")){ $had++; continue; }
       if(@copy("$src/$f", "$HERE/data/orders/$f")) $n++;
     }

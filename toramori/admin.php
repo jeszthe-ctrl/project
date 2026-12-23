@@ -645,9 +645,13 @@ if(is_admin() && $_SERVER['REQUEST_METHOD'] === 'POST'){
   if($do === 'order_update'){
     $o = order_load(in_str('ref'));
     if($o){
-      if(array_key_exists(in_str('status'), ORDER_STATUSES)) $o['status'] = in_str('status');
+      if(array_key_exists(in_str('status'), ORDER_STATUSES)){
+        if(($o['status'] ?? 'new') !== in_str('status')) $o['status_at'][in_str('status')] = gmdate('c');   /* the dates on Track an order */
+        $o['status'] = in_str('status');
+      }
       $o['admin_note'] = in_str('admin_note');
       $o['tracking'] = in_str('tracking');
+      $o['carrier'] = isset(CARRIERS[in_str('carrier')]) ? in_str('carrier') : '';
       if(order_save($o)) note("Order {$o['ref']} updated."); else note('Could not save the order.', 'err');
       go('order', ['ref'=>$o['ref']]);
     }
@@ -949,7 +953,8 @@ dl.kv dt{color:var(--muted)} dl.kv dd{margin:0;word-break:break-word}
     <div class="card"><h2>Status</h2>
       <form method="post"><?= csrf_field() ?><input type="hidden" name="do" value="order_update"><input type="hidden" name="ref" value="<?= h($o['ref']) ?>">
         <div class="fld"><select name="status" aria-label="Status"><?php foreach(ORDER_STATUSES as $k=>$label): ?><option value="<?= h($k) ?>" <?= $st===$k?'selected':'' ?>><?= h($label) ?></option><?php endforeach; ?></select></div>
-        <div class="fld"><label class="f" for="trk">Tracking number <span class="muted small">(shown to the customer on Track an order)</span></label><input id="trk" name="tracking" value="<?= h($o['tracking'] ?? '') ?>" placeholder="e.g. EJ123456789JP"></div>
+        <div class="fld"><label class="f" for="trk">Tracking number <span class="muted small">(shown to the customer on Track an order)</span></label><input type="text" id="trk" name="tracking" value="<?= h($o['tracking'] ?? '') ?>" placeholder="e.g. EJ123456789JP"><span class="muted small" style="display:block;margin-top:5px">Several parcels? Separate the numbers with commas.</span></div>
+        <div class="fld"><label class="f" for="car">Carrier <span class="muted small">(opens the right tracking page for the customer)</span></label><select id="car" name="carrier"><option value="">Work it out from the number</option><?php foreach(CARRIERS as $k=>$label): ?><option value="<?= h($k) ?>" <?= ($o['carrier'] ?? '')===$k?'selected':'' ?>><?= h($label) ?></option><?php endforeach; ?></select></div>
         <div class="fld"><label class="f" for="an">Private note</label><textarea id="an" name="admin_note" placeholder="Tracking number, what you sent, anything to remember"><?= h($o['admin_note'] ?? '') ?></textarea></div>
         <button class="btn" type="submit">Save</button>
       </form>
