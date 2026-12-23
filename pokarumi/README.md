@@ -175,6 +175,8 @@ When you edit text in the admin, keep these phrases in each page's SEO title and
 
 The card facts are in `inc/card-lists.php`, taken from the official ONE PIECE CARD GAME card lists in December 2026. Card effect text is not included. To add a set, add a block to that file in the same format. The pages target searches such as "OP14 card list" (about 4,000 a month in the US).
 
+The Pokémon 30th Celebration list (`/card-lists/30th-celebration-card-list`) is built from the shop's own 30th Celebration single cards, so every row shows the current price and an Add button, and it updates when you change products in admin. It needs at least 20 singles from the set to appear. To give another Pokémon set a list, add it to `POKE_LISTS` near the top of the card list code in `index.php`.
+
 ## Backups
 
 Every save keeps the previous version in `data/backups/`. To restore one, copy it over `data/store.php`. To back up everything, download the `data/` and `assets/products/` folders.

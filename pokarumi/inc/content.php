@@ -13,8 +13,8 @@ return array (
   'settings' => 
   array (
     'strip_text' => 'Trade prices on every listing · No account, no approval · Tracked from Japan',
-    'hero_title' => 'Stock your shop at trade prices.',
-    'hero_lede' => 'Sealed Japanese and English booster boxes, Elite Trainer Boxes, cases and singles at bulk prices, with no account to open and no approval to wait for. Every listing shows its full price ladder, and every order leaves Japan tracked.',
+    'hero_title' => 'Restock from Japan at trade prices.',
+    'hero_lede' => 'Japanese and English booster boxes, Elite Trainer Boxes, cases and singles for card shops and resellers. Prices are on every listing and drop as you buy more. No account, no application, and every order ships tracked with a commercial invoice.',
     'footer_blurb' => 'Pokarumi (ポカルミ) is an independent wholesale supplier in Japan, sending sealed Pokémon and One Piece product and singles to card shops, online sellers and event organisers worldwide.',
     'home_seo_title' => 'Bulk & Wholesale Pokémon Cards and Booster Boxes | Pokarumi',
     'home_seo_desc' => 'Buy bulk Pokémon cards wholesale from Japan: Japanese and English booster boxes, ETB cases, booster bundles and One Piece cards. Trade prices, no account.',

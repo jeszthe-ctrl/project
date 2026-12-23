@@ -99,7 +99,7 @@ function store_load(){
    replaced item is checked against the exact default it shipped with. Orders, reviews, payment methods,
    photos, stock status, visibility and anything else set in admin are never changed (version 24 takes off
    two rendered pictures that earlier versions put among the product photos themselves). */
-const CONTENT_VERSION = 30;
+const CONTENT_VERSION = 31;
 function content_upgrade($s, $d, $version){
   $new = array_column($d['guides'], null, 'slug');
   /* replace a guide with today's default, but only if it still matches the default it shipped with */
@@ -574,6 +574,10 @@ function content_upgrade($s, $d, $version){
   0 => 5,
   1 => 6,
 )) as $i_) if(!in_array($d['faqs'][$i_][0], $have_, true)) array_splice($s['faqs'], min($i_, count($s['faqs'] ?? [])), 0, [$d['faqs'][$i_]]);
+  }
+  if($version < 31){   /* December 2026: the home page intro rewritten, replaced only where still the old default */
+    foreach(['hero_title'=>['a618ddcb772c81e67687f506abfae4ad', '7159e629d853cc5970ed9954b9660bd8'], 'hero_lede'=>['226d9b2b0b487b25d26305edaa75ff6a']] as $k_=>$ms_)
+      if(isset($d['settings'][$k_]) && in_array(md5((string)($s['settings'][$k_] ?? '')), $ms_, true)) $s['settings'][$k_] = $d['settings'][$k_];
   }
   $s['settings']['content_version'] = CONTENT_VERSION;
   return $s;

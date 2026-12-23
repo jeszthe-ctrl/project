@@ -276,7 +276,7 @@ function main_menu(){
       nav_type('singles', null, ['lang'=>'japanese']), nav_type('graded', null, ['lang'=>'japanese']), ['All Japanese products', url('catalog', ['lang'=>'japanese'])]])],
     ['Series', nav_links([nav_series('exstar', 'ex★ (new)'), nav_series('mega', 'Mega Evolution'), nav_series('sv', 'Scarlet & Violet'), nav_series('swsh', 'Sword & Shield')])],
     ['Popular sets', nav_links([nav_set('eevee-heroes-s6a', 'Eevee Heroes'), nav_set('vstar-universe-s12a', 'VSTAR Universe'), nav_set('shiny-treasure-ex-sv4a', 'Shiny Treasure ex'),
-      nav_set('151', '151 (SV2a)'), nav_set('storm-emeralda', 'Storm Emeralda'), nav_set('mega-dream-ex', 'Mega Dream ex')])]]];
+      nav_set('151', '151 (SV2a)'), nav_set('storm-emeralda', 'Storm Emeralda'), nav_set('mega-dream-ex', 'Mega Dream ex'), ['30th Celebration card list', url('cardlist', ['cl'=>'30th-celebration'])]])]]];
   if(isset($CATEGORIES['onepiece'])) $m[] = ['One Piece', url('catalog', ['cat'=>'onepiece']), $on_cat && $cat === 'onepiece', [
     ['Products', nav_links([nav_type('booster-boxes', null, ['cat'=>'onepiece']), nav_type('decks', 'Starter decks', ['cat'=>'onepiece']), nav_type('collections', 'Collections & sets', ['cat'=>'onepiece']),
       nav_type('packs', 'Packs', ['cat'=>'onepiece']), nav_type('singles', 'Single cards', ['cat'=>'onepiece']), nav_type('graded', 'Graded cards', ['cat'=>'onepiece']), nav_type('accessories', 'Accessories', ['cat'=>'onepiece']), nav_cat('onepiece', 'Preorders', ['avail'=>'preorder']), nav_cat('onepiece', 'All One Piece')])],
@@ -483,8 +483,8 @@ const CL_RARITY = ['L'=>'Leader', 'SEC'=>'Secret Rare', 'SR'=>'Super Rare', 'R'=
 function card_lists(){ static $c = null; if($c === null){ $f = FK_ROOT.'/inc/card-lists.php'; $c = is_file($f) ? (array)(require $f) : []; } return $c; }
 function card_list_key($s){
   $s = strtolower(trim((string)$s));
-  if(isset(card_lists()[$s])) return $s;
-  return preg_match('/^(op\d+)-card-list$/', $s, $m) && isset(card_lists()[$m[1]]) ? $m[1] : '';
+  if(isset(card_lists()[$s]) || isset(POKE_LISTS[$s])) return $s;
+  return preg_match('/^(.+)-card-list$/', $s, $m) && (isset(card_lists()[$m[1]]) || isset(POKE_LISTS[$m[1]])) ? $m[1] : '';
 }
 function card_list_for($id){ foreach(card_lists() as $k=>$c){ if(in_array($id, $c['products'], true)) return $k; } return ''; }
 function cl_norm($s){ return trim(preg_replace('/[\s.\-\/·"]+/u', ' ', mb_strtolower($s))); }
@@ -508,9 +508,6 @@ function cl_and($a){ $a = array_values(array_unique($a)); return count($a) > 1 ?
 function cl_products($c){ return array_values(array_filter(array_map('product', $c['products']), fn($p)=>$p && empty($p['hidden']))); }
 
 /* Pokarumi's wording for the card list pages: card shops, breakers and resellers */
-function cl_index_lede(){
-  return 'Full checklists for the current One Piece Card Game booster sets, OP-13 to OP-17. Use them to price singles, check a customer’s want list or see which chase cards will sell a set, then restock the boxes at trade prices.';
-}
 function cl_copy($k, $c, $s){
   $code = $c['code']; $name = $c['name']; $rel = date('j F Y', strtotime($c['release']));
   $secs = cl_and($s['sec']); $tr = cl_and($s['tr']);
@@ -535,11 +532,124 @@ function cl_copy($k, $c, $s){
   ];
   return $x;
 }
-function cl_index_meta(){ return ['One Piece Card Lists by Set: OP-13 to OP-17 Checklists',
-  'Complete One Piece Card Game checklists for OP-13 to OP-17: every card, Leader, Secret Rare and parallel by rarity and number, for pricing singles and restocking.', 'One Piece card lists']; }
 function cl_meta($c, $s){ $code = $c['code']; return [$code.' Card List & Checklist: '.$c['name'],
   'Complete '.str_replace('-', '', $code).' card list for '.$c['name'].': '.$s['base'].' cards and '.$s['alt'].' parallels by rarity, colour and number, plus the chase cards that sell boxes. Wholesale from Japan.',
   $code.' card list: '.$c['name']]; }
+
+/* ---------------- Pokémon card lists, built from the singles in the shop (prices stay live) ---------------- */
+const POKE_LISTS = ['30th-celebration'=>['set'=>'30th Celebration', 'code'=>'30th', 'name'=>'30th Celebration', 'tag'=>'Pokémon 30th Anniversary']];
+const PK_RARITY = ['Special Illustration Rare'=>'SIR', 'Illustration Rare'=>'IR', 'Ultra Rare'=>'UR', 'Double Rare'=>'RR', 'Rare'=>'R', 'Uncommon'=>'U', 'Common'=>'C',
+                   'Promo'=>'PR', 'Classic Collection'=>'CLC', 'Energy'=>'E'];
+const PK_GROUPS = ['main'=>'Main set', 'secret'=>'Secret rares', 'energy'=>'Holofoil Energy', 'promo'=>'Promos', 'classic'=>'Classic Collection'];
+function poke_list_for($p){ foreach(POKE_LISTS as $k=>$l){ if(($p['set'] ?? '') === $l['set']) return $k; } return ''; }
+function poke_list_rows($k){
+  global $PRODUCTS; static $cache = [];
+  if(isset($cache[$k])) return $cache[$k];
+  $set = POKE_LISTS[$k]['set']; $rows = [];
+  foreach($PRODUCTS as $p){
+    if(($p['set'] ?? '') !== $set || empty($p['card']) || !empty($p['hidden']) || ($p['cond'] ?? 'Sealed') === 'Sealed' || stripos($p['name'], 'Assorted') !== false) continue;
+    $cd = $p['card']; $no = (string)($cd['no'] ?? ''); $rar = (string)($cd['rarity'] ?? '');
+    $num = (int)$no; $den = strpos($no, '/') !== false ? (int)explode('/', $no)[1] : 0;
+    if($rar === '' && preg_match('/\bEnergy\b/', $p['name'])) $rar = 'Energy';
+    $grp = $rar === 'Classic Collection' ? 'classic' : ($rar === 'Energy' ? 'energy' : ($rar === 'Promo' ? 'promo' : ($den && $num > $den ? 'secret' : 'main')));
+    $nm = preg_replace('/ — '.preg_quote($set, '/').'$/u', '', $p['name']);
+    $nm = preg_replace('/ \d{3}(\/\d+)?$/', '', $nm);
+    $nm = preg_replace('/^(\S+) \1\b/u', '$1', $nm);
+    $rows[] = ['p'=>$p, 'no'=>$no, 'num'=>$num, 'grp'=>$grp, 'name'=>$nm, 'rar'=>$rar, 'type'=>(string)($cd['etype'] ?? ''), 'price'=>unit_price($p, $p['moq'])];
+  }
+  $go = array_flip(array_keys(PK_GROUPS));
+  usort($rows, fn($a, $b)=>[$go[$a['grp']], $a['num'], $a['no']] <=> [$go[$b['grp']], $b['num'], $b['no']]);
+  return $cache[$k] = $rows;
+}
+function poke_list_stats($rows){
+  $s = ['n'=>count($rows), 'g'=>array_fill_keys(array_keys(PK_GROUPS), 0), 'r'=>[], 'types'=>[], 'pika'=>[], 'min'=>null, 'top'=>[], 'classic'=>[]];
+  foreach($rows as $r){
+    $s['g'][$r['grp']]++;
+    if($r['rar'] !== '') $s['r'][$r['rar']] = ($s['r'][$r['rar']] ?? 0) + 1;
+    if($r['type'] !== '') $s['types'][$r['type']] = true;
+    if($r['grp'] === 'main' && $r['name'] === 'Pikachu') $s['pika'][] = $r['num'];
+    if($r['grp'] === 'classic') $s['classic'][] = $r['name'];
+    $s['min'] = $s['min'] === null ? $r['price'] : min($s['min'], $r['price']);
+  }
+  $top = $rows; usort($top, fn($a, $b)=>$b['price'] <=> $a['price']); $s['top'] = array_slice($top, 0, 6);
+  return $s;
+}
+function poke_list_sealed($k){
+  $ps = array_values(array_filter(set_products(POKE_LISTS[$k]['set']), fn($p)=>empty($p['card']) && empty($p['hidden']) && can_order($p)));
+  usort($ps, fn($a, $b)=>(ptype($b) === 'booster-boxes') <=> (ptype($a) === 'booster-boxes') ?: $b['ladder'][0][1] <=> $a['ladder'][0][1]);
+  return array_slice($ps, 0, 8);
+}
+/* the card list link on a product page: [address, sentence] or null */
+function cl_product_link($p){
+  if($k = card_list_for($p['id'])){ $c = card_lists()[$k]; return [url('cardlist', ['cl'=>$k]), $c['code'], count($c['cards'])]; }
+  if($k = poke_list_for($p)){ $n = count(poke_list_rows($k)); return $n >= 20 ? [url('cardlist', ['cl'=>$k]), POKE_LISTS[$k]['name'], $n] : null; }
+  return null;
+}
+function cl_js(){ ?>
+  <script>
+  (function(){
+    var t = document.getElementById('cltable'); if(!t) return;
+    var tb = t.tBodies[0], rows = [].slice.call(tb.rows), q = document.getElementById('clq'), col = document.getElementById('clcol'), typ = document.getElementById('cltype'),
+        alt = document.getElementById('clalt'), srt = document.getElementById('clsort'), chips = [].slice.call(document.querySelectorAll('.clchips button')), cnt = document.getElementById('clcount'),
+        empty = document.getElementById('clempty'), wrap = document.getElementById('clwrap'), rar = '', tm;
+    function norm(s){ return s.toLowerCase().replace(/[\s.\-\/·"]+/g, ' ').trim(); }
+    function run(){
+      var v = norm(q.value), c = col.value, ty = typ.value, a = alt.checked, n = 0;
+      rows.forEach(function(r){
+        var d = r.dataset, ok = (!rar || d.r === rar) && (!c || (' ' + d.c + ' ').indexOf(' ' + c + ' ') > -1) && (!ty || d.t === ty) && (!a || d.a === '1') && (!v || d.s.indexOf(v) > -1);
+        r.hidden = !ok; if(ok) n++;
+      });
+      cnt.textContent = n === rows.length ? 'Showing all ' + n + ' cards' : 'Showing ' + n + ' of ' + rows.length + ' cards';
+      empty.hidden = n > 0; wrap.hidden = n === 0;
+    }
+    function sort(){
+      var m = srt.value, s = rows.slice();
+      if(m === 'hi') s.sort(function(x, y){ return y.dataset.p - x.dataset.p; });
+      else if(m === 'lo') s.sort(function(x, y){ return x.dataset.p - y.dataset.p; });
+      else s.sort(function(x, y){ return x.dataset.n - y.dataset.n; });
+      s.forEach(function(r){ tb.appendChild(r); });
+    }
+    q.addEventListener('input', function(){ clearTimeout(tm); tm = setTimeout(run, 120); });
+    col.addEventListener('change', run); typ.addEventListener('change', run); alt.addEventListener('change', run);
+    if(srt) srt.addEventListener('change', sort);
+    chips.forEach(function(b){ b.addEventListener('click', function(){ rar = b.dataset.r; chips.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); run(); }); });
+    document.getElementById('clreset').addEventListener('click', function(){ q.value = ''; col.value = ''; typ.value = ''; alt.checked = false; rar = ''; if(srt){ srt.value = ''; sort(); } chips.forEach(function(x, i){ x.setAttribute('aria-pressed', i ? 'false' : 'true'); }); run(); q.focus(); });
+  })();
+  </script>
+<?php }
+
+/* Pokarumi's wording for Pokémon card lists */
+function cl_poke_meta($l, $s){ return [$l['name'].' Card List & Checklist: Pokémon 30th Anniversary',
+  'Complete Pokémon '.$l['name'].' checklist with live single prices: '.$s['n'].' cards by number and rarity, the chase cards that sell boxes, and 30th Anniversary boxes wholesale.',
+  'Pokémon '.$l['name'].' card list']; }
+function cl_poke_copy($l, $s){
+  $nm = $l['name']; $top = $s['top'][0] ?? null; $cl3 = cl_and(array_slice($s['classic'], 0, 3)); $pk = $s['pika'];
+  $tn = cl_and(array_map(fn($r)=>$r['name'], array_slice($s['top'], 0, 4)));
+  return [
+    'lede'=>'The full English '.$nm.' checklist with our current single prices: '.$s['g']['main'].' main-set cards, '.$s['g']['secret'].' secret rares, '.count($pk).' Pikachu and the Classic Collection. Price your singles case, check a want list, or add cards to your order straight from the table.',
+    'cta'=>'Wholesale '.$nm.' boxes',
+    'h_top'=>'The cards that sell '.$nm.' boxes',
+    'top'=>'Customers open '.$nm.' for '.$tn.'. These are the top singles by our current prices; sort the table by price for the full picture.',
+    'pika'=>'Numbers '.sprintf('%03d', min($pk ?: [0])).' to '.sprintf('%03d', max($pk ?: [0])).' are '.count($pk).' different Pikachu. Collectors try to complete the run, so they sell well as singles and as full sets.',
+    'classic'=>'The Classic Collection reprints '.count($s['classic']).' well-known cards, including '.$cl3.', with their original numbers. Older collectors buy these on sight, which helps a box sell through.',
+    'note'=>'Secret rares are numbered past 128, the size of the main set. Holofoil Energy and promos follow the main set.',
+    'h_buy'=>$nm.' boxes at trade prices',
+    'buy'=>'Booster boxes, Elite Trainer Boxes and cases at bulk prices with no account to open. The price per unit drops at every tier, and orders ship tracked from Japan with a commercial invoice.',
+    'faq'=>[
+      ['How many cards are in '.$nm.'?', $s['g']['main'].' main-set cards plus '.$s['g']['secret'].' secret rares, '.$s['g']['classic'].' Classic Collection cards'.($s['g']['energy'] ? ', '.$s['g']['energy'].' holofoil Energy' : '').($s['g']['promo'] ? ' and '.$s['g']['promo'].' promos' : '').': '.$s['n'].' cards in all.'],
+      ['Which '.$nm.' cards drive box sales?', 'The Special Illustration Rares and the other secret rares, led at our current prices by '.$tn.'. The '.count($pk).' Pikachu and the Classic Collection also pull in collectors.'],
+      ['Can I buy '.$nm.' singles in bulk?', 'Yes. Add any card from this table to your order. For several copies, open the card’s page and set the quantity; sealed boxes, ETBs and cases get cheaper at every tier.'],
+      ['What is the Classic Collection?', count($s['classic']).' reprints of earlier Pokémon cards, such as '.$cl3.', that keep their original numbers.'],
+      ['How many Pikachu are in '.$nm.'?', count($pk).' different Pikachu, numbered '.sprintf('%03d', min($pk ?: [0])).' to '.sprintf('%03d', max($pk ?: [0])).' in the main set.'],
+    ],
+    'src'=>'Card numbers and rarities are for the English '.$nm.' set. Prices are our current single-card prices and change with the market. Pokémon is a trademark of its owners; Pokarumi is an independent supplier.',
+  ];
+}
+function cl_index_meta(){ return ['Pokémon & One Piece Card Lists and Set Checklists',
+  'Complete checklists for Pokémon 30th Celebration and One Piece OP-13 to OP-17: every card and parallel by rarity and number, for pricing singles and restocking.', 'Card lists'];}
+function cl_index_lede(){
+  return 'Full checklists for the sets your customers ask about: Pokémon’s 30th Celebration and the One Piece Card Game boosters OP-13 to OP-17. Use them to price singles, check a want list or see which chase cards will sell a set, then restock at trade prices.';
+}
 
 /* ---------------- sets, series, collections, guides ---------------- */
 /* every set that has products in the shop, in admin order, with its page settings */
@@ -1252,6 +1362,7 @@ if($page === 'series')     $series = series_by_slug($gs('s'));
 if($page === 'collection') $coll   = collection_by_slug($gs('c'));
 if($page === 'guide')      $guide  = guide_by_slug($gs('g'));
 $clk = $page === 'cardlist' ? card_list_key($gs('cl')) : '';
+if($clk !== '' && isset(POKE_LISTS[$clk]) && count(poke_list_rows($clk)) < 20) $clk = '';
 if($page === 'cardlists' && !card_lists()) $page = 'notfound';
 if($page === 'page')       $info   = info_page($gs('pg'));
 if($page === 'customs')    $ccode  = customs_by_slug($STORE, $COUNTRIES, $gs('c'));
@@ -1321,6 +1432,7 @@ if($page === 'sitemap'){
   foreach($GUIDES as $g) $urls[] = [abs_url('guide', ['g'=>$g['slug']]), []];
   if(card_lists()) $urls[] = [abs_url('cardlists'), []];
   foreach(array_keys(card_lists()) as $k_) $urls[] = [abs_url('cardlist', ['cl'=>$k_]), []];
+  foreach(array_keys(POKE_LISTS) as $k_) if(count(poke_list_rows($k_)) >= 20) $urls[] = [abs_url('cardlist', ['cl'=>$k_]), []];
   foreach(['how','cases','moq','quote','b2b','shipping','returns','payment','faq','contact','legal','legal_ja'] as $pg) $urls[] = [abs_url($pg), []];
   foreach(customs_countries($STORE, $COUNTRIES) as $cc_=>$cn_) $urls[] = [abs_url('customs', ['c'=>customs_slug($cn_)]), []];
   if($REVIEWS) $urls[] = [abs_url('reviews'), []];
@@ -1467,10 +1579,15 @@ switch($page){
     $h1 = 'Pokémon cards shipped to '.$cname;
     break;
   case 'cardlists':
-    $crumbs[] = ['One Piece', 'catalog', ['cat'=>'onepiece']]; $crumbs[] = ['Card lists', '', []];
+    $crumbs[] = ['Card lists', '', []];
     [$page_title, $page_desc, $h1] = cl_index_meta();
     break;
   case 'cardlist':
+    if(isset(POKE_LISTS[$clk])){
+      $pl_ = POKE_LISTS[$clk]; $crumbs[] = ['Card lists', 'cardlists', []]; $crumbs[] = [$pl_['name'], '', []];
+      [$page_title, $page_desc, $h1] = cl_poke_meta($pl_, poke_list_stats(poke_list_rows($clk)));
+      break;
+    }
     $cl_ = card_lists()[$clk];
     $crumbs[] = ['One Piece', 'catalog', ['cat'=>'onepiece']]; $crumbs[] = ['Card lists', 'cardlists', []]; $crumbs[] = [$cl_['code'], '', []];
     [$page_title, $page_desc, $h1] = cl_meta($cl_, card_list_stats($cl_));
@@ -3507,6 +3624,32 @@ html[data-view=compact] .shop .pgrid{grid-template-columns:repeat(6,minmax(0,1fr
 .c-black{box-shadow:inset 0 0 0 1px #75706A}
 .cleye span{text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:600}
 .cleye span[lang]{text-transform:none;letter-spacing:.04em}
+.clgh{margin:30px 0 14px;font-size:clamp(19px,2vw,23px)}
+.clhead+.clgh{margin-top:10px}
+.cltable.pk .cnm a{color:var(--ink);text-decoration:none}
+.cltable.pk .cnm a:hover{text-decoration:underline}
+.cltable .cpx{font:700 14px/1.4 var(--mono);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cltable .cbuy{width:1%;white-space:nowrap}
+.cltable .cbuy form{margin:0}
+.cltable .cbuy .btn{min-height:44px;min-width:64px;padding:8px 14px;font-size:13.5px;display:inline-flex;align-items:center;justify-content:center}
+.cltable.pk td,.cltable.pk tbody th{vertical-align:middle;padding-top:7px;padding-bottom:7px}
+.clso{font-size:13px;color:var(--muted)}
+.e-grass{background:#3FA34D}.e-fire{background:#E4572E}.e-water{background:#2F80ED}.e-lightning{background:#F2C94C}.e-psychic{background:#A259C8}.e-fighting{background:#B86B3C}.e-darkness{background:#2D2A32}.e-metal{background:#8E99A4}.e-dragon{background:#B8913A}.e-colorless{background:#E6E1D6}
+.cltop{padding-left:0!important;list-style:none;counter-reset:t;margin:14px 0}
+.cltop li{counter-increment:t;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 0;border-bottom:1px solid var(--line);margin:0!important}
+.cltop li::before{content:counter(t);font:700 13px/1 var(--mono);color:var(--gold);width:22px}
+.cltop li b{margin-left:auto;font-family:var(--mono);color:var(--ink)}
+.cltop .cno{font:600 12.5px/1.4 var(--mono);color:var(--muted)}
+@media(max-width:760px){
+  .cltable.pk .cpx{order:5;margin-left:auto;font-size:15px}
+  .cltable.pk .cbuy{order:6;width:auto}
+  .cltable.pk .ccl{order:4}
+  .cltable.pk tbody tr{padding:10px 12px}
+}
+.r-SIR{background:#D4B36F;color:#0A0A0B}.r-IR{background:#2A2316;color:#E6CB8E;box-shadow:inset 0 0 0 1px #5A4A26}.r-UR{background:#E5533D;color:#0A0A0B}
+.r-RR{background:#17202C;color:#A9C4E6;box-shadow:inset 0 0 0 1px #2C3E57}.r-U{background:#16211A;color:#A9D19D}.r-PR{background:#1C1C1F;color:#B7A6F2;box-shadow:inset 0 0 0 1px #3A3360}.r-CLC{background:#B7A6F2;color:#0A0A0B}.r-E{background:#1C1C1F;color:#CFC8BC}
+.cltable.pk .cnm a{color:var(--ink)}
+.clgh{font-family:var(--display);font-weight:600}
 </style>
 </head>
 <body class="pg-<?= h($page) ?>">
@@ -3630,8 +3773,8 @@ document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target
   $max_off = 0; foreach($in_stock as $p_){ $t_ = tiers($p_); $max_off = max($max_off, (int)end($t_)[2]); } ?>
   <section class="vhero">
     <div class="wrap vh-copy">
-      <span class="ey">Trade prices · no account · 日本直送</span>
-      <h1><span class="h1k">Wholesale &amp; bulk Pokémon cards, direct from Japan</span><?= h($CONFIG['hero_title']) ?></h1>
+      <span class="ey">Pokémon &amp; One Piece · trade supply · 日本直送</span>
+      <h1><span class="h1k">Wholesale Pokémon cards from Japan</span><?= h($CONFIG['hero_title']) ?></h1>
       <p class="lede"><?= h($CONFIG['hero_lede']) ?></p>
       <div class="hero-cta">
         <a class="btn" href="<?= url('catalog') ?>">Browse wholesale stock</a>
@@ -4091,14 +4234,14 @@ document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target
     <details class="panel acc" open>
       <summary><h2>About this product</h2></summary>
       <div class="prose"><?= $more !== '' ? rich($more) : '<p>'.rich_inline($summary).'</p>' ?></div>
-      <?php if($clp_ = card_list_for($prod['id'])): $clc_ = card_lists()[$clp_]; ?><p class="notice clcard">What can you pull? <a href="<?= h(url('cardlist', ['cl'=>$clp_])) ?>">See all <?= count($clc_['cards']) ?> cards in the <?= h($clc_['code']) ?> card list</a>, with every Secret Rare, Leader and parallel.</p><?php endif; ?>
+      <?php if($cll_ = cl_product_link($prod)): ?><p class="notice clcard"><?= empty($prod['card']) ? 'What can you pull?' : 'Building the set?' ?> <a href="<?= h($cll_[0]) ?>">See all <?= (int)$cll_[2] ?> cards in the <?= h($cll_[1]) ?> card list</a><?= empty($prod['card']) ? ', with every chase card and its rarity.' : ', with a price for every card.' ?></p><?php endif; ?>
     </details>
     <div class="acc-col">
       <details class="panel acc" open><summary><h2>Product details</h2></summary>
         <dl class="specs">
           <?php if($pset): ?><dt>Set</dt><dd><a href="<?= h(url('set', ['s'=>$pset['slug']])) ?>"><?= h($pset['name']) ?></a></dd><?php endif; ?>
           <?php if($pset && $pset['code'] !== ''): ?><dt>Set code</dt><dd><?= h($pset['code']) ?></dd><?php endif; ?>
-          <?php if($clp_ = card_list_for($prod['id'])): ?><dt>Card list</dt><dd><a href="<?= h(url('cardlist', ['cl'=>$clp_])) ?>">Every <?= h(card_lists()[$clp_]['code']) ?> card</a></dd><?php endif; ?>
+          <?php if($cll_ = cl_product_link($prod)): ?><dt>Card list</dt><dd><a href="<?= h($cll_[0]) ?>">Every <?= h($cll_[1]) ?> card</a></dd><?php endif; ?>
           <?php if($sser): ?><dt>Series</dt><dd><a href="<?= h(url('series', ['s'=>$sser['slug']])) ?>"><?= h($sser['name']) ?></a></dd><?php endif; ?>
           <?php if(!empty($prod['card'])): $cd_ = $prod['card']; ?>
             <?php if(($cd_['no'] ?? '') !== ''): ?><dt>Card number</dt><dd><?= h($cd_['no']) ?></dd><?php endif; ?>
@@ -4970,6 +5113,7 @@ document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target
   <section class="top"><div class="wrap">
     <div class="sechead"><div><h1><?= h($h1) ?></h1></div><span class="count"><?= count($sp) ?> product<?= count($sp)===1?'':'s' ?></span></div>
     <?php if(trim($set['intro']) !== ''): ?><div class="prose lead"><?= rich($set['intro']) ?></div><?php endif; ?>
+    <?php if(($psk_ = poke_list_for(['set'=>$set['name']])) && ($psn_ = count(poke_list_rows($psk_))) >= 20): ?><p class="notice clcard">Collecting the set? <a href="<?= h(url('cardlist', ['cl'=>$psk_])) ?>">See the full <?= h(POKE_LISTS[$psk_]['name']) ?> card list</a>: all <?= (int)$psn_ ?> cards by number and rarity, each with its price.</p><?php endif; ?>
     <?php $st_cards = cards_by_number(array_filter($sp, fn($p)=>!empty($p['card']))); $st_sealed = array_values(array_filter($sp, fn($p)=>empty($p['card'])));
     view_switch();
     if($st_sealed && ($pg_num <= 1 || !$st_cards)): ?>
@@ -5001,6 +5145,96 @@ document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target
       <p>Clear, practical answers on Pokémon cards: values, rarity symbols, card sizes and sleeves, how to catch a fake, and buying in Japanese.</p></div></div>
     <?php guide_cards($GUIDES); ?>
   </div></section>
+
+<?php elseif($page==='cardlist' && isset(POKE_LISTS[$clk])): $pl = POKE_LISTS[$clk]; $pr = poke_list_rows($clk); $ps = poke_list_stats($pr); $px = cl_poke_copy($pl, $ps); $pls = poke_list_sealed($clk);
+  $pset_ = set_of($pl['set']); ?>
+  <section class="top cl"><div class="wrap">
+    <header class="clhead">
+      <p class="cleye"><span>Pokémon TCG</span><span><?= h($pl['name']) ?></span><span><?= h($pl['tag']) ?></span></p>
+      <h1><?= h($h1) ?></h1>
+      <p class="lede"><?= h($px['lede']) ?></p>
+      <dl class="clfacts">
+        <div><dt>Main set</dt><dd><?= (int)$ps['g']['main'] ?></dd></div>
+        <div><dt>Secret rares</dt><dd><?= (int)$ps['g']['secret'] ?></dd></div>
+        <div><dt>Classic Collection</dt><dd><?= (int)$ps['g']['classic'] ?></dd></div>
+        <div><dt>Pikachu cards</dt><dd><?= count($ps['pika']) ?></dd></div>
+        <div><dt>Singles from</dt><dd><?= money((float)$ps['min']) ?></dd></div>
+      </dl>
+      <div class="clacts"><?php if($pls): ?><a class="btn" href="#cl-buy"><?= h($px['cta']) ?></a><?php endif; ?><a class="btn g" href="#cl-list">Go to the card list</a></div>
+    </header>
+
+    <div class="cltools" id="cl-list">
+      <div class="clsearch"><label for="clq">Search the <?= h($pl['name']) ?> card list</label>
+        <input id="clq" type="search" autocomplete="off" spellcheck="false" placeholder="Try Pikachu, Mew ex or 152"></div>
+      <div class="clsel">
+        <label>Type <select id="clcol"><option value="">All types</option><?php foreach(['Grass','Fire','Water','Lightning','Psychic','Fighting','Darkness','Metal','Dragon','Colorless'] as $x) if(isset($ps['types'][$x])): ?><option value="<?= strtolower($x) ?>"><?= $x ?></option><?php endif; ?></select></label>
+        <label>Part of set <select id="cltype"><option value="">Whole set</option><?php foreach(PK_GROUPS as $gk=>$gl) if($ps['g'][$gk]): ?><option value="<?= $gk ?>"><?= h($gl) ?></option><?php endif; ?></select></label>
+        <label>Sort <select id="clsort"><option value="">Card number</option><option value="hi">Price, high to low</option><option value="lo">Price, low to high</option></select></label>
+        <label class="clchk"><input type="checkbox" id="clalt"> In stock only</label>
+      </div>
+      <div class="clchips" role="group" aria-label="Filter by rarity">
+        <button type="button" aria-pressed="true" data-r="">All <span><?= (int)$ps['n'] ?></span></button>
+        <?php foreach(PK_RARITY as $rl=>$rk) if(!empty($ps['r'][$rl])): ?><button type="button" aria-pressed="false" data-r="<?= $rk ?>"><b class="rb r-<?= $rk ?>"><?= $rk ?></b> <?= h($rl) ?> <span><?= (int)$ps['r'][$rl] ?></span></button><?php endif; ?>
+      </div>
+      <p class="clcount" id="clcount" aria-live="polite">Showing all <?= (int)$ps['n'] ?> cards</p>
+    </div>
+    <div class="clwrap" id="clwrap">
+      <table class="cltable pk" id="cltable">
+        <caption class="clvh">Every card in the Pokémon <?= h($pl['name']) ?> set, with number, rarity, type and price</caption>
+        <thead><tr><th scope="col">No.</th><th scope="col">Card</th><th scope="col">Rarity</th><th scope="col">Type</th><th scope="col">Price</th><th scope="col"><span class="clvh">Add to cart</span></th></tr></thead>
+        <tbody>
+        <?php foreach($pr as $i_=>$r): $p = $r['p']; $rk = PK_RARITY[$r['rar']] ?? ''; $ok_ = can_order($p); ?>
+          <tr data-n="<?= $i_ ?>" data-p="<?= h(number_format($r['price'], 2, '.', '')) ?>" data-r="<?= $rk ?>" data-c="<?= h(strtolower($r['type'])) ?>" data-t="<?= $r['grp'] ?>" data-a="<?= $ok_ ? 1 : 0 ?>" data-s="<?= h(cl_norm($r['no'].' '.ltrim(explode('/', $r['no'])[0], '0').' '.$r['name'].' '.$r['rar'].' '.$r['type'].' '.PK_GROUPS[$r['grp']])) ?>">
+            <td class="cno"><?= h($r['no']) ?></td>
+            <th scope="row" class="cnm"><a href="<?= h(url('product', ['id'=>$p['id']])) ?>"><?= h($r['name']) ?></a><?php if($r['grp'] === 'secret'): ?> <span class="pa">Secret</span><?php endif; ?></th>
+            <td class="crr"><?php if($rk !== ''): ?><span class="rb r-<?= $rk ?>" title="<?= h($r['rar']) ?>"><?= $rk ?></span><?php endif; ?></td>
+            <td class="ccl"><?php if($r['type'] !== ''): ?><i class="cdot e-<?= h(strtolower($r['type'])) ?>" aria-hidden="true"></i><?= h($r['type']) ?><?php endif; ?></td>
+            <td class="cpx"><?= money($r['price']) ?></td>
+            <td class="cbuy"><?php if($ok_): ?><form method="post" action="index.php"><input type="hidden" name="action" value="add"><input type="hidden" name="id" value="<?= h($p['id']) ?>"><input type="hidden" name="qty" value="<?= (int)$p['moq'] ?>"><input type="hidden" name="from" value="<?= h(here_path()) ?>"><button class="btn" type="submit" aria-label="Add <?= h($r['name'].' '.$r['no']) ?> to cart">Add</button></form><?php else: ?><span class="clso">Sold out</span><?php endif; ?></td>
+          </tr>
+        <?php endforeach; ?>
+        </tbody>
+      </table>
+    </div>
+    <div class="clempty" id="clempty" hidden><p>No cards match those filters. Try fewer words, or another rarity or type.</p><button type="button" class="btn g" id="clreset">Clear all filters</button></div>
+
+    <div class="clmore">
+      <section class="prose">
+        <h2><?= h($px['h_top']) ?></h2>
+        <p><?= h($px['top']) ?></p>
+        <ol class="cltop"><?php foreach($ps['top'] as $r): ?><li><a href="<?= h(url('product', ['id'=>$r['p']['id']])) ?>"><?= h($r['name']) ?></a> <span class="cno"><?= h($r['no']) ?></span> <span class="rb r-<?= PK_RARITY[$r['rar']] ?? 'C' ?>"><?= h(PK_RARITY[$r['rar']] ?? $r['rar']) ?></span> <b><?= money($r['price']) ?></b></li><?php endforeach; ?></ol>
+        <?php if(count($ps['pika']) >= 10): ?><h2>The <?= count($ps['pika']) ?> Pikachu cards</h2><p><?= h($px['pika']) ?></p><?php endif; ?>
+        <?php if($ps['classic']): ?><h2>The Classic Collection</h2><p><?= h($px['classic']) ?></p><?php endif; ?>
+        <h2><?= h($pl['name']) ?> rarity breakdown</h2>
+        <table class="clrar"><thead><tr><th scope="col">Rarity</th><th scope="col">Cards</th></tr></thead><tbody>
+          <?php foreach(PK_RARITY as $rl=>$rk) if(!empty($ps['r'][$rl])): ?><tr><th scope="row"><span class="rb r-<?= $rk ?>"><?= $rk ?></span> <?= h($rl) ?></th><td><?= (int)$ps['r'][$rl] ?></td></tr><?php endif; ?>
+          <tr class="tot"><th scope="row">Total</th><td><?= (int)$ps['n'] ?></td></tr>
+        </tbody></table>
+        <p class="clnote"><?= h($px['note']) ?></p>
+      </section>
+    </div>
+
+    <?php if($pls): ?>
+    <section class="clbuy" id="cl-buy">
+      <div class="sechead"><div><h2><?= h($px['h_buy']) ?></h2><p><?= h($px['buy']) ?></p></div><?php if($pset_): ?><a class="count" href="<?= h(url('set', ['s'=>$pset_['slug']])) ?>">Everything from <?= h($pl['name']) ?> →</a><?php endif; ?></div>
+      <div class="grid"><?php foreach($pls as $p) include_card($p); ?></div>
+    </section>
+    <?php endif; ?>
+
+    <section class="clfaq">
+      <h2><?= h($pl['name']) ?> card list questions</h2>
+      <?php foreach($px['faq'] as [$fq, $fa]): ?><details><summary><?= h($fq) ?></summary><p><?= h($fa) ?></p></details><?php endforeach; ?>
+    </section>
+
+    <nav class="clother" aria-label="Other card lists"><h2>More card lists</h2><div class="cltiles sm">
+      <?php foreach(array_reverse(card_lists(), true) as $ok=>$oc): ?><a class="cltile" href="<?= h(url('cardlist', ['cl'=>$ok])) ?>"><span class="code">One Piece <?= h($oc['code']) ?></span><b><?= h($oc['name']) ?></b><span class="go">Card list →</span></a><?php endforeach; ?>
+      <a class="cltile all" href="<?= h(url('cardlists')) ?>"><span class="code">All</span><b>Every card list</b><span class="go">See all →</span></a>
+    </div></nav>
+    <p class="clsrc"><?= h($px['src']) ?></p>
+  </div></section>
+  <?php cl_js(); ?>
+  <script type="application/ld+json"><?= json_encode(['@context'=>'https://schema.org','@type'=>'FAQPage','mainEntity'=>array_map(fn($x)=>
+    ['@type'=>'Question','name'=>$x[0],'acceptedAnswer'=>['@type'=>'Answer','text'=>$x[1]]], $px['faq'])], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_HEX_TAG) ?></script>
 
 <?php elseif($page==='cardlist'): $cl = card_lists()[$clk]; $cs = card_list_stats($cl); $cx = cl_copy($clk, $cl, $cs); $clp = cl_products($cl);
   $cl_rel = date('j F Y', strtotime($cl['release'])); ?>
@@ -5093,38 +5327,27 @@ document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target
     </div></nav>
     <p class="clsrc">Card names, numbers and stats come from the official ONE PIECE CARD GAME card list (English and Japanese). Card effect text is not reproduced. ONE PIECE CARD GAME is a trademark of its owners; <?= h($CONFIG['brand']) ?> is an independent shop.</p>
   </div></section>
-  <script>
-  (function(){
-    var t = document.getElementById('cltable'); if(!t) return;
-    var rows = [].slice.call(t.tBodies[0].rows), q = document.getElementById('clq'), col = document.getElementById('clcol'), typ = document.getElementById('cltype'),
-        alt = document.getElementById('clalt'), chips = [].slice.call(document.querySelectorAll('.clchips button')), cnt = document.getElementById('clcount'),
-        empty = document.getElementById('clempty'), wrap = document.getElementById('clwrap'), rar = '', tm;
-    function norm(s){ return s.toLowerCase().replace(/[\s.\-\/·"]+/g, ' ').trim(); }
-    function run(){
-      var v = norm(q.value), c = col.value, ty = typ.value, a = alt.checked, n = 0;
-      rows.forEach(function(r){
-        var d = r.dataset, ok = (!rar || d.r === rar) && (!c || (' ' + d.c + ' ').indexOf(' ' + c + ' ') > -1) && (!ty || d.t === ty) && (!a || d.a === '1') && (!v || d.s.indexOf(v) > -1);
-        r.hidden = !ok; if(ok) n++;
-      });
-      cnt.textContent = n === rows.length ? 'Showing all ' + n + ' cards' : 'Showing ' + n + ' of ' + rows.length + ' cards';
-      empty.hidden = n > 0; wrap.hidden = n === 0;
-    }
-    q.addEventListener('input', function(){ clearTimeout(tm); tm = setTimeout(run, 120); });
-    col.addEventListener('change', run); typ.addEventListener('change', run); alt.addEventListener('change', run);
-    chips.forEach(function(b){ b.addEventListener('click', function(){ rar = b.dataset.r; chips.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); run(); }); });
-    document.getElementById('clreset').addEventListener('click', function(){ q.value = ''; col.value = ''; typ.value = ''; alt.checked = false; rar = ''; chips.forEach(function(x, i){ x.setAttribute('aria-pressed', i ? 'false' : 'true'); }); run(); q.focus(); });
-  })();
-  </script>
+  <?php cl_js(); ?>
   <script type="application/ld+json"><?= json_encode(['@context'=>'https://schema.org','@type'=>'FAQPage','mainEntity'=>array_map(fn($x)=>
     ['@type'=>'Question','name'=>$x[0],'acceptedAnswer'=>['@type'=>'Answer','text'=>$x[1]]], $cx['faq'])], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_HEX_TAG) ?></script>
 
 <?php elseif($page==='cardlists'): ?>
   <section class="top cl"><div class="wrap">
     <header class="clhead">
-      <p class="cleye"><span>One Piece Card Game</span><span>カードリスト</span></p>
+      <p class="cleye"><span>Pokémon</span><span>One Piece</span><span>カードリスト</span></p>
       <h1><?= h($h1) ?></h1>
       <p class="lede"><?= h(cl_index_lede()) ?></p>
     </header>
+    <h2 class="clgh">Pokémon TCG</h2>
+    <div class="cltiles"><?php foreach(POKE_LISTS as $pk_=>$pl_): $ps_ = poke_list_stats(poke_list_rows($pk_)); if($ps_['n'] < 20) continue; ?>
+      <a class="cltile" href="<?= h(url('cardlist', ['cl'=>$pk_])) ?>">
+        <span class="code">Pokémon TCG · English</span>
+        <b><?= h($pl_['name']) ?></b><span class="ja"><?= h($pl_['tag']) ?></span>
+        <span class="meta"><?= (int)$ps_['n'] ?> cards · <?= (int)$ps_['g']['secret'] ?> secret rares · <?= count($ps_['pika']) ?> Pikachu · singles from <?= money((float)$ps_['min']) ?></span>
+        <span class="go">See the <?= h($pl_['name']) ?> card list →</span>
+      </a>
+    <?php endforeach; ?></div>
+    <h2 class="clgh">One Piece Card Game</h2>
     <div class="cltiles">
       <?php foreach(array_reverse(card_lists(), true) as $ok=>$oc): $os = card_list_stats($oc); ?>
       <a class="cltile" href="<?= h(url('cardlist', ['cl'=>$ok])) ?>">
@@ -5135,7 +5358,7 @@ document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target
       </a>
       <?php endforeach; ?>
     </div>
-    <div class="clacts" style="margin-top:28px"><a class="btn" href="<?= h(url('catalog', ['cat'=>'onepiece', 'type'=>'booster-boxes'])) ?>">Shop One Piece booster boxes</a><a class="btn g" href="<?= h(url('catalog', ['cat'=>'onepiece'])) ?>">All One Piece products</a></div>
+    <div class="clacts" style="margin-top:28px"><a class="btn" href="<?= h(url('catalog', ['type'=>'booster-boxes'])) ?>">Shop booster boxes</a><a class="btn g" href="<?= h(url('catalog', ['cat'=>'onepiece'])) ?>">One Piece products</a></div>
   </div></section>
 
 <?php elseif($page==='guide'): ?>
