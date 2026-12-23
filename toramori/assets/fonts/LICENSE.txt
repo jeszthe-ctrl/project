@@ -1,0 +1,11 @@
+All fonts in this folder are licensed under the SIL Open Font License 1.1 (https://openfontlicense.org).
+
+rubik-latin.woff2
+  Rubik (variable, weights 500-800), by Hubert and Fischer, Meir Sadan, Cyreal. https://fonts.google.com/specimen/Rubik
+  Headlines, prices, buttons and the menu.
+
+nunito-sans-latin.woff2
+  Nunito Sans (variable, weights 400-800), by Vernon Adams, Jacques Le Bailly, Manvel Shmavonyan, Alexei Vanyashin. https://fonts.google.com/specimen/Nunito+Sans
+  Body text.
+
+Both hold the Latin characters only. Japanese text shows in the reader's own Japanese font.
