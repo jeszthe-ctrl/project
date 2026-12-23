@@ -13,12 +13,12 @@ return array (
   'settings' => 
   array (
     'strip_text' => 'Trade prices on every listing · No account, no approval · Tracked from Japan',
-    'hero_title' => 'Restock from Japan at trade prices.',
-    'hero_lede' => 'Japanese and English booster boxes, Elite Trainer Boxes, cases and singles for card shops and resellers. Prices are on every listing and drop as you buy more. No account, no application, and every order ships tracked with a commercial invoice.',
+    'hero_title' => 'Wholesale Pokémon & One Piece cards from Japan.',
+    'hero_lede' => 'Japanese and English Pokémon booster boxes, Elite Trainer Boxes, cases and singles, plus One Piece Card Game boxes, at trade prices for card shops and resellers. Prices are on every listing and drop as you buy more. No account, no application, and every order ships tracked with a commercial invoice.',
     'footer_blurb' => 'Pokarumi (ポカルミ) is an independent wholesale supplier in Japan, sending sealed Pokémon and One Piece product and singles to card shops, online sellers and event organisers worldwide.',
-    'home_seo_title' => 'Bulk & Wholesale Pokémon Cards and Booster Boxes | Pokarumi',
-    'home_seo_desc' => 'Buy bulk Pokémon cards wholesale from Japan: Japanese and English booster boxes, ETB cases, booster bundles and One Piece cards. Trade prices, no account.',
-    'home_intro' => '## Bulk Pokémon cards, wholesale from Japan
+    'home_seo_title' => 'Wholesale Pokémon & One Piece Cards in Bulk',
+    'home_seo_desc' => 'Wholesale Pokémon and One Piece cards from Japan: Japanese and English booster boxes, ETB cases and singles in bulk for card shops. Trade prices, no account.',
+    'home_intro' => '## Bulk Pokémon and One Piece cards, wholesale from Japan
 
 {brand} is an independent wholesale supplier in Japan. We sell sealed Pokémon Trading Card Game and One Piece Card Game product, Japanese and English, to card shops, online stores, box breakers, tournament organisers and collectors who buy by the box. Every listing shows its bulk prices, and every order leaves Japan tracked.
 

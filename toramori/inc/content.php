@@ -13,12 +13,12 @@ return array (
   'settings' => 
   array (
     'strip_text' => 'Ships tracked from Japan in 48 hours · No proxy, no lottery · Bulk prices on every listing',
-    'hero_title' => 'Japanese Pokémon cards, sent straight from Japan.',
-    'hero_lede' => 'Skip the proxy fees and the Pokémon Center lottery. Order booster boxes, singles, PSA slabs and One Piece cards from our stock in Japan, see the import duty before you pay, and follow your parcel all the way to your door.',
+    'hero_title' => 'Pokémon & One Piece cards for sale, shipped from Japan.',
+    'hero_lede' => 'Japanese and English Pokémon cards and One Piece cards from our own stock in Japan: booster boxes, Elite Trainer Boxes, rare singles and PSA slabs. No proxy fees, no Pokémon Center lottery, the import duty shown before you pay, and tracking all the way to your door.',
     'footer_blurb' => 'Toramori (トラモリ) is an independent card shop in Japan. Tora means tiger and mori means to guard: we look after your order from our shelf to your door.',
-    'home_seo_title' => 'Japanese Pokémon Cards & Booster Boxes from Japan | Toramori',
-    'home_seo_desc' => 'Buy Japanese and English Pokémon booster boxes, singles, PSA graded cards and One Piece cards from Japan. No proxy, no lottery, duty shown at checkout.',
-    'home_intro' => '## Buy Japanese Pokémon cards online, straight from Japan
+    'home_seo_title' => 'Japanese Pokémon & One Piece Cards for Sale',
+    'home_seo_desc' => 'Pokémon and One Piece cards for sale from Japan, Japanese and English: booster boxes, ETBs, rare singles and PSA slabs. No proxy, duty shown at checkout.',
+    'home_intro' => '## Buy Pokémon and One Piece cards online, straight from Japan
 
 {brand} is a card shop in Japan that ships worldwide. We stock Japanese and English Pokémon cards and the One Piece Card Game: sealed booster boxes, Elite Trainer Boxes, single cards and PSA graded slabs. You buy from our own stock at the price on the page. No proxy service, no Pokémon Center lottery, no Japanese address.
 

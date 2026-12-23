@@ -673,44 +673,127 @@ function order_import_note($o){
     <?php else: ?><small style="font-size:12.5px"><?= h(($o['import_note'] ?? '') !== '' ? $o['import_note'] : 'Import duty and taxes are not included.') ?> <a href="<?= h($cp) ?>">Details</a></small><?php endif; ?>
   </div>
 <?php }
+/* ---------------- the order email you receive ----------------
+   Sent to the order address in Settings for every new order: an HTML email in sections (what to do next, customer,
+   delivery, products with photos and prices, totals, payment, notes) with a plain-text copy for mail apps that
+   don't show HTML. Tables and inline styles only, so it reads the same in Gmail, Outlook and Apple Mail. */
+const OMAIL_C = ['head'=>'#0B0F19', 'headtx'=>'#FFFFFF', 'acc'=>'#1D4ED8', 'acctx'=>'#FFFFFF', 'soft'=>'#EEF3FE'];
+function omail_prod_info($l){
+  $p = !empty($l['id']) ? product($l['id']) : null;
+  $info = []; $img = ''; $link = '';
+  if($p){
+    if(function_exists('ptype') && defined('PTYPES')) $info[] = PTYPES[ptype($p)][0] ?? '';
+    foreach(['lang','set','cond'] as $k) if(($p[$k] ?? '') !== '') $info[] = (string)$p[$k];
+    if(!empty($p['card']['no'])) $info[] = 'No. '.$p['card']['no'].(!empty($p['card']['rarity']) ? ' · '.$p['card']['rarity'] : '');
+    $info[] = ['in'=>'In stock', 'low'=>'Low stock', 'pre'=>'Preorder', 'out'=>'Sold out'][$p['status'] ?? ''] ?? '';
+    if(($p['weight'] ?? 0) > 0) $info[] = rtrim(rtrim(number_format((float)$p['weight'] * $l['qty'], 2), '0'), '.').' kg total';
+    if($ph = photos($p['id'])) $img = rtrim($GLOBALS['CONFIG']['domain'], '/').'/'.thumb($ph[0], 300);
+    $link = abs_url('product', ['id'=>$p['id']]);
+  }
+  return [array_values(array_filter($info, fn($x)=>$x !== '')), $img, $link];
+}
+function order_mail_owner($o){
+  global $CONFIG;
+  $C = OMAIL_C; $e = fn($s)=>htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
+  $n_items = array_sum(array_column($o['lines'], 'qty'));
+  $ship_txt = empty($o['free_shipping']) ? $o['shipping'] : ((float)$o['shipping_usd'] == 0 ? 'Free' : $o['shipping'].' (free Standard applied, Express difference only)');
+  $admin = rtrim($CONFIG['domain'], '/').'/admin.php?'.http_build_query(['v'=>'order', 'ref'=>$o['ref']]);
+  $btc = $o['btc'] ?? null;
+  $todo = $btc ? (!empty($btc['sats']) ? 'Paid by Bitcoin on the site. You get a receipt email when the payment is seen on the blockchain and another when it confirms. No payment details to send.'
+                                       : 'Bitcoin on the site. The price feeds did not answer, so the customer’s order page shows the amount once they do. You get a receipt email when the payment is seen.')
+              : 'Send '.$o['name'].' the payment details for '.$o['payment_label'].' within '.(int)$CONFIG['reply_hours'].' hours. Their stock is held for '.(int)$CONFIG['hold_hours'].' hours.';
+  $addr = array_values(array_filter([$o['address1'], $o['address2'] ?? '', trim($o['city'].', '.($o['region'] ?? '').' '.$o['postcode'], ', '), $o['country_name']], fn($x)=>trim($x) !== ''));
+
+  /* plain text */
+  $t  = "NEW ORDER {$o['ref']}  ·  {$o['total']} {$o['currency']}  ·  $n_items item".($n_items == 1 ? '' : 's')."\n".str_repeat('=', 64)."\n\n";
+  $t .= "WHAT TO DO\n  ".wordwrap($todo, 90, "\n  ")."\n\n";
+  $t .= "ORDER\n  Reference: {$o['ref']}\n  Placed:    {$o['time']}\n  Payment:   {$o['payment_label']}\n  Currency:  {$o['currency']}\n\n";
+  $t .= "CUSTOMER\n  Name:      {$o['name']}\n".(trim($o['company'] ?? '') !== '' ? "  Company:   {$o['company']}\n" : '')."  Email:     {$o['email']}\n  Phone:     ".($o['phone'] ?: '—')."\n".(($o['ip'] ?? '') !== '' ? "  IP:        {$o['ip']}\n" : '')."\n";
+  $t .= "DELIVER TO\n  ".implode("\n  ", $addr)."\n  Method:    {$o['ship_label']}\n  Zone:      {$o['ship_zone']}\n\n";
+  $t .= "PRODUCTS\n";
+  foreach($o['lines'] as $i=>$l){
+    [$info, , $link] = omail_prod_info($l);
+    $t .= '  '.($i + 1).". {$l['name']}\n     SKU {$l['sku']}".($info ? ' · '.implode(' · ', $info) : '')."\n     {$l['qty']} × {$l['unit']} = {$l['total']}\n".($link ? "     $link\n" : '');
+  }
+  $t .= "\nTOTALS\n  Goods:     {$o['goods']}\n  Shipping:  $ship_txt\n";
+  foreach($o['duty_lines'] ?? [] as $dl) $t .= '  '.ucfirst($dl[0]).': '.$dl[2]."\n";
+  $t .= "  TOTAL:     {$o['total']} ({$o['currency']})\n".import_text($o, '  ')."\n";
+  if($btc){ $t .= "BITCOIN\n  Address:   {$btc['address']}\n".(!empty($btc['sats']) ? '  Amount:    '.btc_amount($btc['sats'])." BTC (1 BTC = \${$btc['rate']}, {$btc['rate_source']})\n" : '')."\n"; }
+  if(trim($o['notes'] ?? '') !== '') $t .= "CUSTOMER NOTES\n  ".wordwrap($o['notes'], 90, "\n  ")."\n\n";
+  $t .= "Open the order in admin: $admin\nReply to this email to write to the customer.\n";
+
+  /* HTML */
+  $sec = fn($title)=>'<tr><td style="padding:26px 28px 8px"><div style="font:700 11px/1.4 Arial,Helvetica,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:'.$C['acc'].'">'.$e($title).'</div></td></tr>';
+  $kv = function($rows) use($e){
+    $h = '<tr><td style="padding:0 28px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">';
+    foreach($rows as [$k, $v, $raw]) $h .= '<tr><td style="padding:7px 0;border-bottom:1px solid #ECE8E1;width:34%;font:13px/1.5 Arial,Helvetica,sans-serif;color:#6B655C;vertical-align:top">'.$e($k).'</td><td style="padding:7px 0;border-bottom:1px solid #ECE8E1;font:14px/1.5 Arial,Helvetica,sans-serif;color:#1A1712;vertical-align:top">'.($raw ? $v : $e($v)).'</td></tr>';
+    return $h.'</table></td></tr>';
+  };
+  $h  = '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>New order '.$e($o['ref']).'</title></head>';
+  $h .= '<body style="margin:0;padding:0;background:#F3F1ED"><div style="display:none;max-height:0;overflow:hidden">'.$e($o['name'].' · '.$o['country_name'].' · '.$n_items.' items · '.$o['total']).'</div>';
+  $h .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F3F1ED"><tr><td align="center" style="padding:24px 12px">';
+  $h .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:660px;background:#FFFFFF;border-radius:10px;overflow:hidden;border:1px solid #E4DFD6">';
+  /* header */
+  $h .= '<tr><td style="background:'.$C['head'].';padding:22px 28px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>';
+  $h .= '<td style="font:700 15px/1.3 Arial,Helvetica,sans-serif;color:'.$C['headtx'].'">'.$e($CONFIG['brand']).'<div style="font:12px/1.5 Arial,Helvetica,sans-serif;opacity:.75">New order received</div></td>';
+  $h .= '<td align="right" style="font:700 13px/1.3 Arial,Helvetica,sans-serif;color:'.$C['headtx'].'">'.$e($o['ref']).'<div style="font:12px/1.5 Arial,Helvetica,sans-serif;opacity:.75">'.$e($o['time']).'</div></td></tr></table></td></tr>';
+  /* total + action */
+  $h .= '<tr><td style="padding:26px 28px 6px"><div style="font:13px/1.4 Arial,Helvetica,sans-serif;color:#6B655C">Order total</div><div style="font:700 34px/1.15 Arial,Helvetica,sans-serif;color:#1A1712">'.$e($o['total']).' <span style="font-size:15px;color:#6B655C;font-weight:400">'.$e($o['currency']).'</span></div>';
+  $h .= '<div style="font:14px/1.5 Arial,Helvetica,sans-serif;color:#3A352E;margin-top:4px">'.$n_items.' item'.($n_items == 1 ? '' : 's').' · '.$e($o['payment_label']).' · '.$e($o['country_name']).'</div></td></tr>';
+  $h .= '<tr><td style="padding:14px 28px 4px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="background:'.$C['soft'].';border-left:4px solid '.$C['acc'].';padding:14px 16px;font:14px/1.55 Arial,Helvetica,sans-serif;color:#1A1712"><b>What to do next:</b> '.$e($todo).'</td></tr></table></td></tr>';
+  $h .= '<tr><td style="padding:16px 28px 0"><a href="'.$e($admin).'" style="display:inline-block;background:'.$C['acc'].';color:'.$C['acctx'].';font:700 14px/1 Arial,Helvetica,sans-serif;text-decoration:none;padding:14px 20px;border-radius:6px;margin-top:8px">Open order in admin</a>&nbsp; <a href="mailto:'.$e($o['email']).'?subject='.rawurlencode('Your order '.$o['ref']).'" style="display:inline-block;color:#1A1712;font:700 14px/1 Arial,Helvetica,sans-serif;text-decoration:none;padding:13px 18px;border-radius:6px;border:1px solid #CFC8BC;margin-top:8px">Email the customer</a></td></tr>';
+  /* customer */
+  $h .= $sec('Customer');
+  $rows = [['Name', $o['name'], false]];
+  if(trim($o['company'] ?? '') !== '') $rows[] = ['Company', $o['company'], false];
+  $rows[] = ['Email', '<a href="mailto:'.$e($o['email']).'" style="color:#1A1712">'.$e($o['email']).'</a>', true];
+  $rows[] = ['Phone', $o['phone'] ? '<a href="tel:'.$e(preg_replace('/[^0-9+]/', '', $o['phone'])).'" style="color:#1A1712">'.$e($o['phone']).'</a>' : '—', true];
+  if(($o['ip'] ?? '') !== '') $rows[] = ['IP address', $o['ip'], false];
+  $h .= $kv($rows);
+  /* delivery */
+  $h .= $sec('Delivery');
+  $h .= $kv([['Ship to', implode('<br>', array_map($e, $addr)), true], ['Method', $o['ship_label'], false], ['Shipping zone', $o['ship_zone'], false]]);
+  /* products */
+  $h .= $sec('Products ('.$n_items.')');
+  $h .= '<tr><td style="padding:0 28px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">';
+  foreach($o['lines'] as $l){
+    [$info, $img, $link] = omail_prod_info($l);
+    $nm = $link ? '<a href="'.$e($link).'" style="color:#1A1712;text-decoration:none">'.$e($l['name']).'</a>' : $e($l['name']);
+    $h .= '<tr><td width="76" style="padding:12px 12px 12px 0;border-bottom:1px solid #ECE8E1;vertical-align:top">'.($img ? '<img src="'.$e($img).'" width="64" alt="" style="display:block;width:64px;height:auto;border-radius:4px;border:1px solid #ECE8E1;background:#F7F5F1">' : '<div style="width:64px;height:64px;border-radius:4px;background:#F3F1ED"></div>').'</td>';
+    $h .= '<td style="padding:12px 0;border-bottom:1px solid #ECE8E1;vertical-align:top;font:14px/1.45 Arial,Helvetica,sans-serif;color:#1A1712"><b>'.$nm.'</b>';
+    $h .= '<div style="font:12px/1.55 Arial,Helvetica,sans-serif;color:#6B655C;margin-top:3px">SKU '.$e($l['sku']).($info ? ' · '.$e(implode(' · ', $info)) : '').'</div>';
+    $h .= '<div style="font:13px/1.5 Arial,Helvetica,sans-serif;color:#3A352E;margin-top:4px">'.(int)$l['qty'].' × '.$e($l['unit']).'</div></td>';
+    $h .= '<td align="right" style="padding:12px 0 12px 12px;border-bottom:1px solid #ECE8E1;vertical-align:top;white-space:nowrap;font:700 14px/1.45 Arial,Helvetica,sans-serif;color:#1A1712">'.$e($l['total']).'</td></tr>';
+  }
+  $h .= '</table></td></tr>';
+  /* totals */
+  $h .= '<tr><td style="padding:14px 28px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font:14px/1.5 Arial,Helvetica,sans-serif;color:#3A352E">';
+  $tr = fn($k, $v, $b=false)=>'<tr><td style="padding:4px 0'.($b ? ';border-top:2px solid #1A1712;padding-top:10px;font-weight:700;color:#1A1712;font-size:16px' : '').'">'.$e($k).'</td><td align="right" style="padding:4px 0'.($b ? ';border-top:2px solid #1A1712;padding-top:10px;font-weight:700;color:#1A1712;font-size:16px' : '').'">'.$e($v).'</td></tr>';
+  $h .= $tr('Goods', $o['goods']).$tr('Shipping', $ship_txt);
+  foreach($o['duty_lines'] ?? [] as $dl) $h .= $tr(ucfirst($dl[0]), $dl[2]);
+  $h .= $tr('Total ('.$o['currency'].')', $o['total'], true).'</table>';
+  $h .= '<div style="font:12.5px/1.55 Arial,Helvetica,sans-serif;color:#6B655C;margin-top:8px">'.nl2br($e(trim(import_text($o)))).'</div></td></tr>';
+  /* payment */
+  $h .= $sec('Payment');
+  $prow = [['Method', $o['payment_label'], false]];
+  if($btc){ $prow[] = ['Bitcoin address', $btc['address'], false]; if(!empty($btc['sats'])) $prow[] = ['Amount', btc_amount($btc['sats']).' BTC (1 BTC = $'.$btc['rate'].', '.$btc['rate_source'].')', false]; }
+  else $prow[] = ['Status', 'Waiting for you to send payment details', false];
+  $h .= $kv($prow);
+  if(trim($o['notes'] ?? '') !== ''){ $h .= $sec('Customer notes'); $h .= '<tr><td style="padding:0 28px"><div style="background:#F7F5F1;padding:14px 16px;border-radius:6px;font:14px/1.55 Arial,Helvetica,sans-serif;color:#1A1712">'.nl2br($e($o['notes'])).'</div></td></tr>'; }
+  $h .= '<tr><td style="padding:26px 28px;font:12px/1.6 Arial,Helvetica,sans-serif;color:#8A8378">Reply to this email to write to '.$e($o['name']).'. This order is also saved in admin under Orders.</td></tr>';
+  $h .= '</table></td></tr></table></body></html>';
+  $subj = "New order {$o['ref']} · {$o['total']} · ".$o['name'].' ('.$o['country_name'].')';
+  return [$t, $h, $subj];
+}
+
 function send_order_mail($order){
   global $CONFIG;
-  $body  = "NEW ORDER  {$order['ref']}\n";
-  $body .= str_repeat('=',50)."\n\n";
-  $body .= "PAYMENT METHOD CHOSEN: {$order['payment_label']}\n";
-  if(!empty($order['btc'])){
-    $b = $order['btc'];
-    $body .= !empty($b['sats'])
-      ? "-> Paid by Bitcoin on the site: ".btc_amount($b['sats'])." BTC to {$b['address']}\n   (1 BTC = \${$b['rate']} from {$b['rate_source']}). You'll get a receipt email when the payment\n   is seen on the blockchain, and another when it confirms. No need to send payment details.\n\n"
-      : "-> Paid by Bitcoin on the site to {$b['address']}. The BTC price feeds didn't answer, so the customer's\n   order page will show the amount once they do. You'll get a receipt email when the payment is seen.\n\n";
-  } else $body .= "-> Send payment details to this customer manually.\n\n";
-  $body .= "CONTACT\n";
-  $body .= "  Name:    {$order['name']}\n";
-  $body .= "  Company: {$order['company']}\n";
-  $body .= "  Email:   {$order['email']}\n";
-  $body .= "  Phone:   {$order['phone']}\n\n";
-  $body .= "SHIP TO\n";
-  $body .= "  {$order['address1']}\n";
-  if($order['address2']) $body .= "  {$order['address2']}\n";
-  $body .= "  {$order['city']}, {$order['region']} {$order['postcode']}\n";
-  $body .= "  {$order['country_name']}\n\n";
-  $body .= "ITEMS\n";
-  foreach($order['lines'] as $l){
-    $body .= sprintf("  %-46s %4d x %10s = %10s\n",
-      $l['name'].' ('.$l['sku'].')', $l['qty'], $l['unit'], $l['total']);
-  }
   /* free shipping over the threshold: Standard is free, Express costs only the difference */
   $ship_txt = empty($order['free_shipping']) ? $order['shipping']
             : ((float)$order['shipping_usd'] == 0 ? 'Free' : $order['shipping'].' (free Standard shipping applied: Express difference only)');
-  $body .= "\n  GOODS:    {$order['goods']}\n";
-  $body .= "  SHIPPING: $ship_txt ({$order['ship_zone']}, {$order['ship_label']})\n";
-  foreach($order['duty_lines'] ?? [] as $dl) $body .= "  ".strtoupper($dl[0]).": {$dl[2]}\n";
-  $body .= "  TOTAL:    {$order['total']} ({$order['currency']})\n";
-  $body .= import_text($order, '  ')."\n";
-  if($order['notes']) $body .= "NOTES\n  {$order['notes']}\n\n";
-  $body .= "Submitted: {$order['time']}\n";
 
-  $to_shop = shop_mail($CONFIG['order_email'], "New order {$order['ref']} — {$order['payment_label']}", $body, $order['email']);
+  [$otxt, $ohtml, $osubj] = order_mail_owner($order);
+  $to_shop = shop_mail($CONFIG['order_email'], $osubj, $otxt, $order['email'], $ohtml);
 
   /* customer confirmation */
   $c  = "Thank you — we have your order.\n\n";
@@ -1320,7 +1403,7 @@ $in_stock = array_values(array_filter($PRODUCTS, fn($p)=>!in_array($p['status'],
 <?php
 $org_id = rtrim($CONFIG['domain'], '/').'/#org';
 $graph = [
-  ['@type'=>'Organization','@id'=>$org_id,'name'=>$CONFIG['brand'],'legalName'=>trim(preg_replace('/\s*[(（].*$/u', '', $CONFIG['legal_name'])) ?: $CONFIG['legal_name'],
+  ['@type'=>'OnlineStore','@id'=>$org_id,'name'=>$CONFIG['brand'],'legalName'=>trim(preg_replace('/\s*[(（].*$/u', '', $CONFIG['legal_name'])) ?: $CONFIG['legal_name'],
    'alternateName'=>array_values(array_filter([$CONFIG['kanji'], $CONFIG['legal_name_ja'] ?? ''])),'url'=>abs_url('home'),'email'=>$CONFIG['email'],
    'logo'=>rtrim($CONFIG['domain'], '/').'/assets/'.(is_file(FK_ROOT.'/assets/logo-512.png') ? 'logo-512.png' : 'logo.svg'),
    'address'=>['@type'=>'PostalAddress','streetAddress'=>$CONFIG['address'],'addressCountry'=>'JP'],
@@ -2898,6 +2981,9 @@ fieldset.cosec>legend+*{clear:both}
       <details><summary><?= h($q_) ?></summary><div><?= rich($a_) ?></div></details>
       <?php endforeach; ?>
     </div>
+    <script type="application/ld+json"><?= json_encode(['@context'=>'https://schema.org','@type'=>'FAQPage','mainEntity'=>array_map(fn($x)=>
+      ['@type'=>'Question','name'=>$x[0],'acceptedAnswer'=>['@type'=>'Answer','text'=>trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags(rich($x[1])), ENT_QUOTES, 'UTF-8')))]], array_slice($hq_, 0, 7))],
+      JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_HEX_TAG) ?></script>
   </div></section>
   <?php endif; ?>
 

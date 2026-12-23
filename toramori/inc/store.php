@@ -99,7 +99,7 @@ function store_load(){
    replaced item is checked against the exact default it shipped with. Orders, reviews, payment methods,
    photos, stock status, visibility and anything else set in admin are never changed (version 24 takes off
    two rendered pictures that earlier versions put among the product photos themselves). */
-const CONTENT_VERSION = 30;
+const CONTENT_VERSION = 31;
 function content_upgrade($s, $d, $version){
   $new = array_column($d['guides'], null, 'slug');
   /* replace a guide with today's default, but only if it still matches the default it shipped with */
@@ -411,11 +411,7 @@ function content_upgrade($s, $d, $version){
        Elite Trainer Box into its product photos; take them off, with their small copies, but only while they are
        still exactly those files (a photo the owner uploaded in their place is kept) */
     $renders = ['fd217562424425fbfcfceea2bf6a4b1e', '79bfa822d4b638c7baabdcff455d4e65', '212bccf7752fe4de22f5b953603c527b'];
-    /* the rendered pictures themselves, which an update leaves behind on the server */
-    foreach(['elite-trainer-box', 'elite-trainer-box-contents', 'booster-pack'] as $n){
-      $f = FK_ROOT."/assets/site/pokemon-30th-celebration-{$n}.webp";
-      if(is_file($f) && in_array(md5_file($f), $renders, true)) @unlink($f);
-    }
+    /* (the pictures in assets/site are kept: the home page shows them again) */
     foreach(['', '-2'] as $suffix){
       $f = FK_ROOT."/assets/products/30th-celebration-elite-trainer-box{$suffix}.webp";
       if(!is_file($f) || !in_array(md5_file($f), $renders, true)) continue;
@@ -580,6 +576,10 @@ function content_upgrade($s, $d, $version){
   0 => 2,
   1 => 3,
 )) as $i_) if(!in_array($d['faqs'][$i_][0], $have_, true)) array_splice($s['faqs'], min($i_, count($s['faqs'] ?? [])), 0, [$d['faqs'][$i_]]);
+  }
+  if($version < 31){   /* December 2026: home page intro and search title name both Pokémon and One Piece cards; replaced only where still the old default */
+    foreach(['hero_title'=>'6d714b3540d8e8ccda6a68d4f80291bf', 'hero_lede'=>'cbcfb627b3bfaf9be83f0745a9f6ea86', 'home_seo_title'=>'63d7b550b8d0a58aa138f4c4d5a28bea', 'home_seo_desc'=>'465629e0f0f9c9fe716a39baa3515acb', 'home_intro'=>'e483fbd5b63c5b29656380107ff8fb9a'] as $k_=>$m_)
+      if(isset($d['settings'][$k_]) && md5((string)($s['settings'][$k_] ?? '')) === $m_) $s['settings'][$k_] = $d['settings'][$k_];
   }
   $s['settings']['content_version'] = CONTENT_VERSION;
   return $s;
@@ -753,18 +753,26 @@ function mail_header($s){ return preg_match('/[^\x20-\x7E]/', $s) ? '=?UTF-8?B?'
    (e.g. your mailbox provider), mail goes out through it and lands in inboxes more reliably;
    otherwise PHP's mail() is used, with the envelope sender (-f) set to the shop address so SPF
    checks line up (hosts that refuse -f get a second try without it). */
-function shop_mail($to, $subject, $body, $reply_to=''){
+function shop_mail($to, $subject, $body, $reply_to='', $html=''){
   $cfg = $GLOBALS['STORE']['settings'];
   $from = filter_var($cfg['email'], FILTER_VALIDATE_EMAIL) ? $cfg['email'] : $cfg['order_email'];
   $headers = array_values(array_filter([
     'From: '.mail_header($cfg['brand']).' <'.$from.'>',
     $reply_to ? 'Reply-To: '.$reply_to : '',
     'MIME-Version: 1.0',
-    'Content-Type: text/plain; charset=UTF-8',
-    'Content-Transfer-Encoding: quoted-printable',
   ]));
   $subject = mail_header($subject);
-  $body = quoted_printable_encode(str_replace("\n", "\r\n", str_replace("\r\n", "\n", $body)));   /* real line breaks, not =0A */
+  $qp = fn($t)=>quoted_printable_encode(str_replace("\n", "\r\n", str_replace("\r\n", "\n", $t)));   /* real line breaks, not =0A */
+  if($html !== ''){   /* HTML with the plain text alongside, for mail apps that don't show HTML */
+    $b = 'b'.bin2hex(random_bytes(12));
+    $headers[] = 'Content-Type: multipart/alternative; boundary="'.$b.'"';
+    $body = "--$b\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: quoted-printable\r\n\r\n".$qp($body)
+          ."\r\n--$b\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: quoted-printable\r\n\r\n".$qp($html)."\r\n--$b--\r\n";
+  } else {
+    $headers[] = 'Content-Type: text/plain; charset=UTF-8';
+    $headers[] = 'Content-Transfer-Encoding: quoted-printable';
+    $body = $qp($body);
+  }
   $GLOBALS['FK_MAIL_ERROR'] = '';
   if(trim($cfg['smtp_host'] ?? '') !== '') return smtp_send($cfg, $from, $to, $subject, $body, $headers);
   $ok = @mail($to, $subject, $body, implode("\r\n", $headers), '-f'.$from) || @mail($to, $subject, $body, implode("\r\n", $headers));

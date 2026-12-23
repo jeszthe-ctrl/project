@@ -12,13 +12,13 @@ if(!defined('FK_ROOT')){ http_response_code(404); exit; }
 return [
   'settings' => [
     'strip_text'    => 'Japanese booster boxes · English Elite Trainer Boxes · Bulk prices on every product',
-    'hero_title'    => 'Pokémon cards wholesale — English & Japanese, shipped worldwide from Japan.',
-    'hero_lede'     => 'Elite Trainer Boxes, Pokémon Center ETBs, booster boxes, Ultra-Premium Collections, Japanese booster boxes and One Piece Card Game for card shops, online stores and collectors. Bulk prices on every product: tap 4+, 6+ or 10+ and the lower price applies straight away. No account, no approval wait.',
+    'hero_title'    => 'Pokémon & One Piece cards wholesale, shipped worldwide from Japan.',
+    'hero_lede'     => 'English and Japanese Pokémon cards (Elite Trainer Boxes, Pokémon Center ETBs, booster boxes and Ultra-Premium Collections) and One Piece Card Game boxes for card shops, online stores and collectors. Bulk prices on every product: tap 4+, 6+ or 10+ and the lower price applies straight away. No account, no approval wait.',
     'footer_blurb'  => 'Independent distributor and reseller of authentic Japanese Pokémon TCG products, shipping wholesale orders worldwide from Japan to card shops, online retailers, tournament organizers and distributors.',
-    'home_seo_title'=> 'Pokémon Cards Wholesale: ETBs, Booster Boxes & UPCs',
-    'home_seo_desc' => 'Wholesale Pokémon cards shipped worldwide from Japan: English ETBs, Pokémon Center ETBs, booster boxes, UPCs, Japanese boxes and One Piece. Bulk prices.',
+    'home_seo_title'=> 'Pokémon & One Piece Cards Wholesale, Booster Boxes',
+    'home_seo_desc' => 'Pokémon and One Piece cards wholesale, shipped worldwide from Japan: English ETBs, Pokémon Center ETBs, booster boxes, UPCs and Japanese boxes. Bulk prices.',
     'home_intro'    => <<<'MD'
-## Wholesale Pokémon cards, shipped worldwide from Japan
+## Wholesale Pokémon and One Piece cards, shipped worldwide from Japan
 
 {brand} is an independent wholesale supplier of sealed Pokémon Trading Card Game and One Piece Card Game products, in English and Japanese. We supply card shops, online stores, box breakers, tournament organizers and collectors who buy by the box, with bulk prices on every product and tracked shipping to every country.
 
