@@ -94,6 +94,24 @@ Add the reviews customers send you in **Reviews**: their name as they agreed to 
 
 ## Design
 
+**Layout (December 2026).** Pokarumi has a layout of its own, built as a storehouse:
+
+- **Header:** the seal and wordmark sit in the middle. Search opens a full-width panel from the Search button, or by pressing `/`. Bulk quote, currency and Order are on the right, and the menu runs as a ribbon underneath.
+- **Hero:** a centred serif headline over five products fanned out in 3D. The fan opens as you scroll and turns toward the pointer. A row of figures sits below it.
+- **Home page, top to bottom:**
+  - "Six shelves, one storehouse": a grid of six tiles in different sizes.
+  - A carousel of new arrivals and preorders.
+  - "The catalogue, by format": a numbered list. Pointing at a line shows its photo.
+  - "Browse a shelf": tabs for English sealed, Japanese boxes, One Piece, and singles & slabs. All products are in the page, so search engines see every tab.
+  - The 30th Celebration feature.
+  - Reviews as quotations.
+  - "Four promises on every order", numbered 一 to 四.
+  - The ordering steps on a gold timeline.
+  - Questions and guides.
+- **Footer:** opens with POKARUMI in gold leaf and a band to join the restock list.
+- **Shop:** a centred title, format tabs, and a **Refine** button that opens the filters as a side drawer at every screen size. Product cards show the full price ladder when you point at them.
+- **Product page:** the photo stays in view while you scroll. About, Details, Shipping and Guides open and close in place.
+
 The Pokarumi storefront is black, calm and square: a storehouse, not a hype shop. Pages are near-black (#0A0A0B) with raised panels (#141416) and warm off-white text (#F4F0E8). **Gold leaf** (#D4B36F) is the premium accent: eyebrow labels such as "JAPAN DIRECT · 日本直送", 1px rules, language tags and the active filter. **Seal vermilion** (#E5533D) is kept for the seal and the one main action on a page (Add to order, Search, Cart). Links and info notes are pale indigo (#8FB0D9); green only ever means in stock. Corners are square (at most 4px), and cards and rows are separated by hairlines rather than shadows. The one ornament is the namako-kabe lattice, a 45° grid of fine lines, behind the hero, in menu feature tiles and where a product has no photo yet.
 
 Headlines and product names are set in Shippori Mincho, text in Zen Kaku Gothic New, and every price, quantity and count in IBM Plex Mono so price ladders line up. Product photos sit on a warm paper plate (#F1EDE5) inside the black cards, so photos with white backgrounds stay clean. The admin stays white.

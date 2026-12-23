@@ -41,6 +41,17 @@
       }
     }
 
+    /* the hero fan: the five products start stacked and open out as the page scrolls past the hero */
+    var fan = document.querySelector('[data-fan]');
+    if(fan && hasST){
+      var side = gsap.utils.toArray(fan.querySelectorAll('.vf:not(.vf-c)'));
+      var tl = gsap.timeline({ scrollTrigger: { trigger: fan, start: 'top 85%', end: 'center 40%', scrub: .6 } });
+      tl.from(side, { x: function(i, el){ return el.classList.contains('vf-l2') ? 220 : el.classList.contains('vf-l1') ? 110 : el.classList.contains('vf-r1') ? -110 : -220; },
+        z: -60, opacity: .25, ease: 'none' }, 0)
+        .from(fan.querySelector('.vf-c'), { y: 30, scale: .94, ease: 'none' }, 0);
+      undo.push(function(){ tl.scrollTrigger && tl.scrollTrigger.kill(); tl.kill(); gsap.set(side, { clearProps: 'all' }); });
+    }
+
     /* 3D tilt on mouse and trackpad only: the scene turns toward the pointer, a few degrees at most,
        and eases back when the pointer leaves. Its layers sit at different depths, so they move apart a little */
     if(c.fine) gsap.utils.toArray('[data-tilt]').forEach(function(el){

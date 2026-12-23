@@ -1390,8 +1390,8 @@ switch($page){
   case 'customs':
     $cname = $COUNTRIES[$ccode];
     $crumbs[] = ['Shipping & customs', 'shipping', []]; $crumbs[] = [$cname, '', []];
-    $page_title = 'Pokémon Cards to '.$cname.' from Japan: Shipping, Duty & Tax';
-    $page_desc  = 'Wholesale Pokémon cards shipped to '.$cname.' from Japan, tracked, in '.ship_days($STORE, $ccode, 'standard').'. Import charges: '.lcfirst(customs_brief($cr_ = customs_rule($STORE, $ccode))).($cr_ && !(isset($cr_['estimate']) && !$cr_['estimate']) ? ', estimated at checkout.' : '.');
+    $page_title = 'Card Delivery to '.$cname.' from Japan: Duty, Tax & Transit Times';
+    $page_desc  = 'Pokarumi to '.$cname.': sealed Pokémon and One Piece cards from our Japanese storehouse, tracked, in '.ship_days($STORE, $ccode, 'standard').'. Import charges: '.lcfirst(customs_brief($cr_ = customs_rule($STORE, $ccode))).($cr_ && !(isset($cr_['estimate']) && !$cr_['estimate']) ? ', estimated at checkout.' : '.');
     $h1 = 'Pokémon cards shipped to '.$cname;
     break;
   case 'guide':
@@ -3015,6 +3015,291 @@ footer .brand .kj{color:var(--kin)}
 /* the mobile buy bar */
 .stickybuy{background:rgba(10,10,11,.97);border-top:1px solid var(--line)}
 @media (prefers-reduced-motion:reduce){.card:hover,.mcard:hover{translate:none}}
+
+/* =====================================================================
+   POKARUMI VAULT LAYOUT. A storehouse, not a shop window: centred lockup with a menu
+   ribbon, search behind a button, a centred serif hero over a 3D fan of products,
+   a bento of ranges, a numbered catalogue ledger, shelves as tabs, a gold timeline,
+   expanding sections on the product page and a gold wordmark footer.
+   ===================================================================== */
+.strip .wrap{justify-content:center;text-align:center;gap:26px;min-height:32px}
+.strip .st{font-size:12px;letter-spacing:.04em}
+.strip a.sl{color:var(--kin)}
+
+/* header: menu and search on the left, the lockup in the middle, quote, currency and order on the right */
+header.vh{background:rgba(10,10,11,.96)}
+.vbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;min-height:84px}
+.vl{display:flex;align-items:center;gap:14px;min-width:0}
+.vh .tools{justify-content:flex-end;margin:0;gap:14px}
+.vbrand{justify-self:center;gap:12px}
+.vbrand svg.logo{width:46px;height:46px}
+.vbrand svg.word{height:20px}
+.vsbtn{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 16px 0 13px;background:transparent;border:1px solid var(--line2);border-radius:999px;
+  color:var(--ink2);font-size:13.5px;cursor:pointer;transition:border-color .2s,color .2s}
+.vsbtn:hover,.vsbtn[aria-expanded=true]{border-color:var(--kin);color:var(--ink)}
+.vlink{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;white-space:nowrap}
+.vlink:hover{color:var(--kin)}
+.vh .cartbtn{border-radius:999px;padding:9px 16px}
+.vh .cartbtn b{border-radius:999px}
+.vh form.search:not(.vs-form){display:none}
+.vsearch{position:absolute;left:0;right:0;top:100%;background:var(--card);border-bottom:1px solid var(--kin);padding:30px 0 26px;box-shadow:0 30px 60px -20px rgba(0,0,0,.9)}
+.vsearch[hidden]{display:none}
+html:not(.js) .vsearch[hidden]{display:block;position:static;box-shadow:none;padding:14px 0}
+.vs-form{max-width:760px;margin:0 auto;display:flex}
+.vs-form input{height:56px;font-size:18px;padding:0 22px;border-radius:999px 0 0 999px!important;background:var(--bg)!important;border:1px solid var(--line2)!important;border-right:0!important}
+.vs-form input:focus{border-color:var(--kin)!important}
+.vs-form button{border-radius:0 999px 999px 0!important;padding:0 28px!important;font-size:15px!important}
+.vs-pop{max-width:760px;margin:14px auto 0;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center}
+.vs-pop a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line2)}
+.vs-pop a:hover{color:var(--kin);border-color:var(--kin)}
+.vh .catbar{border-top:1px solid var(--hair)}
+.vh .catbar .wrap{justify-content:center;gap:4px}
+.vh .catbar .top{font-size:13px;letter-spacing:.08em;text-transform:uppercase;position:relative}
+.vh .catbar .top::after{content:"";position:absolute;left:14px;right:14px;bottom:6px;height:1px;background:var(--kin);transform:scaleX(0);transition:transform .25s var(--ease)}
+.vh .catbar .mi:hover>.top::after,.vh .catbar .top.on::after{transform:scaleX(1)}
+@media(max-width:1180px){.vl .vlink{display:none}}
+@media(max-width:1023px){.vbar{min-height:66px;grid-template-columns:auto 1fr auto}.vbrand{justify-self:center}.vh .tools .vlink{display:none}}
+@media(max-width:640px){.vsbtn span{display:none}.vsbtn{width:40px;padding:0;justify-content:center}.vbrand svg.logo{width:34px;height:34px}.vbrand svg.word{height:13px}.vbrand .kj{display:none}
+  .vbar{gap:8px}.vl{gap:6px}.vh .tools{gap:6px}.vh select.pick{display:none}.vsearch{padding:18px 0}.vs-form input{height:50px;font-size:16px}}
+
+/* the hero: centred copy, a fan of five products in 3D, then the figures */
+.vhero{position:relative;overflow:hidden;padding:76px 0 0;text-align:center;
+  background:radial-gradient(60% 55% at 50% 72%,rgba(212,179,111,.14),transparent 70%),
+    repeating-linear-gradient(45deg,transparent 0 23px,rgba(212,179,111,.045) 23px 24px),
+    repeating-linear-gradient(-45deg,transparent 0 23px,rgba(212,179,111,.045) 23px 24px),var(--bg)}
+.vhero::after{content:"";position:absolute;inset:auto 0 0;height:160px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.vh-copy{position:relative;z-index:2}
+.vhero .ey{color:var(--kin)}
+.vhero h1{font-family:var(--display);font-weight:500;font-size:clamp(42px,6.2vw,88px);line-height:1.04;letter-spacing:-.01em;max-width:13ch;margin:16px auto 0}
+.vhero .h1k{display:block;font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+.vhero .lede{max-width:62ch;margin:22px auto 0;color:var(--ink2);font-size:16.5px}
+.vhero .hero-cta{justify-content:center;margin-top:30px}
+.vfan{position:relative;z-index:1;height:clamp(260px,34vw,470px);margin-top:30px;perspective:1500px}
+.vf-in{position:relative;width:min(1160px,100%);height:100%;margin:0 auto;transform-style:preserve-3d}
+.vf{position:absolute;bottom:13%;left:50%;translate:-50% 0;display:block;background:var(--plate);padding:12px;
+  box-shadow:0 40px 60px -28px rgba(0,0,0,.95),0 0 0 1px rgba(212,179,111,.35);transform-style:preserve-3d}
+.vf img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.vf-c{width:min(31%,360px);height:82%;z-index:5;bottom:9%}
+.vf-l1,.vf-r1{width:min(20%,230px);height:58%;z-index:4}
+.vf-l2,.vf-r2{width:min(15%,180px);height:44%;z-index:3;bottom:18%}
+.vf-l1{left:29%;transform:rotateY(26deg)}.vf-r1{left:71%;transform:rotateY(-26deg)}
+.vf-l2{left:13.5%;transform:rotateY(36deg)}.vf-r2{left:86.5%;transform:rotateY(-36deg)}
+.vf:hover{box-shadow:0 40px 60px -28px rgba(0,0,0,.95),0 0 0 1px var(--kin)}
+.vf-glow{position:absolute;left:50%;top:44%;width:62%;height:70%;translate:-50% -50%;background:radial-gradient(closest-side,rgba(212,179,111,.28),transparent);filter:blur(10px)}
+.vf-floor{position:absolute;left:8%;right:8%;bottom:8%;height:1px;background:linear-gradient(90deg,transparent,rgba(212,179,111,.7),transparent)}
+.vstats{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 0;border-top:1px solid rgba(212,179,111,.45);border-bottom:1px solid var(--line)}
+.vstats>div{padding:20px 18px 22px;text-align:center}
+.vstats>div+div{border-left:1px solid var(--line)}
+.vstats dt{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.vstats dd{margin:6px 0 0;font-family:var(--display);font-size:clamp(26px,2.6vw,36px);color:var(--ink);line-height:1}
+@media(max-width:760px){.vhero{padding-top:44px}.vfan{height:250px;margin-top:22px}.vf{padding:7px}.vf-l2,.vf-r2{display:none}
+  .vf-c{width:44%;height:80%}.vf-l1,.vf-r1{width:28%;height:56%}.vf-l1{left:20%}.vf-r1{left:80%}
+  .vstats{grid-template-columns:repeat(2,minmax(0,1fr))}.vstats>div:nth-child(3){border-left:0}.vstats>div:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* section heads: centred with a short gold rule, or a row with a link on the right */
+.vhead{text-align:center;max-width:760px;margin:0 auto 38px}
+.vhead .ey{color:var(--kin)}
+.vhead h2{font-family:var(--display);font-weight:500;font-size:clamp(30px,3.5vw,48px);line-height:1.1;margin-top:10px}
+.vhead h2::after{content:"";display:block;width:44px;height:1px;background:var(--kin);margin:20px auto 0}
+.vhead p{color:var(--muted);margin-top:16px}
+.vhead p a{color:var(--ink2)}
+.vhead-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;text-align:left;max-width:none}
+.vhead-row h2::after{margin-left:0}
+.vhead-row>a,.vhead-row .car-nav>a{color:var(--kin);font-size:14px;text-decoration:none;white-space:nowrap}
+.vhead-row p{max-width:62ch}
+@media(max-width:760px){.vhead-row{flex-direction:column;align-items:flex-start}}
+
+/* the collection: a bento of six unequal tiles */
+.vbento{padding-top:96px}
+.bento{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:252px;gap:14px}
+.bx{position:relative;background:var(--card);border:1px solid var(--line);transition:border-color .3s}
+.bx:hover{border-color:rgba(212,179,111,.6)}
+.bx-in{position:relative;height:100%;transform-style:preserve-3d}
+.bx-ph{position:absolute;top:12px;right:12px;bottom:12px;width:46%;background:var(--plate);overflow:hidden}
+.bx-ph img{width:100%;height:100%;object-fit:contain;padding:16px;mix-blend-mode:multiply;transition:transform .6s var(--ease)}
+.bx:hover .bx-ph img{transform:scale(1.05)}
+.bx-t{position:absolute;left:22px;bottom:20px;width:calc(54% - 40px);display:flex;flex-direction:column;gap:6px}
+.bx-n{font-family:var(--mono);font-size:11.5px;color:var(--kin);letter-spacing:.04em}
+.bx h3{font-family:var(--display);font-weight:500;font-size:24px;line-height:1.15}
+.bx h3 a{text-decoration:none}
+.bx h3 a::after{content:"";position:absolute;inset:0;z-index:2}
+.bx p{font-size:13.5px;color:var(--muted);line-height:1.5}
+.bx-go{display:inline-flex;align-items:center;gap:6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-top:4px}
+.bx-go svg{width:16px;height:16px;transition:transform .25s}
+.bx:hover .bx-go{color:var(--kin)}.bx:hover .bx-go svg{transform:translateX(4px)}
+.bx1{grid-column:1/3;grid-row:1/3}
+.bx1 .bx-ph{left:12px;width:auto;bottom:auto;height:calc(100% - 170px)}
+.bx1 .bx-t{width:calc(100% - 44px)}
+.bx1 h3{font-size:36px}
+.bx2{grid-column:3/5;grid-row:1}.bx5{grid-column:1/3;grid-row:3}.bx6{grid-column:3/5;grid-row:3}
+.bx3{grid-column:3;grid-row:2}.bx4{grid-column:4;grid-row:2}
+.bx3 .bx-ph,.bx4 .bx-ph{left:12px;width:auto;bottom:auto;height:calc(100% - 96px)}.bx3 .bx-ph img,.bx4 .bx-ph img{padding:8px}
+.bx3 .bx-t,.bx4 .bx-t{width:calc(100% - 44px)}
+.bx3 p,.bx4 p{display:none}
+@media(max-width:1023px){.bento{grid-auto-rows:210px}.bx h3{font-size:21px}.bx1 h3{font-size:30px}}
+@media(max-width:760px){.vbento{padding-top:64px}.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:10px}.bx{height:210px}
+  .bx1{grid-column:1/3;grid-row:auto;height:320px}.bx2,.bx3,.bx4,.bx5{grid-column:auto;grid-row:auto}.bx6{grid-column:1/3;grid-row:auto}
+  .bx2 .bx-ph,.bx5 .bx-ph{left:12px;width:auto;bottom:auto;height:calc(100% - 112px)}.bx2 .bx-t,.bx5 .bx-t{width:calc(100% - 32px)}.bx2 p,.bx5 p{display:none}
+  .bx-t{left:14px;bottom:14px}.bx h3{font-size:18px}.bx1 h3{font-size:26px}.bx-go{display:none}}
+
+/* new in: a carousel with arrows */
+.car-nav{display:flex;align-items:center;gap:10px}
+.car-nav>a{margin-right:10px}
+.car-b{width:44px;height:44px;display:grid;place-items:center;background:transparent;border:1px solid var(--line2);border-radius:50%;color:var(--ink);cursor:pointer;transition:border-color .2s,color .2s}
+.car-b:hover{border-color:var(--kin);color:var(--kin)}.car-b svg{width:20px;height:20px}
+.car{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 4*16px)/5);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding:2px 0 14px;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.car>.mcard{scroll-snap-align:start}
+.car:focus-visible{outline:1px solid var(--kin);outline-offset:6px}
+@media(max-width:1023px){.car{grid-auto-columns:calc((100% - 2*16px)/3.2)}}
+@media(max-width:640px){.car{grid-auto-columns:62%;gap:10px}.car-b{display:none}}
+
+/* the ledger: a numbered list of formats, with the photo of the one under the pointer */
+.vi-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:start}
+.vi-side{position:sticky;top:150px}
+.vi-side .ey{color:var(--kin)}
+.vi-side h2{font-family:var(--display);font-weight:500;font-size:clamp(30px,3.4vw,46px);line-height:1.1;margin-top:10px}
+.vi-side p{color:var(--muted);margin-top:14px;max-width:44ch}
+.vi-frame{position:relative;aspect-ratio:4/3;margin-top:30px;background:var(--plate);box-shadow:0 0 0 1px rgba(212,179,111,.35)}
+.vi-img{position:absolute;inset:0;opacity:0;transition:opacity .4s}
+.vi-img.on{opacity:1}
+.vi-img img{width:100%;height:100%;object-fit:contain;padding:28px;mix-blend-mode:multiply}
+.vi-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line2)}
+.vi-list a{display:grid;grid-template-columns:52px 0 minmax(0,1fr) auto 22px;align-items:center;gap:0 14px;padding:19px 4px;border-bottom:1px solid var(--line);
+  text-decoration:none;transition:padding .25s var(--ease),color .2s,background .2s}
+.vi-list a:hover,.vi-list a:focus-visible{padding-left:16px;color:var(--kin);background:linear-gradient(90deg,rgba(212,179,111,.06),transparent)}
+.vi-n{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.vi-th{display:block;width:0;height:0;overflow:hidden}
+.vi-t{font-family:var(--display);font-size:22px;line-height:1.2}
+.vi-c{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.vi-list svg{width:20px;height:20px;transition:transform .25s}
+.vi-list a:hover svg{transform:translateX(4px)}
+@media(max-width:900px){.vi-grid{grid-template-columns:1fr;gap:26px}.vi-side{position:static}.vi-frame{display:none}
+  .vi-list a{grid-template-columns:34px 52px minmax(0,1fr) auto 18px;padding:12px 2px}.vi-th{width:52px;height:52px;background:var(--plate)}
+  .vi-th img{width:100%;height:100%;object-fit:contain;padding:4px;mix-blend-mode:multiply}.vi-t{font-size:18px}}
+
+/* shelves: one section with a tab per range */
+.vtabs{display:flex;justify-content:flex-start;gap:4px;border-bottom:1px solid var(--line);margin:-8px 0 30px;overflow-x:auto;scrollbar-width:none}
+.vtabs button{position:relative;background:none;border:0;padding:14px 20px;color:var(--muted);font-size:14px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.vtabs button:hover{color:var(--ink)}
+.vtabs button[aria-selected=true]{color:var(--ink)}
+.vtabs button[aria-selected=true]::after{content:"";position:absolute;left:16px;right:16px;bottom:-1px;height:2px;background:var(--kin)}
+html:not(.js) .vtabs{display:none}
+html.js .vpanel[data-off]{display:none}
+html:not(.js) .vpanel+.vpanel{margin-top:48px}
+.vp-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:8px 22px;margin-bottom:20px}
+.vp-head h3{font-family:var(--display);font-weight:500;font-size:24px}
+.vp-head p{color:var(--muted);font-size:14.5px}
+.vp-head a{color:var(--kin);font-size:14px;text-decoration:none;white-space:nowrap}
+.vpanel .mrail{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.vpanel .mrail .mcard:nth-child(n+5){display:flex}
+@media(max-width:1100px){.vpanel .mrail{grid-template-columns:repeat(3,minmax(0,1fr))}.vpanel .mrail .mcard:nth-child(n+7){display:none}}
+@media(max-width:760px){.vtabs{justify-content:flex-start}.vp-head{grid-template-columns:1fr}.vpanel .mrail .mcard:nth-child(n){display:flex}}
+
+/* the standard: four promises numbered in kanji */
+.vstd-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(212,179,111,.45)}
+.vstd-list li{padding:30px 26px 6px 0;display:flex;flex-direction:column;gap:10px}
+.vstd-list li+li{padding-left:26px;border-left:1px solid var(--line)}
+.vs-n{font-family:var(--display);font-size:46px;line-height:1;color:var(--kin)}
+.vstd-list b{font-family:var(--display);font-weight:500;font-size:21px;line-height:1.25}
+.vstd-list span:last-child{color:var(--muted);font-size:14.5px}
+.vstd-list a{color:var(--ink2)}
+@media(max-width:900px){.vstd-list{grid-template-columns:repeat(2,minmax(0,1fr))}.vstd-list li:nth-child(3){border-left:0;padding-left:0}.vstd-list li:nth-child(n+3){border-top:1px solid var(--line);margin-top:20px}}
+@media(max-width:560px){.vstd-list{grid-template-columns:1fr}.vstd-list li{padding-left:0!important;border-left:0!important}.vstd-list li+li{border-top:1px solid var(--line);margin-top:14px}}
+
+/* the journey: the four steps on a gold line */
+.vtime .steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.vtime .steps::before{content:"";position:absolute;left:22px;right:22px;top:22px;height:1px;background:linear-gradient(90deg,var(--kin),rgba(212,179,111,.25))}
+.vtime .steps>div{position:relative;border:0!important;padding:0!important}
+.vtime .steps .n{position:relative;z-index:1;width:44px!important;height:44px!important;display:grid!important;place-items:center;border:1px solid var(--kin);border-radius:50%;background:var(--bg)!important;
+  color:var(--kin)!important;font-family:var(--mono);font-size:13px!important;margin-bottom:20px!important}
+.vtime .steps h3{font-family:var(--display);font-weight:500;font-size:21px}
+.vtime .steps p{margin-top:8px}
+@media(max-width:900px){.vtime .steps{grid-template-columns:1fr;gap:26px}.vtime .steps::before{left:22px;right:auto;top:22px;bottom:22px;width:1px;height:auto;background:linear-gradient(var(--kin),rgba(212,179,111,.2))}
+  .vtime .steps>div{padding-left:66px!important}.vtime .steps .n{position:absolute!important;left:0;top:0}}
+
+/* reviews: quotation cards with a gold mark */
+.vquote .revs .rev{position:relative;background:transparent;border:0;border-top:1px solid var(--line2);border-radius:0;padding:34px 0 0}
+.vquote .revs .rev::before{content:"“";position:absolute;top:-6px;left:0;font-family:var(--display);font-size:64px;line-height:1;color:var(--kin)}
+.vquote .rev p{font-family:var(--display);font-size:18px;line-height:1.6;color:var(--ink)}
+
+/* questions and guides */
+.vfaq .faqlist{max-width:860px;margin:0 auto}
+.vguides .gcards{gap:0;border-top:1px solid var(--line2)}
+.vguides .gcards a{background:transparent!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:24px 22px 24px 0!important;box-shadow:none!important}
+.vguides .gcards a h3{font-family:var(--display);font-weight:500;font-size:19px}
+.vguides .gcards a:hover h3{color:var(--kin)}
+
+/* the anniversary feature on the vault */
+.feature .kicker{color:var(--kin);letter-spacing:.14em}
+.feature h2{font-family:var(--display);font-weight:500}
+
+/* product cards: the price ladder shows on pointing, the Add row stays put */
+@media(hover:hover) and (pointer:fine){
+  .card{position:relative}
+  .card .tiers{position:static;transform:none;max-height:0;overflow:hidden;opacity:0;transition:max-height .35s var(--ease),opacity .25s;margin:0!important}
+  .card:hover .tiers,.card:focus-within .tiers{max-height:120px;opacity:1;margin:0 0 10px!important}
+  .card:hover,.mcard:hover{box-shadow:0 0 0 1px rgba(212,179,111,.55),0 26px 50px -30px rgba(0,0,0,.95)}
+}
+.card,.mcard{border-color:var(--line)}
+
+/* the shop: a Refine drawer at every width, format tabs under the title */
+.shopsec .sechead{justify-content:center;text-align:center;padding:30px 0 6px}
+.shopsec .sechead h1{font-family:var(--display);font-weight:500;font-size:clamp(32px,4vw,52px)}
+.shopsec .sechead p{max-width:70ch;margin:12px auto 0;color:var(--muted)}
+nav.quick>a:first-child,.vtabs>button:first-child{margin-left:auto}nav.quick>a:last-child,.vtabs>button:last-child{margin-right:auto}
+nav.quick{justify-content:flex-start;gap:0!important;border-bottom:1px solid var(--line);margin:18px 0 22px!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}
+nav.quick a{background:none!important;border:0!important;border-radius:0!important;padding:12px 16px!important;color:var(--muted)!important;font-size:13px!important;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;position:relative}
+nav.quick a:hover{color:var(--ink)!important}
+nav.quick a[aria-current]{color:var(--ink)!important}
+nav.quick a[aria-current]::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--kin)}
+@media(max-width:760px){nav.quick{justify-content:flex-start}}
+.shop{display:block}
+.fopen{display:inline-flex!important;align-items:center;gap:8px;min-height:42px;padding:0 18px;border-color:var(--kin)!important;color:var(--ink)!important;border-radius:999px!important}
+.fopen svg{width:18px;height:18px}
+html:not(.js) .fopen{display:none!important}
+html.js .facets{position:fixed;top:0;bottom:0;left:0;z-index:300;width:min(400px,92vw);max-height:none;background:var(--card);padding:0 24px;border-right:1px solid rgba(212,179,111,.4);
+  transform:translateX(-105%);transition:transform .35s var(--ease),box-shadow .35s;visibility:hidden;overflow:auto}
+html.js.facets-open{overflow:hidden}
+html.js.facets-open .facets{transform:none;visibility:visible;box-shadow:0 0 0 100vmax rgba(0,0,0,.82)}
+html.js .fhead{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:1;background:var(--card);padding:20px 0 14px;border-bottom:1px solid var(--line);margin-bottom:12px}
+html.js .fhead b{font-family:var(--display);font-size:24px;font-weight:500}
+.fclose{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:16px;cursor:pointer;color:var(--ink)}
+html.js .fdone{display:block;position:sticky;bottom:0;background:var(--card);padding:14px 0 calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);margin-top:12px}
+html:not(.js) .facets{position:static;max-height:none;margin-bottom:20px}
+.rbar{border-bottom:0;padding-bottom:0;margin-bottom:22px}
+.shop .pgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+html[data-view=compact] .shop .pgrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:1180px){.shop .pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}html[data-view=compact] .shop .pgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.shop .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}html[data-view=compact] .shop .pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){html.js .facets{transition:none}}
+
+/* product page: the photo stays in view; details open and close in place */
+@media(min-width:901px){.pdp>div:first-child{position:sticky;top:150px;align-self:start}}
+.gal-main{background:var(--plate)!important;box-shadow:0 0 0 1px rgba(212,179,111,.35)}
+.pdp h1{font-family:var(--display);font-weight:500;font-size:clamp(28px,3.2vw,42px);line-height:1.12}
+.vacc{display:block!important;max-width:920px}
+.vacc .acc-col{display:contents}
+.acc{border:0!important;border-top:1px solid var(--line2)!important;border-radius:0!important;background:transparent!important;padding:0!important}
+.vacc .acc:last-child{border-bottom:1px solid var(--line2)!important}
+.acc>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;cursor:pointer}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary h2{font-family:var(--display);font-weight:500;font-size:24px;margin:0!important}
+.acc>summary::after{content:"";width:12px;height:12px;flex:none;border-right:1.5px solid var(--kin);border-bottom:1.5px solid var(--kin);transform:rotate(45deg) translate(-3px,-3px);transition:transform .25s}
+.acc[open]>summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
+.acc>summary:hover h2{color:var(--kin)}
+.acc>:not(summary){padding-bottom:26px}
+
+/* footer: the wordmark in gold leaf, the list band, then the columns */
+.vfoot{border-top:1px solid var(--line);overflow:hidden}
+.fwm{text-align:center;padding:64px 0 6px;user-select:none}
+.fwm span{display:block;font-family:var(--display);font-weight:500;font-size:clamp(56px,14.2vw,212px);line-height:.92;letter-spacing:.05em;
+  background:linear-gradient(180deg,#EED9A4 0%,#C9A55E 48%,#7E6332 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fwm i{display:block;font-style:normal;font-size:12px;letter-spacing:.42em;color:var(--muted);margin-top:14px}
+.fnews{display:flex;align-items:center;justify-content:space-between;gap:20px;border:1px solid rgba(212,179,111,.4);padding:22px 26px;margin:42px 0 48px}
+.fnews b{display:block;font-family:var(--display);font-weight:500;font-size:21px;color:var(--ink)}
+.fnews span{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+@media(max-width:640px){.fnews{flex-direction:column;align-items:flex-start}.fwm{padding-top:44px}}
+@media(prefers-reduced-motion:reduce){.bx:hover .bx-ph img,.vi-list a:hover svg,.bx:hover .bx-go svg{transform:none}.vi-list a{transition:none}}
 </style>
 </head>
 <body class="pg-<?= h($page) ?>">
@@ -3024,19 +3309,19 @@ footer .brand .kj{color:var(--kin)}
   <?php if($CONFIG['strip_link_text']): ?><a class="sl" href="<?= h($CONFIG['strip_link_url'] ?: url('catalog')) ?>"><?= h($CONFIG['strip_link_text']) ?></a><?php endif; ?>
 </div></div>
 
-<header class="site">
-  <div class="wrap bar">
-    <button class="menubtn" type="button" aria-controls="mnav" aria-expanded="false" aria-label="Open the menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-    <a class="brand" href="<?= h(url('home')) ?>" aria-label="<?= h($CONFIG['brand']) ?> home">
+<header class="site vh">
+  <div class="wrap vbar">
+    <div class="vl">
+      <button class="menubtn" type="button" aria-controls="mnav" aria-expanded="false" aria-label="Open the menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <button class="vsbtn" type="button" aria-controls="vsearch" aria-expanded="false" title="Search (press /)"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M10.5 18a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15Zm5.3-2.2L21 21"/></svg><span>Search</span></button>
+      <a class="vlink" href="<?= url('track') ?>">Track an order</a>
+    </div>
+    <a class="brand vbrand" href="<?= h(url('home')) ?>" aria-label="<?= h($CONFIG['brand']) ?> home">
       <?= brand_svg('logo-mark', 'logo', 'lg-h') ?: '<span class="logo" aria-hidden="true">'.h(brand_mark()).'</span>' ?>
       <span class="wm"><?= brand_svg('wordmark', 'word') ?: '<span class="mk">'.h($CONFIG['brand']).'</span>' ?><span class="kj"><?= h($CONFIG['kanji']) ?><span class="x"> · Japan wholesale</span></span></span>
     </a>
-    <form class="search" action="<?= empty($CONFIG['pretty_urls']) ? 'index.php' : 'shop' ?>" method="get" role="search">
-      <?php if(empty($CONFIG['pretty_urls'])): ?><input type="hidden" name="p" value="catalog"><?php endif; ?>
-      <input type="search" name="q" value="<?= h($q) ?>" placeholder="Search a set, card or SKU" aria-label="Search products">
-      <button type="submit">Search</button>
-    </form>
     <div class="tools">
+      <a class="vlink" href="<?= url('quote') ?>">Bulk quote</a>
       <select class="pick" onchange="location.href=this.value" aria-label="Currency">
         <?php $here_args = $_GET; unset($here_args['p'], $here_args['id'], $here_args['s'], $here_args['c'], $here_args['g'], $here_args['pg']);
         if($from_path && isset($from_path['cat'])) unset($here_args['cat']);
@@ -3047,9 +3332,17 @@ footer .brand .kj{color:var(--kin)}
           <option value="<?= h(url($here, $u)) ?>" <?= cur_code()===$code?'selected':'' ?>><?= h($code) ?></option>
         <?php endforeach; ?>
       </select>
-      <a class="cartbtn" href="<?= url('cart') ?>" aria-label="Cart, <?= cart_units() ?> item<?= cart_units()===1?'':'s' ?>"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 4.75A.75.75 0 0 1 3.75 4h1.6a1.5 1.5 0 0 1 1.46 1.16L7.06 6.5H19.5a1 1 0 0 1 .97 1.24l-1.5 6A1 1 0 0 1 18 14.5H8.6l.3 1.5H18a.75.75 0 0 1 0 1.5H8.5a1.25 1.25 0 0 1-1.22-1l-1.9-9.4-.2-.85H3.75A.75.75 0 0 1 3 4.75ZM9 21a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm8 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/></svg><span class="cl">Cart</span><?php if(cart_units()): ?><span class="ct"><?= money(cart_total()) ?></span><?php endif; ?> <b><?= cart_units() ?></b></a>
+      <a class="cartbtn" href="<?= url('cart') ?>" aria-label="Cart, <?= cart_units() ?> item<?= cart_units()===1?'':'s' ?>"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 4.75A.75.75 0 0 1 3.75 4h1.6a1.5 1.5 0 0 1 1.46 1.16L7.06 6.5H19.5a1 1 0 0 1 .97 1.24l-1.5 6A1 1 0 0 1 18 14.5H8.6l.3 1.5H18a.75.75 0 0 1 0 1.5H8.5a1.25 1.25 0 0 1-1.22-1l-1.9-9.4-.2-.85H3.75A.75.75 0 0 1 3 4.75ZM9 21a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm8 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/></svg><span class="cl">Order</span><?php if(cart_units()): ?><span class="ct"><?= money(cart_total()) ?></span><?php endif; ?> <b><?= cart_units() ?></b></a>
     </div>
   </div>
+  <div class="vsearch" id="vsearch" hidden><div class="wrap">
+    <form class="search vs-form" action="<?= empty($CONFIG['pretty_urls']) ? 'index.php' : 'shop' ?>" method="get" role="search">
+      <?php if(empty($CONFIG['pretty_urls'])): ?><input type="hidden" name="p" value="catalog"><?php endif; ?>
+      <input type="search" name="q" value="<?= h($q) ?>" placeholder="Search a set, card or SKU" aria-label="Search products" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+    <p class="vs-pop"><span>Often searched:</span> <a href="<?= h(url('catalog', ['q'=>'151'])) ?>">151</a> <a href="<?= h(url('catalog', ['q'=>'Charizard'])) ?>">Charizard</a> <a href="<?= h(url('catalog', ['q'=>'30th Celebration'])) ?>">30th Celebration</a> <a href="<?= h(url('catalog', ['q'=>'Umbreon'])) ?>">Umbreon</a> <a href="<?= h(url('catalog', ['type'=>'booster-boxes', 'lang'=>'japanese'])) ?>">Japanese booster boxes</a></p>
+  </div></div>
   <nav class="catbar" aria-label="Main"><div class="wrap">
     <?php $MENU = main_menu();
     foreach($MENU as $mi_): [$ml, $mu, $mon, $mcols] = $mi_; $mwide = ($mi_[4] ?? '') === 'wide'; $mcols = array_values(array_filter($mcols, fn($c)=>$c[1])); ?>
@@ -3061,9 +3354,13 @@ footer .brand .kj{color:var(--kin)}
         </div></div><?php endif; ?>
       </div>
     <?php endforeach; ?>
-    <a href="<?= url('quote') ?>" class="hl top<?= $page==='quote'?' on':'' ?>">Bulk quote</a>
   </div></nav>
 </header>
+<script>(function(){var b=document.querySelector('.vsbtn'),p=document.getElementById('vsearch');if(!b||!p)return;var i=p.querySelector('input[type=search]');
+function set(o){p.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');document.documentElement.classList.toggle('vs-open',o);if(o)setTimeout(function(){i.focus();i.select()},30);}
+b.addEventListener('click',function(){set(p.hidden)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){set(false);b.focus()}else if(e.key==='/'&&p.hidden&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')){e.preventDefault();set(true)}});
+document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target)&&!b.contains(e.target))set(false)});})();</script>
 
 <?php /* phones and tablets: the whole menu, sets included, in a panel that slides in from the left */ ?>
 <dialog class="drawer" id="mnav" aria-label="Menu" data-lenis-prevent>
@@ -3108,94 +3405,107 @@ footer .brand .kj{color:var(--kin)}
 <?php endif; ?>
 <?php if($page==='home'): ?>
 
-  <section class="hero"><div class="wrap hgrid">
-    <div class="hcopy">
+  <?php /* the vault hero: a centred headline over five products fanned out in 3D, the 30th Celebration ETB in the middle.
+     The fan opens as the page scrolls and turns toward the pointer (assets/motion.js); with reduced motion it stays still */
+  $hetb_ = product('30th-celebration-elite-trainer-box');
+  $hero_ = site_pic(SITE_HERO, ['30th-celebration-elite-trainer-box', 'pokemon-30th-celebration-pokemon-center-elite-trainer-box']);
+  $fan_ = []; $fseen_ = [];
+  $fpick_ = function($ps) use(&$fseen_){ foreach(photo_picks(array_values($ps), 30) as $p_) if(!isset($fseen_[$p_['id']]) && ($ph_ = photos($p_['id']))){ $fseen_[$p_['id']] = 1; return [$p_, $ph_[0]]; } return null; };
+  if($hetb_) $fseen_[$hetb_['id']] = 1;
+  $fl2_ = $fpick_(array_filter($in_stock, fn($p)=>$p['cat'] === 'onepiece' && ptype($p) === 'booster-boxes'));
+  $fl1_ = $fpick_(array_filter($in_stock, fn($p)=>product_lang($p) === 'Japanese' && ptype($p) === 'booster-boxes' && $p['cat'] !== 'onepiece'));
+  $fr1_ = $fpick_(array_filter($in_stock, fn($p)=>ptype($p) === 'upc'));
+  $sgl_ = array_filter($in_stock, fn($p)=>in_array(ptype($p), ['singles', 'graded'], true)); usort($sgl_, fn($a, $b)=>$b['ladder'][0][1] <=> $a['ladder'][0][1]);
+  $fr2_ = $fpick_(array_slice($sgl_, 0, 40));
+  if($hero_ === '' && $hetb_ && ($ph_ = photos($hetb_['id']))) $hero_ = $ph_[0];
+  $fc_ = $hero_ !== '' ? [$hetb_, $hero_] : $fpick_(new_first($in_stock));
+  foreach(['l2'=>$fl2_, 'l1'=>$fl1_, 'c'=>$fc_, 'r1'=>$fr1_, 'r2'=>$fr2_] as $k_=>$f_) if($f_) $fan_[$k_] = $f_;
+  $max_off = 0; foreach($in_stock as $p_){ $t_ = tiers($p_); $max_off = max($max_off, (int)end($t_)[2]); } ?>
+  <section class="vhero">
+    <div class="wrap vh-copy">
       <span class="ey">Japan direct · 日本直送</span>
       <h1><span class="h1k">Pokémon &amp; One Piece card wholesale from Japan</span><?= h($CONFIG['hero_title']) ?></h1>
       <p class="lede"><?= h($CONFIG['hero_lede']) ?></p>
       <div class="hero-cta">
-        <a class="btn" href="<?= url('catalog') ?>">Shop the catalogue</a>
+        <a class="btn" href="<?= url('catalog') ?>">Enter the catalogue</a>
         <a class="btn g" href="<?= (info_page('wholesale') ? url('page', ['pg'=>'wholesale']) : url('how')) ?>">Wholesale terms</a>
       </div>
-      <?php $max_off = 0; foreach($in_stock as $p_){ $t_ = tiers($p_); $max_off = max($max_off, (int)end($t_)[2]); } ?>
-      <div class="stats<?= $max_off >= 5 ? '' : ' n3' ?>">
-        <div><strong><?= count($in_stock) ?></strong>Products in stock</div>
-        <?php if($max_off >= 5): ?><div><strong><?= $max_off ?>%</strong>Max bulk saving</div><?php endif; ?>
-        <div><strong>Worldwide</strong>Tracked shipping</div>
-        <div><strong><?= (int)$CONFIG['hold_hours'] ?>h</strong>Dispatch after payment</div>
+    </div>
+    <?php if(count($fan_) >= 3): ?>
+    <div class="vfan" data-tilt="5" data-fan>
+      <div class="vf-in" data-tilt-in>
+        <span class="vf-glow" aria-hidden="true"></span>
+        <?php foreach($fan_ as $k_=>[$fp_, $fsrc_]): ?>
+        <a class="vf vf-<?= $k_ ?>" href="<?= h($fp_ ? url('product', ['id'=>$fp_['id']]) : url('catalog')) ?>"<?= $k_ === 'c' ? '' : ' tabindex="-1"' ?>><?= img_tag($fsrc_, $fp_ ? $fp_['name'] : 'Pokémon TCG 30th Celebration Elite Trainer Box', $k_ === 'c' ? '(max-width:760px) 56vw, 360px' : '(max-width:760px) 30vw, 220px', $k_ === 'c') ?></a>
+        <?php endforeach; ?>
+        <span class="vf-floor" aria-hidden="true"></span>
       </div>
     </div>
-    <?php /* the hero's right side: the 30th Celebration Elite Trainer Box with a booster pack leaning in front,
-       and a card with the box's bulk prices. On a mouse or trackpad the scene turns toward the pointer, each layer
-       at its own depth (assets/motion.js); with reduced motion it stays still */
-    $h30_ = set_by_slug('30th-celebration'); $hetb_ = product('30th-celebration-elite-trainer-box');
-    $hetb_ok_ = $hetb_ && can_order($hetb_);
-    $hlt_ = $hetb_ok_ ? array_slice(tiers($hetb_), 0, 4) : [];
-    $hero_ = site_pic(SITE_HERO, ['30th-celebration-elite-trainer-box', 'pokemon-30th-celebration-pokemon-center-elite-trainer-box']);
-    $pack_ = site_pic(SITE_PACK, ['pokemon-30th-celebration-english-booster-pack']);
-    if($hero_ === '') foreach(new_first($in_stock) as $p_) if($ph_ = photos($p_['id'])){ $hero_ = $ph_[0]; break; }
-    if($hero_ !== ''): ?>
-    <div class="stage" data-tilt="7">
-      <div class="st-rest"><div class="st-in" data-tilt-in>
-        <span class="st-wall" aria-hidden="true"></span>
-        <span class="st-seal" aria-hidden="true"><?= brand_svg('logo-mark', 'sl', 'lg-s') ?></span>
-        <span class="st-floor" aria-hidden="true"></span>
-        <a class="st-etb" href="<?= h($hetb_ ? url('product', ['id'=>$hetb_['id']]) : url('catalog')) ?>"><?= img_tag($hero_, 'Pokémon TCG 30th Celebration Elite Trainer Box', '(max-width:960px) 70vw, 460px', true) ?></a>
-        <?php if($pack_ !== ''): ?><a class="st-pack" href="<?= h($h30_ ? url('set', ['s'=>$h30_['slug']]) : url('catalog')) ?>"><?= img_tag($pack_, 'Pokémon TCG 30th Celebration booster pack with Pikachu, Mew and Mewtwo', '(max-width:960px) 30vw, 190px') ?></a><?php endif; ?>
-        <?php if($hlt_): ?>
-        <a class="st-price" href="<?= h(url('product', ['id'=>$hetb_['id']])) ?>">
-          <span class="sp-k">30th Celebration ETB</span>
-          <span class="sp-from"><b><?= money(end($hlt_)[1]) ?></b> each at <?= (int)end($hlt_)[0] ?>+</span>
-          <span class="sp-rows"><?php foreach($hlt_ as [$q_, $pr_]): ?><span><i><?= (int)$q_ ?>+</i><?= money($pr_) ?></span><?php endforeach; ?></span>
-          <span class="sp-go">View product <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-        </a>
-        <?php endif; ?>
-      </div></div>
-    </div>
     <?php endif; ?>
-  </div></section>
+    <div class="wrap"><dl class="vstats">
+      <div><dt>In the storehouse</dt><dd><?= number_format(count($in_stock)) ?></dd></div>
+      <?php if($max_off >= 5): ?><div><dt>Bulk saving, up to</dt><dd><?= $max_off ?>%</dd></div><?php endif; ?>
+      <div><dt>Dispatch after payment</dt><dd><?= (int)$CONFIG['hold_hours'] ?>h</dd></div>
+      <div><dt>Account needed</dt><dd>None</dd></div>
+    </dl></div>
+  </section>
 
-  <?php /* shop by brand: six equal cards, all in the same white style, so no range is favoured.
-     Each card shows one photo of its newest product, never the same product twice */
+  <?php /* the collection: six ranges as a bento of unequal tiles. Each tile shows one photo of its newest product, never the same product twice */
   $lang_ = fn($l)=>array_filter($PRODUCTS, fn($p)=>$p['cat'] !== 'onepiece' && $p['cat'] !== 'accessories' && product_lang($p) === $l);
   $bt_ = [];
-  if($ps_ = $lang_('English')) $bt_[] = ['Pokémon English', url('catalog', ['lang'=>'english']), $ps_, 'ETBs, booster boxes, bundles and UPCs.'];
-  if($ps_ = $lang_('Japanese')) $bt_[] = ['Pokémon Japanese', url('catalog', ['lang'=>'japanese']), $ps_, 'Booster boxes and single cards from Japan.'];
-  if(isset($CATEGORIES['onepiece']) && ($ps_ = array_filter($PRODUCTS, fn($p)=>$p['cat'] === 'onepiece'))) $bt_[] = ['One Piece Card Game', url('catalog', ['cat'=>'onepiece']), $ps_, 'Booster boxes, extra boosters and starter decks.'];
-  if(($c_ = collection_by_slug('pokemon-center-elite-trainer-boxes')) && ($ps_ = collection_products($c_))) $bt_[] = ['Pokémon Center ETBs', url('collection', ['c'=>'pokemon-center-elite-trainer-boxes']), $ps_, 'The exclusive ETB for every recent set.'];
-  if(($c_ = collection_by_slug('pokemon-ultra-premium-collections')) && ($ps_ = collection_products($c_))) $bt_[] = ['Ultra-Premium Collections', url('collection', ['c'=>'pokemon-ultra-premium-collections']), $ps_, 'The top tier of Pokémon sealed product.'];
+  if($ps_ = $lang_('English')) $bt_[] = ['Pokémon English', url('catalog', ['lang'=>'english']), $ps_, 'Elite Trainer Boxes, booster boxes, bundles, collections and singles in English.'];
+  if($ps_ = $lang_('Japanese')) $bt_[] = ['Pokémon Japanese', url('catalog', ['lang'=>'japanese']), $ps_, 'Booster boxes and cards printed in Japan.'];
+  if(isset($CATEGORIES['onepiece']) && ($ps_ = array_filter($PRODUCTS, fn($p)=>$p['cat'] === 'onepiece'))) $bt_[] = ['One Piece', url('catalog', ['cat'=>'onepiece']), $ps_, 'Boosters, extra boosters and decks.'];
+  if(($c_ = collection_by_slug('pokemon-center-elite-trainer-boxes')) && ($ps_ = collection_products($c_))) $bt_[] = ['Pokémon Center ETBs', url('collection', ['c'=>'pokemon-center-elite-trainer-boxes']), $ps_, 'The store-exclusive edition.'];
+  if(($c_ = collection_by_slug('pokemon-ultra-premium-collections')) && ($ps_ = collection_products($c_))) $bt_[] = ['Ultra-Premium Collections', url('collection', ['c'=>'pokemon-ultra-premium-collections']), $ps_, 'The flagship boxes of each era, sealed.'];
   if(isset($CATEGORIES['accessories']) && ($ps_ = array_filter($PRODUCTS, fn($p)=>$p['cat'] === 'accessories'))) $bt_[] = ['Accessories', url('catalog', ['cat'=>'accessories']), $ps_, 'Sleeves, binders, deck boxes and playmats.'];
-  $used_ = [];
+  $used_ = $fseen_;
   foreach($bt_ as &$b_){
     $b_[4] = '';
     foreach(photo_picks($b_[2], 12) as $p_) if(!isset($used_[$p_['id']])){ $used_[$p_['id']] = 1; $b_[4] = photos($p_['id'])[0]; break; }
   } unset($b_);
   if($bt_): ?>
-  <section class="hsec brands"><div class="wrap">
-    <div class="sechead" data-rv><div><span class="ey">Catalogue · 商品</span><h2>Shop by brand</h2>
-      <p>English and Japanese Pokémon, One Piece Card Game and the accessories to go with them.</p></div>
-      <a href="<?= url('catalog') ?>">See everything →</a></div>
-    <ul class="bgrid">
-      <?php foreach($bt_ as [$bl, $bu, $bps, $bd, $bph]): ?>
-      <li class="bcard" data-rv data-tilt="3" data-persp="1000">
-        <div class="bc-ph" aria-hidden="true"><?= $bph ? img_tag($bph, '', '(max-width:560px) 104px, (max-width:1023px) 46vw, 380px') : '' ?></div>
-        <div class="bc-body">
+  <section class="hsec vbento"><div class="wrap">
+    <div class="vhead" data-rv><span class="ey">The collection · 蔵</span><h2>Six shelves, one storehouse</h2>
+      <p>English and Japanese Pokémon, the One Piece Card Game and the accessories that keep it all safe.</p></div>
+    <ul class="bento">
+      <?php foreach($bt_ as $i_=>[$bl, $bu, $bps, $bd, $bph]): ?>
+      <li class="bx bx<?= $i_ + 1 ?>" data-rv data-tilt="3" data-persp="1100"><div class="bx-in" data-tilt-in>
+        <div class="bx-ph" aria-hidden="true"><?= $bph ? img_tag($bph, '', $i_ === 0 ? '(max-width:760px) 80vw, 520px' : '(max-width:760px) 40vw, 260px') : '' ?></div>
+        <div class="bx-t">
+          <span class="bx-n"><?= number_format(count($bps)) ?> products</span>
           <h3><a href="<?= h($bu) ?>"><?= h($bl) ?></a></h3>
           <p><?= h($bd) ?></p>
-          <div class="bc-foot"><span><?= count($bps) ?> products</span><span class="bc-go" aria-hidden="true">Shop <svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div>
+          <span class="bx-go" aria-hidden="true">Open shelf <svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
         </div>
-      </li>
+      </div></li>
       <?php endforeach; ?>
     </ul>
   </div></section>
   <?php endif; ?>
 
-  <?php /* shop by product type: every type we stock, the same small card each, with a photo of its newest product */
-  $tc_ = ptype_counts(); $tused_ = $used_ ?? [];
-  $types_ = [];
-  $tsets_ = [];   /* a different set on each card where there is one */
+  <?php /* new in: a sideways carousel of new releases and preorders */
+  $coll_ = fn($slug)=>($c_ = collection_by_slug($slug)) ? collection_products($c_) : [];
+  $orderable = fn($ps)=>array_values(array_filter($ps, 'can_order'));
+  $new_ = new_first($orderable(array_filter($PRODUCTS, fn($p)=>in_array($p['status'], ['new', 'preorder'], true))));
+  $new_ = array_merge(photo_picks($new_, count($new_)), array_values(array_filter($new_, fn($p)=>!photos($p['id']))));
+  $n_pre_ = count(array_filter($PRODUCTS, fn($p)=>$p['status'] === 'preorder'));
+  if(count($new_) >= 4): ?>
+  <section class="hsec vcar"><div class="wrap">
+    <div class="vhead vhead-row" data-rv><div><span class="ey">Just in · 新着</span><h2>New to the storehouse</h2>
+      <p>The latest arrivals and the sets on their way. A preorder is invoiced when stock is allocated, not when you order.</p></div>
+      <div class="car-nav"><a href="<?= h(url('catalog', ['avail'=>'preorder'])) ?>">All preorders (<?= (int)$n_pre_ ?>) →</a>
+        <button type="button" class="car-b" data-car="-1" aria-label="Scroll back"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6 6-6-6 6-6"/></svg></button>
+        <button type="button" class="car-b" data-car="1" aria-label="Scroll forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div></div>
+    <div class="car" data-car-track tabindex="0" aria-label="New releases and preorders"><?php foreach(array_slice($new_, 0, 14) as $p) mini_card($p); ?></div>
+  </div></section>
+  <?php endif; ?>
+
+  <?php /* the catalogue by format: a numbered index; pointing at a line shows that format's photo beside the list */
+  $tc_ = ptype_counts(); $tused_ = $used_;
+  $types_ = []; $tsets_ = [];
   $by_t_ = []; foreach($PRODUCTS as $p) $by_t_[ptype($p)][] = $p;
-  foreach(PTYPES as $t_=>[$tl_]) if($tc_[$t_] && !in_array($t_, ['graded', 'cases'], true)){   /* graded cards and cases: in the filters and the menu */
+  foreach(PTYPES as $t_=>[$tl_]) if($tc_[$t_] && $t_ !== 'cases'){
     $ph_ = ''; $picks_ = photo_picks($by_t_[$t_] ?? [], 40);
     foreach([true, false] as $fresh_){
       foreach($picks_ as $p_) if(!isset($tused_[$p_['id']]) && (!$fresh_ || $p_['set'] === '' || !isset($tsets_[$p_['set']]))){
@@ -3205,46 +3515,46 @@ footer .brand .kj{color:var(--kin)}
     $types_[] = [$tl_, url('catalog', ['type'=>$t_]), $tc_[$t_], $ph_];
   }
   if(count($types_) > 3): ?>
-  <section class="hsec types"><div class="wrap">
-    <div class="sechead" data-rv><div><span class="ey">Product types · 種類</span><h2>Shop by product type</h2>
-      <p>Know what you want? Go straight to it, then narrow down by game, language, series or set.</p></div>
-      <a href="<?= url('catalog') ?>">All products →</a></div>
-    <ul class="tgrid">
-      <?php foreach($types_ as [$tl_, $tu_, $tn_, $tp_]): ?>
-      <li class="tcard" data-rv data-tilt="4" data-persp="800">
-        <div class="tc-ph" aria-hidden="true"><?= $tp_ ? img_tag($tp_, '', '(max-width:560px) 40vw, (max-width:1023px) 25vw, 200px') : '' ?></div>
-        <h3><a href="<?= h($tu_) ?>"><?= h($tl_) ?></a></h3>
-        <span><?= (int)$tn_ ?> product<?= $tn_ === 1 ? '' : 's' ?></span>
-      </li>
+  <section class="hsec vindex"><div class="wrap vi-grid">
+    <div class="vi-side" data-rv>
+      <span class="ey">The ledger · 目録</span><h2>The catalogue, by format</h2>
+      <p>Know what you are after? Open a format, then narrow it by game, language, series or set.</p>
+      <div class="vi-frame" aria-hidden="true"><?php foreach($types_ as $i_=>[, , , $tp_]) if($tp_) echo '<span class="vi-img'.($i_ === 0 ? ' on' : '').'" data-vi="'.$i_.'">'.img_tag($tp_, '', '360px').'</span>'; ?></div>
+    </div>
+    <ol class="vi-list" data-rv>
+      <?php foreach($types_ as $i_=>[$tl_, $tu_, $tn_, $tp_]): ?>
+      <li><a href="<?= h($tu_) ?>" data-vi="<?= $i_ ?>"><span class="vi-n"><?= sprintf('%02d', $i_ + 1) ?></span><span class="vi-th" aria-hidden="true"><?= $tp_ ? img_tag($tp_, '', '56px') : '' ?></span><span class="vi-t"><?= h($tl_) ?></span><span class="vi-c"><?= number_format((int)$tn_) ?></span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
       <?php endforeach; ?>
-    </ul>
+    </ol>
   </div></section>
   <?php endif; ?>
 
-  <?php /* product rows: light cards, six across; on phones each row scrolls sideways instead of stacking */
-  $coll_ = fn($slug)=>($c_ = collection_by_slug($slug)) ? collection_products($c_) : [];
-  $orderable = fn($ps)=>array_values(array_filter($ps, 'can_order'));
+  <?php /* the shelves: one section, a tab for each range. Every product is in the page, so search engines and visitors without scripts see all of them */
   $eng_ = $orderable(array_filter($PRODUCTS, fn($p)=>product_lang($p) === 'English' && in_array($p['cat'], ['etb', 'boxes', 'premium'], true) && $p['status'] !== 'preorder' && empty($p['pack'])));
   usort($eng_, fn($a, $b)=>[$a['status'] !== 'new', $b['ladder'][0][1]] <=> [$b['status'] !== 'new', $a['ladder'][0][1]]);
-  $rails = [
-    ['New releases & preorders', 'Fresh sets and the ones on the way, at bulk prices. You pay for a preorder once stock is allocated, not on the day you order.',
-      new_first($orderable(array_filter($PRODUCTS, fn($p)=>in_array($p['status'], ['new', 'preorder'], true)))), 'All preorders', url('catalog', ['avail'=>'preorder']), count(array_filter($PRODUCTS, fn($p)=>$p['status'] === 'preorder'))],
-    ['English Pokémon: ETBs, booster boxes & collections', 'English-language Elite Trainer Boxes, Pokémon Center ETBs, booster boxes and Ultra-Premium Collections.',
-      $eng_, 'All English', url('catalog', ['lang'=>'english'])],
-    ['Japanese booster boxes', 'Japanese boxes in their factory seal, sent direct from Japan: the latest Mega Evolution sets back to Eevee Heroes and Blue Sky Stream.',
-      $orderable($coll_('japanese-pokemon-booster-boxes')), 'All Japanese boxes', url('collection', ['c'=>'japanese-pokemon-booster-boxes'])],
-    ['One Piece Card Game', 'English booster boxes from OP-01 Romance Dawn to the newest set, plus extra boosters, premium boosters and starter decks.',
-      isset($CATEGORIES['onepiece']) ? $orderable(array_filter($PRODUCTS, fn($p)=>$p['cat'] === 'onepiece')) : [], 'All One Piece', isset($CATEGORIES['onepiece']) ? url('catalog', ['cat'=>'onepiece']) : ''],
+  $slab_ = array_values(array_filter($sgl_, fn($p)=>can_order($p) && photos($p['id'])));
+  $shelves_ = [
+    ['English sealed', 'Elite Trainer Boxes, Pokémon Center ETBs, booster boxes and Ultra-Premium Collections, all in English.', $eng_, 'All English', url('catalog', ['lang'=>'english'])],
+    ['Japanese boxes', 'Japanese booster boxes in their shrink wrap, from the newest Mega Evolution sets back to Eevee Heroes and Blue Sky Stream.', $orderable($coll_('japanese-pokemon-booster-boxes')), 'All Japanese boxes', url('collection', ['c'=>'japanese-pokemon-booster-boxes'])],
+    ['One Piece', 'One Piece Card Game boosters from OP-01 Romance Dawn onward, with extra boosters, premium boosters and starter decks.', isset($CATEGORIES['onepiece']) ? $orderable(array_filter($PRODUCTS, fn($p)=>$p['cat'] === 'onepiece')) : [], 'All One Piece', isset($CATEGORIES['onepiece']) ? url('catalog', ['cat'=>'onepiece']) : ''],
+    ['Singles & slabs', 'The most sought-after single cards and graded slabs on our shelves right now.', $slab_, 'All singles', url('catalog', ['type'=>'singles'])],
   ];
-  foreach($rails as $ri_=>$rail_): [$rt, $rs, $rp, $rl, $ru] = $rail_; $rn_ = $rail_[5] ?? count($rp); if(count($rp) < 3) continue;
-    /* products with a photo first, one per set before any set repeats, then those without a photo */
-    $rp = array_merge(photo_picks($rp, count($rp)), array_values(array_filter($rp, fn($p)=>!photos($p['id'])))); ?>
-  <section class="hsec<?= $ri_ % 2 ? '' : ' alt' ?>"><div class="wrap">
-    <div class="sechead" data-rv><div><h2><?= h($rt) ?></h2><p><?= h($rs) ?></p></div>
-      <?php if($ru !== ''): ?><a href="<?= h($ru) ?>"><?= h($rl) ?> (<?= (int)$rn_ ?>) →</a><?php endif; ?></div>
-    <div class="mrail" data-rv><?php foreach(array_slice($rp, 0, 6) as $p) mini_card($p); ?></div>
+  $shelves_ = array_values(array_filter($shelves_, fn($s)=>count($s[2]) >= 4));
+  if($shelves_): ?>
+  <section class="hsec vshelf"><div class="wrap">
+    <div class="vhead" data-rv><span class="ey">From the shelves · 棚</span><h2>Browse a shelf</h2></div>
+    <div class="vtabs" role="tablist" aria-label="Shelves" data-rv>
+      <?php foreach($shelves_ as $i_=>[$sl_]): ?><button type="button" role="tab" id="vt<?= $i_ ?>" aria-controls="vp<?= $i_ ?>" aria-selected="<?= $i_ ? 'false' : 'true' ?>"<?= $i_ ? ' tabindex="-1"' : '' ?>><?= h($sl_) ?></button><?php endforeach; ?>
+    </div>
+    <?php foreach($shelves_ as $i_=>[$sl_, $sd_, $sp_, $sll_, $su_]):
+      $sp_ = array_merge(photo_picks($sp_, count($sp_)), array_values(array_filter($sp_, fn($p)=>!photos($p['id'])))); ?>
+    <div class="vpanel" role="tabpanel" id="vp<?= $i_ ?>" aria-labelledby="vt<?= $i_ ?>"<?= $i_ ? ' data-off' : '' ?>>
+      <div class="vp-head"><h3><?= h($sl_) ?></h3><p><?= h($sd_) ?></p><?php if($su_ !== ''): ?><a href="<?= h($su_) ?>"><?= h($sll_) ?> (<?= number_format(count($sp_)) ?>) →</a><?php endif; ?></div>
+      <div class="mrail"><?php foreach(array_slice($sp_, 0, 8) as $p) mini_card($p); ?></div>
+    </div>
+    <?php endforeach; ?>
   </div></section>
-  <?php endforeach; ?>
+  <?php endif; ?>
 
   <?php /* the 30th Celebration feature: what's inside the Elite Trainer Box, pictured and listed */
   $f30 = set_by_slug('30th-celebration'); $etb30 = product('30th-celebration-elite-trainer-box');
@@ -3252,9 +3562,9 @@ footer .brand .kj{color:var(--kin)}
   <section class="feature"><div class="wrap fgrid" data-rv>
     <a data-tilt="4" data-persp="1200" class="f30<?= is_file(FK_ROOT.'/'.SITE_ETB_IN) ? '' : ' ph' ?>" href="<?= h($etb30 ? url('product', ['id'=>$etb30['id']]) : url('set', ['s'=>$f30['slug']])) ?>"><?php $fin_ = site_pic(SITE_ETB_IN, ['30th-celebration-elite-trainer-box', 'pokemon-30th-celebration-booster-bundle']); ?><?= $fin_ !== '' ? img_tag($fin_, $fin_ === SITE_ETB_IN ? 'What’s inside the Pokémon TCG 30th Celebration Elite Trainer Box' : 'Pokémon TCG 30th Celebration Elite Trainer Box', '(max-width:960px) 90vw, 620px') : '<span class="f30-t">30<sup>th</sup></span>' ?></a>
     <div class="ftext">
-      <span class="kicker">30th anniversary</span>
+      <span class="kicker">The anniversary · 三十周年</span>
       <h2>Pokémon TCG: 30th Celebration</h2>
-      <p>Three decades of Pokémon, celebrated in a single set. Mewtwo ex and Mew ex head the line-up alongside Umbreon ex, Salamence ex and Greninja ex, and each booster pack contains a Pikachu, from 30 different Pikachu rare cards.</p>
+      <p>The anniversary set, thirty years in the making. Mewtwo ex and Mew ex lead a line-up with Umbreon ex, Salamence ex and Greninja ex, and a Pikachu waits in every booster pack: one of 30 different Pikachu rares.</p>
       <div class="hero-cta" style="margin:22px 0 0">
         <a class="btn gold" href="<?= h(url('set', ['s'=>$f30['slug']])) ?>">Shop 30th Celebration</a>
         <?php if($etb30): ?><a class="btn g" href="<?= h(url('product', ['id'=>$etb30['id']])) ?>">Elite Trainer Box</a><?php endif; ?>
@@ -3275,28 +3585,28 @@ footer .brand .kj{color:var(--kin)}
   </div></section>
   <?php endif; ?>
 
-  <?php if($REVIEWS): ?>
-  <section class="hsec revband"><div class="wrap">
-    <div class="sechead" data-rv><div><span class="ey">Reviews</span><h2>What our customers say</h2><p><?= stars(review_avg($REVIEWS)) ?> <?= number_format(review_avg($REVIEWS), 1) ?> out of 5 from <?= count($REVIEWS) ?> review<?= count($REVIEWS)===1?'':'s' ?></p></div>
-      <a href="<?= url('reviews') ?>">All reviews →</a></div>
+  <?php if($REVIEWS): $rv0_ = $REVIEWS[0]; ?>
+  <section class="hsec vquote"><div class="wrap">
+    <div class="vhead" data-rv><span class="ey">In their words · 声</span><h2>Buyers on Pokarumi</h2>
+      <p><?= stars(review_avg($REVIEWS)) ?> <?= number_format(review_avg($REVIEWS), 1) ?> out of 5 from <?= count($REVIEWS) ?> review<?= count($REVIEWS)===1?'':'s' ?> · <a href="<?= url('reviews') ?>">Read them all</a></p></div>
     <div class="revs" data-rv><?php foreach(array_slice($REVIEWS, 0, 3) as $r) review_card($r); ?></div>
   </div></section>
   <?php endif; ?>
 
-  <section class="hsec why"><div class="wrap">
-    <div class="sechead" data-rv><div><span class="ey">Sourcing · 仕入れ</span><h2>Why buyers choose <?= h($CONFIG['brand']) ?></h2>
-      <p>Set up for card shops, online stores and collectors who buy a box or a case at a time.</p></div>
-      <?php if(info_page('authenticity')): ?><a href="<?= h(url('page', ['pg'=>'authenticity'])) ?>">Our authenticity guarantee →</a><?php endif; ?></div>
-    <div class="whygrid">
-      <div data-rv><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5v-9ZM3.5 7.5 12 12m0 0 8.5-4.5M12 12v9"/></svg></span>
-        <b>In the factory seal</b><span>Bought through Japanese distribution. Nothing resealed, reprinted or counterfeit.</span></div>
-      <div data-rv><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 18 10 12l3 3 7-8M15 7h5v5"/></svg></span>
-        <b>Open bulk pricing</b><span>Prices drop at 4+, 6+, 10+ and 24+, automatically, with no account to open.</span></div>
-      <div data-rv><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg></span>
-        <b>Tracked, and covered</b><span>Each parcel leaves Japan tracked. If it's lost or damaged, you pick a replacement or a full refund<?= info_page('delivery-guarantee') ? ': <a href="'.h(url('page', ['pg'=>'delivery-guarantee'])).'">our delivery guarantee</a>' : '' ?>.</span></div>
-      <div data-rv><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 5h16v11H9l-5 4V5Z"/></svg></span>
-        <b>A person answers</b><span>Answers within <?= (int)$CONFIG['reply_hours'] ?> hours<?= trim($CONFIG['chat_code'] ?? '') !== '' ? ', or live chat' : '' ?>.</span></div>
-    </div>
+  <section class="hsec vstd"><div class="wrap">
+    <div class="vhead" data-rv><span class="ey">The Pokarumi standard · 基準</span><h2>Four promises on every order</h2></div>
+    <ol class="vstd-list">
+      <li data-rv><span class="vs-n">一</span><b>Sealed at the source</b><span>Every box comes through Japanese distribution in its factory film. Nothing resealed, reprinted or counterfeit<?= info_page('authenticity') ? ': <a href="'.h(url('page', ['pg'=>'authenticity'])).'">our authenticity guarantee</a>' : '' ?>.</span></li>
+      <li data-rv><span class="vs-n">二</span><b>Prices in the open</b><span>Every listing shows its full price ladder. Add more and the lower price applies by itself, with no account and no code.</span></li>
+      <li data-rv><span class="vs-n">三</span><b>Guarded to your door</b><span>Each parcel leaves Japan tracked. Lost or damaged, you choose a replacement or a full refund<?= info_page('delivery-guarantee') ? ': <a href="'.h(url('page', ['pg'=>'delivery-guarantee'])).'">our delivery guarantee</a>' : '' ?>.</span></li>
+      <li data-rv><span class="vs-n">四</span><b>A person replies</b><span>Email answered within <?= (int)$CONFIG['reply_hours'] ?> hours<?= trim($CONFIG['chat_code'] ?? '') !== '' ? ', or ask on live chat' : '' ?>.</span></li>
+    </ol>
+  </div></section>
+
+  <section class="hsec vtime"><div class="wrap">
+    <div class="vhead vhead-row" data-rv><div><span class="ey">The journey · ご注文の流れ</span><h2>From our shelf to yours</h2>
+      <p>Four steps, no account, and a tracking number at the end.</p></div><a href="<?= url('how') ?>">How ordering works →</a></div>
+    <?php steps_block($CONFIG); ?>
   </div></section>
 
   <section class="hsec"><div class="wrap two2 hcontent">
@@ -3307,7 +3617,7 @@ footer .brand .kj{color:var(--kin)}
     </div>
     <aside data-rv>
       <div class="spec">
-        <div class="spech">At a glance</div>
+        <div class="spech">The ledger</div>
         <div><span>Ranges</span><span>Pokémon English &amp; Japanese · One Piece</span></div>
         <div><span>Bulk tiers</span><span>4+ · 6+ · 10+ · 24+</span></div>
         <div><span>Account needed</span><span>No</span></div>
@@ -3323,20 +3633,12 @@ footer .brand .kj{color:var(--kin)}
     </aside>
   </div></section>
 
-  <section class="hsec alt"><div class="wrap">
-    <div class="sechead" data-rv><div><span class="ey">How it works · ご注文の流れ</span><h2>Four steps to a bulk order</h2><p>Cart, checkout, payment, tracked parcel.</p></div><a href="<?= url('how') ?>">The full walkthrough →</a></div>
-    <?php steps_block($CONFIG); ?>
-  </div></section>
-
   <?php /* the questions buyers ask most, answered on the page */
   $hq_ = []; foreach($STORE['faqs'] ?? [] as $f_) if(preg_match('/minimum order|have to order|wholesale account|ship worldwide|international shipping|import duty|preorder|reserve a set|authentic|genuine|English or Japanese|damaged|lost/i', $f_[0])) $hq_[] = [fill($f_[0]), fill($f_[1])];
   if($hq_): ?>
-  <section class="hsec"><div class="wrap two2 hfaq">
-    <div>
-      <h2>Before you order</h2>
-      <p class="sub">The questions we hear most from wholesale buyers. Something else on your mind? <a href="<?= url('contact') ?>">Write to us</a> and a member of our team answers within <?= (int)$CONFIG['reply_hours'] ?> hours.</p>
-      <p><a class="btn g" href="<?= url('faq') ?>">All questions →</a></p>
-    </div>
+  <section class="hsec vfaq"><div class="wrap">
+    <div class="vhead" data-rv><span class="ey">Questions · 質問</span><h2>Asked before ordering</h2>
+      <p>Something else? <a href="<?= url('contact') ?>">Write to us</a> and a member of our team replies within <?= (int)$CONFIG['reply_hours'] ?> hours, or see <a href="<?= url('faq') ?>">every question</a>.</p></div>
     <div class="faqlist" data-rv>
       <?php foreach(array_slice($hq_, 0, 7) as [$q_, $a_]): ?>
       <details><summary><?= h($q_) ?></summary><div><?= rich($a_) ?></div></details>
@@ -3346,16 +3648,26 @@ footer .brand .kj{color:var(--kin)}
   <?php endif; ?>
 
   <?php if($GUIDES): ?>
-  <section class="hsec alt"><div class="wrap">
-    <div class="sechead" data-rv><div><span class="ey">Learn · ガイド</span><h2>Buyer guides</h2>
-      <p>What's releasing when, what sets are worth, how wholesale buying works, and how to get the best from sealed Pokémon and One Piece.</p></div>
+  <section class="hsec vguides"><div class="wrap">
+    <div class="vhead vhead-row" data-rv><div><span class="ey">The reading room · ガイド</span><h2>Notes for collectors and shops</h2>
+      <p>Release dates, what sets are worth, how wholesale buying works and how to keep sealed product at its best.</p></div>
       <a href="<?= url('guides') ?>">All <?= count($GUIDES) ?> guides →</a></div>
     <?php $hg_ = guides_list(PAGE_GUIDES['home']); if(count($hg_) < 8) $hg_ = array_merge($hg_, array_filter($GUIDES, fn($g)=>!in_array($g['slug'], PAGE_GUIDES['home'], true)));
     guide_cards(array_slice($hg_, 0, 8)); ?>
   </div></section>
   <?php endif; ?>
-
-
+  <script>(function(){
+  /* carousel arrows: scroll by most of the visible width */
+  document.querySelectorAll('[data-car]').forEach(function(b){b.addEventListener('click',function(){var t=b.closest('section').querySelector('[data-car-track]');if(t)t.scrollBy({left:(+b.getAttribute('data-car'))*t.clientWidth*.85,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})});
+  /* shelf tabs: arrow keys move between tabs, as in any tab list */
+  var tl=document.querySelector('.vtabs');
+  if(tl){var tabs=[].slice.call(tl.querySelectorAll('[role=tab]'));document.documentElement.classList.add('tabs-js');
+    function pick(t,f){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on?'true':'false');x.tabIndex=on?0:-1;var pn=document.getElementById(x.getAttribute('aria-controls'));if(on)pn.removeAttribute('data-off');else pn.setAttribute('data-off','')});if(f)t.focus();}
+    tabs.forEach(function(t,i){t.addEventListener('click',function(){pick(t)});t.addEventListener('keydown',function(e){var k=e.key,j=k==='ArrowRight'?i+1:k==='ArrowLeft'?i-1:k==='Home'?0:k==='End'?tabs.length-1:null;if(j===null)return;e.preventDefault();pick(tabs[(j+tabs.length)%tabs.length],true)})});}
+  /* the format index: the line under the pointer (or in focus) shows its photo in the frame */
+  var fr=document.querySelector('.vi-frame');
+  if(fr)document.querySelectorAll('.vi-list a').forEach(function(a){function on(){var n=a.getAttribute('data-vi');fr.querySelectorAll('.vi-img').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-vi')===n)})}a.addEventListener('pointerenter',on);a.addEventListener('focus',on)});
+})();</script>
 <?php elseif($page==='catalog'):
   $rate = $CURRENCIES[cur_code()]['rate'];
   $F = ['cat'=>$cat, 'lang'=>$f_lang, 'type'=>$f_type, 'series'=>$f_series, 'set'=>$f_set, 'rarity'=>$f_rarity, 'cond'=>$f_cond, 'avail'=>$f_avail, 'min'=>$f_min, 'max'=>$f_max, 'q'=>$q, 'rate'=>$rate];
@@ -3416,7 +3728,7 @@ footer .brand .kj{color:var(--kin)}
     if($f_type === '' && !$filtered): ?><nav class="quick" aria-label="Quick picks"><?php foreach($quick as [$ql, $qu, $qon]): ?><a href="<?= h($qu) ?>"<?= $qon ? ' aria-current="page"' : '' ?>><?= h($ql) ?></a><?php endforeach; ?></nav><?php endif; ?>
     <div class="shop">
       <aside class="facets" id="facets" aria-label="Filters">
-        <div class="fhead"><b>Filters</b><button type="button" class="fclose" data-facets-close aria-label="Close filters">✕</button></div>
+        <div class="fhead"><b>Refine</b><button type="button" class="fclose" data-facets-close aria-label="Close filters">✕</button></div>
         <div class="fgroup"><h2>Game &amp; language</h2><ul>
           <?php foreach($games as [$gl, $gch, $gt, $gon, $gsub]) $fopt($gl, $furl($gch + ['series'=>null, 'set'=>null]), $cnt('game', $gt), $gon, $gsub); ?>
         </ul></div>
@@ -3460,7 +3772,7 @@ footer .brand .kj{color:var(--kin)}
       </aside>
       <div class="results">
         <div class="rbar">
-          <button type="button" class="btn g fopen" data-facets-open aria-controls="facets" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16M7 12h10M10 18h4"/></svg>Filters<?= $chips ? ' ('.count($chips).')' : '' ?></button>
+          <button type="button" class="btn g fopen" data-facets-open aria-controls="facets" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16M7 12h10M10 18h4"/></svg>Refine<?= $chips ? ' ('.count($chips).')' : '' ?></button>
           <span class="rcount"><b><?= number_format(count($list)) ?></b> product<?= count($list) === 1 ? '' : 's' ?></span>
           <form class="rsort" method="get" action="<?= empty($CONFIG['pretty_urls']) ? 'index.php' : 'shop' ?>" onsubmit="fsub(this); return false">
             <?php if(empty($CONFIG['pretty_urls'])): ?><input type="hidden" name="p" value="catalog"><?php endif; ?><?php $hidden(['sort']); ?>
@@ -3567,13 +3879,13 @@ footer .brand .kj{color:var(--kin)}
     <button class="btn" type="submit" form="buyForm"><?= $prod['status']==='preorder' ? 'Add preorder' : 'Add to order' ?></button>
   </div>
   <?php endif; ?>
-  <section class="top"><div class="wrap pinfo">
-    <div class="panel">
-      <h2>About this product</h2>
+  <section class="top"><div class="wrap pinfo vacc">
+    <details class="panel acc" open>
+      <summary><h2>About this product</h2></summary>
       <div class="prose"><?= $more !== '' ? rich($more) : '<p>'.rich_inline($summary).'</p>' ?></div>
-    </div>
-    <div style="display:grid;gap:16px;align-content:start">
-      <div class="panel"><h2>Product details</h2>
+    </details>
+    <div class="acc-col">
+      <details class="panel acc" open><summary><h2>Product details</h2></summary>
         <dl class="specs">
           <?php if($pset): ?><dt>Set</dt><dd><a href="<?= h(url('set', ['s'=>$pset['slug']])) ?>"><?= h($pset['name']) ?></a></dd><?php endif; ?>
           <?php if($pset && $pset['code'] !== ''): ?><dt>Set code</dt><dd><?= h($pset['code']) ?></dd><?php endif; ?>
@@ -3595,8 +3907,8 @@ footer .brand .kj{color:var(--kin)}
           <?php if($prod['sku'] !== ''): ?><dt>SKU</dt><dd><?= h($prod['sku']) ?></dd><?php endif; ?>
           <dt>Ships from</dt><dd>Japan, tracked, worldwide</dd>
         </dl>
-      </div>
-      <div class="panel"><h2>Shipping &amp; payment</h2>
+      </details>
+      <details class="panel acc"><summary><h2>Shipping &amp; payment</h2></summary>
         <div class="prose" style="font-size:14.5px">
           <?php $SM = ship_methods($STORE); $one = (float)($prod['weight'] ?? 0) * $prod['moq']; ?>
           <p>Sent tracked from Japan by <b><?= h($SM['standard']['label']) ?></b> (<?= h($SM['standard']['days']) ?>) or <b><?= h($SM['express']['label']) ?></b> (<?= h($SM['express']['days']) ?>).
@@ -3605,11 +3917,11 @@ footer .brand .kj{color:var(--kin)}
           <p><?php if(array_filter($PAYMENTS, 'btc_method')): ?>Bitcoin is paid on the spot after you order; for any other method, payment details reach you within <?= (int)$CONFIG['reply_hours'] ?> hours.<?php else: ?>Payment details for the method you pick reach you within <?= (int)$CONFIG['reply_hours'] ?> hours.<?php endif; ?>
             <a href="<?= url('shipping') ?>">Shipping &amp; customs</a> · <a href="<?= url('returns') ?>">Returns</a> · <a href="<?= url('payment') ?>">Payment methods</a> · <a href="<?= url('how') ?>">How ordering works</a><?php if(info_page('wholesale')): ?> · <a href="<?= h(url('page', ['pg'=>'wholesale'])) ?>">Wholesale terms</a><?php endif; ?> · <a href="<?= url('faq') ?>">FAQ</a> · <a href="<?= url('contact') ?>">Contact us</a></p>
         </div>
-      </div>
+      </details>
       <?php $pg = guides_for($prod['cat']); if($pg): ?>
-      <div class="panel"><h2>Helpful guides</h2>
+      <details class="panel acc"><summary><h2>Helpful guides</h2></summary>
         <div class="plinks"><?php foreach($pg as $g): ?><a href="<?= h(url('guide', ['g'=>$g['slug']])) ?>"><?= h(guide_anchor($g)) ?> →</a><?php endforeach; ?></div>
-      </div>
+      </details>
       <?php endif; ?>
     </div>
   </div></section>
@@ -4527,7 +4839,12 @@ footer .brand .kj{color:var(--kin)}
 <?php endif; ?>
 </main>
 
-<footer class="site"><div class="wrap">
+<footer class="site vfoot"><div class="wrap">
+  <div class="fwm" aria-hidden="true"><span>POKARUMI</span><i>ポカルミ · 日本の蔵から</i></div>
+  <div class="fnews">
+    <div><b>Restocks and preorders, first</b><span>A short email when new Japanese sets land or preorders open. For shops and collectors.</span></div>
+    <a class="btn gold" href="<?= url('b2b') ?>">Join the list</a>
+  </div>
   <div class="fg">
     <div>
       <div class="brand"><?= brand_svg('logo-mark', 'logo', 'lg-f') ?: '<span class="logo" aria-hidden="true">'.h(brand_mark()).'</span>' ?>
@@ -5229,13 +5546,13 @@ function guide_cards($guides){ ?>
 
 function steps_block($CONFIG){ ?>
   <div class="steps" data-rv>
-    <div><div class="n">01</div><h3>Choose a quantity</h3>
-      <p>Prices drop at 4+, 6+, 10+ and 24+ on every product. Set your quantity and the lower price is applied at once, with no account.</p></div>
-    <div><div class="n">02</div><h3>Quick checkout</h3>
-      <p>Just your name, email and delivery address. We reserve your stock for <?= (int)$CONFIG['hold_hours'] ?> hours while payment is made.</p></div>
-    <div><div class="n">03</div><h3>Pay how you like</h3>
-      <p>Select a method at checkout. Some are paid on the site immediately; for the rest, your invoice arrives by email within <?= (int)$CONFIG['reply_hours'] ?> hours.</p></div>
-    <div><div class="n">04</div><h3>Sent tracked from Japan</h3>
-      <p>Within <?= (int)$CONFIG['hold_hours'] ?> hours of payment your order is packed and sent by EMS, DHL or FedEx, and the tracking number is emailed to you.</p></div>
+    <div><div class="n">01</div><h3>Choose from the shelf</h3>
+      <p>Set a quantity on any listing. Each price break is shown up front and applied the moment you reach it.</p></div>
+    <div><div class="n">02</div><h3>Check out, no account</h3>
+      <p>A name, an email and a delivery address. Your stock is held for <?= (int)$CONFIG['hold_hours'] ?> hours while you pay.</p></div>
+    <div><div class="n">03</div><h3>Pay as you prefer</h3>
+      <p>Bitcoin is settled on your order page at once. For other methods, payment details arrive by email within <?= (int)$CONFIG['reply_hours'] ?> hours.</p></div>
+    <div><div class="n">04</div><h3>Packed in Japan, tracked to you</h3>
+      <p>We pack within <?= (int)$CONFIG['hold_hours'] ?> hours of payment and send by EMS, DHL or FedEx, with the tracking number by email.</p></div>
   </div>
 <?php }
