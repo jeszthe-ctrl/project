@@ -66,6 +66,12 @@ Toramori speaks to collectors and players, and to shops that buy from the same p
 
 When you edit text in the admin, keep these phrases in each page's SEO title and description.
 
+## One Piece card lists
+
+`/card-lists` lists the One Piece booster sets, and each set has its own page, such as `/card-lists/op14-card-list`. A page shows every card and parallel with its number, rarity, colour, cost, power, counter, attribute and traits, and visitors can search and filter it. It also links to that set's booster boxes and answers common questions. The booster box product pages link back to their card list.
+
+The card facts are in `inc/card-lists.php`, taken from the official ONE PIECE CARD GAME card lists in December 2026. Card effect text is not included. To add a set, add a block to that file in the same format. The pages target searches such as "OP14 card list" (about 4,000 a month in the US).
+
 ## Payments
 
 Bitcoin (paid on the order page, watched on the blockchain), other crypto, Cash App and Apple Pay (US), UK bank transfer, and "other" (we email details). Set them in **Payments**.

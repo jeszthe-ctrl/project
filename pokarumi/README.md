@@ -169,6 +169,12 @@ Pokarumi speaks to card shops and resellers. Each main keyword has one page:
 
 When you edit text in the admin, keep these phrases in each page's SEO title and description.
 
+## One Piece card lists
+
+`/card-lists` lists the One Piece booster sets, and each set has a checklist page, such as `/card-lists/op14-card-list`. A page shows every card and parallel with its number, rarity, colour, cost, power, counter, attribute and traits, and visitors can search and filter it. Each page also names the chase cards that sell boxes, links to that set's booster boxes at trade prices, and answers common questions. The booster box product pages link back to their card list.
+
+The card facts are in `inc/card-lists.php`, taken from the official ONE PIECE CARD GAME card lists in December 2026. Card effect text is not included. To add a set, add a block to that file in the same format. The pages target searches such as "OP14 card list" (about 4,000 a month in the US).
+
 ## Backups
 
 Every save keeps the previous version in `data/backups/`. To restore one, copy it over `data/store.php`. To back up everything, download the `data/` and `assets/products/` folders.

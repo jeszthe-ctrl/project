@@ -279,7 +279,7 @@ function main_menu(){
       nav_type('packs', 'Packs', ['cat'=>'onepiece']), nav_type('accessories', 'Accessories', ['cat'=>'onepiece'])])],
     ['By language', nav_links([['One Piece English', url('catalog', ['cat'=>'onepiece', 'lang'=>'english'])], ['One Piece Japanese', url('catalog', ['cat'=>'onepiece', 'lang'=>'japanese'])],
       nav_cat('onepiece', 'One Piece preorders', ['avail'=>'preorder'])])],
-    ['Cards', nav_links([nav_type('singles', 'Single cards', ['cat'=>'onepiece']), nav_type('graded', 'Graded cards', ['cat'=>'onepiece'])])]]];
+    ['Cards', nav_links([nav_type('singles', 'Single cards', ['cat'=>'onepiece']), nav_type('graded', 'Graded cards', ['cat'=>'onepiece']), card_lists() ? ['Card lists (OP-13 to OP-17)', url('cardlists')] : null])]]];
   $m[] = ['Singles & graded', url('catalog', ['type'=>'singles']), $on_cat && $card_t, [
     ['Single cards', nav_links([nav_type('singles', 'Pokémon English singles', ['lang'=>'english']), nav_type('singles', 'Pokémon Japanese singles', ['lang'=>'japanese']),
       nav_type('singles', 'One Piece singles', ['cat'=>'onepiece']), nav_type('singles', 'Every single card')])],
@@ -412,7 +412,7 @@ $BASE = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/index.
 const PAGE_PATHS = ['cart'=>'cart', 'checkout'=>'checkout', 'received'=>'order-received', 'how'=>'how-it-works',
                     'shipping'=>'shipping', 'returns'=>'returns', 'payment'=>'payment-methods', 'faq'=>'faq', 'contact'=>'contact',
                     'cases'=>'sealed-cases', 'moq'=>'minimum-order-quantities', 'quote'=>'request-a-quote', 'b2b'=>'b2b-list',
-                    'track'=>'track-order', 'reviews'=>'reviews', 'sets'=>'sets', 'guides'=>'guides', 'sitemap'=>'sitemap.xml', 'pay'=>'pay', 'paystatus'=>'pay-status',
+                    'track'=>'track-order', 'reviews'=>'reviews', 'sets'=>'sets', 'guides'=>'guides', 'cardlists'=>'card-lists', 'sitemap'=>'sitemap.xml', 'pay'=>'pay', 'paystatus'=>'pay-status',
                     'legal'=>'legal-notice', 'legal_ja'=>'ja/legal-notice'];
 /* older addresses that now live on another page: path => [page, #section] */
 const MOVED_PATHS = ['shipping-returns'=>['shipping', '']];
@@ -438,6 +438,7 @@ function url($p, $extra=[]){
     case 'series':     $path = 'sets/'.rawurlencode($pull('s')); break;
     case 'collection': $path = 'cards/'.rawurlencode($pull('c')); break;
     case 'guide':      $path = 'guides/'.rawurlencode($pull('g')); break;
+    case 'cardlist':   $path = 'card-lists/'.rawurlencode(card_list_key($pull('cl')).'-card-list'); break;
     case 'page':       $path = rawurlencode($pull('pg')); break;
     case 'customs':    $path = 'shipping/'.rawurlencode($pull('c')); break;
     default:           $paths = PAGE_PATHS; $path = $paths[$p] ?? '';
@@ -473,11 +474,75 @@ function route_from_path(){
     if($a === 'sets')     return ['p'=>series_by_slug($b) ? 'series' : 'set', 's'=>$b];
     if($a === 'cards')    return ['p'=>'collection', 'c'=>$b];
     if($a === 'guides')   return ['p'=>'guide', 'g'=>$b];
+    if($a === 'card-lists') return ['p'=>'cardlist', 'cl'=>$b];
     if($a === 'shipping') return ['p'=>'customs', 'c'=>$b];
     if($a === 'ja' && $b === 'legal-notice') return ['p'=>'legal_ja'];
   }
   return ['p'=>'notfound'];
 }
+
+/* ---------------- One Piece card lists (OP-13 to OP-17, data in inc/card-lists.php) ---------------- */
+const CL_RARITY = ['L'=>'Leader', 'SEC'=>'Secret Rare', 'SR'=>'Super Rare', 'R'=>'Rare', 'UC'=>'Uncommon', 'C'=>'Common', 'SP'=>'Special card', 'TR'=>'Treasure Rare'];
+function card_lists(){ static $c = null; if($c === null){ $f = FK_ROOT.'/inc/card-lists.php'; $c = is_file($f) ? (array)(require $f) : []; } return $c; }
+function card_list_key($s){
+  $s = strtolower(trim((string)$s));
+  if(isset(card_lists()[$s])) return $s;
+  return preg_match('/^(op\d+)-card-list$/', $s, $m) && isset(card_lists()[$m[1]]) ? $m[1] : '';
+}
+function card_list_for($id){ foreach(card_lists() as $k=>$c){ if(in_array($id, $c['products'], true)) return $k; } return ''; }
+function cl_norm($s){ return trim(preg_replace('/[\s.\-\/·"]+/u', ' ', mb_strtolower($s))); }
+function card_list_stats($c){
+  $s = ['base'=>0, 'alt'=>0, 'r'=>[], 'all'=>[], 'leaders'=>[], 'sec'=>[], 'sp'=>0, 'tr'=>[], 'colors'=>[], 'types'=>[], 'eb'=>0];
+  foreach($c['cards'] as $r){
+    [$no, $alt, $rar, $type, $name, , $col] = $r;
+    if($alt) $s['alt']++; else { $s['base']++; $s['r'][$rar] = ($s['r'][$rar] ?? 0) + 1; }
+    $s['all'][$rar] = ($s['all'][$rar] ?? 0) + 1;
+    if($rar === 'L' && !$alt) $s['leaders'][] = [$no, $name, $col];
+    if($rar === 'SEC' && !$alt) $s['sec'][] = $name;
+    if($rar === 'SP') $s['sp']++;
+    if($rar === 'TR') $s['tr'][] = $name;
+    foreach(explode('/', $col) as $x) if($x !== '') $s['colors'][$x] = true;
+    $s['types'][$type] = true;
+    if($c['eb'] !== '' && !$alt && strpos($no, $c['eb'].'-') === 0) $s['eb']++;
+  }
+  return $s;
+}
+function cl_and($a){ $a = array_values(array_unique($a)); return count($a) > 1 ? implode(', ', array_slice($a, 0, -1)).' and '.end($a) : ($a[0] ?? ''); }
+function cl_products($c){ return array_values(array_filter(array_map('product', $c['products']), fn($p)=>$p && empty($p['hidden']))); }
+
+/* Toramori's wording for the card list pages: collectors and players */
+function cl_index_lede(){
+  return 'Every card in the latest One Piece Card Game booster sets, from OP-13 to OP-17: Leaders, Secret Rares, SP cards and every parallel, with rarity, colour, cost and power. Search a set by name or number and see what you are chasing before you open a box.';
+}
+function cl_copy($k, $c, $s){
+  $code = $c['code']; $name = $c['name']; $rel = date('j F Y', strtotime($c['release']));
+  $secs = cl_and($s['sec']); $tr = cl_and($s['tr']);
+  $x = [];
+  $x['lede'] = $code.' '.$name.' is '.$c['theme'].'. Here is every card in the English '.$c['en_code'].' release: '.$s['base'].' cards plus '.$s['alt'].' parallel and special art versions. Search by name or number, or tap a rarity to see just the chase cards.';
+  $x['cta'] = 'Buy '.$code.' booster boxes';
+  $x['h_chase'] = $code.' chase cards: Secret Rares, SP cards and the Treasure Rare';
+  $x['chase'] = 'The Secret Rares in '.$code.' are '.$secs.', and most of them also come in parallel art. '.($s['sp'] ? 'On top of those sit '.$s['sp'].' SP (special) cards, new art for strong cards from earlier sets'.($tr !== '' ? ', and the Treasure Rare '.$tr : '').'. ' : ($tr !== '' ? 'The Treasure Rare is '.$tr.'. ' : '')).'These are the hardest pulls in a box, which is why they lead the price guides. Tap SEC, SP or TR above to list them.';
+  $x['eb'] = 'The English '.$c['en_code'].' set also contains '.$s['eb'].' cards from EGGHEAD CRISIS (EB-04), an extra booster that Japan sold as its own box. They are numbered EB04 and listed after the '.$code.' cards.';
+  $x['leaders'] = 'Each Leader sets your deck’s colour and starting life. '.$code.' has '.count($s['leaders']).' Leaders:';
+  $x['rar_note'] = 'Parallels are alternate-art versions of a card with the same number. SP cards and the Treasure Rare are parallels of cards first printed in another set, so they keep that set’s number.';
+  $x['h_buy'] = 'Buy '.$code.' booster boxes';
+  $x['buy'] = 'The surest way to chase these cards is a sealed box. We sell the English and Japanese '.$code.' booster boxes, cheaper per box when you buy more, shipped tracked from Japan with duty shown at checkout.';
+  $x['faq'] = [
+    ['How many cards are in '.$code.'?', $code.' '.$name.' has '.$s['base'].' different cards in the English '.$c['en_code'].' release, plus '.$s['alt'].' parallel and special art versions, so '.count($c['cards']).' cards to collect for a full master set.'],
+    ['What are the Secret Rares in '.$code.'?', 'The '.$code.' Secret Rares are '.$secs.'. Most also come in one or more parallel arts, which are rarer still.'.($tr !== '' ? ' The set’s Treasure Rare is '.$tr.'.' : '')],
+    ['When did '.$code.' come out?', 'The English '.$c['en_code'].' set was released on '.$rel.'. The Japanese '.$code.' comes out a few months earlier.'],
+    ['Is the Japanese '.$code.' the same as the English set?', $c['eb'] !== ''
+      ? 'Mostly. The Japanese '.$code.' box holds the '.$code.' cards only. The English '.$c['en_code'].' box adds '.$s['eb'].' cards from EGGHEAD CRISIS (EB-04), which Japan released as a separate extra booster.'
+      : 'The main cards are the same, with the same numbers and rarities, so this list works for both. The Japanese cards have Japanese text, and a few special-art cards, such as the Treasure Rare, can differ between the two editions.'],
+    ['How many packs are in a '.$code.' booster box?', 'An English '.$c['en_code'].' booster box has 24 packs of 12 cards. A Japanese '.$code.' box has 24 packs of 6 cards.'],
+  ];
+  return $x;
+}
+function cl_index_meta(){ return ['One Piece Card Lists: OP-13 to OP-17, Every Card by Set',
+  'One Piece Card Game card lists for OP-13, OP-14, OP-15, OP-16 and OP-17: every card, Leader, Secret Rare and parallel, searchable by name, number and rarity.', 'One Piece card lists']; }
+function cl_meta($c, $s){ $code = $c['code']; return [$code.' Card List: '.$c['name'].', Every Card & Rarity',
+  'The full '.$code.' ('.str_replace('-', '', $code).') card list for '.$c['name'].': all '.$s['base'].' cards and '.$s['alt'].' parallels with rarity, colour, cost and power'.($c['eb'] !== '' ? ', plus the EB-04 cards' : '').'. Search and filter.',
+  $code.' card list: '.$c['name']]; }
 
 /* ---------------- sets, series, collections, guides ---------------- */
 /* every set that has products in the shop, in admin order, with its page settings */
@@ -1151,7 +1216,7 @@ if($page === 'rewritecheck' && $from_path){
   echo json_encode(['clean_urls'=>!empty($CONFIG['pretty_urls'])]);
   exit;
 }
-$PAGES = ['home','catalog','product','sets','set','series','collection','guides','guide','page','cart','checkout','received',
+$PAGES = ['home','catalog','product','sets','set','series','collection','guides','guide','cardlists','cardlist','page','cart','checkout','received',
           'how','shipping','returns','payment','faq','contact','cases','moq','quote','b2b','track','reviews','sitemap','pay','paystatus','notfound',
           'customs','legal','legal_ja'];
 if(!in_array($page, $PAGES, true)) $page = 'notfound';
@@ -1189,10 +1254,12 @@ if($page === 'set')        $set    = set_by_slug($gs('s'));
 if($page === 'series')     $series = series_by_slug($gs('s'));
 if($page === 'collection') $coll   = collection_by_slug($gs('c'));
 if($page === 'guide')      $guide  = guide_by_slug($gs('g'));
+$clk = $page === 'cardlist' ? card_list_key($gs('cl')) : '';
+if($page === 'cardlists' && !card_lists()) $page = 'notfound';
 if($page === 'page')       $info   = info_page($gs('pg'));
 if($page === 'customs')    $ccode  = customs_by_slug($STORE, $COUNTRIES, $gs('c'));
 if(($page === 'product' && !$prod) || ($page === 'set' && !$set) || ($page === 'series' && !$series)
-   || ($page === 'collection' && !$coll) || ($page === 'guide' && !$guide) || ($page === 'page' && !$info) || ($page === 'customs' && !$ccode)) $page = 'notfound';
+   || ($page === 'collection' && !$coll) || ($page === 'guide' && !$guide) || ($page === 'cardlist' && $clk === '') || ($page === 'page' && !$info) || ($page === 'customs' && !$ccode)) $page = 'notfound';
 /* addresses that moved: /shipping-returns → /shipping, and the old ?p=page&pg=returns → /returns */
 if(isset($from_path['moved']) || (($_GET['p'] ?? '') === 'page' && !$info && $gs('pg') === 'returns')){
   $to = $from_path['moved'] ?? null;
@@ -1266,6 +1333,8 @@ if($page === 'sitemap'){
   foreach($COLLECTIONS as $c){ if(collection_products($c)) $urls[] = [abs_url('collection', ['c'=>$c['slug']]), []]; }
   if($GUIDES) $urls[] = [abs_url('guides'), []];
   foreach($GUIDES as $g) $urls[] = [abs_url('guide', ['g'=>$g['slug']]), []];
+  if(card_lists()) $urls[] = [abs_url('cardlists'), []];
+  foreach(array_keys(card_lists()) as $k_) $urls[] = [abs_url('cardlist', ['cl'=>$k_]), []];
   foreach(['how','cases','moq','quote','b2b','shipping','returns','payment','faq','contact','legal','legal_ja'] as $pg) $urls[] = [abs_url($pg), []];
   foreach(customs_countries($STORE, $COUNTRIES) as $cc_=>$cn_) $urls[] = [abs_url('customs', ['c'=>customs_slug($cn_)]), []];
   if($REVIEWS) $urls[] = [abs_url('reviews'), []];
@@ -1409,6 +1478,15 @@ switch($page){
     $page_desc  = 'Pokémon and One Piece cards sent tracked from Japan to '.$cname.' in '.ship_days($STORE, $ccode, 'standard').'. Import charges: '.lcfirst(customs_brief($cr_ = customs_rule($STORE, $ccode))).($cr_ && !(isset($cr_['estimate']) && !$cr_['estimate']) ? ', estimated at checkout.' : '.');
     $h1 = 'Pokémon cards shipped to '.$cname;
     break;
+  case 'cardlists':
+    $crumbs[] = ['One Piece', 'catalog', ['cat'=>'onepiece']]; $crumbs[] = ['Card lists', '', []];
+    [$page_title, $page_desc, $h1] = cl_index_meta();
+    break;
+  case 'cardlist':
+    $cl_ = card_lists()[$clk];
+    $crumbs[] = ['One Piece', 'catalog', ['cat'=>'onepiece']]; $crumbs[] = ['Card lists', 'cardlists', []]; $crumbs[] = [$cl_['code'], '', []];
+    [$page_title, $page_desc, $h1] = cl_meta($cl_, card_list_stats($cl_));
+    break;
   case 'guide':
     $crumbs[] = ['Guides', 'guides', []]; $crumbs[] = [$guide['title'], '', []];
     $page_title = ($guide['seo_title'] ?? '') ?: $guide['title'];
@@ -1455,7 +1533,7 @@ foreach($crumbs as $ci=>$cr) $crumbs[$ci][0] = fill($cr[0]);
 /* one canonical URL per page, without filters, currency or search */
 $pg_arg = $pg_num > 1 ? ['page'=>$pg_num] : [];
 $canon_args = ['product'=>['id'=>$prod['id'] ?? ''], 'set'=>['s'=>$set['slug'] ?? ''] + $pg_arg, 'series'=>['s'=>$series['slug'] ?? ''],
-               'collection'=>['c'=>$coll['slug'] ?? ''] + $pg_arg, 'guide'=>['g'=>$guide['slug'] ?? ''], 'page'=>['pg'=>$info['slug'] ?? ''],
+               'collection'=>['c'=>$coll['slug'] ?? ''] + $pg_arg, 'guide'=>['g'=>$guide['slug'] ?? ''], 'cardlist'=>['cl'=>$clk], 'page'=>['pg'=>$info['slug'] ?? ''],
                'customs'=>['c'=>$ccode ? customs_slug($COUNTRIES[$ccode]) : ''],
                'catalog'=>($cat ? ['cat'=>$cat] : []) + ($f_lang !== '' ? ['lang'=>$f_lang] : []) + ($f_type !== '' ? ['type'=>$f_type] : []) + ($pg_num > 1 ? ['page'=>$pg_num] : [])];
 $canonical = in_array($page, ['notfound','pay'], true) ? '' : abs_url($page, $canon_args[$page] ?? []);
@@ -3259,6 +3337,127 @@ footer .legal a{color:#E9E2D6}
 }
 @media (prefers-reduced-motion:reduce){.card:hover,.mcard:hover,.ht a:hover{transform:none}.ht a:hover .ht-ph img{transform:none}form.hsearch{transition:none}}
 
+/* ---- One Piece card lists ---- */
+.clvh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.cl .clhead{max-width:880px;margin-bottom:8px}
+.cleye{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;font-size:12.5px;font-weight:700;letter-spacing:.02em}
+.cleye span{padding:5px 11px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink2)}
+.cleye span:first-child{background:var(--act);color:var(--on);box-shadow:none}
+.cl .lede{max-width:66ch}
+.clfacts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:22px 0}
+.clfacts div{background:var(--card);border-radius:var(--r);padding:12px 14px;box-shadow:inset 0 0 0 1px var(--line)}
+.clfacts dt{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.02em}
+.clfacts dd{margin:3px 0 0;font:700 21px/1.2 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+@media(max-width:760px){.clfacts{grid-template-columns:repeat(2,minmax(0,1fr))}.clfacts div:first-child{grid-column:1/-1}}
+.clacts{display:flex;flex-wrap:wrap;gap:10px}
+.clacts .btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;padding:12px 20px}
+.cltools{margin-top:38px;padding-top:24px;border-top:1px solid var(--line);scroll-margin-top:90px}
+.clsearch label{display:block;font-weight:700;font-size:15px;margin-bottom:8px;color:var(--ink)}
+.clsearch input{width:100%;max-width:560px;min-height:50px;padding:12px 16px;font:400 16px/1.3 var(--sans);border-radius:10px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink)}
+.clsearch input::placeholder{color:var(--muted)}
+.clsearch input:focus-visible,.clsel select:focus-visible,.clchk input:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
+.clsel{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0}
+.clsel label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink2)}
+.clsel select{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);font:500 15px/1.2 var(--sans)}
+.clchk{min-height:44px;cursor:pointer}
+.clchk input{width:20px;height:20px;accent-color:var(--indigo);margin:0}
+.clchips{display:flex;flex-wrap:wrap;gap:8px}
+.clchips button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 13px 6px 8px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--ink);font:600 14px/1 var(--sans);cursor:pointer;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.clchips button:first-child{padding-left:14px}
+.clchips button span{color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
+.clchips button:hover{border-color:var(--line-strong)}
+.clchips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.clchips button[aria-pressed="true"] span{color:inherit;opacity:.8}
+.clchips button:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
+.clcount{margin:14px 0 0;font-size:14px;color:var(--muted)}
+.clwrap{margin-top:12px;background:var(--card);border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line);overflow-x:auto}
+.cltable{width:100%;border-collapse:collapse;font-size:14px;color:var(--ink)}
+.cltable thead th{background:var(--card2);text-align:left;font-size:12px;font-weight:700;letter-spacing:.03em;color:var(--muted);padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.cltable thead abbr{text-decoration:none;cursor:help}
+.cltable td,.cltable tbody th{padding:10px 12px;border-bottom:1px solid var(--hair);vertical-align:top;text-align:left}
+.cltable tbody tr:last-child td,.cltable tbody tr:last-child th{border-bottom:0}
+.cltable tbody tr:hover{background:var(--card2)}
+.cltable tr[hidden]{display:none}
+.cltable .cno{font:600 13px/1.4 var(--display);white-space:nowrap;color:var(--ink2);font-variant-numeric:tabular-nums}
+.cltable .cnm{font-weight:700;min-width:180px}
+.cnm .ja{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:2px}
+.pa{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;vertical-align:1px;background:var(--tint);color:var(--indigo2)}
+.rb{display:inline-block;min-width:36px;text-align:center;padding:3px 6px;border-radius:6px;font:700 11.5px/1.35 var(--sans);letter-spacing:.03em;white-space:nowrap}
+.ccl{white-space:nowrap}
+.cdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;box-shadow:inset 0 0 0 1px rgba(127,127,127,.35)}
+.cdot+.cdot{margin-left:-9px}
+.c-red{background:#D7263D}.c-green{background:#1E8A4C}.c-blue{background:#1F6FD1}.c-purple{background:#7B3FB5}.c-black{background:#1B1B1B}.c-yellow{background:#F2C230}
+.cltable .cnum{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cltable .ctr{color:var(--ink2);min-width:190px;font-size:13px}
+.clempty{padding:30px 20px;text-align:center;background:var(--card);border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line);margin-top:12px}
+.clempty p{margin:0 0 14px;color:var(--ink2)}
+@media(max-width:760px){
+  .clwrap{background:none;box-shadow:none;overflow:visible;border-radius:0}
+  .cltable thead{display:none}
+  .cltable,.cltable tbody{display:block}
+  .cltable tbody tr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;background:var(--card);border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line);padding:12px 14px;margin-bottom:10px}
+  .cltable tbody tr:hover{background:var(--card)}
+  .cltable td,.cltable tbody th{padding:0;border:0}
+  .cltable .cno{order:1}.cltable .crr{order:2;margin-left:auto}
+  .cltable .cnm{order:3;flex-basis:100%;min-width:0;font-size:16px}
+  .cltable .ccl{order:4;font-size:13px}
+  .cltable .cty,.cltable .cnum,.cltable .cat{order:5;font-size:13px;color:var(--ink2)}
+  .cltable td[data-l]::before{content:attr(data-l) " ";color:var(--muted)}
+  .cltable .cty::before{content:none!important}
+  .cltable .ctr{order:6;flex-basis:100%;min-width:0;font-size:12.5px;color:var(--muted)}
+  .cltable .ctr::before{content:none!important}
+  .cltable td:empty{display:none}
+}
+.clmore{margin-top:44px}
+.clmore .prose h2{margin-top:34px}
+.clmore .prose h2:first-child{margin-top:0}
+.clleaders{list-style:none;padding:0!important;margin:14px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.clleaders li{margin:0!important;padding:10px 14px;background:var(--card);border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:14.5px}
+.clleaders li::before{content:none!important}
+.clleaders .cno{font:600 12.5px/1.4 var(--display);color:var(--muted)}
+.clleaders b{color:var(--ink)}
+.clleaders .ccl{margin-left:auto;font-size:13px;color:var(--ink2)}
+@media(max-width:560px){.clleaders{grid-template-columns:1fr}}
+.clrar{width:100%;max-width:520px;border-collapse:collapse;font-size:14.5px;margin:12px 0}
+.clrar th,.clrar td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+.clrar td{font-variant-numeric:tabular-nums;font-family:var(--display)}
+.clrar thead th{font-size:12px;color:var(--muted);letter-spacing:.03em}
+.clrar tbody th{font-weight:600;color:var(--ink)}
+.clrar .tot th,.clrar .tot td{font-weight:800;border-bottom:0;font-size:14.5px}
+.clnote{font-size:14px;color:var(--muted)}
+.clbuy{margin-top:48px;scroll-margin-top:90px}
+.clbuy .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.clfaq{margin-top:48px;max-width:820px}
+.clfaq details{border-bottom:1px solid var(--line);padding:4px 0}
+.clfaq summary{cursor:pointer;list-style:none;padding:14px 32px 14px 0;font-weight:700;font-size:16px;color:var(--ink);position:relative;min-height:44px}
+.clfaq summary::-webkit-details-marker{display:none}
+.clfaq summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:20px;color:var(--indigo);transition:transform .2s ease}
+.clfaq details[open] summary::after{transform:rotate(45deg)}
+.clfaq summary:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
+.clfaq p{margin:0 0 16px;color:var(--ink2);line-height:1.7}
+.clother{margin-top:48px}
+.cltiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.cltiles.sm{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:14px}
+.cltile{display:flex;flex-direction:column;gap:6px;padding:18px 18px 16px;background:var(--card);border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;color:var(--ink);transition:transform .2s ease,box-shadow .2s ease}
+.cltile:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px var(--indigo),0 18px 30px -22px rgba(0,0,0,.45)}
+.cltile:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
+.cltile .code{font:700 12.5px/1.3 var(--display);color:var(--indigo);letter-spacing:.04em}
+.cltile b{font:700 19px/1.25 var(--display);color:var(--ink)}
+.cltiles.sm .cltile b{font-size:15.5px}
+.cltile .ja{font-size:13px;color:var(--muted)}
+.cltile .meta{font-size:13.5px;color:var(--ink2);line-height:1.5}
+.cltile .go{margin-top:auto;padding-top:6px;font-size:14px;font-weight:700;color:var(--indigo)}
+.cltile.all{background:var(--card2)}
+.clsrc{margin-top:36px;font-size:12.5px;color:var(--muted);max-width:820px}
+.clcard{margin:18px 0 0}
+.clcard a{font-weight:700}
+.clhub{margin-top:36px}
+.clhub h2{margin-bottom:4px}
+.clhub>p{color:var(--ink2);margin:0}
+@media(prefers-reduced-motion:reduce){.cltile,.clchips button,.clfaq summary::after{transition:none}.cltile:hover{transform:none}}
+.r-L{background:#1D4F91;color:#fff}.r-SEC{background:#B4470A;color:#fff}.r-SR{background:#FDEBDD;color:#8A3506;box-shadow:inset 0 0 0 1px #F2B48A}
+.r-R{background:#E4ECF7;color:#1D4F91}.r-UC{background:#E3F2E7;color:#1E6B3A}.r-C{background:#F0EAE0;color:#3A332B}.r-SP{background:#5B45B0;color:#fff}.r-TR{background:#16130F;color:#FFD84D}
+.cltile b{font-family:var(--display)}
 </style>
 </head>
 <body class="pg-<?= h($page) ?>">
@@ -3737,6 +3936,7 @@ footer .legal a{color:#E9E2D6}
       </div>
     </div>
     <?php if($cinfo && $f_type === '' && !$filtered && trim($cinfo['intro'] ?? '') !== ''): ?><div class="prose after"><?= rich($cinfo['intro']) ?></div><?php endif; ?>
+    <?php if($cat === 'onepiece' && !$filtered && card_lists()): ?><nav class="clhub" aria-label="One Piece card lists"><h2>One Piece card lists</h2><p>Every card, Leader, Secret Rare and parallel in the latest booster sets.</p><div class="cltiles sm"><?php foreach(array_reverse(card_lists(), true) as $ok_=>$oc_): ?><a class="cltile" href="<?= h(url('cardlist', ['cl'=>$ok_])) ?>"><span class="code"><?= h($oc_['code']) ?></span><b><?= h($oc_['name']) ?></b><span class="go">Card list →</span></a><?php endforeach; ?></div></nav><?php endif; ?>
     <?php if(!$cinfo && $f_type === '' && $f_lang !== '' && !$filtered): ?><div class="prose after"><?= rich(LANG_PAGES[$f_lang][4]) ?></div><?php endif; ?>
     <?php if($cinfo && $f_type === '' && !$filtered && ($qa = policy_questions($cinfo['intro'] ?? ''))): ?><script type="application/ld+json"><?= json_encode(['@context'=>'https://schema.org','@type'=>'FAQPage','mainEntity'=>array_map(fn($x)=>
       ['@type'=>'Question','name'=>$x[0],'acceptedAnswer'=>['@type'=>'Answer','text'=>$x[1]]], $qa)], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_HEX_TAG) ?></script><?php endif; ?>
@@ -3827,11 +4027,13 @@ footer .legal a{color:#E9E2D6}
     <div class="panel" id="tab-about" role="tabpanel" aria-labelledby="t-about">
       <h2>About this product</h2>
       <div class="prose"><?= $more !== '' ? rich($more) : '<p>'.rich_inline($summary).'</p>' ?></div>
+      <?php if($clp_ = card_list_for($prod['id'])): $clc_ = card_lists()[$clp_]; ?><p class="notice clcard">What can you pull? <a href="<?= h(url('cardlist', ['cl'=>$clp_])) ?>">See all <?= count($clc_['cards']) ?> cards in the <?= h($clc_['code']) ?> card list</a>, with every Secret Rare, Leader and parallel.</p><?php endif; ?>
     </div>
       <div class="panel" id="tab-details" role="tabpanel" aria-labelledby="t-details"><h2>Product details</h2>
         <dl class="specs">
           <?php if($pset): ?><dt>Set</dt><dd><a href="<?= h(url('set', ['s'=>$pset['slug']])) ?>"><?= h($pset['name']) ?></a></dd><?php endif; ?>
           <?php if($pset && $pset['code'] !== ''): ?><dt>Set code</dt><dd><?= h($pset['code']) ?></dd><?php endif; ?>
+          <?php if($clp_ = card_list_for($prod['id'])): ?><dt>Card list</dt><dd><a href="<?= h(url('cardlist', ['cl'=>$clp_])) ?>">Every <?= h(card_lists()[$clp_]['code']) ?> card</a></dd><?php endif; ?>
           <?php if($sser): ?><dt>Series</dt><dd><a href="<?= h(url('series', ['s'=>$sser['slug']])) ?>"><?= h($sser['name']) ?></a></dd><?php endif; ?>
           <?php if(!empty($prod['card'])): $cd_ = $prod['card']; ?>
             <?php if(($cd_['no'] ?? '') !== ''): ?><dt>Card number</dt><dd><?= h($cd_['no']) ?></dd><?php endif; ?>
@@ -4733,6 +4935,142 @@ footer .legal a{color:#E9E2D6}
     <div class="sechead"><div><h1><?= h($h1) ?></h1>
       <p>Clear, practical answers on Pokémon cards: values, rarity symbols, card sizes and sleeves, how to catch a fake, and buying in Japanese.</p></div></div>
     <?php guide_cards($GUIDES); ?>
+  </div></section>
+
+<?php elseif($page==='cardlist'): $cl = card_lists()[$clk]; $cs = card_list_stats($cl); $cx = cl_copy($clk, $cl, $cs); $clp = cl_products($cl);
+  $cl_rel = date('j F Y', strtotime($cl['release'])); ?>
+  <section class="top cl"><div class="wrap">
+    <header class="clhead">
+      <p class="cleye"><span>One Piece Card Game</span><span><?= h($cl['code']) ?></span><span lang="ja"><?= h($cl['name_ja']) ?></span></p>
+      <h1><?= h($h1) ?></h1>
+      <p class="lede"><?= h($cx['lede']) ?></p>
+      <dl class="clfacts">
+        <div><dt>English release</dt><dd><?= h($cl_rel) ?></dd></div>
+        <div><dt>Cards</dt><dd><?= (int)$cs['base'] ?></dd></div>
+        <div><dt>Parallels &amp; specials</dt><dd><?= (int)$cs['alt'] ?></dd></div>
+        <div><dt>Leaders</dt><dd><?= count($cs['leaders']) ?></dd></div>
+        <div><dt>Secret Rares</dt><dd><?= count($cs['sec']) ?></dd></div>
+      </dl>
+      <div class="clacts"><?php if($clp): ?><a class="btn" href="#cl-buy"><?= h($cx['cta']) ?></a><?php endif; ?><a class="btn g" href="#cl-list">Go to the card list</a></div>
+    </header>
+
+    <div class="cltools" id="cl-list">
+      <div class="clsearch"><label for="clq">Search the <?= h($cl['code']) ?> card list</label>
+        <input id="clq" type="search" autocomplete="off" spellcheck="false" placeholder="Try <?php $ex_ = preg_split('/[\s.]+/', $cs['sec'][0] ?? 'Luffy'); echo h(end($ex_)); ?> or <?= h(str_replace('-', '', $cl['code'])) ?>-001"></div>
+      <div class="clsel">
+        <label>Colour <select id="clcol"><option value="">All colours</option><?php foreach(['Red','Green','Blue','Purple','Black','Yellow'] as $x) if(isset($cs['colors'][$x])): ?><option value="<?= strtolower($x) ?>"><?= $x ?></option><?php endif; ?></select></label>
+        <label>Card type <select id="cltype"><option value="">All types</option><?php foreach(['Leader','Character','Event','Stage'] as $x) if(isset($cs['types'][$x])): ?><option value="<?= strtolower($x) ?>"><?= $x ?></option><?php endif; ?></select></label>
+        <label class="clchk"><input type="checkbox" id="clalt"> Parallels only</label>
+      </div>
+      <div class="clchips" role="group" aria-label="Filter by rarity">
+        <button type="button" aria-pressed="true" data-r="">All <span><?= count($cl['cards']) ?></span></button>
+        <?php foreach(CL_RARITY as $rk=>$rl) if(!empty($cs['all'][$rk])): ?><button type="button" aria-pressed="false" data-r="<?= $rk ?>"><b class="rb r-<?= $rk ?>"><?= $rk ?></b> <?= h($rl) ?> <span><?= (int)$cs['all'][$rk] ?></span></button><?php endif; ?>
+      </div>
+      <p class="clcount" id="clcount" aria-live="polite">Showing all <?= count($cl['cards']) ?> cards</p>
+    </div>
+    <div class="clwrap" id="clwrap">
+      <table class="cltable" id="cltable">
+        <caption class="clvh">Every card in <?= h($cl['code'].' '.$cl['name']) ?>, with rarity, colour, cost, power, counter, attribute and traits</caption>
+        <thead><tr><th scope="col">No.</th><th scope="col">Card</th><th scope="col">Rarity</th><th scope="col">Colour</th><th scope="col">Type</th><th scope="col"><abbr title="Cost, or life for a Leader">Cost</abbr></th><th scope="col">Power</th><th scope="col">Counter</th><th scope="col">Attribute</th><th scope="col">Traits</th></tr></thead>
+        <tbody>
+        <?php foreach($cl['cards'] as [$no, $alt, $rar, $type, $nm, $ja, $col, $cost, $pow, $ctr, $att, $tr]):
+          $cols_ = strtolower(str_replace('/', ' ', $col)); ?>
+          <tr data-r="<?= $rar ?>" data-c="<?= h($cols_) ?>" data-t="<?= strtolower($type) ?>" data-a="<?= $alt ? 1 : 0 ?>" data-s="<?= h(cl_norm($no.' '.$nm.' '.$ja.' '.$tr.' '.$type.' '.(CL_RARITY[$rar] ?? $rar).' '.$col.($alt ? ' parallel alt art' : ''))) ?>">
+            <td class="cno"><?= h($no) ?></td>
+            <th scope="row" class="cnm"><?= h($nm) ?><?php if($alt): ?> <span class="pa">Parallel</span><?php endif; ?><?php if($ja !== ''): ?><span class="ja" lang="ja"><?= h($ja) ?></span><?php endif; ?></th>
+            <td class="crr"><span class="rb r-<?= $rar ?>" title="<?= h(CL_RARITY[$rar] ?? $rar) ?>"><?= h($rar) ?></span></td>
+            <td class="ccl"><?php foreach(explode('/', $col) as $x) if($x !== ''): ?><i class="cdot c-<?= strtolower($x) ?>" aria-hidden="true"></i><?php endif; ?><?= h(str_replace('/', ' / ', $col)) ?></td>
+            <td class="cty" data-l="Type"><?= h($type) ?></td>
+            <td class="cnum" data-l="<?= $type === 'Leader' ? 'Life' : 'Cost' ?>"><?= h($cost) ?></td>
+            <td class="cnum" data-l="Power"><?= h($pow) ?></td>
+            <td class="cnum" data-l="Counter"><?= h($ctr) ?></td>
+            <td class="cat" data-l="Attribute"><?= h($att) ?></td>
+            <td class="ctr" data-l="Traits"><?= h(str_replace('/', ' · ', $tr)) ?></td>
+          </tr>
+        <?php endforeach; ?>
+        </tbody>
+      </table>
+    </div>
+    <div class="clempty" id="clempty" hidden><p>No cards match those filters. Try fewer words, or another rarity or colour.</p><button type="button" class="btn g" id="clreset">Clear all filters</button></div>
+
+    <div class="clmore">
+      <section class="prose">
+        <h2><?= h($cx['h_chase']) ?></h2>
+        <p><?= h($cx['chase']) ?></p>
+        <?php if($cs['eb']): ?><p><?= h($cx['eb']) ?></p><?php endif; ?>
+        <h2>Leaders in <?= h($cl['code']) ?></h2>
+        <p><?= h($cx['leaders']) ?></p>
+        <ul class="clleaders"><?php foreach($cs['leaders'] as [$no, $nm, $col]): ?><li><span class="cno"><?= h($no) ?></span> <b><?= h($nm) ?></b> <span class="ccl"><?php foreach(explode('/', $col) as $x): ?><i class="cdot c-<?= strtolower($x) ?>" aria-hidden="true"></i><?php endforeach; ?><?= h(str_replace('/', ' / ', $col)) ?></span></li><?php endforeach; ?></ul>
+        <h2><?= h($cl['code']) ?> rarity breakdown</h2>
+        <table class="clrar"><thead><tr><th scope="col">Rarity</th><th scope="col">Cards</th><th scope="col">Incl. parallels</th></tr></thead><tbody>
+          <?php foreach(CL_RARITY as $rk=>$rl) if(!empty($cs['all'][$rk])): ?><tr><th scope="row"><span class="rb r-<?= $rk ?>"><?= $rk ?></span> <?= h($rl) ?></th><td><?= (int)($cs['r'][$rk] ?? 0) ?></td><td><?= (int)$cs['all'][$rk] ?></td></tr><?php endif; ?>
+          <tr class="tot"><th scope="row">Total</th><td><?= (int)$cs['base'] ?></td><td><?= count($cl['cards']) ?></td></tr>
+        </tbody></table>
+        <p class="clnote"><?= h($cx['rar_note']) ?></p>
+      </section>
+    </div>
+
+    <?php if($clp): ?>
+    <section class="clbuy" id="cl-buy">
+      <div class="sechead"><div><h2><?= h($cx['h_buy']) ?></h2><p><?= h($cx['buy']) ?></p></div></div>
+      <div class="grid"><?php foreach($clp as $p) include_card($p); ?></div>
+    </section>
+    <?php endif; ?>
+
+    <section class="clfaq">
+      <h2><?= h($cl['code']) ?> card list questions</h2>
+      <?php foreach($cx['faq'] as [$fq, $fa]): ?><details><summary><?= h($fq) ?></summary><p><?= h($fa) ?></p></details><?php endforeach; ?>
+    </section>
+
+    <nav class="clother" aria-label="Other card lists"><h2>More One Piece card lists</h2><div class="cltiles sm">
+      <?php foreach(array_reverse(card_lists(), true) as $ok=>$oc) if($ok !== $clk): ?><a class="cltile" href="<?= h(url('cardlist', ['cl'=>$ok])) ?>"><span class="code"><?= h($oc['code']) ?></span><b><?= h($oc['name']) ?></b><span class="go">Card list →</span></a><?php endif; ?>
+      <a class="cltile all" href="<?= h(url('cardlists')) ?>"><span class="code">All</span><b>Every card list</b><span class="go">See all →</span></a>
+    </div></nav>
+    <p class="clsrc">Card names, numbers and stats come from the official ONE PIECE CARD GAME card list (English and Japanese). Card effect text is not reproduced. ONE PIECE CARD GAME is a trademark of its owners; <?= h($CONFIG['brand']) ?> is an independent shop.</p>
+  </div></section>
+  <script>
+  (function(){
+    var t = document.getElementById('cltable'); if(!t) return;
+    var rows = [].slice.call(t.tBodies[0].rows), q = document.getElementById('clq'), col = document.getElementById('clcol'), typ = document.getElementById('cltype'),
+        alt = document.getElementById('clalt'), chips = [].slice.call(document.querySelectorAll('.clchips button')), cnt = document.getElementById('clcount'),
+        empty = document.getElementById('clempty'), wrap = document.getElementById('clwrap'), rar = '', tm;
+    function norm(s){ return s.toLowerCase().replace(/[\s.\-\/·"]+/g, ' ').trim(); }
+    function run(){
+      var v = norm(q.value), c = col.value, ty = typ.value, a = alt.checked, n = 0;
+      rows.forEach(function(r){
+        var d = r.dataset, ok = (!rar || d.r === rar) && (!c || (' ' + d.c + ' ').indexOf(' ' + c + ' ') > -1) && (!ty || d.t === ty) && (!a || d.a === '1') && (!v || d.s.indexOf(v) > -1);
+        r.hidden = !ok; if(ok) n++;
+      });
+      cnt.textContent = n === rows.length ? 'Showing all ' + n + ' cards' : 'Showing ' + n + ' of ' + rows.length + ' cards';
+      empty.hidden = n > 0; wrap.hidden = n === 0;
+    }
+    q.addEventListener('input', function(){ clearTimeout(tm); tm = setTimeout(run, 120); });
+    col.addEventListener('change', run); typ.addEventListener('change', run); alt.addEventListener('change', run);
+    chips.forEach(function(b){ b.addEventListener('click', function(){ rar = b.dataset.r; chips.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); run(); }); });
+    document.getElementById('clreset').addEventListener('click', function(){ q.value = ''; col.value = ''; typ.value = ''; alt.checked = false; rar = ''; chips.forEach(function(x, i){ x.setAttribute('aria-pressed', i ? 'false' : 'true'); }); run(); q.focus(); });
+  })();
+  </script>
+  <script type="application/ld+json"><?= json_encode(['@context'=>'https://schema.org','@type'=>'FAQPage','mainEntity'=>array_map(fn($x)=>
+    ['@type'=>'Question','name'=>$x[0],'acceptedAnswer'=>['@type'=>'Answer','text'=>$x[1]]], $cx['faq'])], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_HEX_TAG) ?></script>
+
+<?php elseif($page==='cardlists'): ?>
+  <section class="top cl"><div class="wrap">
+    <header class="clhead">
+      <p class="cleye"><span>One Piece Card Game</span><span>カードリスト</span></p>
+      <h1><?= h($h1) ?></h1>
+      <p class="lede"><?= h(cl_index_lede()) ?></p>
+    </header>
+    <div class="cltiles">
+      <?php foreach(array_reverse(card_lists(), true) as $ok=>$oc): $os = card_list_stats($oc); ?>
+      <a class="cltile" href="<?= h(url('cardlist', ['cl'=>$ok])) ?>">
+        <span class="code"><?= h($oc['code']) ?><?= $oc['en_code'] !== $oc['code'] ? ' · English '.h($oc['en_code']) : '' ?></span>
+        <b><?= h($oc['name']) ?></b><span class="ja" lang="ja"><?= h($oc['name_ja']) ?></span>
+        <span class="meta"><?= (int)$os['base'] ?> cards · <?= (int)$os['alt'] ?> parallels · <?= count($os['leaders']) ?> Leaders · English release <?= h(date('j M Y', strtotime($oc['release']))) ?></span>
+        <span class="go">See the <?= h($oc['code']) ?> card list →</span>
+      </a>
+      <?php endforeach; ?>
+    </div>
+    <div class="clacts" style="margin-top:28px"><a class="btn" href="<?= h(url('catalog', ['cat'=>'onepiece', 'type'=>'booster-boxes'])) ?>">Shop One Piece booster boxes</a><a class="btn g" href="<?= h(url('catalog', ['cat'=>'onepiece'])) ?>">All One Piece products</a></div>
   </div></section>
 
 <?php elseif($page==='guide'): ?>
