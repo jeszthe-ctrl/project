@@ -1,0 +1,10 @@
+data/*
+!data/.htaccess
+!data/index.html
+
+# one-file installer built by tools/build-installer.php (may contain the admin login)
+dist/
+
+# product photos are uploaded in the admin and stay on the server
+assets/products/*
+!assets/products/.gitkeep
