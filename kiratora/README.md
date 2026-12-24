@@ -12,7 +12,7 @@ Kiratora (キラトラ) is an independent collector shop in Japan (kiratora.com)
 | `data/` | Created automatically. Holds your edits (`store.php`), orders (`orders/`), the admin login (`auth.php`) and the last 30 versions of your data (`backups/`). Blocked from the web. |
 | `assets/products/` | Product photos uploaded from the admin. Smaller copies for grids are kept in `thumbs/` and rebuilt automatically. |
 | `assets/motion.js`, `assets/vendor/` | Page motion (GSAP, ScrollTrigger and Lenis). |
-| `assets/fonts/` | Cormorant for headings and Montserrat for text, served from the shop itself (SIL Open Font Licence). |
+| `assets/fonts/` | Inter for headings and text, served from the shop itself (SIL Open Font Licence). |
 | `inc/customs-data.php`, `inc/customs.php` | Import duty and VAT rules for 40 destinations, and the estimate checkout shows. |
 
 You shouldn't need to edit any code. Day-to-day changes are made in `admin.php` and saved to `data/`, so uploading a newer version of the code never overwrites your products or orders.
@@ -31,9 +31,10 @@ Paste Kiratora's own Tawk.to widget code in **Admin → Settings → Live chat**
 
 ## Design
 
-Kiratora is a holo atelier: midnight ink (#14173A) for the hero, the anniversary feature and the footer; a pearl page (#F4F3F9) with white cards; violet (#5B47D6) for buttons and active states; and an iridescent foil gradient (violet, cyan, pink, gold) used only as a thin line under the header, on hero tiles, card hovers and eyebrows. Headings are Cormorant (a high-contrast serif), text is Montserrat. Corners are tight (8–12px).
+Kiratora is a quiet collector's shop: white pages and warm stone panels (#F7F6F4), near-black ink (#1C1917) for text, the cart and the footer, and one garnet accent (#8C1D3A) for buttons and active states. Hairline rules instead of shadows, no gradients, 6–8px corners. Inter throughout.
 
-- **Home page:** a midnight hero with a foil light, the search box and four glass photo tiles; a pearl stats band; the 30th Celebration feature; "Choose your shelf"; product rails; browse by format; reviews; the four ordering steps; the Kiratora standard; questions and the collector guides.
-- **Motion:** the hero tiles arrive in a short staggered timeline, and on a mouse or trackpad a soft foil light follows the pointer across each tile (GSAP, transform and opacity only). Smooth scrolling is Lenis on GSAP's clock. Visitors who ask their device for less motion get none.
+- **Header:** two rows. Logo, search and cart on top; the full menu centred beneath. Every page is in a dropdown: Pokémon, One Piece, Shop, Sets, Guides (every guide by topic) and Help (ordering, our promises, bulk buying and the legal pages).
+- **Home page:** a stone hero with the search box and four product frames; the numbers; the 30th Celebration feature; "Choose your shelf"; product rails; browse by format; the sets collectors are buying; a format comparison table with today's lowest prices; reviews; the four ordering steps; the Kiratora standard; a long collector's guide to buying sealed cards from Japan; questions and the collector guides.
+- **Motion:** the hero tiles fade in once and sections rise gently as they scroll into view (GSAP, opacity and transform only). Smooth scrolling is Lenis on GSAP's clock. Visitors who ask their device for less motion get none.
 
 Order references start with **KR-**.

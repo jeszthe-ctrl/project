@@ -12,27 +12,61 @@ return array (
     'footer_blurb' => 'Pokemara is an independent card shop in Japan for players, parents and gift buyers. Real cards, honest prices and friendly help, posted tracked to your door.',
     'home_seo_title' => 'Pokémon & One Piece Cards for Sale, Posted from Japan',
     'home_seo_desc' => 'Buy real Pokémon and One Piece cards from Japan: booster boxes, Elite Trainer Boxes, tins, starter decks and 30th Celebration gifts. Tracked delivery worldwide.',
-    'home_intro' => '## Pokémon cards and One Piece cards for sale, from Japan
+    'home_intro' => '## Pokémon cards and One Piece cards for sale, posted from Japan
 
-{brand} is a friendly card shop in Japan. We post real Pokémon and One Piece cards to players, families and collectors all over the world: from pocket-money packs to big gift boxes.
+{brand} is a card shop in Japan for players, parents, gift buyers and collectors. We sell real, factory-sealed Pokémon Trading Card Game and One Piece Card Game products, from a single booster pack to a full booster box, and post them tracked to your door. Prices are shown on every page, there is no account to create, and a real person answers if you have a question.
 
-Everything is factory sealed from official distribution, and every parcel is tracked. Checkout shows any import charges for your country before you pay, and if something goes wrong, you choose a replacement or your money back.
+### New to Pokémon cards? Start here
+
+If you are buying for someone who is just starting, these are the easiest ways in:
+
+- **A starter deck or Build & Battle Box.** A ready-to-play deck means you can learn the game on day one. See our [Build & Battle Boxes](cards:pokemon-build-and-battle-boxes).
+- **An Elite Trainer Box.** Nine booster packs plus sleeves, dice, Energy cards and a sturdy box to keep everything in. It is the classic first box and the most popular present. Browse [Elite Trainer Boxes](category:etb).
+- **A tin or a small collection.** A few packs plus a foil promo card of one Pokémon, which is perfect for a fan of Pikachu, Charizard or Eevee. See [Pokémon tins](cards:pokemon-tins).
+
+Our guide on [how to play the Pokémon Trading Card Game](guide:how-to-play-pokemon-cards) explains the rules in plain words, step by step.
 
 ### Pokémon cards for every budget
 
-Start small with [packs and blisters](cards:pokemon-booster-packs-and-blisters) or [tins](cards:pokemon-tins), go classic with an [Elite Trainer Box](category:etb), or go big with a [booster box](category:boxes) or an [Ultra-Premium Collection](cards:pokemon-ultra-premium-collections). This year\'s favourite is [30th Celebration](set:30th-celebration), with a Pikachu in every pack.
+- **Pocket money:** [booster packs and blisters](cards:pokemon-booster-packs-and-blisters) are the cheapest way to open new cards.
+- **A small gift:** a [booster bundle](cards:pokemon-booster-bundles) has six packs from one set.
+- **A birthday or holiday present:** an Elite Trainer Box or a collection box.
+- **A big moment:** a 36-pack [English booster box](cards:english-pokemon-booster-boxes) or an [Ultra-Premium Collection](cards:pokemon-ultra-premium-collections).
 
-### Japanese Pokémon cards
+Still unsure? Our [Pokémon card gift guide](guide:pokemon-gift-guide) suggests the right box for every age and budget, and [booster box, ETB or bundle?](guide:booster-box-vs-etb-vs-bundle) compares the three most popular choices.
 
-Smaller packs, lower prices and gorgeous cards, released months before the English versions. Can you play them? At home, yes: see [can you use Japanese Pokémon cards?](guide:japanese-pokemon-cards)
+### English or Japanese Pokémon cards?
 
-### One Piece Card Game
+English cards are the ones used in official tournaments outside Japan, and the easiest to read if you play. Japanese cards come out months earlier, often cost less per pack and are beautifully printed; most Japanese boxes hold 30 smaller packs of 5 cards. You can play with Japanese cards at home and with friends. Our guide [can you use Japanese Pokémon cards?](guide:japanese-pokemon-cards) explains the difference simply.
 
-Ready-to-play [starter decks](cards:one-piece-starter-decks) and [booster boxes](cards:one-piece-booster-boxes) from Romance Dawn to the newest sets. New to it? Read [how to play One Piece](guide:one-piece-card-game-for-beginners).
+### This year\'s favourite sets
 
-### New to Pokémon cards?
+The anniversary set [30th Celebration](set:30th-celebration) puts a Pikachu in every pack. The newest English sets include [Mega Evolution](set:mega-evolution-english-base-set) and [Flowing Fists](set:flowing-fists), and favourites like [Prismatic Evolutions](set:prismatic-evolutions) and [Scarlet & Violet—151](set:scarlet-violet-151) are still in demand. To see what is inside each box, read [how many cards are in a booster box, ETB and pack](guide:how-many-cards-in-a-pokemon-booster-box).
 
-Our [guides](page:guides) explain it simply: [how to play](guide:how-to-play-pokemon-cards), [which box to buy](guide:booster-box-vs-etb-vs-bundle), [the best gifts](guide:pokemon-gift-guide) and [what your cards are worth](guide:how-much-are-my-pokemon-cards-worth).',
+### One Piece Card Game for beginners
+
+The One Piece Card Game is easy to start: buy a [starter deck](cards:one-piece-starter-decks) built around one Leader, then add cards from [booster boxes](cards:one-piece-booster-boxes) as you go. Read [One Piece Card Game for beginners](guide:one-piece-card-game-for-beginners) for the basics, and [which starter deck should I buy?](guide:one-piece-starter-decks) to choose your first Leader. Our [card lists](page:cardlists) show every card in the newest sets.
+
+### Are your cards real?
+
+Yes, always. Everything we sell comes through official Japanese distribution and arrives in its original factory seal. We never open, search or reseal boxes. Read our [authenticity promise](page:authenticity), and learn [how to spot fake Pokémon cards](guide:how-to-spot-fake-pokemon-cards) wherever you buy.
+
+### Delivery, tracking and import charges
+
+1. Choose your cards and check out as a guest: just your name, email and address.
+2. Checkout shows delivery and an estimate of any import charges for your country before you pay.
+3. We pack your order with care and send it within {hold_hours} hours of payment.
+4. Your tracking number arrives by email so you can follow the parcel from Japan.
+
+If a parcel is lost or arrives damaged, our [delivery guarantee](page:delivery-guarantee) means you choose a replacement or your money back. See [shipping and customs](page:shipping) for delivery times and the rules for your country.
+
+### What are my Pokémon cards worth?
+
+Found a shiny card in a pack? Our guides explain [how to tell if a Pokémon card is rare](guide:rare-pokemon-cards), [how much your Pokémon cards are worth](guide:how-much-are-my-pokemon-cards-worth) and [the best way to keep them safe](guide:pokemon-card-binder-guide) in binders and sleeves.
+
+### Friendly help, before and after you buy
+
+Questions about a gift, a set or your order? [Write to us](page:contact) and our team in Japan replies within {reply_hours} hours. You can also read the [frequently asked questions](page:faq) or [track your order](page:track) at any time.',
     'shipping_policy' => 'Every {brand} order is posted tracked from Japan. Here is everything about delivery, costs, timings and customs, in plain English. The price you see at checkout is the price you pay.
 
 ## Delivery prices

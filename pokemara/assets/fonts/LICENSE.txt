@@ -1,1 +1,2 @@
-Fredoka and DM Sans: SIL Open Font License 1.1 (https://openfontlicense.org), from Google Fonts.
+Lexend: SIL Open Font License 1.1 (https://openfontlicense.org), Copyright 2018 The Lexend Project Authors, from Google Fonts.
+Source Sans 3: SIL Open Font License 1.1 (https://openfontlicense.org), Copyright 2010-2020 Adobe, from Google Fonts.

@@ -12,7 +12,7 @@ Pokemara (ポケマーラ) is an independent card shop in Japan (pokemara.com) f
 | `data/` | Created automatically. Holds your edits (`store.php`), orders (`orders/`), the admin login (`auth.php`) and the last 30 versions of your data (`backups/`). Blocked from the web. |
 | `assets/products/` | Product photos uploaded from the admin. Smaller copies for grids are kept in `thumbs/` and rebuilt automatically. |
 | `assets/motion.js`, `assets/vendor/` | Page motion (GSAP, ScrollTrigger and Lenis). |
-| `assets/fonts/` | Fredoka for headings and DM Sans for text, served from the shop itself (SIL Open Font Licence). |
+| `assets/fonts/` | Lexend for headings and Source Sans 3 for text, served from the shop itself (SIL Open Font Licence). |
 | `inc/customs-data.php`, `inc/customs.php` | Import duty and VAT rules for 40 destinations, and the estimate checkout shows. |
 
 You shouldn't need to edit any code. Day-to-day changes are made in `admin.php` and saved to `data/`, so uploading a newer version of the code never overwrites your products or orders.
@@ -31,9 +31,10 @@ Paste Pokemara's own Tawk.to widget code in **Admin → Settings → Live chat**
 
 ## Design
 
-Pokemara is a playground: a leaf-green hero (#0A8F5E) with a sunshine-yellow circle (#FFD43B), a yellow stats band and birthday feature, a fresh mint page (#F3FBF6), and an orange button (#C2410C) that presses down when tapped. Cards and panels have chunky ink outlines with offset shadows. Headings are Fredoka (rounded), text is DM Sans. Corners are soft (18–24px).
+Pokemara is a clear, friendly shop: white pages, slate text (#0F172A), one deep teal (#0F766E) for buttons and the menu bar, a soft teal tint (#E7F5F2) for highlights and amber only for stars. Soft shadows, 12–14px corners. Lexend for headings, Source Sans 3 for text.
 
-- **Home page:** a green hero with the search box and four colour tiles, a yellow stats band, "Packs, tins, ETBs or a big box?", the 30th Celebration feature on yellow, product rails, "What are you shopping for?", reviews, the four ordering steps, our promise, questions and the beginner guides.
-- **Motion:** the hero tiles pop in with a little bounce, and the step numbers pop as they scroll into view (GSAP, transform and opacity only). Smooth scrolling is Lenis on GSAP's clock. Visitors who ask their device for less motion get none.
+- **Header:** logo, a wide search box and the cart on white, with the menu on a teal bar beneath. Every page is in a dropdown: Pokémon, One Piece, Shop, Sets, Guides (every guide by topic) and Help (ordering, our promises, bulk buying and the legal pages).
+- **Home page:** a centred hero with the search box and four product tiles; the numbers; shop by type; the 30th Celebration feature; product rails; "What are you shopping for?"; the most popular sets; shop by budget; "How many cards do you get?" with today's lowest prices; reviews; the four ordering steps; our promise; a long beginner's and gift buyer's guide; questions and the guides.
+- **Motion:** the hero tiles fade in once and sections rise gently as they scroll into view (GSAP, opacity and transform only). Smooth scrolling is Lenis on GSAP's clock. Visitors who ask their device for less motion get none.
 
 Order references start with **PM-**.

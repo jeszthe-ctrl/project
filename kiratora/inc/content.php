@@ -12,31 +12,59 @@ return array (
     'footer_blurb' => 'Kiratora (キラトラ) is an independent card shop in Japan. In Japanese, kira is the sparkle of a holo card: we look for it in every box we stock and pack each one as if it were our own.',
     'home_seo_title' => 'Pokémon & One Piece Cards for Sale, Sealed from Japan',
     'home_seo_desc' => 'Buy sealed Japanese and English Pokémon and One Piece cards from Japan: booster boxes, Elite Trainer Boxes, 30th Celebration and chase cards. Tracked worldwide.',
-    'home_intro' => '## Pokémon and One Piece cards for collectors, from Japan
+    'home_intro' => '## Pokémon and One Piece cards for sale, sealed in Japan
 
-{brand} is an independent card shop in Japan. We sell sealed Pokémon and One Piece Card Game product, Japanese and English, to collectors around the world, from our own shelf and at the price on the page.
+{brand} is an independent card shop in Japan for collectors of the Pokémon Trading Card Game and the One Piece Card Game. We sell sealed Japanese and English product (booster boxes, Elite Trainer Boxes, premium collections and starter decks) alongside a small selection of chase cards and graded slabs, at the price shown on each page and from our own stock.
 
-Every box is bought through Japanese distribution and stays exactly as it left the factory: we never open, weigh or reseal. We check seals and corners twice, pack with corner protection and ship tracked, with an estimate of your import charges shown at checkout.
+Every box is bought through Japanese distribution and stays exactly as it left the factory. We never open, weigh, search or reseal anything we sell. Each order is checked by hand, packed with corner protection and sent tracked from Japan, and checkout shows an estimate of your import charges before you pay.
 
-### Japanese booster boxes
+### Why collectors buy sealed cards from Japan
 
-Japan prints every set first, in smaller 5-card packs that cost less to open. Start with the anniversary set [30th Celebration](set:30th-celebration), the newest [Japanese Mega Evolution sets](set:mega-evolution) such as [Storm Emeralda](set:storm-emeralda), or out-of-print favourites like [151](set:151), [Shiny Treasure ex](set:shiny-treasure-ex-sv4a) and [Eevee Heroes](set:eevee-heroes-s6a). New to Japanese cards? Read [Japanese vs English Pokémon cards](guide:japanese-pokemon-cards).
+- **Japan prints first.** Every Pokémon set is released in Japan months before its English version, so the newest cards, artwork and chase rares appear here first.
+- **A lower cost per pack.** A typical Japanese main-set booster box holds 30 packs of 5 cards, and the cost per pack is usually lower than an English box.
+- **Print quality and condition.** Japanese cards are known for consistent centring and cutting, and our stock comes from domestic distribution with a short journey to our shelf.
+- **Exclusive products.** Some sets, boxes and promos are only sold in Japan, or only through the Pokémon Center.
 
-### English sets, factory sealed
+New to Japanese cards? Our guide to [Japanese vs English Pokémon cards](guide:japanese-pokemon-cards) explains the differences that matter to a collector, from pack size and rarity symbols to tournament play.
 
-[Elite Trainer Boxes](category:etb) and their [Pokémon Center editions](cards:pokemon-center-elite-trainer-boxes), [36-pack booster boxes](cards:english-pokemon-booster-boxes) and [Ultra-Premium Collections](cards:pokemon-ultra-premium-collections), from [Flowing Fists](set:flowing-fists) preorders back to [Evolving Skies](set:evolving-skies).
+### Japanese Pokémon booster boxes
 
-### Chase cards and slabs
+Our [Japanese booster boxes](cards:japanese-pokemon-booster-boxes) run from the newest Mega Evolution releases back to the modern sets collectors keep sealed. The anniversary set [30th Celebration](set:30th-celebration) puts a Pikachu in every pack; [Storm Emeralda](set:storm-emeralda) is the Mega Rayquaza ex set; and [151](set:151) remains the most widely collected modern Japanese set. Special sets come in smaller boxes of larger packs, so always check the pack count on the listing.
 
-Special Illustration Rares, gold Hyper Rares, Japanese Mega ex cards and [PSA graded slabs](cards:psa-graded-pokemon-cards), checked under a light and sent sleeved and toploaded.
+### English Pokémon TCG, factory sealed
+
+For English collectors we stock [36-pack booster boxes](cards:english-pokemon-booster-boxes), [Elite Trainer Boxes](category:etb), [booster bundles](cards:pokemon-booster-bundles) and [Ultra-Premium Collections](cards:pokemon-ultra-premium-collections), from Mega Evolution sets such as [Phantasmal Flames](set:phantasmal-flames) back to Scarlet & Violet favourites like [Prismatic Evolutions](set:prismatic-evolutions), [Destined Rivals](set:destined-rivals) and [Scarlet & Violet—151](set:scarlet-violet-151), and Sword & Shield classics such as [Evolving Skies](set:evolving-skies) and [Crown Zenith](set:crown-zenith).
+
+### Pokémon Center editions
+
+Most English sets also get a [Pokémon Center Elite Trainer Box](cards:pokemon-center-elite-trainer-boxes), sold only through the official Pokémon Center. It holds more booster packs than the standard box and carries its own exclusive promo, and it is printed in smaller numbers, which is why collectors who keep one box sealed usually choose it. Our guide to the [Pokémon Center ETB vs the standard ETB](guide:pokemon-center-elite-trainer-box-vs-elite-trainer-box) compares them side by side.
 
 ### One Piece Card Game
 
-[Booster boxes](cards:one-piece-booster-boxes) from OP-01 Romance Dawn to the newest sets, extra and premium boosters and [starter decks](cards:one-piece-starter-decks). See [every set in order](guide:one-piece-card-game-sets-in-order).
+We carry [One Piece booster boxes](cards:one-piece-booster-boxes) from OP-01 Romance Dawn to the newest main sets, Extra Boosters and Premium Boosters, plus [starter decks](cards:one-piece-starter-decks) for new players. Our [One Piece sets in order](guide:one-piece-card-game-sets-in-order) guide lists every release with its code, and the [card lists](page:cardlists) show what each recent set contains.
 
-### Guides for collectors
+### Chase cards and graded slabs
 
-What a card is worth, how to store sealed boxes, how to spot a reseal and how grading works: our [guides](page:guides) are written by the people who check every box we sell.',
+Alongside sealed product we list a small number of singles, such as Special Illustration Rares, gold Hyper Rares and Japanese Mega ex cards, and [PSA graded Pokémon cards](cards:psa-graded-pokemon-cards). Singles are checked under a light, sleeved, toploaded and sent flat. Before you buy a card for its value, read [how to find out what a Pokémon card is worth](guide:pokemon-card-values) and our [grading guide](guide:pokemon-card-grading-guide).
+
+### How we check every order
+
+1. Stock arrives from Japanese distribution in its original cartons.
+2. Before packing, we check the shrink wrap, the factory seals and the corners of every box under a light.
+3. Boxes are wrapped, given corner protection and packed in a rigid outer carton; singles travel sleeved and toploaded.
+4. Your parcel leaves Japan within {hold_hours} hours of payment with a tracking number, sent by email.
+
+If a parcel arrives damaged or never arrives, our [delivery guarantee](page:delivery-guarantee) gives you the choice of a replacement or a full refund. Our [authenticity guarantee](page:authenticity) explains why we can promise every item is genuine.
+
+### Prices, bulk steps and import charges
+
+The price on each page is the price you pay for the item. Buy more of the same product and the lower price for that quantity applies in your cart automatically; you do not need an account or a code. [How we set prices](page:how-we-price) explains where the numbers come from. Import duty and VAT depend on your country: checkout estimates them before you pay, and our [shipping page](page:shipping) lists the rules country by country.
+
+### Keeping a collection in perfect condition
+
+Sealed product keeps its value only while its seal, corners and shrink wrap stay perfect. Our guides cover [how to store cards and sealed boxes](guide:how-to-store-pokemon-cards), [how to spot fake cards and resealed boxes](guide:how-to-spot-fake-pokemon-cards), [what each rarity symbol means](guide:pokemon-card-rarities) and the [most expensive Pokémon cards ever sold](guide:most-expensive-pokemon-cards). For a longer view, read our guide to [collecting sealed Pokémon product](guide:sealed-pokemon-collecting). Every guide is written and checked by the team that packs your order; our [editorial policy](page:editorial-policy) explains how.
+
+Questions about a set, a card or a larger order? [Contact us](page:contact) and a member of our team in Japan replies within {reply_hours} hours.',
     'shipping_policy' => 'Every {brand} parcel leaves Japan tracked. Here is how we ship, what it costs, how long it takes and how customs works. The price at checkout is the one that applies.
 
 ## Rates

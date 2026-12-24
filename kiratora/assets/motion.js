@@ -1,5 +1,5 @@
 /* Motion for the shop: smooth scrolling (Lenis) on GSAP's clock, sections that rise in as
-   they scroll into view, and the 3D tilt on the hero.
+   they scroll into view.
    Nothing here is needed to use the shop. With "reduce motion" switched on in the
    device settings there are no reveals and no tilt, and Lenis scrolls natively. */
 (function(){
@@ -67,23 +67,13 @@
     });
 
 
-    /* Kiratora: the hero tiles arrive in a short staggered timeline, and on mouse and trackpad a soft foil light
-       follows the pointer across each tile (transform only, one quickTo per axis) */
+    /* the hero tiles settle in once: a short, quiet fade (opacity and a few pixels of rise, nothing else) */
     var tiles = gsap.utils.toArray('.thero .ht');
     if(tiles.length){
-      var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      tl.from(tiles, { opacity: 0, y: 24, rotationX: -8, transformPerspective: 900, duration: .8, stagger: .09, clearProps: 'transform' });
+      var tl = gsap.timeline({ defaults: { ease: 'power1.out' } });
+      tl.from(tiles, { opacity: 0, y: 12, duration: .35, stagger: .05, clearProps: 'transform' });
       undo.push(function(){ tl.kill(); gsap.set(tiles, { clearProps: 'opacity,transform' }); });
     }
-    if(c.fine) gsap.utils.toArray('.thero .ht a').forEach(function(a){
-      var g = document.createElement('span'); g.className = 'glare'; g.setAttribute('aria-hidden', 'true'); a.appendChild(g);
-      var gx = gsap.quickTo(g, 'x', { duration: .5, ease: 'power3' }), gy = gsap.quickTo(g, 'y', { duration: .5, ease: 'power3' }), box = null;
-      var en = function(){ box = a.getBoundingClientRect(); gsap.to(g, { opacity: 1, duration: .3, overwrite: 'auto' }); };
-      var mv = function(e){ if(!box) box = a.getBoundingClientRect(); gx(e.clientX - box.left); gy(e.clientY - box.top); };
-      var lv = function(){ box = null; gsap.to(g, { opacity: 0, duration: .4, overwrite: 'auto' }); };
-      a.addEventListener('pointerenter', en); a.addEventListener('pointermove', mv); a.addEventListener('pointerleave', lv);
-      undo.push(function(){ a.removeEventListener('pointerenter', en); a.removeEventListener('pointermove', mv); a.removeEventListener('pointerleave', lv); g.remove(); });
-    });
 
     return function(){ undo.forEach(function(f){ f(); }); };
   });

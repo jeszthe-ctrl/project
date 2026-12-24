@@ -1,5 +1,5 @@
 /* Motion for the shop: smooth scrolling (Lenis) on GSAP's clock, sections that rise in as
-   they scroll into view, and the 3D tilt on the hero.
+   they scroll into view.
    Nothing here is needed to use the shop. With "reduce motion" switched on in the
    device settings there are no reveals and no tilt, and Lenis scrolls natively. */
 (function(){
@@ -67,21 +67,12 @@
     });
 
 
-    /* Pokemara: the hero tiles pop in with a little bounce, one after another (a short timeline, transform and
-       opacity only), and the step numbers pop when the steps scroll into view */
+    /* the hero tiles settle in once: a short, quiet fade (opacity and a few pixels of rise, nothing else) */
     var tiles = gsap.utils.toArray('.thero .ht');
     if(tiles.length){
-      var tl = gsap.timeline();
-      tl.from(tiles, { opacity: 0, scale: .86, rotation: function(i){ return i % 2 ? 4 : -4; }, duration: .6, ease: 'back.out(1.8)', stagger: .08, clearProps: 'transform' });
+      var tl = gsap.timeline({ defaults: { ease: 'power1.out' } });
+      tl.from(tiles, { opacity: 0, y: 12, duration: .35, stagger: .05, clearProps: 'transform' });
       undo.push(function(){ tl.kill(); gsap.set(tiles, { clearProps: 'opacity,transform' }); });
-    }
-    if(hasST){
-      var nums = gsap.utils.toArray('.steps .n');
-      if(nums.length && nums[0].getBoundingClientRect().top > innerHeight){
-        var pop = gsap.from(nums, { scale: 0, duration: .5, ease: 'back.out(2.2)', stagger: .1, paused: true });
-        var st = ScrollTrigger.create({ trigger: nums[0], start: 'top 88%', once: true, onEnter: function(){ pop.play(); } });
-        undo.push(function(){ st.kill(); pop.revert(); });
-      }
     }
 
     return function(){ undo.forEach(function(f){ f(); }); };

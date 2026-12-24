@@ -1,1 +1,1 @@
-Cormorant and Montserrat: SIL Open Font License 1.1 (https://openfontlicense.org), from Google Fonts.
+Inter: SIL Open Font License 1.1 (https://openfontlicense.org), Copyright 2020 The Inter Project Authors, from Google Fonts.
