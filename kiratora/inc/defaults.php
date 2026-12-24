@@ -50,7 +50,19 @@ $d = [
 
     /* live chat: paste this shop's own Tawk.to widget code in Admin → Settings → Live chat (Tawk.to: Administration →
        Channels → Chat Widget). Empty = no chat. It loads after the page has finished loading, so it never slows the shop down */
-    'chat_code' => '',
+    'chat_code' => '<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src=\'https://embed.tawk.to/6b2cce3640f6364424ed7bbb/default\';
+s1.charset=\'UTF-8\';
+s1.setAttribute(\'crossorigin\',\'*\');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->',
   ],
 
   'currencies' => [
