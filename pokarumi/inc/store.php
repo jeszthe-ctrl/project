@@ -99,7 +99,7 @@ function store_load(){
    replaced item is checked against the exact default it shipped with. Orders, reviews, payment methods,
    photos, stock status, visibility and anything else set in admin are never changed (version 24 takes off
    two rendered pictures that earlier versions put among the product photos themselves). */
-const CONTENT_VERSION = 32;
+const CONTENT_VERSION = 33;
 function content_upgrade($s, $d, $version){
   $new = array_column($d['guides'], null, 'slug');
   /* replace a guide with today's default, but only if it still matches the default it shipped with */
@@ -578,6 +578,9 @@ function content_upgrade($s, $d, $version){
   if($version < 32){   /* December 2026: home page intro and search title name both Pokémon and One Piece cards; replaced only where still the old default */
     foreach(['hero_title'=>'8360625815676c701e1fe89a273b40ec', 'hero_lede'=>'e70cfe26805ebb59fdd0993807bebb6b', 'home_seo_title'=>'1f815a96129f29c8da0590eb684ee992', 'home_seo_desc'=>'ae2d05b0da47ea223e75402703e103a7', 'home_intro'=>'b4adac3e57ef4fbeea024c32322e352e'] as $k_=>$m_)
       if(isset($d['settings'][$k_]) && md5((string)($s['settings'][$k_] ?? '')) === $m_) $s['settings'][$k_] = $d['settings'][$k_];
+  }
+  if($version < 33){   /* December 2026: Pokarumi's own Tawk.to live chat, added only where no chat code has been set */
+    if(trim((string)($s['settings']['chat_code'] ?? '')) === '') $s['settings']['chat_code'] = $d['settings']['chat_code'] ?? '';
   }
   $s['settings']['content_version'] = CONTENT_VERSION;
   return $s;
