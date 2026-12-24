@@ -65,7 +65,7 @@ function logo_svg($class='logo-mark'){
   return '<svg class="'.h($class).'" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="23" fill="var(--brand)"/>'
     .'<g fill="#fff8ec"><ellipse cx="15.5" cy="17" rx="3.2" ry="4.2"/><ellipse cx="24" cy="13.2" rx="3.2" ry="4.2"/><ellipse cx="32.5" cy="17" rx="3.2" ry="4.2"/>'
     .'<path d="M24 21.5c-5.3 0-9.6 5.4-9.6 8.8 0 2.7 2.4 3.9 5 3.2 1.9-.5 3.1-1 4.6-1s2.7.5 4.6 1c2.6.7 5-.5 5-3.2 0-3.4-4.3-8.8-9.6-8.8z"/></g>'
-    .'<path d="M9 38.5c3-2 6-2 9 0s6 2 9 0 6-2 9 0 2.5 1.5 3 1.2" fill="none" stroke="#9fd3c7" stroke-width="2.2" stroke-linecap="round"/></svg>';
+    .'<path d="M9 38.5c3-2 6-2 9 0s6 2 9 0 6-2 9 0 2.5 1.5 3 1.2" fill="none" stroke="#e9c58b" stroke-width="2.2" stroke-linecap="round"/></svg>';
 }
 
 /* a photo, or a soft placeholder until photos are added */
@@ -406,7 +406,9 @@ function render_page(){
 <meta property="og:url" content="<?= h($canonical) ?>">
 <meta property="og:image" content="<?= h($img) ?>">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#7a4a1e">
+<meta name="theme-color" content="#153a32">
+<link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -459,6 +461,8 @@ if(b)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.se
 d.querySelectorAll('[data-gal]').forEach(function(t){t.addEventListener('click',function(){var m=d.getElementById('gal-main');if(!m)return;m.innerHTML=t.querySelector('template').innerHTML;d.querySelectorAll('[data-gal]').forEach(function(x){x.removeAttribute('aria-current')});t.setAttribute('aria-current','true')})});
 d.querySelectorAll('form.form').forEach(function(f){f.addEventListener('submit',function(){var s=f.querySelector('[type=submit]');setTimeout(function(){s.disabled=true;s.textContent='Sending…'},10)})});
 var bad=d.querySelector('.f-bad input,.f-bad select,.f-bad textarea');if(bad)bad.focus();
+/* sections fade up once as they come into view; skipped for visitors who ask for less motion */
+if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});d.querySelectorAll('main .sec-h,main .pgrid,main .cards,main .easy3,main .rgrid,main .agrid,main .verify,main .split>div,main .parent-row,main .know-in>*').forEach(function(el){var r=el.getBoundingClientRect();if(r.top>window.innerHeight){el.classList.add('rv');io.observe(el)}})}
 /* choosing a dog: the form shows the chosen puppy; "Inquire" on a card picks it in this page's form */
 var sel=d.querySelector('select[data-pickbox]');
 function showPick(){var box=sel.form.querySelector('.pickbox'),o=sel.options[sel.selectedIndex];if(!box)return;if(!o||!o.value){box.hidden=true;return}
@@ -563,7 +567,7 @@ function view_home(){
       <div class="cta-row"><a class="btn btn-lg" href="#puppies">Choose your puppy <?= icon('arrow') ?></a><a class="btn btn-lg btn-ghost" href="#inquire">Proceed now</a></div>
       <ul class="ticks"><li><?= icon('check') ?>Vet checked</li><li><?= icon('check') ?>Shots &amp; microchip</li><li><?= icon('check') ?>All documents, with names</li><li><?= icon('check') ?>Written health guarantee</li><li><?= icon('check') ?>Delivered to your door</li></ul>
     </div>
-    <div class="hero-ph"><?= img_tag($shots[0][0], $shots[0][1], '(max-width:900px) 92vw, 480px', true) ?></div>
+    <div class="hero-ph"><?= img_tag($shots[0][0], $shots[0][1], '(max-width:900px) 92vw, 540px', true) ?><p class="hero-badge"><?= icon('shield') ?><span><strong>Written health guarantee</strong><small><?= h(fill('{vet_check_hour}')) ?> vet check and a <?= h(fill('{genetic_year}')) ?> genetic guarantee</small></span></p></div>
   </div></section>
 
   <section class="sec wrap" id="puppies">

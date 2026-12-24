@@ -74,10 +74,14 @@ The website for Beagle Brook, a beagle breeder in Cincinnati, Ohio. It's written
 - **Internal links:** guides link to related guides and to the puppies page. Puppy pages link to the parents, guarantees and buying guides.
 - **Local business data and tracking:** Google reads the business as a local business in Cincinnati serving the whole US. With a Google Analytics ID, inquiries and contact messages are tracked as `generate_lead` (with the puppy and price) and waitlist sign-ups as `sign_up`.
 - **Speed:**
-  - no frameworks, no web fonts and one small CSS file
+  - no frameworks and one small CSS file; the two fonts (78 KB in all) are served from the site itself and preloaded
   - photos resized on upload, with smaller copies for phones (`srcset`)
   - images lazy-loaded below the fold
   - fixed image sizes, so the page doesn't jump while loading
+
+## Design
+
+Warm and trustworthy: cream pages (#FBF8F3), a deep brook green (#1F4D43) for the logo, links, the top bar and the footer, and honey (#9C5416) only for the main buttons ("Choose your puppy", "Proceed now"). Headings are Newsreader, an editorial serif; text is Figtree. Soft rounded cards with light shadows, pill buttons, and a hero photo with a written-guarantee badge. Sections fade up gently once as they scroll into view; visitors who ask their device for less motion get none. Fonts: `assets/fonts/` (SIL Open Font Licence).
 
 ## Put it online
 

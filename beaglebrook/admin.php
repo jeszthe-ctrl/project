@@ -738,7 +738,7 @@ function layout_start($title){
   ?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
 <title><?= h($title) ?> · <?= h($CFG['brand']) ?> admin</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <style>
-:root{--bg:#f7f3ec;--s:#fff;--ink:#2a1f17;--mut:#6b5a4b;--line:#e3d7c5;--br:#7a4a1e;--brd:#5e3814;--ok:#256b38;--err:#a3311f}
+:root{--bg:#f7f3ec;--s:#fff;--ink:#2a1f17;--mut:#6b5a4b;--line:#e3d7c5;--br:#1f4d43;--brd:#153a32;--ok:#256b38;--err:#a3311f}
 *{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
 a{color:var(--br)}h1{font:700 1.6rem Georgia,serif;margin:0 0 14px}h2{font:700 1.2rem Georgia,serif;margin:22px 0 10px}
 .top{background:#2a1f17;color:#f2e3cf;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}.top a{color:#f2e3cf;text-decoration:none}.top strong{margin-right:auto;font-family:Georgia,serif;font-size:1.1rem}
