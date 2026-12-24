@@ -838,7 +838,7 @@ function site_secret(){
 function order_key($ref){ return substr(hash_hmac('sha256', 'order|'.$ref, site_secret()), 0, 24); }
 function order_key_ok($ref, $k){ return valid_ref($ref) && is_string($k) && hash_equals(order_key($ref), $k); }
 
-function valid_ref($ref){ return is_string($ref) && preg_match('/^[FP][KR]-\d{2}-[A-F0-9]{5}$/', $ref); }   /* PR-…; PK- and FK- from earlier versions */
+function valid_ref($ref){ return is_string($ref) && preg_match('/^(?:TM|[FP][KR])-\d{2}-[A-F0-9]{5}$/', $ref); }   /* TM-…; PR-, PK- and FK- from the code this shop grew from */
 
 function new_order_ref(){
   do { $ref = 'TM-'.date('y').'-'.strtoupper(substr(bin2hex(random_bytes(3)), 0, 5)); }
