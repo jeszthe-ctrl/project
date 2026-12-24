@@ -479,6 +479,7 @@ function rich_inline($s){
     $x = preg_replace('/\*\*(.+?)\*\*/u', '<strong>$1</strong>', $x);
     return preg_replace('/(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])/u', '<em>$1</em>', $x);
   };
+  $s = preg_replace('/\*\*\[([^\]]+)\]\(([^)\s]+)\)\*\*/u', '[**$1**]($2)', $s);   /* **[link](/page)**: bold link text */
   $out = ''; $pos = 0;
   preg_match_all('/\[([^\]]+)\]\(([^)\s]+)\)/u', $s, $links, PREG_OFFSET_CAPTURE | PREG_SET_ORDER);
   foreach($links as $l){

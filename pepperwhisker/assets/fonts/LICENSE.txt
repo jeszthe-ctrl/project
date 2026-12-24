@@ -1,0 +1,2 @@
+Outfit: SIL Open Font License 1.1 (https://openfontlicense.org), Copyright 2021 The Outfit Project Authors, from Google Fonts.
+Work Sans: SIL Open Font License 1.1 (https://openfontlicense.org), Copyright 2019 The Work Sans Project Authors, from Google Fonts.
