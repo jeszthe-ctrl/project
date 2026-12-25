@@ -75,7 +75,7 @@ function bb_page($title, $html, $refresh = 0){
        $refresh ? '<meta http-equiv="refresh" content="'.(int)$refresh.';url=./">' : '',
        '<title>', $title, '</title><style>body{margin:0;background:#fbf7f0;color:#2a1f17;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}',
        'main{max-width:680px;margin:8vh auto;padding:0 20px}h1{font-size:28px;letter-spacing:-.02em;line-height:1.2}h2{font-size:18px;margin:26px 0 6px}',
-       'a.b{display:inline-block;background:#7a4a1e;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:700;margin:6px 8px 0 0}a.b+a.b{background:#fff;color:#5e3814;box-shadow:inset 0 0 0 1px #e7dccb}',
+       'a.b{display:inline-block;background:#7e2a22;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:700;margin:6px 8px 0 0}a.b+a.b{background:#fff;color:#5e3814;box-shadow:inset 0 0 0 1px #e7dccb}',
        'code{background:#f4ecdf;padding:2px 6px;border-radius:5px}.n{color:#6b5a4b}.w{border-left:3px solid #E8870F;background:#FFF7EC;padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}',
        '.e{border-left:3px solid #B5241D;background:#FEF1F0;padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0}ol,ul{padding-left:22px}li{margin:4px 0}.lg{width:72px;margin-bottom:22px}.lg svg{display:block;width:100%;height:auto}</style></head><body><main>',
        '<div class="lg">%%LOGO%%</div>', $html, '</main></body></html>';

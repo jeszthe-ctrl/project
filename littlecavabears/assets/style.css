@@ -1,3 +1,6 @@
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-garamond-latin.woff2) format("woff2");font-weight:500 600;font-style:normal;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-garamond-italic-latin.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/dm-sans-latin.woff2) format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
 /* Little Cava Bears — site styles: ivory, blush and rose-gold, a premium boutique look. */
 :root{
   --bg:#fbfaf6; --surface:#ffffff; --band:#f3f0e8; --line:#e4dfd3;
@@ -984,3 +987,8 @@ a{color:var(--rose-d)}a:hover{color:var(--ink)}
 .site-f a{color:#f6ebe3}
 .site-f .contact-list .ic{color:#c9967e}
 .fbottom{border-color:#3d2f29;color:#a8968b}
+
+/* Version 4 polish: softer card lift, steadier focus ring */
+.pcard{transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s cubic-bezier(.2,.7,.2,1)}
+:focus-visible{outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.pcard{transition:none}}

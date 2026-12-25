@@ -420,7 +420,7 @@ function render_page(){
 <meta property="og:url" content="<?= h($canonical) ?>">
 <meta property="og:image" content="<?= h($img) ?>">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#7a4a1e">
+<meta name="theme-color" content="#f8f3ea">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -428,8 +428,7 @@ function render_page(){
 <?php endif; if($CFG['bing_verification'] !== ''): ?><meta name="msvalidate.01" content="<?= h($CFG['bing_verification']) ?>">
 <?php endif; ?>
 <script>document.documentElement.className+=" js"</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css?v=<?= (int)$css_v ?>">
 <?= structured_data() ?>
 <?php if(preg_match('/^G-[A-Z0-9]{4,}$/', $CFG['ga4_id'])): ?>
@@ -659,121 +658,105 @@ function view_home(){
   $avail = array_merge(puppies_with('available'), puppies_with('reserved'));
   $reviews = array_values(array_filter($SITE['reviews'], fn($r)=>empty($r['hidden'])));
   $parents = array_values(array_filter($SITE['parents'], fn($p)=>empty($p['hidden']) && empty($p['retired'])));
-  $feat = array_slice($avail, 0, 6);
   $guides = array_column(articles_of('guide'), null, 'slug');
   $chips = array_filter(['sex:female'=>'Girls', 'sex:male'=>'Boys', 'size:toy'=>'Toy', 'size:mini'=>'Mini', 'size:medium'=>'Medium', 'size:standard'=>'Standard'],
     function($k) use($avail){ [$f, $v] = explode(':', $k); return (bool)array_filter($avail, fn($p)=>($p[$f] ?? '') === $v); }, ARRAY_FILTER_USE_KEY);
-  $ribbon = ['Vet checked', 'Age-appropriate shots', 'Microchipped', 'All documents, with names', fill('{genetic_year}').' health guarantee', 'Express delivery within 24 hours', 'Lifetime breeder support'];
+  $strip = array_slice($avail, 0, 4);
+  $sizes = [['toy', 'Toy & micro', 'Under 20 lb', 'Apartment-friendly and easy to travel with.', 'toy-and-micro-goldendoodle'],
+            ['mini', 'Mini', '20–35 lb', 'The most asked-for size: small, sturdy and playful.', 'mini-goldendoodle'],
+            ['medium', 'Medium', '35–50 lb', 'A real outdoor buddy that still fits on the sofa.', 'goldendoodle-sizes'],
+            ['standard', 'Standard', '50–90 lb', 'The classic big, gentle family goldendoodle.', 'goldendoodle-sizes']];
   $why = [
-    ['shield', 'Written health guarantee', fill('A {vet_check_hour} vet check guarantee and a {genetic_year} genetic health guarantee, in writing, plus a lifetime take-back promise. If your goldendoodle ever needs a new home, they come back to us.'), 'health-guarantee', 'Read the guarantee'],
-    ['home', 'Raised in our home', 'Every puppy grows up in our home in '.$CFG['city'].', handled every day and introduced to everyday sounds, people and gentle grooming, so they arrive confident and ready for family life.', 'how-we-raise-our-puppies', 'How we raise our puppies'],
-    ['doc', 'All documents, including names', 'Registration papers, vet and vaccination records and microchip details, with your puppy’s name and both parents’ registered names. Ask to see any of them before delivery.', 'whats-included', 'What’s included'],
-    ['truck', 'Delivered to your door', 'Choose '.delivery_summary().'. Your puppy is checked by our vet before travel, and we keep you updated all the way.', 'puppy-delivery', 'How delivery works'],
+    ['shield', 'Written health guarantee', fill('A {vet_check_hour} vet check guarantee and a {genetic_year} genetic health guarantee, in writing, plus a lifetime take-back promise.'), 'health-guarantee', 'Read the guarantee'],
+    ['home', 'Raised in our home', 'Handled every day in our '.$CFG['city'].' home, used to everyday sounds, children and gentle grooming before they leave.', 'how-we-raise-our-puppies', 'How we raise our puppies'],
+    ['doc', 'All documents, with names', 'Registration papers, vet and vaccination records and microchip details, with your puppy’s name and both parents’ names.', 'whats-included', 'What’s included'],
+    ['truck', 'Delivered to your door', 'Choose '.delivery_summary().'. Your puppy is vet checked before travel and we keep you updated all the way.', 'puppy-delivery', 'How delivery works'],
   ];
   $steps = [['Choose your puppy', 'Real photos, price, age and both parents on every puppy page.'], ['Press Proceed now', 'Leave your phone number and email, plus a note. It takes a minute.'],
             ['We call you', 'We reply '.fill('{reply_time}').', answer every question and confirm everything in writing.'], ['Delivered to your door', 'Vet checked, with all documents and starter food. Then lifetime support.']];
-  $mag = array_values(array_filter(['goldendoodle-haircuts', 'goldendoodle-generations', 'are-goldendoodles-hypoallergenic', 'goldendoodle-sizes', 'black-goldendoodle'], fn($x)=>isset($guides[$x])));
+  $reads = array_values(array_filter(['mini-goldendoodle', 'goldendoodle-generations', 'are-goldendoodles-hypoallergenic', 'goldendoodle-haircuts', 'goldendoodle-sizes', 'black-goldendoodle'], fn($x)=>isset($guides[$x])));
   $group_names = ['breed'=>'The goldendoodle', 'colors'=>'Colors', 'grooming'=>'Grooming', 'care'=>'Care & health', 'buying'=>'Buying', 'culture'=>'Rescue'];
   ?>
-  <section class="h2-hero">
-    <div class="h2-glow" aria-hidden="true"></div>
-    <div class="wrap h2-hero-in">
-      <div class="h2-copy">
-        <p class="h2-pill"><span class="h2-dot"></span><?= count($avail) ? count($avail).' '.(count($avail) === 1 ? 'puppy' : 'puppies').' available now' : 'New litters announced soon' ?></p>
-        <h1>Goldendoodle puppies, <em>raised with love</em>, delivered to your door</h1>
-        <p class="h2-lede"><?= h(fill($CFG['hero_lede'])) ?></p>
-        <div class="h2-cta"><a class="btn btn-lg btn-cream" href="#puppies">Meet the puppies <?= icon('arrow') ?></a><a class="btn btn-lg btn-line" href="#how">How it works</a></div>
-        <dl class="h2-stats">
-          <div><dt data-count="<?= count($avail) ?>"><?= count($avail) ?></dt><dd>puppies available</dd></div>
-          <div><dt data-count="<?= (int)$CFG['genetic_years'] ?>" data-suffix=" yr"><?= (int)$CFG['genetic_years'] ?> yr</dt><dd>health guarantee</dd></div>
-          <div><dt data-count="24" data-suffix="h">24h</dt><dd>express delivery</dd></div>
-          <div><dt data-count="100" data-suffix="%">100%</dt><dd>documents included</dd></div>
-        </dl>
-      </div>
-      <div class="h2-show">
-        <?php if($feat): ?>
-        <div class="fp" aria-roledescription="carousel" aria-label="Featured puppies">
-          <?php foreach($feat as $i=>$p): ?>
-          <article class="fp-card<?= $i ? '' : ' on' ?>" aria-roledescription="slide" aria-label="<?= $i + 1 ?> of <?= count($feat) ?>">
-            <a class="fp-ph" href="<?= h(puppy_url($p)) ?>" tabindex="-1" aria-hidden="true"><?= photo_or_placeholder($p['photos'][0] ?? '', $p['name'].', '.strtolower(puppy_kind($p)), '(max-width:900px) 90vw, 460px', $i === 0) ?><span class="fp-tag"><?= h(($p['ready'] ?? '') !== '' && strtotime($p['ready']) > time() ? 'Ready '.date('M j', strtotime($p['ready'])) : ($p['status'] === 'reserved' ? 'Reserved' : 'Ready now')) ?></span></a>
-            <div class="fp-b">
-              <div><h3 class="fp-name"><a href="<?= h(puppy_url($p)) ?>"><?= h($p['name']) ?></a></h3><p class="fp-kind"><?= h(trim(($p['color'] ?? '').' · '.sex_label($p['sex'] ?? '').(size_text($p['size'] ?? '') ? ' · '.ucfirst($p['size']) : ''), ' ·')) ?></p></div>
-              <?php if(($p['price'] ?? '') !== ''): ?><p class="fp-price"><?= h(money($p['price'])) ?></p><?php endif; ?>
-            </div>
-            <div class="fp-actions"><a class="btn btn-ghost" href="<?= h(puppy_url($p)) ?>">Details</a><a class="btn" href="<?= h(puppy_url($p)) ?>#inquire" data-pick="<?= h($p['id']) ?>">Proceed now</a></div>
-          </article>
-          <?php endforeach; ?>
-          <?php if(count($feat) > 1): ?><div class="fp-nav"><button type="button" class="fp-prev" aria-label="Previous puppy">&#8249;</button><span class="fp-dots"><?php foreach($feat as $i=>$p): ?><button type="button" aria-label="Show <?= h($p['name']) ?>"<?= $i ? '' : ' aria-current="true"' ?>></button><?php endforeach; ?></span><button type="button" class="fp-next" aria-label="Next puppy">&#8250;</button></div><?php endif; ?>
-        </div>
-        <?php else: ?>
-        <div class="fp fp-empty"><?= logo_svg('fp-logo') ?><h3>New litters coming soon</h3><p>Join the waitlist and we’ll email you the moment puppies are born.</p><a class="btn" href="<?= h(url('upcoming-litters')) ?>#waitlist">Join the waitlist</a></div>
-        <?php endif; ?>
-      </div>
+  <section class="gx-hero">
+    <div class="wrap gx-hero-in">
+      <p class="gx-tag"><span class="gx-dot"></span><?= count($avail) ? count($avail).' '.(count($avail) === 1 ? 'puppy' : 'puppies').' looking for a family' : 'New litters announced soon' ?></p>
+      <h1>Goldendoodle puppies for sale, <span>raised in our Cincinnati home</span></h1>
+      <p class="gx-lede"><?= h(fill($CFG['hero_lede'])) ?></p>
+      <div class="gx-cta"><a class="btn btn-lg" href="#puppies">Meet the puppies <?= icon('arrow') ?></a><a class="btn btn-lg btn-ghost" href="<?= h(url('upcoming-litters')) ?>#waitlist">Join the waitlist</a></div>
+      <ul class="gx-trust"><li><?= icon('check') ?>Vet checked &amp; microchipped</li><li><?= icon('shield') ?><?= h(fill('{genetic_year}')) ?> health guarantee</li><li><?= icon('doc') ?>All documents</li><li><?= icon('truck') ?>Delivered to your door</li></ul>
     </div>
-    <div class="h2-ribbon" aria-hidden="true"><div class="h2-track"><?php for($k = 0; $k < 2; $k++) foreach($ribbon as $r) echo '<span>'.icon('paw').h($r).'</span>'; ?></div></div>
+    <div class="wrap gx-strip<?= count($strip) < 3 ? ' gx-strip-few' : '' ?>">
+      <?php foreach($strip as $i=>$p): ?>
+      <a class="gx-tile" href="<?= h(puppy_url($p)) ?>"><?= photo_or_placeholder($p['photos'][0] ?? '', $p['name'].', '.strtolower(puppy_kind($p)), '(max-width:700px) 50vw, 300px', $i === 0) ?><span class="gx-tile-cap"><strong><?= h($p['name']) ?></strong><?= ($p['price'] ?? '') !== '' ? '<em>'.h(money($p['price'])).'</em>' : '' ?></span></a>
+      <?php endforeach; ?>
+      <?php if(!$strip): ?><div class="gx-tile gx-tile-empty"><?= logo_svg('gx-logo') ?><strong>New litters coming soon</strong><a href="<?= h(url('upcoming-litters')) ?>#waitlist">Join the waitlist <?= icon('arrow') ?></a></div><?php endif; ?>
+    </div>
   </section>
 
-  <section class="h2-sec" id="puppies"><div class="wrap">
-    <div class="h2-head"><div><p class="kicker">Available now</p><h2>Meet the puppies</h2></div><a class="h2-link" href="<?= h(url(PUPPIES_PATH)) ?>">See all<?= count($avail) > 1 ? ' '.count($avail) : '' ?> puppies <?= icon('arrow') ?></a></div>
+  <section class="gx-sec gx-sizes"><div class="wrap">
+    <div class="gx-head"><p class="kicker">Four sizes</p><h2>Which goldendoodle size fits your home?</h2></div>
+    <div class="gx-size-grid">
+      <?php foreach($sizes as [$k, $t, $w, $txt, $slug]): $n = count(array_filter($avail, fn($p)=>($p['size'] ?? '') === $k)); ?>
+      <a class="gx-size" href="<?= h(url(isset($guides[$slug]) ? article_path($guides[$slug]) : 'guides')) ?>"><span class="gx-size-w"><?= h($w) ?></span><h3><?= h($t) ?></h3><p><?= h($txt) ?></p><span class="gx-size-n"><?= $n ? $n.' available now' : 'Size guide' ?> <?= icon('arrow') ?></span></a>
+      <?php endforeach; ?>
+    </div>
+  </div></section>
+
+  <section class="gx-sec gx-pups" id="puppies"><div class="wrap">
+    <div class="gx-head gx-head-row"><div><p class="kicker">Available now</p><h2>Goldendoodle puppies ready for a family</h2></div><a class="gx-link" href="<?= h(url(PUPPIES_PATH)) ?>">See all<?= count($avail) > 1 ? ' '.count($avail) : '' ?> puppies <?= icon('arrow') ?></a></div>
     <?php if(count($avail) > 1 && $chips): ?><div class="chips" role="group" aria-label="Filter puppies"><button type="button" data-f="all" aria-pressed="true">All</button><?php foreach($chips as $k=>$l): ?><button type="button" data-f="<?= h($k) ?>" aria-pressed="false"><?= h($l) ?></button><?php endforeach; ?></div><?php endif; ?>
     <?= puppies_block($avail, 12) ?>
     <p class="chips-none" hidden>No puppies match that right now. <a href="<?= h(url('upcoming-litters')) ?>#waitlist">Join the waitlist</a> to hear first.</p>
     <?php if(count($avail) > 12): ?><p class="center"><a class="btn btn-lg btn-ghost" href="<?= h(url(PUPPIES_PATH)) ?>">See all <?= count($avail) ?> goldendoodle puppies <?= icon('arrow') ?></a></p><?php endif; ?>
   </div></section>
 
-  <section class="h2-sec h2-why"><div class="wrap h2-why-in">
-    <div class="h2-why-l">
+  <section class="gx-sec gx-why"><div class="wrap gx-why-in">
+    <div class="gx-why-note">
       <p class="kicker">Why <?= h($CFG['brand']) ?></p>
-      <h2>Everything a good start needs</h2>
-      <div class="why-list" role="tablist" aria-orientation="vertical" aria-label="Why families choose us">
-        <?php foreach($why as $i=>[$ic, $t]): ?><button type="button" role="tab" id="wt-<?= $i ?>" aria-controls="wp-<?= $i ?>" aria-selected="<?= $i ? 'false' : 'true' ?>"><span class="why-n"><?= sprintf('%02d', $i + 1) ?></span><?= h($t) ?><?= icon('arrow') ?></button><?php endforeach; ?>
-      </div>
+      <h2>Family-raised, and known by name</h2>
+      <p>Every puppy grows up in our own home, and you talk to us directly: before you choose, on delivery day and for the rest of your goldendoodle’s life.</p>
+      <a class="gx-link" href="<?= h(url('how-we-raise-our-puppies')) ?>">How we raise our puppies <?= icon('arrow') ?></a>
     </div>
-    <div class="why-panels">
-      <?php foreach($why as $i=>[$ic, $t, $txt, $link, $lt]): ?>
-      <div class="why-panel<?= $i ? '' : ' on' ?>" role="tabpanel" id="wp-<?= $i ?>" aria-labelledby="wt-<?= $i ?>"><span class="why-ic"><?= icon($ic) ?></span><h3><?= h($t) ?></h3><p><?= h($txt) ?></p><a class="h2-link" href="<?= h(url($link)) ?>"><?= h($lt) ?> <?= icon('arrow') ?></a></div>
-      <?php endforeach; ?>
+    <div class="gx-why-grid">
+      <?php foreach($why as [$ic, $t, $txt, $link, $lt]): ?><a class="gx-why-card" href="<?= h(url($link)) ?>"><span class="gx-ic"><?= icon($ic) ?></span><h3><?= h($t) ?></h3><p><?= h($txt) ?></p><span class="gx-more"><?= h($lt) ?> <?= icon('arrow') ?></span></a><?php endforeach; ?>
     </div>
   </div></section>
 
-  <section class="h2-sec h2-how" id="how"><div class="wrap">
-    <div class="h2-head h2-head-c"><div><p class="kicker">How it works</p><h2>From hello to delivery day</h2></div></div>
-    <ol class="tl"><?php foreach($steps as $i=>[$t, $txt]): ?><li><span class="tl-n"><?= $i + 1 ?></span><h3><?= h($t) ?></h3><p><?= h($txt) ?></p></li><?php endforeach; ?></ol>
-    <p class="center"><a class="h2-link" href="<?= h(url('how-it-works')) ?>">The full process <?= icon('arrow') ?></a></p>
+  <section class="gx-sec gx-how" id="how"><div class="wrap">
+    <div class="gx-head"><p class="kicker">How it works</p><h2>Four simple steps to your goldendoodle</h2></div>
+    <ol class="gx-steps"><?php foreach($steps as $i=>[$t, $txt]): ?><li><span class="gx-step-n"><?= sprintf('%02d', $i + 1) ?></span><h3><?= h($t) ?></h3><p><?= h($txt) ?></p></li><?php endforeach; ?></ol>
+    <p class="center"><a class="gx-link" href="<?= h(url('how-it-works')) ?>">The full process <?= icon('arrow') ?></a></p>
   </div></section>
 
   <?= inquiry_section() ?>
 
-  <?php if($mag && isset($guides['mini-goldendoodle'])): $f = $guides['mini-goldendoodle']; ?>
-  <section class="h2-sec h2-guides"><div class="wrap">
-    <div class="h2-head"><div><p class="kicker">Goldendoodle guides</p><h2>Know your goldendoodle</h2></div><a class="h2-link" href="<?= h(url('guides')) ?>">All <?= count($guides) ?> guides <?= icon('arrow') ?></a></div>
-    <div class="mag">
-      <a class="mag-feat" href="<?= h(url(article_path($f))) ?>"><span class="kicker">Most read</span><h3><?= h($f['title']) ?></h3><p><?= h(plain($f['answer'] ?? $f['excerpt'] ?? '', 200)) ?></p><span class="mag-go">Read the guide <?= icon('arrow') ?></span></a>
-      <div class="mag-list"><?php foreach($mag as $x): $a = $guides[$x]; ?><a class="mag-item" href="<?= h(url(article_path($a))) ?>"><span class="mag-g"><?= h($group_names[$a['group']] ?? 'Guide') ?></span><strong><?= h(short_title($a['title'])) ?></strong><small><?= h($a['excerpt'] ?? '') ?></small></a><?php endforeach; ?></div>
-    </div>
+  <?php if($reads): ?>
+  <section class="gx-sec gx-reads"><div class="wrap">
+    <div class="gx-head gx-head-row"><div><p class="kicker">Goldendoodle guides</p><h2>Answers before you bring a puppy home</h2></div><a class="gx-link" href="<?= h(url('guides')) ?>">All <?= count($guides) ?> guides <?= icon('arrow') ?></a></div>
+    <div class="gx-read-grid"><?php foreach(array_slice($reads, 0, 6) as $x): $a = $guides[$x]; ?><a class="gx-read" href="<?= h(url(article_path($a))) ?>"><span class="gx-read-g"><?= h($group_names[$a['group']] ?? 'Guide') ?></span><h3><?= h(short_title($a['title'])) ?></h3><p><?= h($a['excerpt'] ?? '') ?></p><span class="gx-more">Read the guide <?= icon('arrow') ?></span></a><?php endforeach; ?></div>
   </div></section>
   <?php endif; ?>
 
   <?php if($reviews): ?>
-  <section class="h2-sec"><div class="wrap">
-    <div class="h2-head"><div><p class="kicker">Reviews</p><h2>What our families say</h2></div><a class="h2-link" href="<?= h(url('reviews')) ?>">All reviews <?= icon('arrow') ?></a></div>
+  <section class="gx-sec"><div class="wrap">
+    <div class="gx-head gx-head-row"><div><p class="kicker">Reviews</p><h2>What our families say</h2></div><a class="gx-link" href="<?= h(url('reviews')) ?>">All reviews <?= icon('arrow') ?></a></div>
     <div class="rgrid"><?php foreach(array_slice($reviews, 0, 3) as $r) echo review_card($r); ?></div>
   </div></section>
   <?php endif; ?>
 
   <?php if($parents): ?>
-  <section class="h2-sec"><div class="wrap">
-    <div class="h2-head"><div><p class="kicker">The parents</p><h2>Meet our goldendoodles</h2></div><a class="h2-link" href="<?= h(url('our-dogs')) ?>">All our goldendoodles <?= icon('arrow') ?></a></div>
+  <section class="gx-sec"><div class="wrap">
+    <div class="gx-head gx-head-row"><div><p class="kicker">The parents</p><h2>Meet our goldendoodles</h2></div><a class="gx-link" href="<?= h(url('our-dogs')) ?>">All our goldendoodles <?= icon('arrow') ?></a></div>
     <div class="parent-row"><?php foreach(array_slice($parents, 0, 6) as $p) echo parent_mini($p); ?></div>
   </div></section>
   <?php endif; ?>
 
   <?= home_knowledge() ?>
 
-  <section class="h2-final"><div class="wrap h2-final-in">
+  <section class="gx-sec gx-final-sec"><div class="wrap"><div class="gx-final">
     <div><h2>Ready to meet your goldendoodle?</h2><p>Choose a puppy and press Proceed now, or join the waitlist to hear about new litters first.</p></div>
-    <div class="h2-cta"><a class="btn btn-lg btn-cream" href="#puppies">Meet the puppies <?= icon('arrow') ?></a><a class="btn btn-lg btn-line" href="<?= h(url('upcoming-litters')) ?>#waitlist">Join the waitlist</a></div>
-  </div></section>
+    <div class="gx-cta"><a class="btn btn-lg btn-light" href="#puppies">Meet the puppies <?= icon('arrow') ?></a><a class="btn btn-lg gx-btn-line" href="<?= h(url('upcoming-litters')) ?>#waitlist">Join the waitlist</a></div>
+  </div></div></section>
   <?php
 }
 

@@ -14,6 +14,7 @@ The website for Little Cava Bears, a cavapoo breeder in Cincinnati, Ohio. Plain 
 - **Admin** (`/admin.php`): puppies (with spreadsheet import), parents, litters, reviews (written by the owner), guides, pages, locations, delivery, email templates, inquiries.
 - **Upload your puppies (CSV):** on the admin Dashboard and the Puppies page. One row per puppy; only a name column is needed (sex, color, date of birth, price, status, size and photo links are optional, and common column names are recognized). A puppy with the same name is updated, a new name is added. Photo links (https://…/photo.jpg, separated by “ | ”) are downloaded into the site. Tick “This file lists all my available puppies” to mark the ones not in the file as Sold.
 - **Live chat:** paste the Tawk.to widget code in Admin → Settings → Google & social.
+- **Design:** soft blush and espresso, with an arched hero photo, centred sections and fine uppercase labels. Cormorant Garamond headings and DM Sans text, served from `assets/fonts/` (SIL Open Font Licence).
 
 ## Install or update
 

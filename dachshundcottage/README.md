@@ -13,6 +13,7 @@ The website for Dachshund Cottage, a dachshund breeder in Cincinnati, Ohio. Plai
 - **Admin** (`/admin.php`): puppies (with spreadsheet import), parents, litters, reviews (written by the owner), guides, pages, locations, delivery, email templates, inquiries.
 - **Upload your puppies (CSV):** on the admin Dashboard and the Puppies page. One row per puppy; only a name column is needed (sex, color, date of birth, price, status, size and photo links are optional, and common column names are recognized). A puppy with the same name is updated, a new name is added. Photo links (https://…/photo.jpg, separated by “ | ”) are downloaded into the site. Tick “This file lists all my available puppies” to mark the ones not in the file as Sold.
 - **Live chat:** paste the Tawk.to widget code in Admin → Settings → Google & social.
+- **Design:** "classic editorial". Linen pages, ink text, oxblood (#7E2A22) for buttons and links, antique gold rules and a newspaper-style masthead (name centred, menu on its own line). Home page: headline beside an "Available now" board, a facts strip, the three coats in roman-numeral columns, puppies listed side by side, a numbered "why us" list, the steps, journal-style guide columns and a centred closing section. Playfair Display headings and Inter text, served from `assets/fonts/` (SIL Open Font Licence).
 
 ## Install or update
 
