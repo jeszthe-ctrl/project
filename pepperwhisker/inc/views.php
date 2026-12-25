@@ -315,7 +315,21 @@ function org_ld(){
     'logo'=>rtrim($CFG['domain'], '/').'/assets/logo-512.png', 'email'=>$CFG['email'], 'telephone'=>$CFG['phone'] ?: null,
     'description'=>fill($CFG['footer_blurb']),
     'address'=>['@type'=>'PostalAddress', 'addressLocality'=>$CFG['city'], 'addressRegion'=>$CFG['state'], 'addressCountry'=>'US'],
-    'areaServed'=>['@type'=>'Country', 'name'=>'United States'], 'sameAs'=>$same ?: null]);
+    'areaServed'=>['@type'=>'Country', 'name'=>'United States'], 'sameAs'=>$same ?: null,
+    'founder'=>$CFG['breeder_name'] !== '' ? ['@type'=>'Person', 'name'=>$CFG['breeder_name']] : null,
+    'priceRange'=>price_range_text()]);
+}
+/* "$1,500–$2,200" from the puppies on sale now (for search results); empty when none have a price */
+function price_range_text(){
+  $pr = array_filter(array_map(fn($p)=>(float)($p['price'] ?? 0), array_filter($GLOBALS['SITE']['puppies'] ?? [], fn($p)=>in_array($p['status'] ?? '', ['available', 'reserved'], true))));
+  if(!$pr) return null;
+  return min($pr) == max($pr) ? money(min($pr)) : money(min($pr)).'–'.money(max($pr));
+}
+/* titles longer than about 60 characters are cut off in Google: drop the " | Brand" ending first */
+function fit_title($t){
+  global $CFG;
+  $end = ' | '.$CFG['brand'];
+  return mb_strlen($t) > 60 && mb_substr($t, -mb_strlen($end)) === $end && mb_strlen($t) - mb_strlen($end) >= 25 ? mb_substr($t, 0, -mb_strlen($end)) : $t;
 }
 function structured_data(){
   global $page, $crumbs, $art, $info, $CFG, $h1, $desc, $canonical, $og_image;
@@ -330,7 +344,7 @@ function structured_data(){
     $img = abs_img($og_image !== '' ? $og_image : share_image());
     $g[] = ['@type'=>$art['type'] === 'blog' ? 'BlogPosting' : 'Article', 'headline'=>mb_substr($h1, 0, 110), 'description'=>$desc, 'image'=>$img,
       'datePublished'=>$art['date'], 'dateModified'=>$art['updated'] ?? $art['date'], 'inLanguage'=>$art['lang'] ?? 'en',
-      'author'=>['@type'=>'Organization', 'name'=>$CFG['brand'], 'url'=>rtrim($CFG['domain'], '/').'/'], 'publisher'=>['@id'=>rtrim($CFG['domain'], '/').'/#org'],
+      'author'=>$CFG['breeder_name'] !== '' ? ['@type'=>'Person', 'name'=>$CFG['breeder_name'], 'jobTitle'=>'Breeder', 'worksFor'=>['@id'=>rtrim($CFG['domain'], '/').'/#org']] : ['@type'=>'Organization', 'name'=>$CFG['brand'], 'url'=>rtrim($CFG['domain'], '/').'/'], 'publisher'=>['@id'=>rtrim($CFG['domain'], '/').'/#org'],
       'mainEntityOfPage'=>$canonical];
   }
   global $puppy, $loc;
@@ -384,6 +398,7 @@ function nav_items(){
 
 function render_page(){
   global $SITE, $CFG, $page, $title, $desc, $canonical, $noindex, $og_type, $og_image, $crumbs, $h1, $lang, $BASE, $PATH;
+  $title = fit_title($title);
   $css_v = @filemtime(BB_ROOT.'/assets/style.css');
   $img = abs_img($og_image !== '' ? $og_image : share_image());
   header('Content-Type: text/html; charset=utf-8');
