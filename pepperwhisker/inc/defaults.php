@@ -47,6 +47,19 @@ return [
     'facebook'        => '', 'instagram' => '', 'tiktok' => '', 'youtube' => '',
     'google_reviews_url' => '',
     'gsc_verification'=> '', 'bing_verification' => '', 'ga4_id' => '',
+    'chat_code'       => '<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src=\'https://embed.tawk.to/6b2db3a3cd140ddd9d436af9/default\';
+s1.charset=\'UTF-8\';
+s1.setAttribute(\'crossorigin\',\'*\');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->',   /* live chat: paste the Tawk.to widget code in Admin → Settings → Google & social */
     'smtp_host'       => '', 'smtp_port' => '', 'smtp_secure' => 'tls', 'smtp_user' => '', 'smtp_pass' => '',
     'alert_phone'     => '', 'alert_sms_email' => '', 'twilio_sid' => '', 'twilio_token' => '', 'twilio_from' => '',
     'pretty_urls'     => false, 'pretty_auto' => false,

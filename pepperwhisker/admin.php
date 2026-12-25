@@ -499,6 +499,7 @@ const SETTING_INT = ['deposit_pct'=>[50, 100], 'vet_check_hours'=>[24, 720], 'ge
 if($act === 'save_settings'){
   $s = &$SITE['settings'];
   foreach(SETTING_TEXT as $k=>$max) if(isset($_POST[$k])) $s[$k] = in_line($k, $max);
+  if(isset($_POST['chat_code'])) $s['chat_code'] = trim(substr(str_replace("\r", '', (string)$_POST['chat_code']), 0, 4000));
   foreach(SETTING_LONG as $k=>$max) if(isset($_POST[$k])) $s[$k] = in_str($k, $max);
   foreach(SETTING_INT as $k=>[$lo, $hi]) if(isset($_POST[$k])) $s[$k] = max($lo, min($hi, (int)$_POST[$k]));
   if(isset($_POST['email'])){ $e = in_line('email', 160); if(filter_var($e, FILTER_VALIDATE_EMAIL)) $s['email'] = $e; else note('That email address doesn’t look right, so it wasn’t changed.', 'err'); }
@@ -1406,6 +1407,7 @@ function view_settings(){
     <div class="grid g2"><?= $t('home_seo_title', 'Home page title for Google') ?><?= $t('home_seo_desc', 'Home page description for Google') ?><?= $t('puppies_seo_title', 'Puppies page title for Google') ?><?= $t('puppies_seo_desc', 'Puppies page description for Google') ?></div>
     <p class="help">Google Search Console: add your site as a “URL prefix” property, choose the “HTML tag” method and paste just the content="…" code here. Then submit <?= h(rtrim($CFG['domain'], '/')) ?>/sitemap.xml under Sitemaps.</p>
     <div class="grid g3"><?= $t('gsc_verification', 'Google Search Console code') ?><?= $t('bing_verification', 'Bing Webmaster code') ?><?= $t('ga4_id', 'Google Analytics ID', 'e.g. G-ABC123XYZ') ?></div>
+    <?= $ta('chat_code', 'Live chat (Tawk.to)', 'Paste the whole widget code from Tawk.to → Administration → Channels → Chat Widget. Leave empty to turn the chat off.', 6) ?>
     <div class="grid g2"><?= $t('facebook', 'Facebook page', '', 'url') ?><?= $t('instagram', 'Instagram', '', 'url') ?><?= $t('tiktok', 'TikTok', '', 'url') ?><?= $t('youtube', 'YouTube', '', 'url') ?><?= $t('google_reviews_url', 'Google review link', 'From your Google Business Profile → “Ask for reviews”', 'url') ?></div>
     <?= one_photo_editor('share_photo', $CFG['share_photo'], 'Link preview image', 'Shown when your site is shared on Facebook, in texts etc. 1200 × 630 px is ideal.') ?>
     <input type="hidden" name="pretty_urls_form" value="1"><label class="cb"><input type="checkbox" name="pretty_urls" value="1"<?= !empty($CFG['pretty_urls']) ? ' checked' : '' ?>> Clean page addresses (e.g. /guides/schnauzer-price). Switch off only if pages show “Not Found”.</label>

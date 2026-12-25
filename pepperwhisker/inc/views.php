@@ -501,6 +501,9 @@ d.querySelectorAll('[data-pick]').forEach(function(a){a.addEventListener('click'
 var t=d.getElementById('inquire');t.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});setTimeout(function(){var p=sel.form.querySelector('[name=phone]');if(p&&!p.value)p.focus({preventScroll:true})},450)})})}
 })();
 </script>
+<?php if(preg_match('~embed\.tawk\.to/([A-Za-z0-9]+)/([A-Za-z0-9]+)~', $CFG['chat_code'] ?? '', $tk_)): /* live chat: only the Tawk.to widget address is taken from the pasted code */ ?>
+<script>var Tawk_API=Tawk_API||{},Tawk_LoadStart=new Date();(function(){var s1=document.createElement('script'),s0=document.getElementsByTagName('script')[0];s1.async=true;s1.src='https://embed.tawk.to/<?= $tk_[1] ?>/<?= $tk_[2] ?>';s1.charset='UTF-8';s1.setAttribute('crossorigin','*');s0.parentNode.insertBefore(s1,s0)})();</script>
+<?php endif; ?>
 </body>
 </html>
 <?php
